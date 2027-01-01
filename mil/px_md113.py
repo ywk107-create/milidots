@@ -1,5 +1,6 @@
-"""MD113 장사정포요격체계 LAMD (방어망 시뮬레이션, 픽셀 v3 재제작, 34초) → out/MD113/MD113.mp4 + contact.png
+"""MD113 장사정포요격체계 LAMD (방어망 시뮬레이션, 픽셀 v3, 참여형, 35.6초) → out/MD113/MD113.mp4 + contact.png
 사용: python mil/px_md113.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_shield.py → px3/MD120 을 같이 씀)
+참여형(2027-01-01): '하나만 맡는다면 1 찾기 2 막기' → 찾기만으로는 못 막고, 못 찾으면 쏠 곳이 없다 → 둘이 사슬로 이어져야 막는다 → '그래도 하나만 맡는다면?'.
 흐름: 비 갠 밤 광장(젖은 바닥에 비친 도시), 쏟아지는 포탄 떼를 요격미사일이 공중에서 막음 → 발사 차량이 발사관을 세움(8단계) → 레이더 차량(판이 도는 8단계)이 여럿을 한꺼번에
 → 발사 → 도시 위 하늘의 요격 불꽃 → 수도권의 중요시설 → 시험실의 시제품(국내 연구개발) → 달력 2031 → 2029 → 더 많은 표적을 동시에(목표) → 첫 광장 + 질문.
 사실: 방위사업청 보도자료(2025-01-20)·헤럴드경제·코리아타임스/연합·자유아시아방송·코리아중앙데일리(2026-04) 중 2곳 이상.
@@ -7,8 +8,9 @@
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
+import px_vote as V
 px.SAFE = True
-D = "px3/MD120"; ep = Ep("MD113", 34.0, D); A = ep.anc
+D = "px3/MD120"; ep = Ep("MD113", 35.6, D); A = ep.anc
 def nite(im, n, dx=0, dy=0, **k): s = ep.spr(n, night=True, **k)[0]; im.paste(s, (int(round(dx)), int(round(dy))), s); return im
 def windows(im, n, t):
     m = ep.spr(n)[2] == "lamp"; c = ((XS // 3) * 7 + (YS // 4) * 13) % 97; im = put(im, K[5], m); im = put(im, CREAM[2], m & (c % 3 == 0)); return put(im, K[2], m & (c == int(t * 1.7) * 11 % 97))
@@ -116,30 +118,40 @@ def early(t):
     for k in range(5): X = 296 - k * 42.5; d.rectangle([X - 2, y - 7, X + 2, y + 7], fill=CREAM[1], outline=INK)
     d.line([x, y, 296, y], fill=GOLD[1], width=3); q = 7 + math.sin(t * 7); d.ellipse([x - q, y - q, x + q, y + q], fill=GOLD[1], outline=INK, width=2); d.ellipse([x - 2, y - 4, x + 2, y], fill=CREAM[2]); return L.dust(im, t, 26, 5, 140, 420, -40, (K[4], S[1], CREAM[1]))
 def many(t): return volley(t, 25.0, 19, .20, 9, 40, 300, 208, 318)
-def last(t): return raid(t, "lau7", 29.8)
+def last(t): return raid(t, "lau7", END + .2)
 
 z = lambda t, a, b, z0, z1, d=.8: z0 - (z0 - 1) * out_cubic(seg(t, a, a + d)) + (z1 - 1) * in_out(seg(t, a + d, b))
-ep.scenes = [(0, hook, lambda t: (190, 335, z(t, 0, 2.6, 1.2, 1.06))), (2.6, named, lambda t: (190, 345, z(t, 2.6, 5.2, 1.35, 1.14))), (5.2, radar, lambda t: (180, 335, z(t, 5.2, 8.0, 1.3, 1.08))), (8.0, launch, lambda t: (190, 345, z(t, 8, 10.6, 1.3, 1.08))), (10.6, block, lambda t: (180, 330, z(t, 10.6, 13.4, 1.25, 1.10))), (13.4, guard, lambda t: (180, 340, z(t, 13.4, 17, 1.25, 1.06))),
-    (17.0, lab, lambda t: (180, 335, z(t, 17, 20.8, 1.35, 1.10))), (20.8, early, lambda t: (180, 345, z(t, 20.8, 25, 1.15, 1.04))), (25, many, lambda t: (180, 330, z(t, 25, 29.6, 1.2, 1.06))), (29.6, last, lambda t: (190, 335, z(t, 29.6, 34, 1.25, 1.2)))]
+ep.scenes = [(0, hook, lambda t: (190, 335, z(t, 0, 3.4, 1.2, 1.06))), (2.6, named, lambda t: (190, 345, z(t, 2.6, 5.2, 1.35, 1.14))), (5.2, radar, lambda t: (180, 335, z(t, 5.2, 8.0, 1.3, 1.08))), (8.0, launch, lambda t: (190, 345, z(t, 8, 10.6, 1.3, 1.08))), (10.6, block, lambda t: (180, 330, z(t, 10.6, 13.4, 1.25, 1.10))), (13.4, guard, lambda t: (180, 340, z(t, 13.4, 17, 1.25, 1.06))),
+    (17.0, lab, lambda t: (180, 335, z(t, 17, 20.8, 1.35, 1.10))), (20.8, early, lambda t: (180, 345, z(t, 20.8, 25, 1.15, 1.04))), (25, many, lambda t: (180, 330, z(t, 25, 29.6, 1.2, 1.06))), (31.2, last, lambda t: (190, 335, z(t, 31.2, 35.6, 1.25, 1.2)))]
 # ---------------- 글자(고정층) ----------------
-def o1(h, t): d = px.sign(h, [34, 104, 326, 190], None); px.text(d, (190, 115), "떨어지는 포탄 떼", INK, FB22, "mt"); px.text(d, (180, 152), "미사일로 막는다?", GOLD[0], FB22, "mt")
+END = 31.2
+def pair(h, t, t0, hot, off=0.0):
+    """1 찾기 = 떨어지는 포탄을 줄로 잡고 따라간다, 2 막기 = 발사대"""
+    P = [(a + (c - a) * u, b + (d - b) * u) for a, b, c, d, e, f in SA for u in [(t - off - e) / (f - e)] if 0 < u < 1]; P = [ep.at(t, *p) for p in P]; G = [p for p in P if p[0] < 170]; g = max(G, key=lambda p: p[1]) if G else None
+    for x, y in P:
+        if 24 < x < 336 and 200 < y < 286: px.brackets(ImageDraw.Draw(h), [int(clamp(x - 11, 22, 312)), int(y) - 11, int(clamp(x + 11, 44, 334)), int(y) + 11], L.RED, 6, 0)
+    V.badge(h, 74, 440, "1", t, t0, 2, "hot" if hot == 0 else "", 0, "찾기", (g[0], max(206, g[1])) if g else None); V.badge(h, 222, 440, "2", t, t0 + .15, 2, "hot" if hot == 1 else "", 0, "막기", ep.at(t, *A("lau7")["mz"]))
+def o1(h, t): V.ask(h, t, -1, "쏟아지는 포탄,", "하나만 고른다면?"); V.timer(h, t, 1.2, 3.3); pair(h, t, -1, V.turn(t, .5, 2, .45))
 def o2(h, t):
     lines(h, t, 2.8, "'한국형 아이언돔'", "장사정포요격체계", GOLD[1], sc=1)
     if t > 3.6: px.tag(h, (110, 456), "개발 중 · 개략 그림")
-def o3(h, t): lines(h, t, 5.4, "레이더가", "한꺼번에", GOLD[1]); (t > 6) and tag(h, ep.at(t, *A("rad0")["face"]), (30, 452), "레이더(개략)")
-def o4(h, t): lines(h, t, 8.2, "발사대에서", "요격미사일", GOLD[1]); (t > 8.8) and tag(h, ep.at(t, *A("lau7")["mz"]), (30, 452), "발사대(개략)")
-def o5(h, t): lines(h, t, 10.8, "땅에 떨어지기 전", "공중에서", GOLD[1])
+def o3(h, t): lines(h, t, 5.4 if t < 6.7 else 6.7, "레이더가" if t < 6.7 else "찾기만 해서는", "한꺼번에" if t < 6.7 else "못 막는다", GOLD[1] if t < 6.7 else L.RED); V.badge(h, 226, 446, "1", t, 5.5, 2, "hot", 0, "찾기"); (t > 6) and tag(h, ep.at(t, *A("rad0")["face"]), (30, 452), "레이더(개략)")
+def o4(h, t): lines(h, t, 8.2 if t < 9.5 else 9.5, "발사대에서" if t < 9.5 else "그런데 못 찾으면", "요격미사일" if t < 9.5 else "쏠 곳이 없다", GOLD[1] if t < 9.5 else L.RED); V.badge(h, 226, 446, "2", t, 8.3, 2, "hot", 0, "막기"); (t > 8.8) and tag(h, ep.at(t, *A("lau7")["mz"]), (30, 452), "발사대(개략)")
+def o5(h, t):
+    a = t < 12.2; lines(h, t, 10.8 if a else 12.2, "둘이 이어져야" if a else "땅에 떨어지기 전", "막는다" if a else "공중에서", GOLD[1]); on = t > 11.4
+    V.link(h, (112, 440), (190, 440), t, 11.0)
+    for i, s in enumerate(("찾기", "막기")): V.badge(h, 70 + 166 * i, 440, str(i + 1), t, 10.6 + i * .1, 2, "win" if on else "", 11.4, s)
+    V.stamp(h, 153, 404, "둘 다", t, 11.5)
 def o6(h, t): lines(h, t, 13.6, "지키는 곳은", "수도권", GOLD[1]); (t > 14.6) and px.tag(h, (104, 456), "국가·군사 중요시설")
 def o7(h, t): lines(h, t, 17.2, "국방과학연구소 주관", "국내 연구개발", GOLD[1], sc=1); (t > 18) and tag(h, ep.at(t, *A("lab")["c"]), (40, 452), "시제품(개략)")
 def o8(h, t):
     k = pop(t, 20.9); y = 2031 - int(round(2 * in_out(seg(t, 22.2, 23.6)))); title(h, 180, 110 + k, "시제품 전력화 목표", CREAM[2], 1); title(h, 176, 138 + k, f"{y}년", GOLD[1] if y < 2031 else S[2], 3, w=3)
-    if t > 23.7: px.tag(h, (130, 456), "2년 당김")
+    if t > 23.7: px.tag(h, (104, 456), "2026년 12월 기준")
     elif t > 21.4: px.tag(h, (104, 456), "2026년 4월 결정")
 def o9(h, t): lines(h, t, 25.2, "목표: 아이언돔보다", "많은 표적", GOLD[1]); (t > 26) and px.tag(h, (110, 456), "개발 목표(계획)")
-def o10(h, t):
-    if t > 29.8: k = pop(t, 29.8); d = px.sign(h, [34, 104 + k, 326, 190 + k], None); px.text(d, (190, 115 + k), "3년 뒤 수도권 하늘", INK, FB22, "mt"); px.text(d, (180, 152 + k), "달라져 있을까?", GOLD[0], FB22, "mt")
-    if t > 31: px.tag(h, (104, 456), "2026년 12월 기준")
-ep.scenes = [(*q, o) for q, o in zip(ep.scenes, (o1, o2, o3, o4, o5, o6, o7, o8, o9, o10))]; ep.shakes = [(1.0, 2), (1.75, 2), (8.15, 3)]
-SFX = [(0, "alarm_2tone"), (.1, "launch_roar"), (1.0, "boom"), (1.35, "boom"), (1.75, "hit_crunch"), (2.1, "boom"), (2.5, "boom"), (2.7, "buzz_down"), (2.8, "pop_low"), (3.6, "blip"), (4.6, "clank"), (5.2, "radar_ping"), (5.4, "pop_low")] + [(5.8 + k * .13, "tick") for k in range(10)] + [(7.2, "radar_ping"), (7.7, "lock_beep"), (8.0, "whoosh_soft"), (8.15, "launch_roar"), (8.57, "launch_roar"), (9.0, "launch_roar"), (9.4, "whoosh_rise"), (9.84, "launch_roar"), (10.6, "whoosh_soft"), (10.8, "pop_low")] + [(11.25 + k * .32, "boom" if k % 2 else "hit_crunch") for k in range(6)] + [(13.4, "whoosh_soft"), (13.6, "pop_low"), (13.9, "blip"), (14.3, "blip"), (14.7, "blip"), (15.5, "coin_get"), (16.4, "blip_soft"), (17, "whoosh_soft"), (17.2, "pop_low"), (18, "blip"), (18.8, "zap"), (19.8, "blip_soft"), (20.8, "whoosh_soft"), (20.9, "pop_low"), (21.4, "blip")] + [(22.3 + k * .13, "tick") for k in range(10)] + [(23.65, "coin_get"), (24.4, "blip_soft"), (25, "alarm_2tone"), (25.2, "pop_low")] + [(25.55 + k * .4, "boom" if k % 2 else "hit_crunch") for k in range(9)] + [(29.6, "whoosh_soft"), (29.8, "launch_roar"), (29.85, "pop_low"), (30.8, "boom"), (31.15, "boom"), (31.55, "hit_crunch"), (31.9, "boom"), (32.3, "boom"), (32.9, "hit_crunch"), (33.5, "boom")]
-frame = ep.frame
+def o10(h, t): V.ask(h, t, END + .2, "그래도 하나만", "고른다면 몇 번?"); pair(h, t, END + .5, V.turn(t, END + 1.0, 2, .7), END + .2)
+R_ = [(*q, o) for q, o in zip(ep.scenes, (o1, o2, o3, o4, o5, o6, o7, o8, o9, o10))]; ep.scenes = [R_[0]] + [V.late(ep, r, .8) for r in R_[1:5]] + [V.late(ep, r, 1.6) for r in R_[5:9]] + [R_[9]]; ep.shakes = [(1.0, 2), (1.75, 2), (8.95, 3), (12.2, 2)]
+OLD = [(0, "alarm_2tone"), (.1, "launch_roar"), (1.0, "boom"), (1.35, "boom"), (1.75, "hit_crunch"), (2.1, "boom"), (2.5, "boom"), (2.7, "buzz_down"), (2.8, "pop_low"), (3.6, "blip"), (4.6, "clank"), (5.2, "radar_ping"), (5.4, "pop_low")] + [(5.8 + k * .13, "tick") for k in range(10)] + [(7.2, "radar_ping"), (7.7, "lock_beep"), (8.0, "whoosh_soft"), (8.15, "launch_roar"), (8.57, "launch_roar"), (9.0, "launch_roar"), (9.4, "whoosh_rise"), (9.84, "launch_roar"), (10.6, "whoosh_soft"), (10.8, "pop_low")] + [(11.25 + k * .32, "boom" if k % 2 else "hit_crunch") for k in range(6)] + [(13.4, "whoosh_soft"), (13.6, "pop_low"), (13.9, "blip"), (14.3, "blip"), (14.7, "blip"), (15.5, "coin_get"), (16.4, "blip_soft"), (17, "whoosh_soft"), (17.2, "pop_low"), (18, "blip"), (18.8, "zap"), (19.8, "blip_soft"), (20.8, "whoosh_soft"), (20.9, "pop_low"), (21.4, "blip")] + [(22.3 + k * .13, "tick") for k in range(10)] + [(23.65, "coin_get"), (24.4, "blip_soft"), (25, "alarm_2tone"), (25.2, "pop_low")] + [(25.55 + k * .4, "boom" if k % 2 else "hit_crunch") for k in range(9)] + [(29.6, "whoosh_soft"), (29.8, "launch_roar"), (29.85, "pop_low"), (30.8, "boom"), (31.15, "boom"), (31.55, "hit_crunch"), (31.9, "boom"), (32.3, "boom"), (32.9, "hit_crunch"), (33.5, "boom")]
+SFX = V.later(OLD, 0, 0, 2.6) + V.think(1.2, 3.3) + V.later(OLD, .8, 2.6, 10.9) + [(7.5, "buzz_down"), (10.3, "buzz_down"), (11.8, "clank"), (12.0, "clank")] + V.win(12.2) + V.later(OLD, .8, 11.9, 13.3) + [(13.0, "pop_low")] + V.later(OLD, 1.6, 13.4, 29.6) + V.later(OLD, 1.6, 29.6, 33.9) + [(END + .5, "blip"), (END + .65, "blip")] + [(END + 1.0 + i * .7, "blip_soft") for i in range(5)]
+frame = ep.frame = V.cover(ep.frame, lambda h, t: [V.badge(h, x, 420, str(i + 1), k=3, label=s) for i, (x, s) in enumerate(((80, "찾기"), (232, "막기")))])
 if __name__ == "__main__": ep.run(SFX, "briefing")
