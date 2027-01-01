@@ -29,12 +29,12 @@ def s_k(n=41):
     def b(p, i):
         t = i / 12; pos = []; look = 0
         for j, q in enumerate(g):
-            hit = .17 + .16 * j; f = max(0, (hit - t) / .33); e = max(0, t - hit); sq = .11 * math.sin(pi * min(1, e / .2)) if t > hit else 0; h = .24 * f * f
+            hit = .17 + .16 * j; f = max(0, (hit - t) / .33); e = max(0, t - hit); sq = .11 * math.sin(pi * min(1, e / .2)) if t > hit else 0; h = (.24, .05, .09)[j] * f * f      # 컵·접시는 앞쪽에서 낮게 미끄러져 들어와 첫 화면부터 병사의 눈이 보인다
             for m in range(6):                                                      # 차례대로 폴짝
                 a = t - (HOP0 + HOPD * (m * 3 + j))
                 if 0 <= a < .30: h += .075 * math.sin(pi * a / .30); look = (-1, 0, 1)[j]
                 elif .30 <= a < .42: sq = max(sq, .09 * math.sin(pi * (a - .30) / .12)); look = (-1, 0, 1)[j]
-            x = XS3[j]; y = DY - (.02, .05, .07)[j]; q.set(T3(x, y, DZ + h) @ E(0, 7 * f, 0) @ Matrix.Diagonal((1 + sq * .6, 1 + sq * .6, 1 - sq, 1))); pos.append(V((x, y, DZ + h)))
+            x = XS3[j] + (0, 0, .14)[j] * f * f; y = DY - (.02, .05, .07)[j] - (0, .30, .22)[j] * f * f; q.set(T3(x, y, DZ + h) @ E(0, 7 * f, 0) @ Matrix.Diagonal((1 + sq * .6, 1 + sq * .6, 1 - sq, 1))); pos.append(V((x, y, DZ + h)))
         yw = -20 + 16 * (look + 1) + 3 * math.sin(t * 5); q = man(seat(chest=(9, 2 * math.sin(t * 4), 0), head=(6, 3 * look, -yw + -4 + 6), hl=(.26, .40, .96 + .03 * math.sin(t * 9)), hr=(.26, -.40, .96 - .03 * math.sin(t * 9))))
         return dict(a=dict(p0=pos[0] + V((0, 0, .36)), p1=pos[1] + V((0, 0, .22)), p2=pos[2] + V((0, 0, .09)), b0=V((XS3[0], DY - .3, DZ)), b1=V((XS3[1], DY - .3, DZ)), b2=V((XS3[2], DY - .3, DZ)), head=q["head"]))
     return loop(n, b, CK, a=dict(hz=HZR), sun=SUNR, amb=.22)

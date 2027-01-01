@@ -120,7 +120,7 @@ def o0(h, t):
     for i in range(3): x, y = at("k", fr(t, 0, 41), t, f"b{i}"); V.badge(h, x + (0, 0, -12)[i], 450, str(i + 1), t, -1, 2, "hot" if hot == i else "")
 def o9(h, t):
     if t < CB: V.ask(h, t, N9 + .1, "한 젓가락만, 하더니", "다 가져간 그 사람")
-    else: V.combo(h, t, CB, [("야식 하나만?", ["뽀글이", "컵라면", "만두"]), ("라면 물은?", ["적게", "딱 맞게", "많이"])])
+    else: V.combo(h, t, CB, [("야식 하나만?", ["뽀글이 ", "컵라면", "만두"]), ("라면 물은?", ["적게", "딱 맞게", "많이"])])
 cam = lambda a, b, z0, z1, x=180, y=340: (lambda t: (x, y, z(t, a, b, z0, z1)))
 ep.scenes = [(0, s1, lambda t: (176, 360, 1.0 + .10 * out_cubic(seg(t, .22, .42)) - .07 * seg(t, .6, 1.6) + .07 * seg(t, 1.8, T2)), o1), (T2, s2, lambda t: (172, 330, 1.0 + .03 * seg(t, T2, T2 + 1.5) + .07 * in_out(seg(t, T2 + 1.7, T2 + 2.5))), o2), (T3, s3, lambda t: (150 + 60 * in_out(seg(t, T3 + .9, T3 + 2.4)), 350, 1.06 + .06 * seg(t, T3, T4)), o3),
              (T4, s4, lambda t: (190, 350, 1.0 + 1.1 * in_cubic(seg(t, T4 + 1.2, T4B)) + .05 * seg(t, T4, T4 + 1.2)) if t < T4B else (180, 340, 1.18 - .16 * out_cubic(seg(t, T4B, T4B + .6)) + .05 * seg(t, T4B + .6, T5)), o4), (T5, s5, lambda t: (180, 340, 1.10 - .10 * in_out(seg(t, T5 + 1.8, T5 + 3.0)) + .03 * seg(t, T5 + 3.0, T6)), o5),
