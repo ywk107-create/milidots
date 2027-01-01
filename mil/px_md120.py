@@ -100,17 +100,17 @@ ep.scenes = [(0, hook, lambda t: (180, 205, z(t, 0, 2.6, 1.08, 1.04))), (2.6, th
 # ---------------- 글자(고정층) ----------------
 def foot(h, t, S_, on=None):
     for q, s in enumerate(S_):
-        if on is None or t > on[q]: x, y = ep.at(t, *A(f"pil{q}")["mid"]); w = 11 * len(s) + 8; px.tag(h, (int(clamp(x - w / 2, 18, 294 - w)), 452 - (q % 2) * 0), s)
-OPT = (("공격 뒤", 82, 400), ("쏘기 전", 152, 431), ("날아올 때", 214, 462)); WIN = 14.84                      # 계단처럼 놓인 세 칸, 정답은 3번
-def opts(h, t, t0, st=lambda i: ("", 0)): [V.badge(h, x, y, str(i + 1), t, t0 + i * .12, 1, *st(i), s) for i, (s, x, y) in enumerate(OPT)]
+        if on is None or t > on[q]: x, y = ep.at(t, *A(f"pil{q}")["mid"]); w = 11 * len(s) + 8; px.tag(h, (int(clamp(x - w / 2, 18, 294 - w)), 448), s)
+OPT = (("공격 뒤", 82, 337), ("쏘기 전", 146, 393), ("날아올 때", 212, 449)); WIN = 14.84                      # 계단처럼 놓인 세 칸, 정답은 3번
+def opts(h, t, t0, st=lambda i: ("", 0)): [V.badge(h, x, y, str(i + 1), t, t0 + i * .12, 2, *st(i), s) for i, (s, x, y) in enumerate(OPT)]
 def o1(h, t):
     V.ask(h, t, -1, "미사일에 대비하는 3축", "2축이 나서는 때는?"); V.timer(h, t, 1.4, 4.1); opts(h, t, -1, lambda i: ("hot", 0) if V.turn(t, .95, 3, .45) == i else ("", 0))
     if t > 1.8: x, y = ep.at(t, *A("pil1")["top"]); px.tag(h, (int(x) + 34, int(y) + 20), "2축")
 def o2(h, t): lines(h, t, 2.8, "한국형", "3축 체계", GOLD[1]); foot(h, t, ("킬체인", "KAMD", "KMPR"), (2.8, 3.4, 4.1))
 def o3(h, t):
     V.step(h, t, 5.25, 1, "뭘 먼저 보나?", 1.0); t > 6.3 and lines(h, t, 6.3, "1축 킬체인", "쏘기 전에", GOLD[1])
-    if t > 6.3: tag(h, ep.at(t, *A("tel5")["base"]), (40, 452), "발사 징후")
-def o4(h, t): lines(h, t, 8.4, "발사 원점을", "먼저 타격", L.RED); px.tag(h, (40, 452), "개념 그림")
+    if t > 6.3: tag(h, ep.at(t, *A("tel5")["base"]), (40, 448), "발사 징후")
+def o4(h, t): lines(h, t, 8.4, "발사 원점을", "먼저 타격", L.RED); px.tag(h, (40, 448), "개념 그림")
 def o5(h, t):
     if t < 12.4: V.step(h, t, 11.45, 2, "어디서 막나?", .95)
     else: V.ask(h, t, 12.4, "2축이 나서는 때는?", "지금 바꿔도 된다"); V.timer(h, t, 12.6, 14.6)
@@ -126,11 +126,11 @@ def o7(h, t):
     else: lines(h, t, 21.0, "공격하면", "더 크게", L.RED)
 def o8(h, t):
     q = min(2, int((t - 24.4) / 1.05)); lines(h, t, 24.5, "순서대로 놓으면", ("1축", "2축", "3축")[q], GOLD[1])
-    for i, (s, x, y) in enumerate((("쏘기 전", 82, 400), ("날아올 때", 152, 431), ("공격 뒤", 214, 462))): V.badge(h, x, y, str(i + 1), t, 24.45 + 1.05 * i, 1, "hot" if i == q else "", 0, s)
+    for i, (s, x, y) in enumerate((("쏘기 전", 82, 337), ("날아올 때", 146, 393), ("공격 뒤", 212, 449))): V.badge(h, x, y, str(i + 1), t, 24.45 + 1.05 * i, 2, "hot" if i == q else "", 0, s)
 def o9(h, t): lines(h, t, 28.5 if t > 28.5 else 27.8, "처음부터 못 쏘게", "억제", GOLD[1])
 def o10(h, t):
     V.ask(h, t, 30.7, "이 이름 셋 중에", "몇 개 들어 봤나요?"); foot(h, t, ("킬체인", "KAMD", "KMPR"))
-    for i in range(4): V.badge(h, 58 + 66 * i, 420, str(i), t, 31.0 + .15 * i, 2, "hot" if V.turn(t, 31.7, 4, .36) == i else "")
+    for i in range(4): V.badge(h, 58 + 66 * i, 414, str(i), t, 31.0 + .15 * i, 2, "hot" if V.turn(t, 31.7, 4, .36) == i else "")
 ep.scenes = [(*q, o) for q, o in zip(ep.scenes, (o1, o2, o3, o4, o5, o6, o7, o8, o9, o10))]; ep.shakes = [(.6, 2), (1.05, 2), (1.5, 2), (HIT, 3), (14.8, 3), (28.5, 3)]
 OLD = [(0, "whoosh_rise"), (.55, "boom"), (1.0, "boom"), (1.45, "boom"), (2.1, "clank"), (2.6, "whoosh_soft"), (2.8, "pop_low"), (3.35, "blip"), (4.1, "blip"), (4.85, "coin_get"), (5.2, "whoosh_soft"), (5.4, "pop_low"), (6.2, "lock_beep"), (6.9, "radar_ping"), (7.6, "alarm_2tone"), (8.2, "whoosh_rise"), (8.4, "pop_low"), (9.0, "launch_roar"), (HIT, "boom"), (HIT + .02, "hit_crunch"), (10.7, "clank"), (11.4, "whoosh_soft"), (11.6, "pop_low"), (12, "lock_beep"), (13.1, "launch_roar"), (14.0, "whoosh_rise"), (14.8, "boom"), (14.82, "hit_crunch"), (15.8, "clank"), (16.7, "blip_soft"), (17.6, "whoosh_soft"), (17.8, "pop_low"), (18.7, "hit_crunch"), (19.1, "launch_roar"), (20, "launch_roar"), (21, "pop_low"), (21.4, "launch_roar"), (22.6, "whoosh_rise"), (23.6, "launch_roar"), (24.4, "pop_low"), (25.45, "pop_low"), (26.5, "pop_low"), (27.6, "whoosh_rise"), (28.5, "boom"), (28.52, "clank"), (29.6, "coin_get"), (30.6, "whoosh_soft"), (30.8, "pop_low"), (31.45, "tick"), (32.3, "tick"), (33.15, "tick"), (33.6, "blip_soft")]
 # ---------------- 새 시각(참여형) ----------------

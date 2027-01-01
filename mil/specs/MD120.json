@@ -12,7 +12,8 @@
    "나서는 때는?"
   ],
   "hl": "나서는 때",
-  "t": 2.6
+  "t": 2.6,
+  "en": "When does Axis 2 act?"
  },
  "beats": [
   {
@@ -21,8 +22,10 @@
     0,
     4.4
    ],
-   "caption": "2축은 1 공격 뒤 2 쏘기 전 3 날아올 때?",
-   "hl": "2축"
+   "caption": "2축은 1 공격 뒤 2 쏘기 전 3 날아올 때",
+   "hl": "2축",
+   "en": "Axis 2: after, before, in flight?",
+   "enhl": "Axis 2"
   },
   {
    "scene": "px_v2",
@@ -31,7 +34,9 @@
     6.6
    ],
    "caption": "킬체인·KAMD·KMPR, 한국형 3축 체계",
-   "hl": "3축 체계"
+   "hl": "3축 체계",
+   "en": "Kill Chain, KAMD and KMPR",
+   "enhl": "Kill Chain, KAMD and KMPR"
   },
   {
    "scene": "px_v2",
@@ -40,7 +45,9 @@
     9.6
    ],
    "caption": "1축 킬체인: 쏘기 전에 징후를 찾는다",
-   "hl": "쏘기 전에"
+   "hl": "쏘기 전에",
+   "en": "Axis 1: spot it before launch",
+   "enhl": "before launch"
   },
   {
    "scene": "px_v2",
@@ -49,7 +56,9 @@
     12.5
    ],
    "caption": "발사 원점을 먼저 타격하는 개념",
-   "hl": "먼저 타격"
+   "hl": "먼저 타격",
+   "en": "Idea: strike the site first",
+   "enhl": "strike"
   },
   {
    "scene": "px_v2",
@@ -58,7 +67,9 @@
     16.15
    ],
    "caption": "2번은 1축, 그럼 2축은 몇 번?",
-   "hl": "2축은"
+   "hl": "2축은",
+   "en": "No. 2 was Axis 1. Axis 2?",
+   "enhl": "Axis 2?"
   },
   {
    "scene": "px_v2",
@@ -67,7 +78,9 @@
     18.5
    ],
    "caption": "정답은 3번, 날아오면 공중에서 요격",
-   "hl": "3번"
+   "hl": "3번",
+   "en": "Answer 3: stop it in the air",
+   "enhl": "Answer 3"
   },
   {
    "scene": "px_v2",
@@ -76,7 +89,9 @@
     21.35
    ],
    "caption": "3축 KMPR: 공격받으면 대량 응징·보복",
-   "hl": "대량 응징·보복"
+   "hl": "대량 응징·보복",
+   "en": "Axis 3: massive retaliation",
+   "enhl": "massive retaliation"
   },
   {
    "scene": "px_v2",
@@ -85,7 +100,9 @@
     24.2
    ],
    "caption": "공격하면 더 크게 돌려받는다는 경고",
-   "hl": "더 크게"
+   "hl": "더 크게",
+   "en": "Warning: you'd get more back",
+   "enhl": "more back"
   },
   {
    "scene": "px_v2",
@@ -94,7 +111,9 @@
     27.4
    ],
    "caption": "쏘기 전 → 날아올 때 → 공격 뒤",
-   "hl": "날아올 때"
+   "hl": "날아올 때",
+   "en": "Before launch > In flight > After",
+   "enhl": "In flight"
   },
   {
    "scene": "px_v2",
@@ -103,7 +122,9 @@
     30.0
    ],
    "caption": "목표는 처음부터 못 쏘게 하는 '억제'",
-   "hl": "억제"
+   "hl": "억제",
+   "en": "Goal: deter any launch at all",
+   "enhl": "deter"
   },
   {
    "scene": "px_v2",
@@ -112,7 +133,9 @@
     34.4
    ],
    "caption": "셋 중 들어 본 이름은 몇 개인가요?",
-   "hl": "몇 개"
+   "hl": "몇 개",
+   "en": "How many did you know?",
+   "enhl": "How many"
   }
  ],
  "sources": [
@@ -125,20 +148,44 @@
   "CFR 2023-01-04 https://www.cfr.org/articles/south-koreas-revitalized-three-axis-system — Kill Chain(발사 전 선제 타격)·KAMD(발사된 미사일 요격)·KMPR(공격받은 뒤 보복, 응징적 억제)"
  ],
  "verified": "2026-12-20 web-fetch로 원문 확인(2곳 이상 일치한 것만). 3축=킬체인·KAMD·KMPR(정책브리핑 2건·아주경제·서울신문·YTN·백과), 북한 핵·미사일 위협 대응(정책브리핑·아주경제·서울신문·백과), 킬체인=발사 징후를 찾아 발사 원점을 먼저 타격(백과·YTN·CFR, 서울신문 '탐지·추격·타격'), KAMD=날아오는 미사일을 떨어지기 전 공중에서 요격(백과·CFR·정책브리핑 '탐지·요격'), KMPR=공격받으면 대량 응징·보복(백과·서울신문·정책브리핑·CFR), 목표는 억제·KMPR은 공격하면 더 큰 보복이 따른다는 경고(백과 응징적 억제·CFR deterrence-by-punishment·YTN 북핵 억제), 막는 두 축·되갚는 한 축(백과의 거부적·응징적 억제 구분을 쉬운 말로). 뺀 것: 도입 연도(KAMD 2006·2009, 킬체인 2012·2013로 출처끼리 다름), 2022년 명칭 복원(백과 한 곳), 예산(정책브리핑 한 곳·해마다 바뀜), 타격 대상(지휘부 등)·보유 무기·반응 시간(민감), 다층 방어 층 구분(MD22)·LAMD(MD113). 발사대·미사일·화살은 개략 그림",
- "note": "킬체인·KAMD·KMPR, 이 중 들어 본 이름은 몇 개인가요? 0 / 1 / 2 / 3\n장비와 미사일은 개략 그림입니다. 개념은 국방부 발표(정책브리핑)와 한국민족문화대백과를 따랐습니다(2026년 12월 기준).",
+ "note": "킬체인·KAMD·KMPR, 이 중 들어 본 이름은 몇 개인가요? 0 / 1 / 2 / 3 · How many had you heard of? 0 / 1 / 2 / 3\n장비와 미사일은 개략 그림입니다. 개념은 국방부 발표(정책브리핑)와 한국민족문화대백과를 따랐습니다(2026년 12월 기준).",
  "tags": [
   "#밀리도트",
   "#3축체계",
   "#킬체인",
   "#KAMD",
-  "#KMPR",
-  "#미사일방어",
-  "#shorts"
+  "#military"
  ],
  "post": {
   "yt_title": "3축 체계, 2축이 나서는 때는? 1 공격 뒤 2 쏘기 전 3 날아올 때 #shorts",
   "body": "한국형 3축 체계는 북한 핵·미사일 위협에 대비하는 세 축을 묶어 부르는 말입니다. 이름은 킬체인, KAMD, KMPR. 세 축은 나서는 때가 서로 다릅니다.\n\n그럼 2축 KAMD는 언제 나설까요? 1 공격 뒤, 2 쏘기 전, 3 날아올 때. 영상에서 하나씩 지워 가며 순서를 맞혀 보세요.\n\n세 축이 함께 노리는 것은 상대가 처음부터 쏠 생각을 못 하게 만드는 '억제'입니다.\n\n※ 장비와 미사일은 개략 그림입니다.",
-  "insta": "한국형 3축 체계, 2축은 언제 나설까요? 🛡️\n\n1 공격 뒤\n2 쏘기 전\n3 날아올 때\n\n하나씩 지우다 보면 순서가 보여요. 정답은 영상에서!\n이름은 킬체인, KAMD, KMPR. 몇 개나 들어 봤나요?\n\n알아 두면 든든한 이야기, 프로필에 더 있어요 👉 @mili__dot",
+  "insta": "한국형 3축 체계, 2축은 언제 나설까요? 🛡️\n\n1 공격 뒤\n2 쏘기 전\n3 날아올 때\n\n하나씩 지우다 보면 순서가 보여요. 정답은 영상에서!\n이름은 킬체인, KAMD, KMPR. 몇 개나 들어 봤나요?\n\n알아 두면 든든한 이야기, 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Korea's 3-axis system: when does Axis 2 act? English subtitles included.",
   "question": "💬 세 이름 중 들어 본 건 몇 개인가요?"
+ },
+ "tr": {
+  "3축 체계": "3-axis system",
+  "미사일에 대비하는 3축 2축이 나서는 때는?": "3 axes: when does Axis 2 act?",
+  "공격 뒤": "After attack",
+  "쏘기 전": "Before launch",
+  "날아올 때": "In flight",
+  "2축": "Axis 2",
+  "한국형 3축 체계": "Korea's 3-axis system",
+  "킬체인": "Kill Chain",
+  "뭘 먼저 보나?": "What to watch first?",
+  "1축 킬체인 쏘기 전에": "Axis 1, Kill Chain: before launch",
+  "발사 징후": "Launch signs",
+  "발사 원점을 먼저 타격": "Strike the launch site first",
+  "개념 그림": "Concept image",
+  "어디서 막나?": "Where to stop it?",
+  "2축이 나서는 때는? 지금 바꿔도 된다": "When is Axis 2? Switch now?",
+  "정답은 3번, 2축 KAMD 공중에서": "No. 3! Axis 2, KAMD: in the air",
+  "맞으면 끝?": "Hit, then it's over?",
+  "3축 KMPR 대량 응징·보복": "Axis 3, KMPR: massive retaliation",
+  "공격하면 더 크게": "Attack, and get more back",
+  "순서대로 놓으면 1축": "In order: Axis 1",
+  "순서대로 놓으면 2축": "In order: Axis 2",
+  "순서대로 놓으면 3축": "In order: Axis 3",
+  "처음부터 못 쏘게 억제": "Deterrence: no launch at all",
+  "이 이름 셋 중에 몇 개 들어 봤나요?": "How many had you heard of?"
  }
 }
