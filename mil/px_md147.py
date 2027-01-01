@@ -1,17 +1,18 @@
-"""MD147 폭발로 폭발을 막는다? 반응장갑 (원리 과학, 픽셀 v3 화풍 첫 편, 34초) → out/MD147/MD147.mp4 + contact.png
+"""MD147 폭발로 폭발을 막는다? 반응장갑 (원리 과학, 픽셀 v3 화풍 첫 편, 33.8초) → out/MD147/MD147.mp4 + contact.png
 사용: python mil/px_md147.py [--preview]   (3D 층은 mil/assets_px_scene.py → out/px3: open·open0·openhit·frz0·frzrk·cut00~10·end)
 흐름: 0초 노을 벌판, 로켓탄이 날아와 1.9초 명중·폭발 → 벽돌로 줌인 → 느리게 다가오는 로켓 100→0cm → 벽돌 속으로 줌인 = 단면(철판·폭약·철판)
 → 분사 줄기가 닿자 폭약이 터지며 철판이 벌어지는 슬로 모션(3D 55단계, 멈춤·무음 없음) → 벽돌이 빠진 전차, 3겹 → 0겹, 파편 위험, 질문.
+참여형(2027-01-02): 첫 질문 '같은 자리에 또 맞으면? 1 똑같다 2 약해진다' → 24.6초 답 → 마지막 '내 자리는 1 옆 2 뒤 3 멀리'.
 글자는 모두 px.overlay 고정층."""
 import json, math, os, sys
 from functools import lru_cache
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 from PIL import Image, ImageDraw
-import px, px_look as L
+import px, px_look as L, px_vote as V
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, brackets, chip, seg, in_out, out_cubic, in_cubic, out_back, step, clamp, overlay
 from px_look import K, E, O, S, XS, YS, BT, put, title
-FPS, T, OUT, D = 30, 31.4, "out/MD147", "out/px3"
+FPS, T, OUT, D = 30, 33.8, "out/MD147", "out/px3"
 HIT, B0, TOUCH, B1, JET, C1 = 1.9, 6.2, 10.5, 11.2, 15.8, 22.4
 C0, BOOM, DT = B1, JET, 25.0 - C1                                                 # DT: 끝 장면은 25초 기준으로 적혀 있음
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
@@ -144,10 +145,11 @@ def scene_d(t):
     for q in range(6):                                                                                   # 잔불·불티
         if int(ts * 15 + q * 3) % 5 < 3: d.point((x + (-6, 7, 3, -10, 1, 10)[q], y + (8, 3, 14, -3, 5, 10)[q]), fill=(K[4], GOLD[1])[q % 2])
         p = (ts * .5 + q / 6) % 1; d.point((x - 10 + q * 4 - p * 26, y - p * 90), fill=(K[4], K[5])[q % 2])
+    t -= 2.4                                                                                             # 마지막 질문만큼 늦게 날아온다
     if t >= 31.9:                                                                                       # 같은 자리로 또 한 발 → 첫 장면으로 이어짐(반복 재생)
         u = seg(t, 31.9, 34.6) ** .8; vx, vy = .85, -.527; X, Y = x + vx * (300 - 215 * u), y + vy * (300 - 215 * u)
         im = L.smoke(im, [(X + vx * (84 + i * 13), Y + vy * (84 + i * 13), 5 + i * 1.15) for i in range(14)], 6, (K[1], K[2], K[3], K[4]), .92, 9, t=ts); im = L.fire(im, [(X + vx * 86, Y + vy * 86, 13, 5, -32)], 2, 6, t=ts); im = over(im, RKA_T(), X - RKA[0], Y - RKA[1])
-    return L.dust(im, t, 26, 5, 380, 600)
+    return L.dust(im, t + 2.4, 26, 5, 380, 600)
 
 # ---------------- 카메라 ----------------
 def scene_at(t):
@@ -162,39 +164,58 @@ def at(t, p): _, cx, cy, z, _ = scene_at(t); return scr(cx, cy, max(1, z), *p)
 
 # ---------------- 글자(고정층) ----------------
 def pop(t, t0, d=.35, h=26): return int(round(-h * (1 - out_back(seg(t, t0, t0 + d)))))
+ANS, LAST = 24.6, 29.0                                                            # 정답 순간, 마지막 질문
+def pick(h, t, hot, t0=-1): V.badge(h, 76, 444, "1", t, t0, 2, "hot" if hot == 0 else "", label="똑같다"); V.badge(h, 224, 444, "2", t, t0 + .15, 2, "hot" if hot == 1 else "", label="약해진다")
+_tag = tag
+def tag(h, q, s): y = min(q[1], 446); _tag(h, (int(min(q[0], (290 if y > 258 else 338) - 10 - max(FB11.getlength(s), FB11.getlength(px.en(s) or "")))), y), s)
 def ov_a(h, t):
-    if t < 4.6:
-        y = min(0, int(-2 * seg(t, HIT, HIT + .05) * (1 - seg(t, HIT + .05, HIT + .2)))) + 2; d = sign(h, [34, 104 + y, 326, 202 + y], None); text(d, (190, 116 + y), "폭발로 폭발을 막는다?", INK, FB22, "mt")
-        b = big(h, (128, 170 + y), str(min(3, 1 + int(t / .22))), GOLD[1], scale=2); text(ImageDraw.Draw(h), (b[2] + 10, 160 + y), "겹짜리 벽돌", INK, FB22)
+    if t < 3.5: V.ask(h, t, -1, "반응장갑, 같은 자리에", "또 맞으면?"); V.timer(h, t, .7, 3.4); pick(h, t, V.turn(t, .7, 2, .30))
+    elif t < 5.9:
+        y = pop(t, 3.5) if t < 3.85 else 0; y = max(0, y); d = sign(h, [34, 104 + y, 326, 214 + y], None); text(d, (190, 114 + y), "폭발로 폭발을 막는다?", INK, FB22, "mt")
+        b = big(h, (128, 164 + y), str(min(3, 1 + int((t - 3.5) / .22))), GOLD[1], scale=2); text(ImageDraw.Draw(h), (b[2] + 10, 154 + y), "겹짜리 벽돌", INK, FB22); V.sub(h, 180, 190 + y, "폭발로 폭발을 막는다? 3겹짜리 벽돌")
+def slow(h, t, x=22, y=206):
+    if int(t * 3) % 4: px.chip(h, (x, y), "느린 화면")
 def ov_b(h, t):
-    if t >= 10.7: return
-    title(h, 180, 130, "벽돌까지 남은 거리", CREAM[1], 1); v = int(round(cm(t))); r = title(h, 160, 160, str(v), GOLD[1], 4, w=3); title(h, min(r[2] + 34, 318), r[3] - 34, "cm", CREAM[2], 2)
+    if t >= 10.5: return
+    title(h, 180, 106, "벽돌까지 남은 거리", CREAM[1], 1); px.en_out(h, 180, 129, "벽돌까지 남은 거리"); v = int(round(cm(t))); r = title(h, 160, 154, str(v), GOLD[1], 4, w=3); title(h, min(r[2] + 34, 318), r[3] - 34, "cm", CREAM[2], 2)
     if 7.4 <= t < 10.4:
-        bx, by = at(t, (BRB[0] - 30, BRB[1] + 6)); leader(ImageDraw.Draw(h), [bx, by, bx - 14, by - 58], GOLD[1]); tag(h, (max(18, int(bx) - 40), int(by) - 76), "반응장갑")
-LAY = ((12.0, "b1", "철판", 198), (12.8, "b2", "폭약", 217), (13.6, "b3", "철판", 236))
+        bx, by = at(t, (BRB[0] - 30, BRB[1] + 6)); leader(ImageDraw.Draw(h), [bx, by, bx - 14, by - 48], GOLD[1]); tag(h, (max(18, int(bx) - 40), int(by) - 76), "반응장갑")
+LAY = ((12.1, "b1", "철판", 200), (12.8, "b2", "폭약", 231), (13.6, "b3", "철판", 260))
 def ov_c(h, t):
-    n = sum(t >= q for q, *_ in LAY)
+    n = sum(t >= q for q, *_ in LAY); V.step(h, t, 11.2, 1, "왜 상자?", .88); V.step(h, t, 14.85, 2, "터지면?", .95)
     if n and t < 19.6:
-        s = max(q for q, *_ in LAY if t >= q); y = pop(t, s, .25, 8) if t < s + .25 else 0; r = title(h, 266, 128 + y, str(n), GOLD[1], 3, w=3); title(h, r[2] + 28, 159, "겹", CREAM[2], 2)
+        s = max(q for q, *_ in LAY if t >= q); y = pop(t, s, .25, 8) if t < s + .25 else 0
+        if not 14.8 < t < 15.85: r = title(h, 262, 108 + y, str(n), GOLD[1], 3, w=3); title(h, r[2] + 28, 137, "겹", CREAM[2], 2); px.en_out(h, 284, 177, "겹")
         for k, (q, a, s_, yy) in enumerate(LAY):
-            if t >= q: p = at(t, (AC[a][0], AC[a][1] + 4 - k * 3)); leader(ImageDraw.Draw(h), [*p, 222, yy + 8, 252, yy + 8], GOLD[1]); tag(h, (252, yy), s_)
+            if t >= q: p = at(t, (AC[a][0], AC[a][1] + 4 - k * 3)); leader(ImageDraw.Draw(h), [*p, 222, yy + 8, 250, yy + 8], GOLD[1]); tag(h, (250, yy), s_)
     if JET - .2 <= t < JET + 1.2: leader(ImageDraw.Draw(h), [250, 382, 282, 314], GOLD[1]); tag(h, (222, 376), "분사 줄기")
-    if 19.8 <= t < C1 - .3: p = at(t, (AC["main"][0] - 4, AC["main"][1])); leader(ImageDraw.Draw(h), [*p, 206, 452, 226, 452], GOLD[1]); tag(h, (226, 444), "주장갑")
+    if BOOM + .5 < t < C1 - .1: slow(h, t, 22, 444)
+    if 19.6 <= t < C1 - .1: V.gauge(h, 276, 122, "줄기의 힘", None, "", 1 - .6 * in_out(seg(t, 19.7, 21.6)), t, 19.6)
+    if 19.8 <= t < C1 - .3: p = at(t, (AC["main"][0] - 4, AC["main"][1])); leader(ImageDraw.Draw(h), [*p, 206, 452, 220, 452], GOLD[1]); tag(h, (220, 444), "주장갑")
 def ov_d(h, t):
+    r_ = t
+    if r_ >= LAST:
+        V.ask(h, r_, LAST, "이 전차 곁을 걷는다면", "내 자리는?"); hot = V.turn(r_, LAST + 1.0, 3, .38)
+        for k, (x, s) in enumerate(((61, "옆"), (149, "뒤"), (244, "멀리"))): V.badge(h, x, 444, str(k + 1), r_, LAST + .35 + .18 * k, 2, "hot" if hot == k else "", label=s)
+        return
     t += DT; y = pop(t, 25.2) if t < 25.6 else 0; y = max(y, -18) + 2
     if t < 25.2: return
-    d = sign(h, [40, 104 + max(y, 0), 320, 202 + max(y, 0)], "벽돌이 터진 자리"); y = max(y, 0); b = big(h, (112, 166 + y), "3", E[2], scale=2); d = ImageDraw.Draw(h); text(d, (b[2] + 7, 168 + y), "겹", INK, FB22)
-    if t >= 25.9: k = int(20 * out_cubic(seg(t, 25.9, 26.2))); d.rectangle([168, 164 + y, 168 + k, 168 + y], fill=INK); d.polygon([(168 + k, 158 + y), (178 + k, 166 + y), (168 + k, 174 + y)], fill=INK)
-    if t >= 26.2: b = big(h, (232, 166 + y), str(max(0, 3 - int((t - 26.2) / .18))), GOLD[1], scale=2); text(d, (b[2] + 7, 168 + y), "겹", INK, FB22)
-    if 27.0 <= t < 29.6: p = at(t - DT, (HOLE[0] + 8, HOLE[1] + 4)); leader(d, [*p, 214, 244], GOLD[1]); tag(h, (214, 236), "비어 버린 자리")
-    if 30.0 <= t < 31.6: tag(h, (186, 462), "파편 위험")
+    y = max(y, 0); d = sign(h, [40, 104 + y, 320, 206 + y], "벽돌이 터진 자리"); b = big(h, (112, 156 + y), "3", E[2], scale=2); d = ImageDraw.Draw(h); text(d, (b[2] + 7, 158 + y), "겹", INK, FB22); V.sub(h, 180, 182 + y, "3겹에서 0겹")
+    if t >= 25.9: k = int(20 * out_cubic(seg(t, 25.9, 26.2))); d.rectangle([168, 154 + y, 168 + k, 158 + y], fill=INK); d.polygon([(168 + k, 148 + y), (178 + k, 156 + y), (168 + k, 164 + y)], fill=INK)
+    if t >= 26.2: b = big(h, (232, 156 + y), str(max(0, 3 - int((t - 26.2) / .18))), GOLD[1], scale=2); text(d, (b[2] + 7, 158 + y), "겹", INK, FB22)
+    if r_ >= ANS - .25 and r_ < 27.0: V.badge(h, 76, 440, "1", r_, ANS - .25, 2, "out", ANS, label="똑같다"); V.badge(h, 224, 440, "2", r_, ANS - .2, 2, "win", ANS, label="약해진다")
+    if 25.4 <= r_ < 27.0: px.tag(h, (22, 212), "더 신기한 원리는 프로필에")
+    if 26.2 <= t < 27.0: p = at(t - DT, (HOLE[0] + 8, HOLE[1] + 4)); leader(d, [*p, 214, 234], GOLD[1]); tag(h, (214, 218), "비어 버린 자리")
+    if 30.0 <= t < 31.6: tag(h, (186, 446), "파편 위험")
 
 # ---------------- 타임라인 ----------------
 CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD147.json", encoding="utf-8"))["beats"]]
 SHAKES = [(HIT, 3), (BOOM, 3)]
-SFX = [(0.0, "whoosh_rise"), (HIT, "boom"), (HIT + .02, "hit_crunch"), (2.5, "clank"), (4.6, "radar_ping"), (5.3, "whoosh_rise"), (B0, "whoosh_soft")] + [(6.5 + i * .4, "tick") for i in range(10)] + \
+SFX = [(0.0, "whoosh_rise"), (HIT, "boom"), (HIT + .02, "hit_crunch"), (2.5, "clank"), (3.5, "pop_low"), (4.6, "radar_ping"), (5.3, "whoosh_rise"), (B0, "whoosh_soft")] + [(6.5 + i * .4, "tick") for i in range(10)] + \
       [(TOUCH, "pop_low"), (10.6, "whoosh_rise"), (B1, "clank")] + [(q, "clank") for q, *_ in LAY] + [(14.4, "blip"), (JET - .4, "zap"), (BOOM, "boom"), (BOOM + .02, "hit_crunch"), (16.5, "clank"),
-      (18.4, "whoosh_soft"), (19.8, "blip"), (20.6, "buzz_down")] + [(a - DT, n) for a, n in ((25.0, "whoosh_soft"), (25.3, "pop_low"), (26.2, "tick"), (26.38, "tick"), (26.56, "tick"), (26.74, "buzz_down"), (27.0, "blip"), (29.7, "hit_crunch"), (30.7, "clank"), (31.6, "lock_beep"), (31.9, "whoosh_rise"))]
+      (18.4, "whoosh_soft"), (19.8, "blip"), (20.6, "buzz_down")] + [(a - DT, n) for a, n in ((25.0, "whoosh_soft"), (25.3, "pop_low"), (26.2, "tick"), (26.38, "tick"), (26.56, "tick"), (26.74, "buzz_down"), (29.7, "hit_crunch"), (30.7, "clank"))]
+SFX += V.think(.7, 3.4) + V.win(ANS) + V.out(ANS) + [(11.2, "pop_8bit"), (14.85, "pop_8bit"), (LAST, "whoosh_soft"), (LAST + .35, "blip"), (LAST + .53, "blip"), (LAST + .71, "blip"), (30.6, "tick"), (31.1, "lock_beep"), (31.7, "whoosh_rise"), (32.6, "tick"), (33.2, "tick")]; SFX.sort()
+SHAKES += [(ANS, 2)]
 BOUNDS = [(6.05, B0), (11.05, B1), (22.1, C1)]
 def frame(t):
     fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 18), cx, cy, z)
@@ -202,6 +223,7 @@ def frame(t):
         if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 18), ncx, ncy, nz), seg(t, a, b))
     out = px.shake(out, t, SHAKES); out = overlay(out, t, ov); return px.hud(out, t, CAPS)
 
+frame = V.cover(frame, lambda h, t: pick(h, 9, -1))
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD147", SFX, (), only=[float(x) for x in sys.argv[sys.argv.index("--preview") + 1:]] or [.3, 1.5, 2.0, 2.4, 3.8, 7.0, 9.6, 11.9, 14.8, 17.6, 18.6, 21.0, 23.4, 26.0, 28.4, 30.6])
     else: px.render_video(frame, T, OUT, "MD147", SFX, (), bgm="hangar"); print("done")
