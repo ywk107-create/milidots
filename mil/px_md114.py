@@ -69,37 +69,37 @@ def ov_a0(h, t):
     d = sign(h, [50, 104, 310, 188], "근육통이 가장 아픈 때"); b = big(h, (150, 156), f"24~{24 + int(48 * out_cubic(seg(t, .2, 1.4)))}" if t > .1 else "24~72", GOLD[1], scale=2); text(ImageDraw.Draw(h), (b[2] + 7, b[3] - 24), "시간 뒤", INK, FB11)
 def ov_b(h, t):
     if t < B0 + .95: return V.step(h, t, B0, 1, "젖산 탓?")
-    if t < 8.0: y = pop(t, B0 + .95); d = sign(h, [50, 104 + y, 310, 180 + y], "흔한 이야기"); text(d, (180, 138 + y), "젖산 때문이다?", INK, FB22, "mt")
-    elif t < C0 - .1: y = pop(t, 8.0); d = sign(h, [50, 104 + y, 310, 188 + y], "젖산이 정상으로 돌아오는 시간"); b = big(h, (150, 156 + y), "1", GOLD[1], scale=2); text(ImageDraw.Draw(h), (b[2] + 8, b[3] - 24), "시간 안", INK, FB22)
-    if 5.9 <= t < 8.8: leader(ImageDraw.Draw(h), [150, 420, 92, 462], GOLD[1]); tag(h, (58, 460), "젖산")
-    if t >= 8.8: leader(ImageDraw.Draw(h), [232, 420, 214, 462], GOLD[1]); tag(h, (190, 460), "혈관")
+    if t < 8.0: y = pop(t, B0 + .95); d = sign(h, [50, 104 + y, 310, 190 + y], "흔한 이야기"); text(d, (180, 136 + y), "젖산 때문이다?", INK, FB22, "mt"); V.sub(h, 180, 165 + y, "젖산 때문이다?")
+    elif t < C0 - .1: y = pop(t, 8.0); d = sign(h, [50, 104 + y, 310, 204 + y], "젖산 정상 회복"); b = big(h, (150, 154 + y), "1", GOLD[1], scale=2); text(ImageDraw.Draw(h), (b[2] + 8, b[3] - 24), "시간 안", INK, FB22); V.sub(h, 180, 180 + y, "1시간 안")
+    if 5.9 <= t < 8.8: leader(ImageDraw.Draw(h), [150, 420, 92, 462], GOLD[1]); tag(h, (58, 444), "젖산")
+    if t >= 8.8: leader(ImageDraw.Draw(h), [232, 420, 214, 462], GOLD[1]); tag(h, (190, 444), "혈관")
 def ov_c(h, t):
     if t > 12.9: return
     if t < C0 + .9: return V.step(h, t, C0, 2, "진짜 범인?", .9)
-    y = pop(t, C0 + .9); d = sign(h, [50, 104 + y, 310, 180 + y], "진짜 원인은 내리막"); text(d, (180, 138 + y), "늘어나며 버틴다", INK, FB22, "mt")
+    y = pop(t, C0 + .9); d = sign(h, [50, 104 + y, 310, 190 + y], "진짜 원인은 내리막"); text(d, (180, 136 + y), "늘어나며 버틴다", INK, FB22, "mt"); V.sub(h, 180, 165 + y, "늘어나며 버틴다")
     if t > 11.6: x, yy = at(t, anc(f"leg{int((t - C0) * 12):03d}")["thigh"]); leader(ImageDraw.Draw(h), [x + 12, yy, 226, 236], GOLD[1]); tag(h, (196, 220), "허벅지 앞 근육")
 def ov_d(h, t):
     if t < E0:
-        y = pop(t, D0); d = sign(h, [50, 104 + y, 310, 180 + y], "근섬유를 확대하면"); text(d, (180, 138 + y), "아주 작은 손상", INK, FB22, "mt")
-        if t > 15.4: x, yy = at(t, anc(f"tear{int((t - D0) * 12):03d}")["cut"]); leader(ImageDraw.Draw(h), [x, yy + 6, 150, 452], GOLD[1]); tag(h, (118, 452), "미세 손상")
+        y = pop(t, D0); d = sign(h, [50, 104 + y, 310, 190 + y], "근섬유를 확대하면"); text(d, (180, 136 + y), "아주 작은 손상", INK, FB22, "mt"); V.sub(h, 180, 165 + y, "아주 작은 손상")
+        if t > 15.4: x, yy = at(t, anc(f"tear{int((t - D0) * 12):03d}")["cut"]); leader(ImageDraw.Draw(h), [x, yy + 6, 150, 452], GOLD[1]); tag(h, (118, 446), "미세 손상")
     else:
         if t < E0 + .9: return V.step(h, t, E0, 3, "왜 늦게?", .9)
-        y = pop(t, E0 + .9); d = sign(h, [50, 104 + y, 310, 180 + y], "몸이 상처를 고치는 중"); text(d, (180, 138 + y), "염증 → 통증", INK, FB22, "mt")
-        if t > 18.8: tag(h, (118, 452), "고치는 세포")
+        y = pop(t, E0 + .9); d = sign(h, [50, 104 + y, 310, 190 + y], "몸이 상처를 고치는 중"); text(d, (180, 136 + y), "염증 → 통증", INK, FB22, "mt"); V.sub(h, 180, 165 + y, "염증 → 통증")
+        if t > 18.8: tag(h, (118, 446), "고치는 세포")
 def ov_f(h, t):
-    y = pop(t, F1); d = sign(h, [36, 104 + y, 324, 238 + y], "행군 뒤 며칠, 통증은?"); d = ImageDraw.Draw(h); x0, y0, x1, y1 = 56, 142 + y, 300, 216 + y; q = (x1 - x0) / 4; u = seg(t, 20.3, ANS); d.rectangle([x0 + q, y0 - 2, x0 + 3 * q, y1], fill=(236, 196, 120)); d.line([x0, y0 - 4, x0, y1, x1, y1], fill=INK, width=2)
-    for k in range(5): d.line([x0 + q * k, y1, x0 + q * k, y1 + 3], fill=INK); text(d, (x0 + q * k, y1 + 5), ("끝", "1일", "2일", "3일", "4일")[k], INK, FB11, "mt")
+    y = pop(t, F1); d = sign(h, [36, 104 + y, 324, 250 + y], "행군 뒤 며칠, 통증은?"); d = ImageDraw.Draw(h); x0, y0, x1, y1 = 56, 142 + y, 300, 216 + y; q = (x1 - x0) / 4; u = seg(t, 20.3, ANS); d.rectangle([x0 + q, y0 - 2, x0 + 3 * q, y1], fill=(236, 196, 120)); d.line([x0, y0 - 4, x0, y1, x1, y1], fill=INK, width=2)
+    for k in range(5): d.line([x0 + q * k, y1, x0 + q * k, y1 + 3], fill=INK); s = ("끝", "1일", "2일", "3일", "4일")[k]; text(d, (x0 + q * k, y1 + 5), s, INK, FB11, "mt"); text(d, (x0 + q * k, y1 + 17), px.en(s), px.RED_EN, FB11, "mt")
     xs = np.linspace(0, 4, 90); lac = [y1 - 58 * math.exp(-(x / .06)) for x in xs]; so = [y1 - 64 * math.exp(-((x - 1.9) / (.95 if x < 1.9 else 1.05)) ** 2) * min(1, x / .3) for x in xs]; n = max(2, int(90 * u))
     for ys, c, w in ((lac, BLUE[1], 2), (so, L.RED, 3)): p = [(x0 + a * q, b) for a, b in zip(xs[:n], ys[:n])]; d.line(p, fill=c, width=w)
-    text(d, (x0 + 10, y0 + 2), "젖산", BLUE[1], FB11)
-    if t > ANS - .5: text(d, (x0 + 2 * q, y0 + 26), "근육통", L.RED, FB11, "mt")
+    text(d, (x0 + 10, y0 + 2), "젖산", BLUE[1], FB11); text(d, (x0 + 10, y0 + 14), px.en("젖산"), BLUE[1], FB11)
+    if t > ANS - .5: text(d, (x0 + 2 * q, y0 + 26), "근육통", L.RED, FB11, "mt"); text(d, (x0 + 2 * q, y0 + 39), px.en("근육통"), L.RED, FB11, "mt")
     votes(h, t, F1 + .2, V.turn(t, F1 + .6, 2, .3) if t < ANS else -1, ANS)
     if t > ANS: V.stamp(h, 226, 398, "정답", t, ANS + .15)
 def ov_g(h, t):
-    y = pop(t, G0); d = sign(h, [40, 104 + y, 320, 184 + y], "같은 행군, 근육통 크기"); d = ImageDraw.Draw(h); text(d, (54, 134 + y), "첫 번째", INK, FB11); text(d, (54, 158 + y), "두 번째", INK, FB11); a, b = int(190 * out_cubic(seg(t, 25.4, 26.2))), int(84 * out_back(seg(t, 26.6, 27.2)))
-    for yy, w, c in ((132 + y, a, (L.RED, (232, 112, 78))), (156 + y, b, (GOLD[1], GOLD[2]))):
+    y = pop(t, G0); d = sign(h, [40, 104 + y, 320, 200 + y], "같은 행군, 근육통 크기"); d = ImageDraw.Draw(h); [(text(d, (48, q + y), s, INK, FB11), text(d, (48, q + 13 + y), px.en(s), px.RED_EN, FB11)) for q, s in ((134, "첫 번째"), (166, "두 번째"))]; a, b = int(190 * out_cubic(seg(t, 25.4, 26.2))), int(84 * out_back(seg(t, 26.6, 27.2)))
+    for yy, w, c in ((138 + y, a, (L.RED, (232, 112, 78))), (170 + y, b, (GOLD[1], GOLD[2]))):
         if w > 3: d.rectangle([106, yy, 106 + w, yy + 14], fill=INK); d.rectangle([107, yy + 1, 105 + w, yy + 13], fill=c[0]); d.line([108, yy + 3, 103 + w, yy + 3], fill=c[1], width=2)
-    if t >= 27.3: text(d, (200, 158 + y), "근육이 적응", INK, FB11)
+    if t >= 27.3: text(d, (200, 166 + y), "근육이 적응", INK, FB11); text(d, (200, 179 + y), px.en("근육이 적응"), px.RED_EN, FB11)
 def ov_h0(h, t):
     y = pop(t, H0); d = sign(h, [50, 104 + y, 310, 188 + y], "근육통이 가장 심한 때"); b = big(h, (150, 156 + y), "1~3", GOLD[1], scale=2); text(ImageDraw.Draw(h), (b[2] + 8, b[3] - 24), "일째", INK, FB22)
 
