@@ -2,21 +2,152 @@
  "id": "MD148",
  "series": "원리 과학",
  "sub": "후퇴익",
- "title": "곧게 그린 전투기 날개, 왜 뒤로 젖혔을까?",
+ "title": "더 빠른 전투기 날개는 1 곧은 날개 2 젖힌 날개?",
  "format": "픽셀 v3",
  "script": "mil/px_md148.py",
- "dur": 36.0,
- "thumb": {"lines": ["곧은 날개를", "왜 젖혔을까?"], "hl": "왜 젖혔을까?", "t": 1.2},
+ "dur": 37.8,
+ "thumb": {
+  "lines": [
+   "더 빠른",
+   "날개는?"
+  ],
+  "hl": "날개는?",
+  "t": 1.2,
+  "en": "Which wing is faster?"
+ },
  "beats": [
-  {"scene": "px_v3", "t": [0, 4], "caption": "곧게 그린 날개를 왜 뒤로 젖혔을까?", "hl": "왜 뒤로 젖혔을까?"},
-  {"scene": "px_v3", "t": [4, 8], "caption": "빠르게 날면 날개 앞에서 공기가 눌린다", "hl": "공기가 눌린다"},
-  {"scene": "px_v3", "t": [8, 12.5], "caption": "날개 힘은 직각으로 부딪히는 바람이 정한다", "hl": "직각으로 부딪히는 바람"},
-  {"scene": "px_v3", "t": [12.5, 16.5], "caption": "날개를 젖히면 그 직각 바람이 줄어든다", "hl": "직각 바람이 줄어든다"},
-  {"scene": "px_v3", "t": [16.5, 20.5], "caption": "미국의 F-86도 설계 때 35도로 바꿨다", "hl": "35도"},
-  {"scene": "px_v3", "t": [20.5, 24.5], "caption": "1947년 10월, 젖힌 날개로 처음 날았다", "hl": "1947년 10월"},
-  {"scene": "px_v3", "t": [24.5, 27.5], "caption": "그런데 젖힌 날개에는 약점이 하나 있다", "hl": "약점"},
-  {"scene": "px_v3", "t": [27.5, 31.5], "caption": "느릴 때는 뜨는 힘을 얻기 어렵다", "hl": "느릴 때"},
-  {"scene": "px_v3", "t": [31.5, 36], "caption": "그래서 F-14는 날개를 20도에서 68도로 움직였다", "hl": "20도에서 68도로"}
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.6
+   ],
+   "caption": "더 빠른 건 1 곧은 날개 2 젖힌 날개?",
+   "hl": "1 곧은 날개 2 젖힌 날개",
+   "en": "Faster: 1 straight or 2 swept?",
+   "enhl": "1 straight or 2 swept"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.6,
+    7.3
+   ],
+   "caption": "빠르게 날면 날개 앞에서 공기가 눌린다",
+   "hl": "공기가 눌린다",
+   "en": "At speed, air piles up in front",
+   "enhl": "air piles up"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    7.3,
+    11.3
+   ],
+   "caption": "날개 힘은 직각으로 부는 바람이 정한다",
+   "hl": "직각으로 부는 바람",
+   "en": "The head-on part sets the force",
+   "enhl": "head-on part"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    11.3,
+    13.9
+   ],
+   "caption": "날개를 젖히면 그 직각 바람이 줄어든다",
+   "hl": "직각 바람이 줄어든다",
+   "en": "Sweep the wing and it drops",
+   "enhl": "it drops"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    13.9,
+    15.4
+   ],
+   "caption": "답은 2번, 빠를 땐 젖힌 날개",
+   "hl": "답은 2번",
+   "en": "It's 2: swept wins at speed",
+   "enhl": "It's 2"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    15.4,
+    19.1
+   ],
+   "caption": "미국의 F-86도 설계 때 35도로 바꿨다",
+   "hl": "35도",
+   "en": "The F-86 was redrawn to 35 deg",
+   "enhl": "35 deg"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    19.1,
+    22.6
+   ],
+   "caption": "1947년 10월, 젖힌 날개로 처음 날았다",
+   "hl": "1947년 10월",
+   "en": "First flight: October 1947",
+   "enhl": "October 1947"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    22.6,
+    25.2
+   ],
+   "caption": "그런데 젖힌 날개에는 약점이 하나 있다",
+   "hl": "약점",
+   "en": "But swept wings have a flaw",
+   "enhl": "flaw"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    25.2,
+    27.2
+   ],
+   "caption": "느릴 때는 뜨는 힘을 얻기 어렵다",
+   "hl": "느릴 때",
+   "en": "When slow, lift is hard to get",
+   "enhl": "When slow"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    27.2,
+    29.0
+   ],
+   "caption": "느릴 땐 1번, 승부가 뒤집혔다",
+   "hl": "승부가 뒤집혔다",
+   "en": "Slow flight: 1 wins this time",
+   "enhl": "1 wins"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    29.0,
+    33.1
+   ],
+   "caption": "F-14는 날개를 20~68도로 움직였다",
+   "hl": "20~68도로",
+   "en": "F-14 wings moved: 20 to 68 deg",
+   "enhl": "20 to 68 deg"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    33.1,
+    37.8
+   ],
+   "caption": "내가 설계한다면? 번호로 골라 보자",
+   "hl": "번호로",
+   "en": "Design yours. Pick the numbers",
+   "enhl": "Pick the numbers"
+  }
  ],
  "sources": [
   "미 연방항공청 조종사 교재 5장 https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf (젖힌 날개는 빠를 때 공기가 눌리는 문제를 늦춘다)",
@@ -28,13 +159,54 @@
   "MAPS 항공박물관 F-14 자료 https://mapsairmuseum.org/wp-content/uploads/2024/02/F-14-Tomcat.pdf (20~68도)",
   "스미스소니언 항공우주 매거진 https://www.smithsonianmag.com/air-space-magazine/swing-wings-9189621/ (움직이는 날개)"
  ],
- "verified": "2026-12-26 planning/sources_24.md 4번 표의 '일치' 줄과 research_queue 319번 확인된 사실만 사용. 70%는 cos 45° 계산값이라 '계산값'으로 표시. 제안자·연도, Me 262, 임계 마하수, 설계 승인일, 충격파는 뺌",
- "note": "미국 자료 기준. 70%는 45도로 젖혔을 때의 계산값(cos 45°)이다. 시험기는 특정 기종이 아닌 개략 그림이고, 공기 알갱이와 화살표는 원리 설명용이다",
- "tags": ["#밀리도트", "#전투기", "#후퇴익", "#F86", "#F14", "#원리", "#픽셀아트", "#shorts"],
+ "verified": "2026-12-26 planning/sources_24.md 4번 표의 '일치' 줄과 research_queue 319번 확인된 사실만 사용. 70%는 cos 45° 계산값이라 '계산값'으로 표시. 제안자·연도, Me 262, 임계 마하수, 설계 승인일, 충격파는 뺌 / 2027-01-02 참여형: 답(빠를 때는 젖힌 날개, 느릴 때는 곧은 날개가 유리)은 위에서 확인한 내용 그대로. SPEED 눈금은 빠르고 느린 방향만 보이고 숫자는 적지 않음. 새 사실·숫자 없음",
+ "note": "내 전투기는? 날개 1 곧은 2 젖힌 3 움직이는 · 엔진 1 하나 2 둘 (예: 32) · Your jet: wing 1 straight 2 swept 3 movable, engines 1 one 2 two\n미국 자료 기준. 70%는 45도로 젖혔을 때의 계산값(cos 45°)이다. 시험기는 특정 기종이 아닌 개략 그림이고, 공기 알갱이와 화살표, SPEED 눈금은 원리 설명용이다",
+ "tags": [
+  "#밀리도트",
+  "#전투기",
+  "#날개",
+  "#fighterjet",
+  "#pixelart"
+ ],
  "post": {
-  "yt_title": "곧게 그린 전투기 날개, 왜 뒤로 젖혔을까? #shorts",
-  "body": "전투기 날개는 왜 뒤로 젖혀져 있을까요?\n\n빠르게 날면 날개 앞에서 공기가 눌립니다. 그런데 날개에 작용하는 힘은 앞쪽 가장자리에 직각으로 부딪히는 바람이 정해요. 날개를 젖히면 이 바람이 줄어듭니다. 45도라면 계산으로 약 70%(cos 45°)예요.\n\nF-86도 처음엔 곧은 날개로 설계됐다가 1945년 말 35도로 바뀌었고, 1947년 10월 1일 처음 날았습니다.\n\n대신 느릴 때는 뜨는 힘을 얻기 어렵습니다. 그래서 F-14는 날개를 20도에서 68도까지 움직였어요.\n\n※ 미국 자료 기준. 공기 알갱이와 화살표는 원리를 보여 주는 그림입니다.\n\n더 신기한 원리 이야기는 채널에서 볼 수 있어요.",
-  "insta": "F-86 전투기, 처음엔 곧은 날개로 그렸습니다. 그걸 35도나 뒤로 젖혔어요. 젖히면 날개에 직각으로 부딪히는 바람이 줄거든요. 대신 느릴 때 약해서, 아예 날개를 움직이는 전투기도 나왔습니다.\n\n더 신기한 원리 이야기는 프로필에 있어요 👉 @mili__dot",
-  "question": "💬 곧은 날개와 젖힌 날개, 여러분이 설계한다면 어느 쪽을 고르시겠어요?"
+  "yt_title": "더 빠른 전투기 날개는? 1 곧은 날개 2 젖힌 날개 #shorts",
+  "body": "더 빨리 날려면 어떤 날개가 좋을까요? 1 곧은 날개, 2 젖힌 날개.\n\n빠르게 날면 날개 앞에서 공기가 눌립니다. 그런데 날개에 작용하는 힘은 앞쪽 가장자리에 직각으로 부딪히는 바람이 정해요. 날개를 45도 젖히면 이 바람이 계산으로 약 70%(cos 45°)까지 줄어듭니다.\n\nF-86도 처음엔 곧은 날개로 설계됐다가 1945년 말 35도로 바뀌었고 1947년 10월 1일 처음 날았습니다.\n\n그런데 느리게 날 때는 승부가 뒤집혀요. 그래서 날개를 20도에서 68도까지 움직이는 F-14 같은 전투기도 나왔습니다.\n\n※ 미국 자료 기준. 공기 알갱이와 화살표는 원리를 보여 주는 그림입니다.\n\n더 신기한 원리 이야기는 채널에서 볼 수 있어요.",
+  "insta": "더 빠른 전투기 날개는 몇 번일까요? ✈️\n\n1 곧은 날개\n2 젖힌 날개\n\n빠를 때와 느릴 때 답이 달라집니다. 그래서 아예 날개를 움직이는 전투기까지 나왔어요. 여러분이 설계한다면 어떤 날개를 달고 싶나요?\n\n더 신기한 원리 이야기는 프로필에 있어요 👉 @mili__dot\n\n🌏 Which fighter wing is faster: 1 straight or 2 swept? English subtitles included.",
+  "question": "💬 내 전투기 날개는 1 곧은 2 젖힌 3 움직이는? 엔진은 1 하나 2 둘?"
+ },
+ "tr": {
+  "후퇴익": "Swept wing",
+  "더 빠른 전투기 날개는 몇 번?": "Which wing is faster?",
+  "곧은": "Straight",
+  "젖힌": "Swept",
+  "빠르게 날면 공기가 눌린다": "Fast flight squeezes the air",
+  "날개를 자른 모습": "Wing, cut open",
+  "꽉 눌린 공기": "Squeezed air",
+  "바람을 둘로 나누면 직각 바람": "Split the wind in two",
+  "마주 오는 바람": "Oncoming wind",
+  "직각: 힘을 정한다": "This part sets the force",
+  "날개 따라 흘러감": "Slides along the wing",
+  "날개를 젖힐수록 직각 바람 ↓": "More sweep, less head-on wind",
+  "45도면 직각 바람 계산값 약 70%": "45 deg: about 70% (calculated)",
+  "직각 바람": "Head-on part",
+  "F-86 설계도 곧은 날개": "F-86 plans: straight wing",
+  "F-86 설계도 35도로!": "F-86 plans: 35 degrees!",
+  "더 신기한 원리는 프로필에": "More on our profile",
+  "F-86 세이버": "F-86 Sabre",
+  "F-86 첫 비행 1947년": "F-86 first flight: 1947",
+  "그런데 착륙할 때는?": "But what about landing?",
+  "젖힌 날개의 약점?": "Any weakness?",
+  "느릴 때는 뜨는 힘 ↓": "When slow, less lift",
+  "곧은 날개": "Straight wing",
+  "젖힌 날개": "Swept wing",
+  "젖힌 날개: 가라앉는다": "Swept wing: sinking",
+  "F-14의 답은 움직이는 날개": "F-14's answer: moving wings",
+  "느릴 때: 활짝": "Slow: wings out",
+  "빠를 때: 접기": "Fast: wings back",
+  "내 날개는": "My wing",
+  "움직이는": "Movable",
+  "엔진은": "Engines",
+  "하나": "One",
+  "둘": "Two"
  }
 }
