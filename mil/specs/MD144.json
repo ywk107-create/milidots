@@ -2,17 +2,18 @@
  "id": "MD144",
  "series": "원리 과학",
  "sub": "발맞춰 걷기와 공진",
- "title": "발을 잘 맞췄는데 다리가 무너졌다?",
+ "title": "발맞춰 걷다가 꼭 혼자, 1 틀리는 사람 2 웃는 사람",
  "format": "픽셀 v3",
  "script": "mil/px_md144.py",
- "dur": 36.0,
+ "dur": 37.5,
  "thumb": {
   "lines": [
-   "발 맞췄더니",
-   "다리가?"
+   "발맞춰 걷다",
+   "꼭 혼자…"
   ],
-  "hl": "다리가?",
-  "t": 1.0
+  "hl": "꼭 혼자…",
+  "t": 0.55,
+  "en": "Always that one guy"
  },
  "beats": [
   {
@@ -21,80 +22,131 @@
     0,
     3.5
    ],
-   "caption": "발을 맞췄는데 다리가 무너졌다?",
-   "hl": "무너졌다?"
+   "caption": "꼭 혼자 1 틀리는 사람 2 웃는 사람",
+   "hl": "1 틀리는 사람 2 웃는 사람",
+   "en": "Just one: 1 off-step 2 giggling",
+   "enhl": "1 off-step 2 giggling"
   },
   {
    "scene": "px_v3",
    "t": [
     3.5,
-    7.5
+    5.2
+   ],
+   "caption": "그런데 발을 너무 잘 맞추면?",
+   "hl": "너무 잘 맞추면",
+   "en": "What if steps match too well?",
+   "enhl": "match too well"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    5.2,
+    7.8
+   ],
+   "caption": "발을 맞췄는데 다리가 무너졌다?",
+   "hl": "무너졌다",
+   "en": "In step, and the bridge fell?",
+   "enhl": "the bridge fell"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    7.8,
+    11.0
    ],
    "caption": "1831년 4월, 영국 맨체스터 근처",
-   "hl": "1831년 4월"
+   "hl": "1831년 4월",
+   "en": "April 1831, near Manchester",
+   "enhl": "April 1831"
   },
   {
    "scene": "px_v3",
    "t": [
-    7.5,
-    11.5
+    11.0,
+    14.0
    ],
    "caption": "병사 70명 안팎이 발맞춰 건넜다",
-   "hl": "발맞춰"
+   "hl": "발맞춰",
+   "en": "About 70 men crossed in step",
+   "enhl": "in step"
   },
   {
    "scene": "px_v3",
    "t": [
-    11.5,
-    15.5
+    14.0,
+    17.1
    ],
    "caption": "걸음마다 출렁임이 커졌다고 한다",
-   "hl": "출렁임"
+   "hl": "출렁임",
+   "en": "It swayed more with each step",
+   "enhl": "swayed more"
   },
   {
    "scene": "px_v3",
    "t": [
-    15.5,
-    19.5
+    17.1,
+    20.0
    ],
    "caption": "왜 발을 맞추면 더 흔들릴까?",
-   "hl": "왜"
+   "hl": "왜",
+   "en": "Why does marching shake it?",
+   "enhl": "Why"
   },
   {
    "scene": "px_v3",
    "t": [
-    19.5,
+    20.0,
     23.5
    ],
    "caption": "그네를 박자 맞춰 밀면 높이 오른다",
-   "hl": "박자 맞춰"
+   "hl": "박자 맞춰",
+   "en": "Push a swing in time: it goes up",
+   "enhl": "in time"
   },
   {
    "scene": "px_v3",
    "t": [
     23.5,
-    28
+    27.6
    ],
-   "caption": "다리도 박자가 맞으면 흔들림이 커진다",
-   "hl": "흔들림이 커진다"
+   "caption": "다리도 박자가 맞으면 더 흔들린다",
+   "hl": "더 흔들린다",
+   "en": "In rhythm a bridge sways more",
+   "enhl": "sways more"
   },
   {
    "scene": "px_v3",
    "t": [
-    28,
-    32
+    27.6,
+    31.0
    ],
    "caption": "진동이 약한 볼트를 먼저 끊었다",
-   "hl": "약한 볼트"
+   "hl": "약한 볼트",
+   "en": "Shaking broke a weak bolt first",
+   "enhl": "weak bolt"
   },
   {
    "scene": "px_v3",
    "t": [
-    32,
-    36
+    31.0,
+    33.9
    ],
    "caption": "다리 위에선 발을 깨라고 했다고 한다",
-   "hl": "발을 깨라고"
+   "hl": "발을 깨라고",
+   "en": "So: break step on bridges",
+   "enhl": "break step"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    33.9,
+    37.5
+   ],
+   "caption": "발 틀리던 그 사람, 몇 번이 떠올라?",
+   "hl": "몇 번",
+   "en": "Who comes to mind, 1 or 2?",
+   "enhl": "1 or 2?"
   }
  ],
  "sources": [
@@ -102,21 +154,53 @@
   "위키백과 Broughton Suspension Bridge https://en.wikipedia.org/wiki/Broughton_Suspension_Bridge (1831년 4월, 병사 74명, 걸음에 맞춰 흔들림, 한쪽 모서리가 내려앉음, 사망자 없음·20명 부상, 볼트는 언젠가 끊어졌을 것이라는 조사)",
   "일리노이대 물리학과 Q&A https://van.physics.illinois.edu/ask/listing/291 (그네의 박자를 맞추면 공진으로 더 높이 오름)"
  ],
- "verified": "2026-12-26 위 세 원문을 열어 연도·달, 무너진 모습, 볼트 결함, 발 깨기, 그네와 공진 설명을 확인. 날짜(11일·12일)와 병사 수(60·약 70·74명)는 자료마다 달라 '1831년 4월'과 '70명 안팎'으로만 씀. 발 깨기 명령은 원문을 찾지 못해 '했다고 한다'로 씀",
- "note": "공진만으로 무너진 것이 아니라 약한 볼트를 흔들림이 먼저 끊었다. 사진이 남지 않아 다리·군복은 기록과 시대 모습을 바탕으로 한 개략이며 부대 표지는 넣지 않았다. 다친 모습은 그리지 않는다",
+ "verified": "2026-12-26 위 세 원문을 열어 연도·달, 무너진 모습, 볼트 결함, 발 깨기, 그네와 공진 설명을 확인. 날짜(11일·12일)와 병사 수(60·약 70·74명)는 자료마다 달라 '1831년 4월'과 '70명 안팎'으로만 씀. 발 깨기 명령은 원문을 찾지 못해 '했다고 한다'로 씀 / 2027-01-02 참여형: 첫·끝은 공감 질문이라 새 사실 없음. 실제 사고 장면은 계기판·외침 글자·게임 효과음을 빼고 차분하게 바꿈",
+ "note": "꼭 혼자 1 틀리는 사람 2 웃는 사람, 누가 떠오르나요? · Always one: 1 off-step 2 giggling\n공진만으로 무너진 것이 아니라 약한 볼트를 흔들림이 먼저 끊었다. 사진이 남지 않아 다리·군복은 기록과 시대 모습을 바탕으로 한 개략이며 부대 표지는 넣지 않았다. 다친 모습은 그리지 않는다",
  "tags": [
   "#밀리도트",
-  "#공진",
-  "#현수교",
+  "#군대공감",
   "#제식",
-  "#행군",
-  "#과학",
-  "#shorts"
+  "#physics",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "발을 잘 맞췄는데 다리가 무너졌다? #shorts",
-  "body": "1831년 4월, 영국 맨체스터 근처 브로턴 현수교를 병사 70명 안팎이 발맞춰 건너고 있었습니다. 쇠사슬로 상판을 매단 다리였는데, 걸음에 맞춰 출렁이다 한쪽 모서리가 내려앉았어요. 20명쯤 다쳤지만 숨진 사람은 없었습니다.\n\n그네는 박자에 맞춰 밀면 점점 높이 올라갑니다. 다리도 발걸음 박자와 맞으면 흔들림이 커지는데, 이걸 공진이라고 해요.\n\n다만 공진 혼자 무너뜨린 건 아닙니다. 쇠사슬을 붙든 볼트가 처음부터 약했고, 흔들림이 그 볼트를 먼저 끊었습니다. 조사에서는 언젠가 끊어졌을 볼트로 봤어요. 그 뒤 영국군은 다리 위에서 발을 맞추지 말라고 했다고 합니다.\n\n※ 남은 사진이 없어 기록에 적힌 치수와 설명만 보고 그린 개략도입니다. 날짜와 병사 수는 자료마다 조금씩 달라요.\n\n더 많은 원리 이야기는 채널에서 볼 수 있어요.",
-  "insta": "1831년 4월 영국에서 병사들이 발맞춰 건너던 다리가 무너졌습니다. 그네를 박자 맞춰 밀 때처럼 흔들림이 점점 커졌고, 약한 볼트가 먼저 끊어졌어요. 숨진 사람은 없었습니다. 그 뒤로 영국군은 다리 위에서 발을 맞추지 말라고 했다고 해요.\n\n더 많은 원리 이야기는 프로필에 있어요 👉 @mili__dot",
-  "question": "💬 다리 위에서는 발 맞추지 말라는 말, 들어 본 적 있나요?"
+  "yt_title": "발맞춰 걷다가 꼭 혼자, 1 틀리는 사람 2 웃는 사람 #shorts",
+  "body": "발맞춰 걸을 때 꼭 한 명은 있었죠. 1 혼자 발 틀리는 사람, 2 그걸 보고 웃는 사람.\n\n그런데 발을 너무 잘 맞춰서 생긴 일도 있습니다. 1831년 4월, 영국 맨체스터 근처 브로턴 현수교를 병사 70명 안팎이 발맞춰 건너고 있었습니다. 쇠사슬로 상판을 매단 다리였는데, 걸음에 맞춰 출렁이다 한쪽 모서리가 내려앉았어요. 20명쯤 다쳤지만 숨진 사람은 없었습니다.\n\n그네는 박자에 맞춰 밀면 점점 높이 올라갑니다. 다리도 발걸음 박자와 맞으면 흔들림이 커지는데, 이걸 공진이라고 해요.\n\n다만 공진 혼자 무너뜨린 건 아닙니다. 쇠사슬을 붙든 볼트가 처음부터 약했고, 흔들림이 그 볼트를 먼저 끊었습니다. 조사에서는 언젠가 끊어졌을 볼트로 봤어요. 그 뒤 영국군은 다리 위에서 발을 맞추지 말라고 했다고 합니다.\n\n※ 남은 사진이 없어 기록에 적힌 치수와 설명만 보고 그린 개략도입니다. 날짜와 병사 수는 자료마다 조금씩 달라요.",
+  "insta": "발맞춰 걷다가 꼭 혼자 이러는 사람 있었죠?\n\n1 발 틀리는 사람\n2 그걸 보고 웃는 사람\n\n그런데 발을 너무 잘 맞추면 어떻게 될까요? 1831년 4월 영국의 한 다리에서 실제로 있었던 일을 영상에 담았습니다. 숨진 사람은 없었어요.\n\n군대 속 과학은 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Marching in step: 1 always off-step or 2 always giggling? And what happens when everyone steps together? English subtitles included.",
+  "question": "💬 발 틀리던 그 사람, 1 틀리는 사람 2 웃는 사람 중 누가 떠올랐나요?"
+ },
+ "tr": {
+  "발맞춰 걷기와 공진": "Resonance",
+  "발맞춰 걷다가 꼭 혼자…": "Marching, and there's one...",
+  "틀리는 사람": "Off-step",
+  "웃는 사람": "Giggling",
+  "그런데 발을 너무 잘 맞추면?": "What if it's too perfect?",
+  "발을 맞췄는데 다리가 무너졌다?": "In step, and it collapsed?",
+  "영국 맨체스터 근처 언제였을까?": "Near Manchester, England",
+  "영국 맨체스터 근처 1831년 4월": "Near Manchester, April 1831",
+  "쇠사슬로 매단 다리": "Hung on iron chains",
+  "병사 70명 안팎 발맞춰 건넜다": "About 70 men, all in step",
+  "발을 맞추면 뭐가 달라질까?": "What changes in step?",
+  "걸음마다 출렁임이 점점 더 크게": "Each step, a bigger sway",
+  "왜 발을 맞추면 더 흔들릴까?": "Why does it shake more?",
+  "그네랑 무슨 상관일까?": "What about a swing?",
+  "그네도 박자 맞춰 밀면 더 높이": "Push in rhythm: higher",
+  "하나!": "ONE!",
+  "둘!": "TWO!",
+  "셋!": "THREE!",
+  "점점 높이!": "Higher!",
+  "박자가 맞으면 커진다 이름은?": "In rhythm it grows. Name?",
+  "박자가 맞으면 커진다 이걸 공진이라 한다": "This is called resonance",
+  "출렁임": "Sway",
+  "빨강 = 발소리": "Red = footsteps",
+  "군대 속 과학 더 보기는 프로필에": "More army science: profile",
+  "약한 볼트가 먼저 금이 간다": "A weak bolt cracks first",
+  "약한 볼트가 먼저 끊어졌다": "A weak bolt broke first",
+  "쇠사슬 끝 볼트": "Bolt at the chain's end",
+  "흔들림이 더 빨리 끊었다": "The sway sped it up",
+  "그래서 다리 위에선 발 깨기!": "So on bridges: break step!",
+  "걸음 제각각": "All out of step",
+  "발소리가 흩어지면 잠잠": "Scattered steps, calm bridge",
+  "발 틀리던 그 사람 떠오르죠?": "That one guy. Remember?"
  }
 }

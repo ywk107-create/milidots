@@ -1,5 +1,6 @@
-"""MD144 발을 맞췄는데 무너진 다리(군대 원리, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_bridge.py → px3/MD144. 사진이 남지 않아 기록의 치수·설명만 따른 개략, 부대 표지·깃발 없음.
-흐름: 척! 걸음에 한쪽 모서리가 내려앉음 → 되감겨 다시 선 다리 1831년 4월 → 정면 행진 척! 척! → 출렁임이 점점 커짐 → 물음표 → 그네를 박자 맞춰 밀기 → 공진 그래프 → 볼트가 똑 → 발 깨기로 잠잠 → 발이 다시 맞으며 첫 장면
+"""MD144 발을 맞췄는데 무너진 다리(군대 원리, 픽셀 v3, 37.6초 참여형, 맑은 낮 톤). 3D = mil/assets_px_bridge.py → px3/MD144. 사진이 남지 않아 기록의 치수·설명만 따른 개략, 부대 표지·깃발 없음.
+참여형: 발맞춰 걷다가 꼭 혼자 1 틀리는 사람 2 웃는 사람(assets_px_offstep.py) → 그런데 너무 잘 맞추면? 틀리던 발이 점점 맞아 간다 → 1831년 실제 사고는 차분하게(계기판·게임 효과음·외침 글자 없음) → 발 틀리던 그 사람. 가운데는 옛 시각 V.pace
+옛 흐름: 척! 걸음에 한쪽 모서리가 내려앉음 → 되감겨 다시 선 다리 1831년 4월 → 정면 행진 척! 척! → 출렁임이 점점 커짐 → 물음표 → 그네를 박자 맞춰 밀기 → 공진 그래프 → 볼트가 똑 → 발 깨기로 잠잠 → 발이 다시 맞으며 첫 장면
 사용은 mil/px_template.py와 같다"""
 import math, os, random, sys
 import numpy as np
@@ -7,9 +8,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 import px_tone; px_tone.day()
 from px_kit3 import *
-import px_ppl as PP, px_stand_mat as SMT; SMT.setup()
+import px_vote as V, px_ppl as PP, px_stand_mat as SMT; SMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "march"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 37.5; TO = 36.0; BGM = "march"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 3.5, 7.5, 11.5, 15.5, 19.5, 23.5, 28.0, 32.0; F = 15
 @lru_cache(None)
@@ -100,24 +101,26 @@ WOOD_, WOOD2_, RUST_, WALL_ = (148, 92, 56), (196, 136, 84), (196, 90, 40), (96,
 
 # ---------------- 글자(고정층) ----------------
 def card(h, t, no, t0, small, large, c=INK, t1=None, hold="?"):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 150 + k + k2), large if on else hold, c if on else L.RED, FB22, "mt")
+    px._NUM["34,326"] = no + 1; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 140 + k + k2), large if on else hold, c if on else L.RED, FB22, "mt")
+    s = f"{small} {large}" if on else f"{small} {hold}"; V.sub(h, 180, 168 + k, s if s in px._spec().get("tr", {}) else f"{small} ?" if not on else s)
+YMIN = 0
+_tag = tag
+def tag(h, p, q, s): _tag(h, p, (q[0], min(max(q[1], YMIN), 446)), s)
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k])
-def chip(h, t, t0, s, x=22, y=462): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
-def big(h, x, y, s, c, sc=2): L.title(h, int(x), int(y), s, c, sc)
+def chip(h, t, t0, s, x=22, y=444): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
+def big(h, x, y, s, c, sc=2):
+    r = L.title(h, int(x), int(y), s, c, sc)
+    if s in px._spec()["tr"]: px.en_out(h, (r[0] + r[2]) // 2, r[3] + 3, s)
 def o1(h, t):
     card(h, t, 1, -1, "발을 맞췄는데", "다리가 무너졌다?", L.RED)
-    if .02 < t < .5: big(h, 236, 356, "척!", GOLD[1])
 def o2(h, t):
-    u = t - T2; card(h, t, 2, T2 + .1, "영국 맨체스터 근처", "1831년 4월", L.RED, T2 + 1.0, f"{int(2026 - 195 * min(1, u))}년")
+    u = t - T2; card(h, t, 2, T2 + .1, "영국 맨체스터 근처", "1831년 4월", L.RED, T2 + 1.0, "언제였을까?")
     if u > 1.7: tag(h, at("b", fr(t, T2, 60), t, "chn"), (24, 210), "쇠사슬로 매단 다리")
 def o3(h, t):
-    u = t - T3; card(h, t, 3, T3 + .1, "병사 70명 안팎", "발맞춰 척! 척!", L.RED); k = int(u / STEP); e = u - k * STEP
-    if u > .5 and e < .42: big(h, (66, 238)[k % 2], 226 - 10 * out_cubic(min(1, e * 5)), "척!", GOLD[1], 3 if e < .08 else 2)
+    u = t - T3; card(h, t, 3, T3 + .1, "병사 70명 안팎", "발맞춰 건넜다", L.RED)
     if u > 2.2: chip(h, t, T3 + 2.2, "발을 맞추면 뭐가 달라질까?")
 def o4(h, t):
-    u = t - T4; card(h, t, 4, T4 + .1, "걸음마다 출렁임이", "점점 더 크게", L.RED); d = ImageDraw.Draw(h); n = 1 + int(8 * min(1, u / 3.4)); px.tag(h, (22, 444), "출렁임"); w = math.sin(u * 2 * math.pi / STEP)
-    for k in range(9):
-        x = 70 + 13 * k; hh = 6 + 3 * k; on = k < n; q = 2 * w * (k == n - 1); d.rectangle([x - 1, 460 - hh - q - 1, x + 10, 461], fill=INK); d.rectangle([x, 460 - hh - q, x + 9, 460], fill=((GOLD[1] if k < 6 else L.RED) if on else (120, 116, 108)))
+    card(h, t, 4, T4 + .1, "걸음마다 출렁임이", "점점 더 크게", L.RED)
 def o5(h, t):
     u = t - T5; i = fr(t, T5, 60); card(h, t, 5, T5 + .1, "왜 발을 맞추면", "더 흔들릴까?", L.RED)
     for k, q in enumerate(("h1", "h2")):
@@ -131,28 +134,26 @@ def o6(h, t):
 def o7(h, t):
     u = t - T7; card(h, t, 7, T7 + .1, "박자가 맞으면 커진다", "이걸 공진이라 한다", L.RED, T7 + 1.9, "이름은?"); d = ImageDraw.Draw(h)
     if u > .7:
-        x0, x1, y0 = 26, 290, 418; d.rectangle([x0 - 4, 380, x1 + 2, 456], fill=INK); d.rectangle([x0 - 2, 382, x1, 454], fill=(34, 40, 58)); [d.line([x, 384, x, 452], fill=(52, 60, 82)) for x in range(x0 + 14, x1, 22)]; d.line([x0, y0, x1, y0], fill=(96, 104, 128)); q = seg(u, .7, 3.9); X = np.arange(0, int((x1 - x0 - 4) * q)); Y = y0 - (3 + 25 * (X / 260) ** 1.3) * np.cos(2 * math.pi * X / 44)
+        x0, x1, y0 = 26, 290, 408; d.rectangle([x0 - 4, 382, x1 + 2, 440], fill=INK); d.rectangle([x0 - 2, 384, x1, 438], fill=(34, 40, 58)); [d.line([x, 386, x, 436], fill=(52, 60, 82)) for x in range(x0 + 14, x1, 22)]; d.line([x0, y0, x1, y0], fill=(96, 104, 128)); q = seg(u, .7, 3.9); X = np.arange(0, int((x1 - x0 - 4) * q)); Y = y0 - (3 + 19 * (X / 260) ** 1.3) * np.cos(2 * math.pi * X / 44)
         if len(X) > 2: d.line([(x0 + 2 + int(a_), int(b_)) for a_, b_ in zip(X, Y)], fill=GOLD[1], width=2)
         for k in range(6):
             x = x0 + 2 + 44 * k
-            if x - x0 < 262 * q: d.rectangle([x - 1, 444, x + 5, 451], fill=L.RED); d.rectangle([x + 1, 440, x + 3, 444], fill=L.RED)
-        d.fontmode = "1"; px.tag(h, (26, 361), "출렁임"); px.tag(h, (78, 361), "빨강 = 발소리")
+            if x - x0 < 262 * q: d.rectangle([x - 1, 430, x + 5, 436], fill=L.RED); d.rectangle([x + 1, 426, x + 3, 430], fill=L.RED)
+        d.fontmode = "1"; px.tag(h, (26, 348), "출렁임"); px.tag(h, (110, 348), "빨강 = 발소리")
     if u > 2.7: chip(h, t, T7 + 2.7, "군대 속 과학 더 보기는 프로필에")
 def o8(h, t):
-    u = t - T8; i = fr(t, T8, 60); card(h, t, 8, T8 + .1, "약한 볼트가 먼저", "똑! 끊어졌다", L.RED, T8 + 2.0, "금이 간다")
-    if .5 < u < 2.0: tag(h, at("h", i, t, "crk"), (206, 420), "쇠사슬 끝 볼트")
-    if 2.0 <= u < 2.8: big(h, 236, 236, "똑!", GOLD[1], 3 if u < 2.12 else 2)
+    u = t - T8; i = fr(t, T8, 60); card(h, t, 8, T8 + .1, "약한 볼트가 먼저", "끊어졌다", L.RED, T8 + 2.0, "금이 간다")
+    if .5 < u < 2.0: tag(h, at("h", i, t, "crk"), (132, 420), "쇠사슬 끝 볼트")
     if u > 2.6: chip(h, t, T8 + 2.6, "흔들림이 더 빨리 끊었다")
 def o9(h, t):
-    u = t - T9; card(h, t, 9, T9 + .1, "그래서 다리 위에선", "발 깨기!" if u < 2.9 else "다시 맞추면?", L.RED)
+    u = t - T9; card(h, t, 9, T9 + .1, "그래서 다리 위에선", "발 깨기!", L.RED)
     if .7 < u < 2.5: tag(h, at("i", fr(t, T9, 60), t, "sq"), (24, 300), "걸음 제각각")
     if .5 < u < 3.2:
         x0, x1, y0 = 26, 290, 416; d = ImageDraw.Draw(h); d.rectangle([x0 - 4, 384, x1 + 2, 456], fill=INK); d.rectangle([x0 - 2, 386, x1, 454], fill=(34, 40, 58)); [d.line([x, 388, x, 452], fill=(52, 60, 82)) for x in range(x0 + 14, x1, 22)]; q = seg(u, .5, 2.9); X = np.arange(0, int((x1 - x0 - 4) * q)); Y = y0 - 2.2 * np.sin(X / 5.3) * np.sin(X / 17.0)
         if len(X) > 2: d.line([(x0 + 2 + int(a_), int(round(b_))) for a_, b_ in zip(X, Y)], fill=GOLD[1], width=2)
         for x in (3, 17, 41, 49, 78, 96, 103, 131, 152, 160, 186, 199, 221, 243, 250):
             if x < 262 * q: d.rectangle([x0 + x - 1, 444, x0 + x + 5, 451], fill=L.RED); d.rectangle([x0 + x + 1, 440, x0 + x + 3, 444], fill=L.RED)
-        px.tag(h, (26, 365), "발소리가 흩어지면 잠잠")
-    if u > 3.4 and (u - 3.4) % STEP < .4: big(h, 236, 356, "척!", GOLD[1])
+        px.tag(h, (26, 352), "발소리가 흩어지면 잠잠")
 P1 = lambda t, ts, k=.05: sum(k * math.exp(-(t - a) * 9) for a in ts if t >= a)
 CH = [T3 + STEP * k for k in range(1, 7)]
 ep.scenes = [(0, s1, lambda t: (180, 380, 1.0 + P1(t, (.55,), .06) + .05 * seg(t, 1.0, T2)), o1), (T2, s2, lambda t: (180, 380, 1.0 + .05 * (1 - seg(t, T2, T2 + .7))), o2), (T3, s3, lambda t: (180, 380, z(t, T3, T4, 1.0, 1.04) + P1(t, CH, .018)), o3),
@@ -163,9 +164,47 @@ SFX = [(0, "clank"), (.05, "hit_crunch"), (.30, "whoosh_soft"), (.55, "boom"), (
 SFX += [(x, "hit_crunch") for x in CH] + [(x + .05, "clank") for x in CH] + [(T3 + 2.2, "blip_soft"), (T4, "whoosh_soft")] + [(T4 + STEP * k, "pop_low") for k in range(1, 7)] + [(T4 + STEP * k + .28, "clank") for k in range(1, 7)] + [(T4 + 3.3, "buzz_down"), (T5, "whoosh_soft"), (T5 + .55, "pop_8bit"), (T5 + .77, "pop_8bit"), (T5 + 1.2, "pop_low"), (T5 + 1.8, "pop_low"), (T5 + 2.2, "blip"), (T5 + 3.0, "pop_low"), (T5 + 3.6, "tick")]
 SFX += [(T6 + PD * k, "whoosh_rise") for k in range(3)] + [(T6 + PD * k + .1, "blip") for k in range(3)] + [(T6 + PD * k + .8, "whoosh_soft") for k in range(3)] + [(T6 + 2.9, "coin_get"), (T7, "whoosh_soft")] + [(T7 + .7 + .52 * k, "pop_low") for k in range(6)] + [(T7 + .95 + .52 * k, "clank") for k in range(6)] + [(T7 + 1.9, "jingle_up"), (T7 + 2.7, "blip_soft"), (T7 + 4.0, "whoosh_rise")]
 SFX += [(T8, "whoosh_soft"), (T8 + .4, "clank"), (T8 + .7, "tick"), (T8 + 1.0, "clank"), (T8 + 1.3, "tick"), (T8 + 1.6, "clank"), (T8 + 1.8, "tick"), (T8 + 2.0, "zap"), (T8 + 2.02, "boom"), (T8 + 2.5, "clank"), (T8 + 2.7, "blip_soft"), (T8 + 3.3, "clank"), (T9, "whoosh_soft")] + [(T9 + .35 + .23 * k, "tick") for k in range(10)] + [(T9 + 1.1, "blip_soft"), (T9 + 2.8, "pop_low"), (T9 + 3.4, "hit_crunch"), (T9 + 3.45, "clank")]
-SFX.sort()
+# ---------------- 참여형: 첫 장면·시각 맞추기·마지막 ----------------
+O_ = [0, T2, T3, T4, T5, T6, T7, T8, T9, 35.3]; N1 = 3.5; N = [5.2]
+for q_ in (2.6, 3.2, 3.0, 3.1, 2.9, 3.5, 4.1, 3.4, 2.9): N.append(round(N[-1] + q_, 3))
+NZ = N[-1]; NEW = lambda q: float(np.interp(q, O_, N)); CY = 18 / F
+def yard_(n, i, t):
+    q = K0(n, i); hz = int(max(24, min(600, A(q)["hz"][1]))); im = base(hz, int(t * 6)).copy(); s = PP.seq(D, q, None, hz); im.paste(s, (0, 0), s); a = A(q)
+    for k in range(5):                                                                                   # 발이 닿을 때마다 마른 먼지
+        e = (t / CY + (.5 if k == 0 and n == "m" else 0)) * 2 % 1; x, y = a[f"f{k}"]; r = (6 if k < 3 else 4) * (1 - e * 1.3)
+        if e < .7 and r > 1: im = L.smoke(im, [(x - 16 - 20 * e, y + 2, r), (x + 16 + 20 * e, y + 2, r)], 3 + k, DUST_[:3], .9, 8, t)
+    return L.dust(im, t, 16, 5, 200, 600, -14, (CREAM[1], CREAM[2], DUST_[2]))
+def sM(t): return yard_("m", int((t % CY) * F + 1e-6) % 18, t)
+def sN(t): return yard_("n", fr(t, N1, 24), t)
+def duo(h, t, hot, t0=-1):
+    for k, (x, tx, s) in enumerate(((42, 68, "틀리는 사람"), (274, 186, "웃는 사람"))):
+        V.badge(h, x, 240, str(k + 1), t, t0 + .15 * k, 2, "hot" if hot == k else "")
+        if t > t0 + .15 * k + .1: px.tag(h, (tx, 213), s)
+def beat(h, t, sync):
+    """발소리 두 줄: 위는 다 같이, 아래는 혼자 틀리는 사람. sync=1이면 두 줄이 겹친다"""
+    d = ImageDraw.Draw(h); d.rectangle([46, 200, 314, 234], fill=INK); d.rectangle([48, 202, 312, 232], fill=(34, 40, 58)); d.line([180, 202, 180, 232], fill=CREAM[1])
+    for r, (y, c, o) in enumerate(((205, GOLD[1], 0), (219, L.RED, .5 * (1 - sync)))):
+        for k in range(-5, 6):
+            x = 180 + (k + o - (t / (CY / 2)) % 1) * 48
+            if 52 < x < 302: b = 1 if abs(x - 180) < 7 else 0; d.ellipse([x - 6, y - b, x, y + 10 + b], fill=c); d.ellipse([x + 1, y + 1 - b, x + 6, y + 7 + b], fill=c)
+def o0(h, t): V.ask(h, t, -1, "발맞춰 걷다가", "꼭 혼자…"); V.timer(h, t, .9, 3.4); duo(h, t, V.turn(t, .9, 2, .36))
+def oN(h, t): card(h, t, 0, N1 + .05, "그런데 발을", "너무 잘 맞추면?", L.RED); beat(h, t, ease_(seg(t, N1 + .25, N1 + 1.15)))
+def oZ(h, t): V.ask(h, t, NZ + .05, "발 틀리던 그 사람", "떠오르죠?"); duo(h, t, V.turn(t, NZ + 1.3, 2, .40), NZ + .5)
+SC = ep.scenes; ep.scenes = [(0, sM, lambda t: (180, 380, 1.0 + .03 * seg(t, 0, N1)), o0), (N1, sN, lambda t: (180, 380, 1.03 + .05 * in_out(seg(t, N1, N[0]))), oN)] + [V.pace(ep, q, N[k], N[k + 1], O_[k], O_[k + 1]) for k, q in enumerate(SC)] + [(NZ, sM, lambda t: (180, 380, 1.04 - .04 * seg(t, NZ, T)), oZ)]
+ep.shakes = [(NEW(q), min(k, 2)) for q, k in ep.shakes if q < 35.2]
+GAME = ("coin_get", "pop_8bit", "jingle_up", "blip", "blip_soft", "hit_crunch", "buzz_down", "zap"); OLD = sorted((t, "pop_low" if s == "hit_crunch" else s) for t, s in SFX if s not in GAME or s == "hit_crunch")      # 실제 사고 이야기라 게임 같은 소리는 뺀다
+STP = lambda a, b, n: [(a + CY / 2 * k + .02, n) for k in range(int((b - a) / (CY / 2)))]
+SFX = STP(0, N1, "pop_low") + STP(CY / 4, N1, "clank") + V.think(.9, 3.4) + [(N1, "whoosh_soft")] + [(N1 + .1 + CY / 2 * k, "pop_low") for k in range(3)] + [(N1 + .1 + CY / 2 * k + (.16, .07, 0)[k], "clank") for k in range(3)] + sum([V.pacefx(OLD, N[k], N[k + 1], O_[k], O_[k + 1]) for k in range(9)], [])
+SFX += [(NZ, "whoosh_soft"), (NZ + .5, "pop_low"), (NZ + .65, "pop_low")] + STP(NZ, T, "pop_low") + STP(NZ + CY / 4, T, "clank") + [(NZ + 1.3 + .4 * k, "blip_soft") for k in range(5)]; SFX.sort()
 def frame(t):
-    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .10, T)) if t > T - .10 else out
+    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .2, T)) if t > T - .2 else out
+frame = V.cover(frame, lambda h, t: duo(h, 9, -1))
+_full = frame
+def frame(t):
+    """표지에서만 그림을 내려 제목 판이 머리와 번호표를 자르지 않게"""
+    im = _full(t)
+    if px.BRAND: return im
+    o = im.copy(); o.paste(im, (0, 56 * im.height // H)); return o
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):
