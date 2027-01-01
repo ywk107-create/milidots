@@ -1,17 +1,17 @@
-"""MD131 전투화 (군대 공감 원리, 픽셀 v3 밝은 톤, 36.5초) → out/MD131/MD131.mp4 + contact.png
-사용: python mil/px_md131.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_boots.py → px3/MD131)
-흐름: 1816년 똑같은 두 짝 → 1차 대전 쇠 징·진흙 비탈 → 물 고인 참호 → 정글 군화의 구멍? → 물웅덩이·단면으로 물 빠짐 → 말뚝을 막는 강철판
-→ 판이 빠지고 천 → 우리 군 새 전투화 3종 → 접착식 → 두 짝이 1816년 군화로 바뀌며 첫 장면.
-지킬 것: '2017년 미군'의 '미군'을 지우지 않는다. 방수·불량 이야기, 구멍 크기, 고무 밑창 연도는 넣지 않는다. 참호족은 앉은 모습으로만."""
+"""MD131 전투화 (군대 공감 원리, 픽셀 v3 밝은 톤, 39.4초 참여형) → out/MD131/MD131.mp4 + contact.png
+사용: python mil/px_md131.py [--preview 초 …]   (3D 층은 mil/assets_px_boots.py, 첫·끝 장면은 mil/assets_px_dryfun.py(k·l) → px3/MD131)
+흐름(가운데는 옛 36.5초판 시각 그대로 그리고 V.pace가 새 시각에 맞춘다): 젖은 전투화 셋, 1 신문지 2 드라이기 3 그냥(투표) → 1816년 똑같은 두 짝 → 1차 대전 쇠 징·진흙 비탈 → 물 고인 참호
+→ ① 왜 구멍을? 정글 군화 → 물웅덩이·단면으로 물 빠짐(프로필 칩) → ② 밑창 속엔? 말뚝을 막는 강철판 → 판이 빠지고 천 → 우리 군 새 전투화 3종 → ③ 꿰맸을까? 접착식 → 신문지 구겨 넣던 사람 + 번호 조합 → 첫 장면.
+지킬 것: '2017년 미군'의 '미군'을 지우지 않는다. 방수·불량 이야기, 구멍 크기, 고무 밑창 연도는 넣지 않는다. 참호족은 앉은 모습으로만. 말리는 법은 투표일 뿐 추천하지 않는다."""
 import math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import px
 import px_tone; px_tone.day()
 from px_kit3 import *
-import px_ppl as PP; PP.setup()
+import px_vote as V, px_ppl as PP, px_tank_mat as TK; TK.setup()
 px.SAFE = True
-D = "px3/MD131"; T = 36.5; ep = Ep("MD131", T, D, colors=56); A = ep.anc
+D = "px3/MD131"; T = 39.4; ep = Ep("MD131", T, D, colors=56); A = ep.anc
 z = lambda t, a, b, z0, z1: z0 + (z1 - z0) * (.55 * out_cubic(seg(t, a, a + .9)) + .45 * seg(t, a, b))
 K0 = lambda n, i: f"{n}{i:03d}"
 WAT = ((58, 128, 176), (116, 184, 216), (226, 242, 240))
@@ -104,31 +104,70 @@ ep.shakes = [(16.4, 3), (21.3, 3), (34.2, 3)] + [(4 + (k + .56) * 3.4 / 15, 1) f
 
 # ---------------- 글자(고정층) ----------------
 def card(h, t, no, t0, small, large, c=INK):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); px.text(d, (180, 140 + k), large, c, FB22, "mt"); V.sub(h, 180, 168 + k, f"{small} {large}")
+_tag = tag
+def tag(h, p, q, s): _tag(h, p, (q[0], min(q[1], 444)), s)                                       # 영어 줄이 붙어도 자막에 가리지 않게
 AK = lambda t, n, k: ep.at(t, *A(n)[k])
 def o1(h, t): card(h, t, 1, -1, "1816년 미군 군화", "왼쪽=오른쪽?", L.RED)
 def o2(h, t): card(h, t, 2, 4.1, "1차 대전 군화", "쇠 징", GOLD[0])
-def o3(h, t): card(h, t, 3, 8.1, "젖은 발이 병으로", "참호족", L.RED); t > 9.6 and tag(h, ep.at(t, *A(K0("tr", fr(t, 8, 48)))["wl"]), (238, 352), "고인 물")
-def o4(h, t): card(h, t, 4, 12.1, "정글 군화에", "일부러 구멍?", L.RED)
+def o3(h, t): card(h, t, 3, 8.1, "젖은 발이 병으로", "참호족", L.RED); t > 9.6 and tag(h, ep.at(t, *A(K0("tr", fr(t, 8, 48)))["wl"]), (180, 352), "고인 물")
+def o4(h, t): t > 13.12 and card(h, t, 4, 13.12, "정글 군화에", "일부러 구멍?", L.RED)
 def o5(h, t): card(h, t, 5, 16.1, "막기보다", "물 빼기", GOLD[0])
-def o5c(h, t): card(h, t, 5, 15, "막기보다", "물 빼기", GOLD[0]); tag(h, AK(t, K0("wc", 25), "g0"), (30, 214), "물 빠지는 구멍")
+def o5c(h, t): card(h, t, 5, 15, "막기보다", "물 빼기", GOLD[0]); tag(h, AK(t, K0("wc", 25), "g0"), (30, 214), "물 빠지는 구멍"); t > 19.1 and px.tag(h, (22, 444), "이런 군화 이야기는 프로필에")
 def o6(h, t):
-    card(h, t, 6, 20.6, "베트남전", "강철판", GOLD[0])
-    if t > 21.6: a = A(K0("p", 29)); tag(h, ep.at(t, *a["pl"]), (22, 340), "강철판"); tag(h, ep.at(t, a["tip"][0], a["tip"][1] + 30), (238, 440), "말뚝")
+    if t < 21.69: return
+    card(h, t, 6, 21.69, "베트남전", "강철판", GOLD[0])
+    if t > 21.9: a = A(K0("p", 29)); tag(h, ep.at(t, *a["pl"]), (22, 340), "강철판"); tag(h, ep.at(t, a["tip"][0], a["tip"][1] + 30), (238, 440), "말뚝")
 def o7(h, t):
     card(h, t, 7, 24.6, "2017년 미군", "강철판 → 천", GOLD[0]); 
     if t < 26.9: tag(h, ep.at(t, *A(K0("fx", 29))["pl"]), (22, 340), "강철판" if t < 25.3 else "천 층") if t < 25.1 or t > 26.1 else None
 def o8(h, t): card(h, t, 8, 28.6, "2009년 10월 우리 군", "새 전투화 3종", GOLD[0])
 def o9(h, t):
-    card(h, t, 9, 32.6, "꿰매지 않고", "접착식", GOLD[0]); 33.3 < t < 34.9 and tag(h, ep.at(t, *A("gl012")["gl"]), (206, 376), "접착제")
+    if t < 33.53: return
+    card(h, t, 9, 33.53, "꿰매지 않고", "접착식", GOLD[0]); 33.9 < t < 34.9 and tag(h, ep.at(t, *A("gl012")["gl"]), (206, 376), "접착제")
 ep.scenes = [(*q, o) for q, o in zip(ep.scenes, (o1, o2, o2, o3, o4, o5, o5c, o6, o7, o7, o8, o8, o9, o9))]
 SFX = [(0, "whoosh_rise"), (.3, "pop_low"), (1.0, "whoosh_soft"), (2.3, "whoosh_soft"), (3.0, "blip_soft"), (4.0, "whoosh_soft")] + [(round(4 + (k + .55) * 3.4 / 15, 2), "clank") for k in range(10)] + [(6.3, "whoosh_soft"), (6.8, "hit_crunch"), (7.3, "tick"), (7.8, "clank"), (8.0, "whoosh_soft"), (8.3, "pop_low"), (9.6, "blip_soft"), (10.4, "buzz_down"), (11.3, "tick"),
        (12.0, "whoosh_soft"), (12.4, "pop_low"), (13.1, "whoosh_rise"), (13.9, "zap"), (15.0, "blip_soft"), (16.0, "whoosh_soft"), (16.4, "hit_crunch"), (17.0, "whoosh_rise"), (17.6, "coin_get"), (18.4, "whoosh_soft"), (19.0, "whoosh_soft"), (19.5, "blip"), (20.0, "blip_soft"), (20.5, "whoosh_soft"), (21.3, "clank"), (21.34, "hit_crunch"), (21.9, "whoosh_rise"), (23.0, "coin_get"), (23.8, "tick"),
        (24.5, "whoosh_soft"), (24.8, "clank"), (25.5, "whoosh_rise"), (26.3, "pop_low"), (26.9, "whoosh_soft"), (27.4, "coin_get"), (28.5, "whoosh_soft"), (28.7, "pop_low"), (29.0, "pop_low"), (29.3, "pop_low"), (29.8, "coin_get"), (30.7, "whoosh_soft"), (31.2, "tick"), (31.9, "tick"), (32.5, "whoosh_soft"), (32.9, "whoosh_rise"), (33.6, "blip"), (34.2, "hit_crunch"), (35.1, "coin_get"), (35.5, "whoosh_rise"), (36.1, "blip")]
+# ---------------- 참여형: 첫 장면·시각 맞추기·마지막 ----------------
+N = [3.4, 6.2, 8.1, 9.4, 12.4, 15.8, 18.4, 19.9, 23.1, 25.1, 26.4, 28.3, 29.8, 32.2]; O_ = [0, 4, 6.3, 8, 12, 16, 19, 20.5, 24.5, 26.9, 28.5, 30.7, 32.5, 35.1]; CB = 34.9; NL = N[-1]
+MAP = [(N[k], N[k + 1], O_[k], O_[k + 1]) for k in range(13)]; STEP = {4: (1, "왜 구멍을?"), 7: (2, "밑창 속엔?"), 12: (3, "꿰맸을까?")}
+ATH = lambda t, n, i, k: ep.at(t, *A(K0(n, i))[k])
+def s0(t):
+    i = fr(t, 0, 42); im = wet(lay("k", i), t, hz=380, sp=.4); a = A(K0("k", i))
+    for j in range(3):
+        u = t - .17 - .15 * j; p = a[f"b{j}"]; im = crown(im, u, p[0], p[1] - 34, 20, .62, 3 + j)
+    if t > .8:                                                                                           # 드라이기 바람
+        p, q = a["nz"], a["t1"]; d = ImageDraw.Draw(im)
+        for k in range(5): u = (t * 2.6 + k / 5) % 1; x, y = p[0] - 4 + (q[0] - p[0] - 14) * u, p[1] + (q[1] - p[1] + 6) * u + 4 * math.sin(k * 2.2); d.line([x, y, x - 9, y + 6], fill=CREAM[2], width=2)
+    return air(im, t)
+def o0(h, t):
+    V.ask(h, t, -1, "젖은 전투화, 나는", "어떻게 말렸나?"); V.timer(h, t, .95, 3.3); hot = V.turn(t, .95, 3, .4); a = A(K0("k", 41))
+    for i in range(3): x, y = ep.at(t, *a[f"b{i}"]); V.badge(h, x + (0, 0, -14)[i], 450, str(i + 1), t, -1, 2, "hot" if hot == i else "")
+def sL(t):
+    i = fr(t, NL, 90); im = wet(lay("l", i), t, hz=400, sp=.4); a = A(K0("l", i)); u = t - NL
+    if 1.1 < u < 3.0:
+        p = a["nz"]; d = ImageDraw.Draw(im)
+        for k in range(8): f = (t * 2.4 + k / 8) % 1; x, y = p[0] - 6 - 120 * f, p[1] - 6 + 9 * math.sin(k * 2.2 + t * 6) - 20 * f; d.line([x, y, x - 13, y - 2], fill=CREAM[2], width=2)
+    if u > 1.55: im = L.debris(im, u - 1.55, 16, *a["top"], 5, (60, 170), (-175, -40), 210, 1.0, (CREAM[2], CREAM[1], E[2]))
+    return air(im, t)
+def oL(h, t): V.ask(h, t, NL + .1, "신문지 챙겨 두던", "그 사람, 꼭 있었다") if t < CB else V.combo(h, t, CB, [("말리는 법은?", ["신문지", "드라이", "그냥"]), ("끈은?", ["꽉", "느슨하게"])])
+def withstep(o, n0, st):
+    def f(h, t): o(h, t); V.step(h, t, n0, *st)
+    return f
+mid = []
+for k, m in enumerate(MAP):
+    a, g, c, o = V.pace(ep, ep.scenes[k], *m); mid.append((a, g, c, withstep(o, m[0], STEP[k]) if k in STEP else o))
+NEW = lambda q: next(n0 + (q - a) * (n1 - n0) / (b - a) for n0, n1, a, b in MAP if a <= q < b)
+ep.shakes = [(.17, 2)] + [(NEW(q), k) for q, k in ep.shakes if q < 35.1] + [(NL + 1.55, 3)]
+ep.scenes = [(0, s0, lambda t: (180, 335, z(t, 0, 3.4, 1.07, 1.0)), o0)] + mid + [(NL, sL, lambda t: (180, 340, 1.05 - .05 * out_cubic(seg(t, NL, NL + .8)) + .04 * seg(t, CB, T)), oL)]
+SFX = [(0, "whoosh_rise"), (.17, "hit_crunch"), (.32, "pop_low"), (.47, "pop_low"), (.66, "pop_8bit")] + V.think(.95, 3.3) + sum([V.pacefx(SFX, *m) for m in MAP], []) + [(m[0] + .02, "pop_8bit") for k, m in enumerate(MAP) if k in STEP]
+SFX += [(NL, "whoosh_soft"), (NL + .25, "tick"), (NL + .7, "tick"), (NL + 1.15, "whoosh_rise"), (NL + 1.55, "hit_crunch"), (NL + 1.95, "buzz_down"), (T - .5, "whoosh_rise")] + V.combofx(CB, 2, T); SFX.sort()
 def frame(t):
     out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .3, T)) if t > T - .3 else out
+frame = V.cover(frame, lambda h, t: [V.badge(h, (64, 166, 262)[i], 440, str(i + 1), k=3) for i in range(3)])
 if __name__ == "__main__":
     a = sys.argv
-    if "--still" in a: ep.run(SFX, "hangar")
-    elif "--preview" in a: px.render_video(frame, T, "out/MD131", "MD131", SFX, (), bgm="hangar", only=[float(x) for x in a[a.index("--preview") + 1:]])
-    else: px.render_video(frame, T, "out/MD131", "MD131", SFX, (), bgm="hangar"); print("done MD131")
+    if "--still" in a: ep.run(SFX, "lab")
+    elif "--preview" in a: px.render_video(frame, T, "out/MD131", "MD131", SFX, (), bgm="lab", only=[float(x) for x in a[a.index("--preview") + 1:]])
+    else: px.render_video(frame, T, "out/MD131", "MD131", SFX, (), bgm="lab"); print("done MD131")

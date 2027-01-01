@@ -2,99 +2,151 @@
  "id": "MD131",
  "series": "군대 공감 원리",
  "sub": "전투화",
- "title": "군화에 일부러 구멍을 낸 이유는?",
+ "title": "젖은 전투화, 어떻게 말리셨나요? 군화에 일부러 구멍을 낸 이유",
  "format": "픽셀 v3",
  "script": "mil/px_md131.py",
- "dur": 36.5,
+ "dur": 39.4,
  "thumb": {
   "lines": [
-   "군화에 일부러",
-   "구멍을 냈다?"
+   "젖은 전투화",
+   "몇 번?"
   ],
-  "hl": "구멍",
-  "t": 14.6
+  "hl": "몇 번?",
+  "t": 1.3,
+  "en": "How did you dry yours?"
  },
  "beats": [
   {
    "scene": "px_v3",
    "t": [
     0,
-    4
+    3.4
+   ],
+   "caption": "1 신문지 2 드라이기 3 그냥 신는다",
+   "hl": "1 신문지 2 드라이기 3 그냥",
+   "en": "1 newspaper 2 dryer 3 just wear",
+   "enhl": "1 newspaper 2 dryer 3 just wear"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.4,
+    6.2
    ],
    "caption": "1816년 미군 군화는 좌우가 똑같았다?",
-   "hl": "1816년"
+   "hl": "1816년",
+   "en": "1816 US boots: no left or right?",
+   "enhl": "1816"
   },
   {
    "scene": "px_v3",
    "t": [
-    4,
-    8
+    6.2,
+    9.4
    ],
    "caption": "1차 대전 군화는 밑창에 쇠 징을 박았다",
-   "hl": "쇠 징"
+   "hl": "쇠 징",
+   "en": "WWI boots had metal hobnails",
+   "enhl": "metal hobnails"
   },
   {
    "scene": "px_v3",
    "t": [
-    8,
-    12
+    9.4,
+    12.4
    ],
    "caption": "참호에선 젖은 발이 병이 됐다. 참호족",
-   "hl": "참호족"
+   "hl": "참호족",
+   "en": "Wet feet got sick: trench foot",
+   "enhl": "trench foot"
   },
   {
    "scene": "px_v3",
    "t": [
-    12,
-    16
+    12.4,
+    15.8
    ],
    "caption": "그런데 정글 군화엔 일부러 구멍을 냈다?",
-   "hl": "구멍"
+   "hl": "구멍",
+   "en": "Jungle boots: holes on purpose?",
+   "enhl": "holes"
   },
   {
    "scene": "px_v3",
    "t": [
-    16,
-    20.5
+    15.8,
+    19.9
    ],
    "caption": "막기보다, 들어온 물을 빼는 쪽을 골랐다",
-   "hl": "빼는 쪽"
+   "hl": "빼는 쪽",
+   "en": "Don't block it. Drain it out",
+   "enhl": "Drain it"
   },
   {
    "scene": "px_v3",
    "t": [
-    20.5,
-    24.5
+    19.9,
+    23.1
    ],
    "caption": "밑창 속 강철판은 뾰족한 말뚝을 막았다",
-   "hl": "강철판"
+   "hl": "강철판",
+   "en": "Steel plates stopped stakes",
+   "enhl": "Steel plates"
   },
   {
    "scene": "px_v3",
    "t": [
-    24.5,
-    28.5
+    23.1,
+    26.4
    ],
    "caption": "2017년엔 방탄 섬유 같은 천으로 바꿨다",
-   "hl": "천"
+   "hl": "천",
+   "en": "2017: fabric like body armor",
+   "enhl": "fabric"
   },
   {
    "scene": "px_v3",
    "t": [
-    28.5,
-    32.5
+    26.4,
+    29.8
    ],
-   "caption": "2009년 우리 군은 새 전투화 3종을 내놨다",
-   "hl": "3종"
+   "caption": "2009년 우리 군은 새 전투화 3종 등장",
+   "hl": "3종",
+   "en": "Korea, 2009: three new boots",
+   "enhl": "three"
   },
   {
    "scene": "px_v3",
    "t": [
-    32.5,
-    36.5
+    29.8,
+    32.2
    ],
    "caption": "하나는 꿰매지 않고 접착제로 붙인 신발",
-   "hl": "접착제"
+   "hl": "접착제",
+   "en": "One is glued, not stitched",
+   "enhl": "glued"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.2,
+    34.9
+   ],
+   "caption": "밤마다 신문지를 구겨 넣던 사람",
+   "hl": "신문지",
+   "en": "Every night, more newspaper",
+   "enhl": "newspaper"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    34.9,
+    39.4
+   ],
+   "caption": "아침까지 마르길 빌던 밤, 내 번호는?",
+   "hl": "내 번호",
+   "en": "Dry by morning? Your number?",
+   "enhl": "Your number?"
   }
  ],
  "sources": [
@@ -105,21 +157,50 @@
   "서울신문 2010-09-01 https://m.go.seoul.co.kr/news/politics/diplomacy/2010/09/01/20100901800032?cp=go (개량 2종과 신규 접착식 등 3종)",
   "뉴데일리 2010-09-01 https://www.newdaily.co.kr/site/data/html/2010/09/01/2010090100047.html (바닥과 윗부분을 접착제로 붙이는 방식)"
  ],
- "verified": "2026-12-25 planning/sources_24.md '7. 전투화'와 '277 전투화' 표에서 원문과 '일치'로 확인된 줄만 사용. 뺀 것: 좌우 군화가 시작된 때, 고무 밑창 연도, 구멍 크기, 방수·불량 논란, 6·25 원조 전투화·통일화·지퍼(출처 2곳 미달)",
- "note": "앞부분은 미국·유럽 군화 자료, 2009년 부분은 우리 군 자료입니다. 2017년은 미 육군 2017년 3월 기사 기준. 군화·옷·단면 그림은 개략입니다.",
+ "verified": "2026-12-25 planning/sources_24.md '7. 전투화'와 '277 전투화' 표에서 원문과 '일치'로 확인된 줄만 사용. 뺀 것: 좌우 군화가 시작된 때, 고무 밑창 연도, 구멍 크기, 방수·불량 논란, 6·25 원조 전투화·통일화·지퍼(출처 2곳 미달) / 2027-01-02 참여형: 첫·끝 장면은 추억을 묻는 투표로 새 사실 없음",
+ "note": "젖은 전투화 1 신문지 2 드라이기 3 그냥 + 끈 1 꽉 2 느슨하게. 숫자 두 개만 적어 주세요 (예: 12) · Drying and laces? Just 2 numbers\n그날 생활관 냄새까지 기억나는 분은 그 이야기도 궁금합니다. 앞부분은 미국·유럽 군화 자료, 2009년 부분은 우리 군 자료입니다. 2017년은 미 육군 2017년 3월 기사 기준. 군화·옷·단면 그림은 개략입니다. 말리는 방법은 추억을 묻는 투표이고 추천이 아닙니다.",
  "tags": [
   "#밀리도트",
   "#전투화",
-  "#군화",
-  "#군대공감",
-  "#원리",
-  "#픽셀아트",
-  "#shorts"
+  "#군대",
+  "#combatboots",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "군화에 일부러 구멍을 낸 이유는? 전투화 이야기 #shorts",
-  "body": "1816년 미 육군 군화는 왼발과 오른발 구분이 없었습니다. 두 짝이 똑같이 생겼던 거죠.\n\n정글 군화는 반대로 구멍을 일부러 냈습니다. 물을 막기보다 들어온 물을 빼는 쪽을 고른 겁니다. 밑창에 넣은 강철판은 뾰족한 말뚝을 막는 용도였고, 2017년에 소개된 새 군화는 이 판을 방탄 섬유 같은 천으로 바꿨습니다.\n\n우리 군은 2009년 10월부터 새 전투화 3종을 보급했습니다. 그중 하나는 바닥을 접착제로 붙이는 방식이었어요. (앞부분은 미국·유럽 군화 자료 기준)\n\n※ 군화와 단면 그림은 이해를 돕기 위한 개략 그림입니다.",
-  "insta": "옛날 미군 군화는 왼쪽 오른쪽이 없었어요 🥾 정글 군화엔 일부러 구멍을 냈고요. 들어온 물을 빼려고요. 군화는 땅과 물에 맞춰 계속 바뀌어 왔습니다.\n\n\"이거 왜 그랬지?\" 싶던 군대 이야기, 프로필에 더 있어요 👉 @mili__dot",
-  "question": "💬 비 오는 날 젖은 전투화, 어떻게 말리셨나요?"
+  "yt_title": "젖은 전투화, 1 신문지 2 드라이기 3 그냥 신는다? 군화에 구멍을 낸 이유 #shorts",
+  "body": "젖은 전투화, 어떻게 말리셨나요? 1 신문지, 2 드라이기, 3 그냥 신는다.\n\n그런데 일부러 구멍을 낸 군화도 있었어요. 정글 군화입니다. 물을 막기보다 들어온 물을 빼는 쪽을 골랐거든요. 밑창에 넣은 강철판은 뾰족한 말뚝을 막았고, 2017년에 소개된 새 군화는 이 판을 방탄 섬유 같은 천으로 바꿨습니다.\n\n더 옛날로 가면 1816년 미 육군 군화는 왼발과 오른발 구분이 없었습니다. 두 짝이 똑같이 생겼던 거죠. 우리 군은 2009년 10월부터 새 전투화 3종을 보급했고, 그중 하나는 바닥을 접착제로 붙이는 방식이었어요. (앞부분은 미국·유럽 군화 자료 기준)\n\n비 온 날 밤마다 신문지를 구겨 넣던 사람, 생각나는 얼굴이 있나요?\n\n※ 군화와 단면 그림은 이해를 돕기 위한 개략 그림입니다.",
+  "insta": "젖은 전투화, 나는 몇 번이었나요? 🥾\n\n1 신문지\n2 드라이기\n3 그냥 신는다\n\n그런데 일부러 구멍을 뚫은 군화도 있었어요. 비가 새라고 뚫은 건 아닙니다. 이유는 영상에서 보세요.\n\n비 온 날 밤, 어디선가 신문지를 잔뜩 구해 오던 사람 꼭 있었죠.\n\n\"이거 왜 그랬지?\" 싶던 군대 이야기, 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Wet boots: newspaper, hair dryer, or just wear them? And why did jungle boots have holes? English subtitles included.",
+  "question": "💬 아침까지 안 마른 전투화, 그냥 신고 나간 날 있으셨나요?"
+ },
+ "tr": {
+  "전투화": "Combat boots",
+  "젖은 전투화, 나는 어떻게 말렸나?": "Wet boots: how did you dry them?",
+  "1816년 미군 군화 왼쪽=오른쪽?": "1816 US boots: left = right?",
+  "1차 대전 군화 쇠 징": "WWI boots: hobnails",
+  "젖은 발이 병으로 참호족": "Wet feet: trench foot",
+  "고인 물": "Standing water",
+  "왜 구멍을?": "Why the holes?",
+  "정글 군화에 일부러 구멍?": "Holes on purpose?",
+  "막기보다 물 빼기": "Drain, not block",
+  "물 빠지는 구멍": "Drain holes",
+  "이런 군화 이야기는 프로필에": "More on our profile",
+  "밑창 속엔?": "Inside the sole?",
+  "베트남전 강철판": "Vietnam War: steel plate",
+  "강철판": "Steel plate",
+  "말뚝": "Stake",
+  "2017년 미군 강철판 → 천": "US Army 2017: steel → fabric",
+  "천 층": "Fabric layer",
+  "2009년 10월 우리 군 새 전투화 3종": "Korea, Oct 2009: 3 new boots",
+  "꿰맸을까?": "Was it stitched?",
+  "꿰매지 않고 접착식": "Glued, not stitched",
+  "접착제": "Glue",
+  "신문지 챙겨 두던 그 사람, 꼭 있었다": "The newspaper guy",
+  "말리는 법은?": "Drying?",
+  "신문지": "Paper",
+  "드라이": "Dryer",
+  "그냥": "As is",
+  "끈은?": "Laces?",
+  "꽉": "Tight",
+  "느슨하게": "Loose"
  }
 }
