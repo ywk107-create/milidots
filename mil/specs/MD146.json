@@ -2,17 +2,18 @@
  "id": "MD146",
  "series": "원리 과학",
  "sub": "광전자 마스트",
- "title": "잠망경인데 눈 댈 구멍이 없다?",
+ "title": "잠수함 카메라를 돌린 건 1 손잡이 2 게임기 조종기?",
  "format": "픽셀 v3",
  "script": "mil/px_md146.py",
- "dur": 36.0,
+ "dur": 36.7,
  "thumb": {
   "lines": [
-   "잠망경에",
-   "구멍이 없다?"
+   "잠수함 카메라",
+   "뭘로 돌렸나?"
   ],
-  "hl": "구멍이 없다?",
-  "t": 0.2
+  "hl": "뭘로 돌렸나?",
+  "t": 2.6,
+  "en": "Handles or a gamepad?"
  },
  "beats": [
   {
@@ -21,80 +22,120 @@
     0,
     3.5
    ],
-   "caption": "잠망경인데 눈을 댈 구멍이 없다?",
-   "hl": "구멍이 없다"
+   "caption": "돌린 건 1 손잡이 2 게임기 조종기?",
+   "hl": "1 손잡이 2 게임기 조종기",
+   "en": "Used: 1 handles 2 gamepad?",
+   "enhl": "1 handles 2 gamepad"
   },
   {
    "scene": "px_v3",
    "t": [
     3.5,
-    8
+    7.4
    ],
    "caption": "옛 잠망경은 긴 관 속 거울 두 장",
-   "hl": "거울 두 장"
+   "hl": "거울 두 장",
+   "en": "Old type: a tube, two mirrors",
+   "enhl": "two mirrors"
   },
   {
    "scene": "px_v3",
    "t": [
-    8,
-    12
+    7.4,
+    10.9
    ],
    "caption": "그래서 지휘실은 탑 바로 아래였다",
-   "hl": "탑 바로 아래"
+   "hl": "탑 바로 아래",
+   "en": "So control sat under the sail",
+   "enhl": "under the sail"
   },
   {
    "scene": "px_v3",
    "t": [
-    12,
-    16.5
+    10.9,
+    14.9
    ],
    "caption": "미 해군 버지니아급엔 그 관이 없다",
-   "hl": "그 관이 없다"
+   "hl": "그 관이 없다",
+   "en": "US Virginia class: no such tube",
+   "enhl": "no such tube"
   },
   {
    "scene": "px_v3",
    "t": [
-    16.5,
-    21
+    14.9,
+    18.8
    ],
    "caption": "대신 탑 위에 카메라 기둥을 올린다",
-   "hl": "카메라 기둥"
+   "hl": "카메라 기둥",
+   "en": "Camera masts rise instead",
+   "enhl": "Camera masts"
   },
   {
    "scene": "px_v3",
    "t": [
-    21,
-    25.5
+    18.8,
+    22.8
    ],
    "caption": "어두울 때 보는 적외선 센서까지",
-   "hl": "적외선 센서"
+   "hl": "적외선 센서",
+   "en": "Plus infrared sensors at night",
+   "enhl": "infrared sensors"
   },
   {
    "scene": "px_v3",
    "t": [
-    25.5,
-    29.5
+    22.8,
+    26.4
    ],
    "caption": "기둥은 선체를 뚫지 않고 밖에 있다",
-   "hl": "뚫지 않고"
+   "hl": "뚫지 않고",
+   "en": "The masts never pierce the hull",
+   "enhl": "never pierce"
   },
   {
    "scene": "px_v3",
    "t": [
-    29.5,
-    33
+    26.4,
+    29.6
    ],
    "caption": "지휘실이 통째로 한 층 아래로 갔다",
-   "hl": "한 층 아래로"
+   "hl": "한 층 아래로",
+   "en": "So control went one deck down",
+   "enhl": "one deck down"
   },
   {
    "scene": "px_v3",
    "t": [
-    33,
-    36
+    29.6,
+    30.725
    ],
-   "caption": "2018년 한 척은 게임기 조종기로 돌렸다",
-   "hl": "게임기 조종기"
+   "caption": "그럼 2018년 그 배의 답은?",
+   "hl": "답은",
+   "en": "So what did that 2018 sub use?",
+   "enhl": "2018 sub"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    30.725,
+    32.6
+   ],
+   "caption": "답은 2번, 2018년 그 배는 조종기",
+   "hl": "답은 2번",
+   "en": "It's 2: one US sub in 2018",
+   "enhl": "It's 2"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.6,
+    36.7
+   ],
+   "caption": "게임 잘하는 그 친구, 떠오르죠?",
+   "hl": "그 친구",
+   "en": "That friend who's good at it",
+   "enhl": "That friend"
   }
  ],
  "sources": [
@@ -106,23 +147,61 @@
   "CBS/AP 2017-09-18 https://www.cbsnews.com/news/xbox-360-controllers-periscopes-navy-submarines/ (게임기 조종기 도입 계획, 예전엔 조종간 방식)",
   "애리조나대 광학대학 잠망경 안내지(2022-07) https://www.optics.arizona.edu/sites/default/files/2022-07/Periscope%20Pamphlet.pdf (45도 거울 두 장 원리. 대본 조사 때 확인)"
  ],
- "verified": "2026-12-26 Military & Aerospace Electronics·SeaForces·DVIDS 사진 설명·CBS(AP) 기사를 직접 열어 확인, 미 국방부 사진(2018-03 조종기, 2025-01 버지니아급 외형)과 그림 비교. navy.mil·hii.com은 자동 열람이 막혀(403) 대본 조사 때 저장본 문장으로 확인하고, 마스트 2개·선체 바깥·지휘실 이동은 SeaForces와 겹쳐 확인. 게임기 조종기는 2018년 공개된 한 척으로 한정. 상표·국기·함명, 카메라 배율·보이는 거리·적외선 성능·잠수 깊이와 속도는 뺌",
- "note": "미 해군 버지니아급 이야기이며 모든 잠수함이 같지는 않다(미 해군 자료, 2025년 11월 기준). 거울 두 장은 잠망경의 기본 원리 그림으로, 실제 잠망경에는 렌즈도 많이 들어간다. 배 안과 화면 속 장면은 상상으로 단순하게 그렸다",
+ "verified": "2026-12-26 Military & Aerospace Electronics·SeaForces·DVIDS 사진 설명·CBS(AP) 기사를 직접 열어 확인, 미 국방부 사진(2018-03 조종기, 2025-01 버지니아급 외형)과 그림 비교. navy.mil·hii.com은 자동 열람이 막혀(403) 대본 조사 때 저장본 문장으로 확인하고, 마스트 2개·선체 바깥·지휘실 이동은 SeaForces와 겹쳐 확인. 게임기 조종기는 2018년 공개된 한 척으로 한정. 상표·국기·함명, 카메라 배율·보이는 거리·적외선 성능·잠수 깊이와 속도는 뺌 / 2027-01-02 참여형: 첫 질문과 답 모두 2018년 사진이 공개된 미국 한 척으로 한정. 새 사실·숫자 없음",
+ "note": "게임 잘하는 사람, 떠오르는 건 1 그 친구 2 바로 나? · Great at games: 1 that friend 2 me\n게임기 조종기는 2018년에 사진이 공개된 미국 잠수함 한 척 이야기이다. 미 해군 버지니아급 이야기이며 모든 잠수함이 같지는 않다(미 해군 자료, 2025년 11월 기준). 거울 두 장은 잠망경의 기본 원리 그림으로, 실제 잠망경에는 렌즈도 많이 들어간다. 배 안과 화면 속 장면은 상상으로 단순하게 그렸다",
  "tags": [
   "#밀리도트",
   "#잠수함",
   "#잠망경",
-  "#버지니아급",
-  "#광전자마스트",
-  "#게임패드",
-  "#과학원리",
-  "#픽셀아트",
-  "#shorts"
+  "#submarine",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "잠망경인데 눈 댈 구멍이 없다? #shorts",
-  "body": "잠망경인데 눈을 댈 구멍도, 손잡이도 없습니다. 미 해군 버지니아급 잠수함 이야기예요.\n\n옛 잠망경은 거울과 렌즈가 든 긴 관이었어요. 관이 배 안까지 내려오니 지휘실도 탑 바로 아래에 있어야 했죠. 버지니아급은 관 대신 카메라가 달린 기둥 2개를 물 위로 올리고 배 안에서는 큰 화면으로 봅니다. 기둥이 선체를 뚫지 않으니 지휘실은 한 층 아래 넓은 자리로 내려갔어요.\n\n2018년에는 취역을 앞둔 한 척에서 이 카메라를 게임기 조종기로 돌리는 사진이 공개됐습니다.\n\n※ 미 해군 버지니아급 기준이에요(미 해군 자료, 2025년 11월). 관이 있는 잠망경을 쓰는 잠수함도 있습니다. 배 안과 화면 속 장면은 상상으로 단순하게 그렸어요.\n\n바다 밑 장비 이야기는 채널에 더 있어요.",
-  "insta": "미 해군 버지니아급 잠수함은 긴 관 잠망경 대신 카메라가 달린 기둥 2개로 물 위를 봐요. 배를 뚫던 관이 사라지자 지휘실이 한 층 아래 넓은 자리로 내려갔습니다. (미 해군 자료, 2025년 11월 기준) 2018년에는 취역을 앞둔 한 척에서 게임기 조종기로 이 카메라를 돌리는 사진도 공개됐어요.\n\n바다 밑 장비 이야기는 프로필에 더 있어요 👉 @mili__dot",
-  "question": "💬 게임 잘하면 잠수함 카메라도 잘 돌릴까요?"
+  "yt_title": "잠수함 카메라를 돌린 건? 1 손잡이 2 게임기 조종기 #shorts",
+  "body": "2018년 미국의 한 잠수함에서 바깥을 보는 카메라를 돌린 건 무엇이었을까요? 1 손잡이, 2 게임기 조종기.\n\n눈을 댈 구멍이 없는 미 해군 버지니아급 잠수함 이야기입니다.\n\n옛 잠망경은 거울과 렌즈가 든 긴 관이었어요. 관이 배 안까지 내려오니 지휘실도 탑 바로 아래에 있어야 했죠. 버지니아급은 관 대신 카메라가 달린 기둥 2개를 물 위로 올리고 배 안에서는 큰 화면으로 봅니다. 기둥이 선체를 뚫지 않으니 지휘실은 한 층 아래 넓은 자리로 내려갔어요.\n\n카메라를 무엇으로 돌렸는지는 영상 끝에 나와요. 2018년 사진이 공개된, 취역을 앞둔 한 척의 이야기입니다.\n\n※ 미 해군 버지니아급 기준이에요(미 해군 자료, 2025년 11월). 관이 있는 잠망경을 쓰는 잠수함도 있습니다. 배 안과 화면 속 장면은 상상으로 단순하게 그렸어요.",
+  "insta": "2018년 미국의 한 잠수함, 바깥을 보는 카메라를 무엇으로 돌렸을까요? 🌊\n\n1 손잡이\n2 게임기 조종기\n\n미 해군 버지니아급은 눈을 댈 구멍이 있는 긴 잠망경 대신 카메라가 달린 기둥 2개로 물 위를 봅니다. 관이 사라지자 지휘실 자리까지 바뀌었어요. 답은 영상 끝에 있습니다. (미 해군 자료, 2025년 11월 기준)\n\n바다 밑 장비 이야기는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 One US submarine in 2018: was its camera steered by 1 handles or 2 a game controller? English subtitles included.",
+  "question": "💬 게임 잘하는 사람 하면 1 그 친구 2 바로 나?"
+ },
+ "tr": {
+  "광전자 마스트": "Photonics mast",
+  "2018년 미국 한 척 카메라 돌린 건?": "One US sub, 2018: steered by?",
+  "손잡이": "Handles",
+  "조종기": "Gamepad",
+  "휙!": "WHOOSH!",
+  "옛 잠망경의 원리 거울 2장": "Old periscope: two mirrors",
+  "위 거울: 빛을 아래로": "Sends light down",
+  "아래 거울": "Lower mirror",
+  "거울 없이는 어떻게 볼까?": "And without mirrors?",
+  "옛 잠수함 지휘실은 탑 바로 아래": "Control room: under the sail",
+  "탑": "Sail",
+  "긴 관에 묶인 지휘실": "Control room tied to the tube",
+  "미 해군 버지니아급 긴 관이…": "US Virginia class: the tube...",
+  "미 해군 버지니아급 관이 없다": "US Virginia class: no tube",
+  "쑤욱!": "SLIDE!",
+  "철컥!": "CLUNK!",
+  "관이 없으면 뭐가 좋을까?": "Why is no tube better?",
+  "버지니아급은 대신 카메라 기둥 2개": "Instead: two camera masts",
+  "촤아!": "SPLASH!",
+  "여기로 본다": "It sees from here",
+  "잠수함 탑 꼭대기": "Top of the sail",
+  "화면에 배가 뜬다 깜깜한데?": "On screen. Too dark?",
+  "화면에 배가 뜬다 약한 빛도 크게": "On screen: dim light boosted",
+  "화면에 배가 뜬다 적외선 센서까지": "On screen: infrared too",
+  "뜨거운 곳일수록 환하게 그린 그림": "Brighter means hotter",
+  "이제 여럿이 한 화면을 본다": "Now all share one screen",
+  "카메라 기둥은 어디까지 내려올까?": "How far down do masts go?",
+  "카메라 기둥은 선체 앞에서 끝!": "They stop at the hull!",
+  "턱!": "THUMP!",
+  "매끈한 선체 벽": "Unbroken hull",
+  "바다 밑 장비 이야기는 프로필에 더 있다": "More undersea gear: profile",
+  "버지니아급 지휘실 한 층 아래로": "Control room: one deck down",
+  "둥근 벽 때문에 좁다": "Cramped by the round wall",
+  "쿵!": "THUD!",
+  "쫙!": "ROOMY!",
+  "더 넓은 자리": "A wider spot",
+  "2018년 미국 한 척 게임기 조종기!": "One US sub, 2018: a gamepad!",
+  "게임 잘하는 그 친구 떠오르죠?": "Who's great at games?",
+  "그 친구": "My buddy",
+  "바로 나": "Me!"
  }
 }

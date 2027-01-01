@@ -1,13 +1,15 @@
 """MD146 잠망경인데 눈 댈 구멍이 없다? — 미 해군 버지니아급의 카메라 기둥(광전자 마스트). 3D는 assets_px_persc.py, 재질 색은 px_ps_mat.py.
+참여형(36.7초): 2018년 미국 한 척, 카메라를 돌린 건 1 손잡이 2 게임기 조종기? → 구멍 없는 잠망경의 원리 → 2번 정답 → 게임 잘하는 그 친구, 떠오르죠? 가운데는 옛 시각 V.pace, 손잡이를 돌리는 딸깍 소리
 사용: python -X utf8 mil/px_md146.py --look 초 … | --labels | --preview 초 … | --video 초 …    본 렌더는 python -X utf8 mil/px_finish.py MD146"""
 import math, os, random, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 from px_kit3 import *
+import px_vote as V
 import px_ps_mat as CM; CM.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "recon"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.7; TO = 36.0; BGM = "recon"
 ep = Ep(ID, T, D, colors=60); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 3.5, 8.0, 12.0, 16.5, 21.0, 25.5, 29.5, 33.0; F = 15
 K0 = lambda n, i: f"{n}{i:03d}"
@@ -185,14 +187,19 @@ def s9(t):
 
 # ---------------- 글자(고정층) ----------------
 def card(h, t, no, t0, small, large, c=INK, t1=None, hold="?"):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 150 + k + k2), large if on else hold, c if on else INK, FB22, "mt")
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 140 + k + k2), large if on else hold, c if on else L.RED, FB22, "mt")
+    s = f"{small} {large}" if on else f"{small} {hold}"; V.sub(h, 180, 168 + k, s if s in px._spec().get("tr", {}) else f"{small} ?" if not on else s)
+YMIN = 0
+_tag = tag
+def tag(h, p, q, s): _tag(h, p, (q[0], min(max(q[1], YMIN), 446)), s)
 at = lambda q, t, k: ep.at(t, *A(q)[k][:2])
-def chip(h, t, t0, s, x=22, y=462): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
+def chip(h, t, t0, s, x=22, y=444): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
 def big(h, x, y, s, c, sc=2):
     """큰 외곽선 글자. 앱 안전 영역 안으로 자동으로 밀고, 넓으면 한 단계 줄인다"""
     l, tp, r, b = FB22.getbbox(s); R = 292 if y + (b - tp) * sc > 284 else 340
     while sc > 1 and (r - l) * sc > R - 20 - 6: sc -= 1
-    w = (r - l) * sc / 2 + 4; y = min(y, 476 - (b - tp) * sc) if y > 300 else y; L.title(h, int(clamp(x, 20 + w, R - w)), int(y), s, c, sc)
+    w = (r - l) * sc / 2 + 4; q = L.title(h, int(clamp(x, 20 + w, R - w)), int(y), s, c, sc)
+    if s in px._spec()["tr"]: px.en_out(h, (q[0] + q[2]) // 2, q[3] + 3, s)
 def o1(h, t):
     q = K0("a", fr(t, 0, 52)); card(h, t, 1, -1, "잠망경인데", "눈 댈 구멍이 0개?", L.RED)
     if .30 < t < 1.2: big(h, 250, 204, "휙!", GOLD[1], 3 if t > .4 else 4)
@@ -219,7 +226,7 @@ def o5(h, t):
     if u > 1.5: tag(h, at(q, t, "g0"), (22, 214), "여기로 본다")
     if u > 2.4: tag(h, at(q, t, "sl"), (22, 452), "잠수함 탑 꼭대기")
 def o6(h, t):
-    u = t - T6; q = K0("f", fr(t, T6, 68)); card(h, t, 6, T6 + .1, "화면에 배가 뜬다", "적외선 센서까지" if u > 2.6 else ("약한 빛도 크게" if u > 1.2 else "깜깜한데?"), L.RED if u > 2.6 else INK)
+    u = t - T6; q = K0("f", fr(t, T6, 68)); card(h, t, 6, T6 + .1, "화면에 배가 뜬다", "적외선 센서까지" if u > 2.6 else ("약한 빛도 크게" if u > 1.2 else "깜깜한데?"), L.RED)
     if u > 2.95: chip(h, t, T6 + 2.95, "뜨거운 곳일수록 환하게 그린 그림")
     elif u > .4: chip(h, t, T6 + .4, "이제 여럿이 한 화면을 본다")
 def o7(h, t):
@@ -234,15 +241,36 @@ def o8(h, t):
     if 1.7 < u < 2.7: big(h, 80, 204, "쫙!", CREAM[2], 2)
     if u > 1.9: tag(h, at(q, t, "r"), (150, 462), "더 넓은 자리")
 def o9(h, t):
-    u = t - T9; card(h, t, 9, T9 + .1, "2018년 미국 한 척", "게임기 조종기?!", L.RED)
-    if .5 < u < TW - .1: chip(h, t, T9 + .5, "막대를 밀면 카메라가 돈다")
+    u = t - T9; card(h, t, 9, T9 + .1, "2018년 미국 한 척", "게임기 조종기!", L.RED, T9 + .75, "카메라 돌린 건?"); V.badge(h, 84, 228, "1", t, T9 + .2, 2, "out", T9 + .75, label="손잡이"); V.badge(h, 250, 228, "2", t, T9 + .25, 2, "win", T9 + .75, label="조종기")
 z = lambda t, a, b, z0, z1: z0 + (z1 - z0) * (.55 * out_cubic(seg(t, a, a + .9)) + .45 * seg(t, a, b))
 ep.scenes = [(0, s1, lambda t: (190, 372, z(t, 0, T2, 1.12, 1.0)), o1), (T2, s2, lambda t: (170, 330, 1.0), o2), (T3, s3, lambda t: (180, 330, 1.0), o3), (T4, s4, lambda t: (180, 330, 1.0), o4), (T5, s5, lambda t: (180, 340, 1.0), o5), (T6, s6, lambda t: (180, 300, z(t, T6, T7, 1.0, 1.05)), o6), (T7, s7, lambda t: (180, 330, 1.0), o7), (T8, s8, lambda t: (180, 330, 1.0), o8), (T9, s9, lambda t: (190, 372, 1.0 + .12 * in_out(seg(t, T9 + TW, T))), o9)]
 ep.shakes = [(.32, 3), (TV, 2), (T4 + 2.2, 2), (T5 + .4, 2), (T7 + 1.02, 2), (T8 + 1.05, 3)]
 SFX = [(0, "whoosh_rise"), (.30, "whoosh_soft"), (.62, "buzz_down"), (1.2, "blip_soft"), (TV, "coin_get"), (2.1, "blip"), (2.9, "radar_ping"), (T2, "whoosh_soft"), (T2 + .35, "whoosh_rise"), (T2 + 1.05, "tick"), (T2 + 1.75, "tick"), (T2 + 2.0, "blip"), (T2 + 2.7, "blip_soft"), (T2 + 3.6, "whoosh_soft"), (T3, "whoosh_soft"), (T3 + .25, "whoosh_rise"), (T3 + 1.55, "pop_low"), (T3 + 2.1, "blip"), (T3 + 3.0, "radar_ping"),
        (T4, "whoosh_soft"), (T4 + .2, "clank"), (T4 + .55, "whoosh_rise"), (T4 + 1.5, "whoosh_soft"), (T4 + 2.2, "clank"), (T4 + 2.75, "blip_soft"), (T4 + 3.6, "whoosh_soft"), (T5, "whoosh_soft"), (T5 + .36, "boom"), (T5 + .72, "whoosh_soft"), (T5 + 1.5, "blip"), (T5 + 2.4, "blip"), (T5 + 3.1, "radar_ping"), (T5 + 3.9, "whoosh_soft"), (T6, "whoosh_soft"), (T6 + .4, "blip_soft"), (T6 + .95, "whoosh_rise"), (T6 + 1.5, "pop_8bit"), (T6 + 2.35, "whoosh_rise"), (T6 + 2.9, "coin_get"), (T6 + 3.7, "radar_ping"),
        (T7, "whoosh_soft"), (T7 + .35, "buzz_down"), (T7 + 1.02, "clank"), (T7 + 1.35, "jingle_up"), (T7 + 2.2, "blip_soft"), (T7 + 3.1, "whoosh_soft"), (T8, "whoosh_soft"), (T8 + .3, "tick"), (T8 + .55, "buzz_down"), (T8 + 1.05, "boom"), (T8 + 1.3, "whoosh_rise"), (T8 + 1.75, "pop_8bit"), (T8 + 1.9, "blip"), (T8 + 2.7, "whoosh_soft"), (T9, "whoosh_soft"), (T9 + .34, "tick"), (T9 + .5, "blip"), (T9 + 1.3, "tick"), (T9 + TW - .1, "whoosh_soft"), (T9 + 2.55, "whoosh_rise")]
-frame = ep.frame
+# ---------------- 참여형: 첫 장면·시각 맞추기·마지막 ----------------
+O_ = [T2, T3, T4, T5, T6, T7, T8, T9, T9 + 2.0]; N = [3.5]
+for q_ in (3.9, 3.5, 4.0, 3.9, 4.0, 3.6, 3.2, 3.0): N.append(round(N[-1] + q_, 3))
+NZ = N[-1]; NEW = lambda q: float(np.interp(q, O_, N)); WH_ = T - 1.0                                       # WH_: 첫 장면으로 휙 돌아보는 때
+def pick(h, t, hot, t0=-1): V.badge(h, 82, 444, "1", t, t0, 2, "hot" if hot == 0 else "", label="손잡이"); V.badge(h, 220, 444, "2", t, t0 + .15, 2, "hot" if hot == 1 else "", label="조종기")
+def o0(h, t):
+    V.ask(h, t, -1, "2018년 미국 한 척", "카메라 돌린 건?"); V.timer(h, t, .9, 3.4); pick(h, t, V.turn(t, .9, 2, .31))
+    if .30 < t < .88: big(h, 262, 204, "휙!", GOLD[1], 3)
+def sZ(t):
+    """조종기로 배를 이리저리 따라가는 손 → 휙 돌아 첫 장면 직전"""
+    if t >= WH_ + .26: return s1b(t)
+    u = t - NZ; k = 20 + int(round(13 * math.sin(u * 2.4))); q = K0("i", max(0, min(33, k))); im = Image.fromarray(tn(q)[0][..., :3]); dx = int(14 + 84 * math.sin(u * 1.9 + .4)); im = screen(im, q, scan(view(int(t * 15), dx, "day"), t), 1); im = glow(im, q, (150, 214, 220), 215, .30)
+    if t > WH_: w = in_cubic(seg(t, WH_, WH_ + .26)); o = np.asarray(im); n = np.asarray(s1b(t)); sh = int(W * w); im = Image.fromarray(np.concatenate([o[:, sh:], n[:, :sh]], 1)); ln = (L.fbm(XS / 90 + t * 9, YS / 2.2, 5) > .60) & (BT < .55 * math.sin(math.pi * w)); im = L.put(im, CREAM[1], ln)
+    return im
+def oZ(h, t):
+    V.ask(h, t, NZ + .05, "게임 잘하는 그 친구", "떠오르죠?"); hot = V.turn(t, NZ + 1.2, 2, .42)
+    V.badge(h, 84, 228, "1", t, NZ + .4, 2, "hot" if hot == 0 else "", label="그 친구"); V.badge(h, 250, 228, "2", t, NZ + .55, 2, "hot" if hot == 1 else "", label="바로 나")
+SC = ep.scenes; ep.scenes = [(*SC[0][:3], o0)] + [V.pace(ep, q, N[k], N[k + 1], O_[k], O_[k + 1]) for k, q in enumerate(SC[1:])] + [(NZ, sZ, lambda t: (190, 372, 1.0 + .12 * in_out(seg(t, WH_, T))), oZ)]
+ep.shakes = [q for q in ep.shakes if q[0] < T2] + [(NEW(q), k) for q, k in ep.shakes if q >= T2]
+CLK = lambda a, b, g: [x for k in range(int((b - a) / g)) for x in ((a + g * k, "tick"), (a + g * k + .05, "clank"))]             # 손잡이를 돌리는 딸깍
+OLD = sorted(SFX); SFX = [q for q in OLD if q[0] < .6 or q[1] in ("coin_get",) and q[0] < T2] + V.think(.9, 3.4) + sum([V.pacefx(OLD, N[k], N[k + 1], O_[k], O_[k + 1]) for k in range(8)], []) + V.win(NEW(T9 + .75)) + [(NEW(T9 + .75), "buzz_down")] + CLK(NEW(T9 + .95), NZ - .3, .30)
+SFX += [(NZ, "whoosh_soft"), (NZ + .4, "pop_8bit"), (NZ + .55, "pop_8bit")] + CLK(NZ + 1.2, WH_ - .1, .42) + [(WH_, "whoosh_rise")]; SFX.sort()
+frame = V.cover(ep.frame, lambda h, t: pick(h, 9, -1))
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):
