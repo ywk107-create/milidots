@@ -1,16 +1,16 @@
-"""MD128 행군 배낭은 왜 허리로 메라고 할까(군대 공감 원리, 픽셀 v3, 36.5초, 맑은 낮). 3D = mil/assets_px_ruck.py → px3/MD128. 사용법은 mil/V3_GUIDE.md
-흐름: 배낭이 떨어져 203 대 15 → 틀 없는 배낭 → 틀+허리벨트 → 행군하며 무게는 어디로?(벨트 자리 궁금증을 함께 연다) → 약 30%가 골반으로 → 골반이 잘 견딤 → 벨트가 미끄러지면 다시 어깨 → 답: 골반뼈 위 → 끈을 당겼다 벨트를 풀면 다시 어깨로(첫 장면)"""
+"""MD128 행군 배낭은 왜 허리로 메라고 할까(군대 공감 원리, 픽셀 v3, 34초 참여형, 맑은 낮). 3D = mil/assets_px_ruck.py·assets_px_ruckfun.py(p) → px3/MD128. 사용법은 mil/V3_GUIDE.md
+흐름(가운데는 옛 34.3초판 시각 그대로 그리고 V.pace가 새 시각에 맞춘다): 배낭이 떨어져 어깨에 얹힌다(1 어깨끈파 2 허리벨트파, 투표) → 얼마나 눌릴까? 틀 없는 배낭 → 틀+허리벨트 → 무게는 어디로? → 약 30%가 골반으로 → 골반이 잘 견딤 → 벨트 자리는? 미끄러지면 다시 어깨 → 골반뼈 위(프로필 칩) → 오르막에서 배낭을 밀어 주던 그 사람 → 번호 조합(첫 장면)"""
 import math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 import px_tone; px_tone.day()
 from px_kit3 import *
-import px_ppl as PP, px_tank_mat as TK; TK.setup()
+import px_vote as V, px_ppl as PP, px_tank_mat as TK; TK.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 34.3; BGM = "march"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 34.0; BGM = "march"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
-T2, T3, T4, T5, T6, T7, T7B, T8 = 3.6, 7.4, 11.3, 14.9, 19.3, 23.0, 26.3, 28.8
+T2, T3, T4, T5, T6, T7, T7B, T8 = 3.6, 7.4, 11.3, 14.9, 19.3, 23.0, 26.3, 28.8                       # 옛 시각
 @lru_cache(None)
 def have(n, i):
     if "--look" not in sys.argv or os.path.exists(f"{D}/{n}{i:03d}_anchors.json"): return i
@@ -74,57 +74,69 @@ def s7(t):
     if t > T7B + .5:
         for e in ("hpL", "hpR"): im = L.debris(im, t - T7B - .5, 14, *a[e], 8, (40, 110), (-170, -10), 160, .5, (K[4], K[5], CREAM[2]))
     return air(im, t)
-def s8(t): i = fr(t, T8, 66); im, a = lay("i", i, t); im = throb(im, a["shR"], t, 40, max(.6 * (1 - seg(t, T8 + .6, T8 + 1.1)), seg(t, T8 + 3.3, T8 + 3.9))); return air(L.debris(im, t - T8 - 2.8, 12, *a["bl"], 4, (40, 110), (-170, -10), 180, .5, (K[4], K[5], CREAM[2])), t)
-
 # ---------------- 글자(고정층) ----------------
 def card(h, t, no, t0, small, large, c=INK):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); px.text(d, (180, 140 + k), large, c, FB22, "mt"); V.sub(h, 180, 168 + k, f"{small} {large}")
+_tag = tag
+def tag(h, p, q, s): _tag(h, p, (q[0], min(q[1], 444)), s)                                       # 영어 줄이 붙어도 자막에 가리지 않게
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k])
-def o1(h, t):
-    i = fr(t, 0, 48); card(h, t, 1, -1, "똑같은 10kg인데", "203 : 15?", L.RED); u = seg(t, .2, .75); L.title(h, 146, 206, str(int(203 * u)), L.RED, 1); L.title(h, 214, 206, str(int(15 * u)), K[4], 1); px.tag(h, (134, 236), "어깨 압력(mmHg)")
-    if t > .9: tag(h, at("a", i, t, "st"), (30, 448), "파고드는 어깨끈")
-    if t > 1.7: tag(h, at("a", i, t, "bl"), (208, 448), "허리벨트")
 def o2(h, t):
-    i = fr(t, T2, 48); card(h, t, 2, T2 + .1, "틀 없는 배낭", "약 200mmHg", L.RED)
-    if t > T2 + .9: tag(h, at("b", i, t, "pk"), (24, 210), "축 처진 배낭")
+    i = fr(t, T2, 48); V.step(h, t, T2 + .05, 1, "얼마나 눌릴까?", 1.1) if t < T2 + 1.15 else card(h, t, 2, T2 + 1.15, "틀 없는 배낭은", "약 200mmHg", L.RED)
+    if t > T2 + 1.3: tag(h, at("b", i, t, "pk"), (24, 210), "축 처진 배낭")
     if t > T2 + 1.8: tag(h, at("b", i, t, "stR"), (182, 456), "파고드는 어깨끈")
 def o3(h, t):
     i = fr(t, T3, 48); card(h, t, 3, T3 + .1, "틀 + 넓은 허리벨트", "15mmHg", GOLD[0])
     if t > T3 + 1.3: tag(h, at("c", i, t, "fr"), (24, 214), "틀")
     if t > T3 + 2.2: tag(h, at("c", i, t, "bs"), (180, 460), "넓은 허리벨트")
 def o4(h, t):
-    i = fr(t, T4, 44); card(h, t, 4, T4 + .1, "어깨를 누르던 무게", "어디로?", L.RED)
+    i = fr(t, T4, 44); V.step(h, t, T4 + .05, 2, "무게는 어디로?", 1.2) if t < T4 + 1.25 else card(h, t, 4, T4 + 1.25, "어깨를 누르던 무게", "어디로?", L.RED)
     if t > T4 + 1.1: p = at("d", i, t, "ar"); L.title(h, int(clamp(p[0] - 44 + 48 * in_out(seg(i, 25, 32)), 24, 270)), int(clamp(p[1] - 62, 200, 430)), "?", K[5], 1)
     if t > T4 + 2.0: tag(h, at("d", i, t, "bs"), (170, 460), "열쇠는 벨트 자리")
 def o5(h, t):
     i = fr(t, T5, 54); card(h, t, 5, T5 + .1, "허리와 골반이", "약 30%", GOLD[0])
     if t > T5 + 1.5: tag(h, at("e", i, t, "pl"), (30, 400), "골반")
-    if T5 + 2.0 < t < T5 + 2.95: tag(h, at("e", i, t, "kn"), (30, 452), "다리 → 땅")
-    if t > T5 + 3.0: px.tag(h, (30, 462), "벨트는 어디에 얹어야 할까?")
+    if T5 + 2.0 < t < T5 + 2.95: tag(h, at("e", i, t, "kn"), (30, 444), "다리 → 땅")
+    if t > T5 + 3.0: px.tag(h, (30, 444), "벨트는 어디에 얹어야 할까?")
 def o6(h, t):
     i = fr(t, T6, 48); card(h, t, 6, T6 + .1, "눌림을 잘 견디는 곳", "골반", GOLD[0])
     if t > T6 + 1.2: tag(h, at("f", i, t, "p1"), (24, 440), "어깨: 빨갛게")
     if t > T6 + 2.0: tag(h, at("f", i, t, "p2"), (188, 456), "골반: 덜 붉게")
 def o7(h, t):
-    i = fr(t, T7, 70); A_ = t < T7B; card(h, t, 7 if A_ else 8, (T7 if A_ else T7B) + .1, "벨트가 미끄러지면" if A_ else "벨트가 걸리는 자리", "다시 어깨?" if A_ else "골반뼈 위", L.RED if A_ else GOLD[0])
-    if T7 + .9 < t < T7B: tag(h, at("g", i, t, "bl"), (190, 460), "흘러내린 벨트")
+    i = fr(t, T7, 70); A_ = t < T7B; V.step(h, t, T7 + .05, 3, "벨트 자리는?", 1.0) if t < T7 + 1.05 else card(h, t, 7 if A_ else 8, T7 + 1.05 if A_ else T7B + .1, "벨트가 미끄러지면" if A_ else "벨트가 걸리는 자리", "다시 어깨?" if A_ else "골반뼈 위", L.RED if A_ else GOLD[0])
+    if T7 + .9 < t < T7B: tag(h, at("g", i, t, "bl"), (186, 444), "흘러내린 벨트")
     if T7 + 1.7 < t < T7B: tag(h, at("g", i, t, "stR"), (22, 214), "다시 눌리는 어깨")
-    if T7B + .55 < t: tag(h, at("g", i, t, "hpL"), (228, 440), "딱 걸렸다")
+    if T7B + .55 < t: tag(h, at("g", i, t, "hpL"), (222, 400), "딱 걸렸다")
     if T7B + .95 < t < T8 - .05: follow(h, t, T7B + .95)
-def o8(h, t):
-    i = fr(t, T8, 66); P_ = t < T8 + 2.7; card(h, t, 9, T8 + (.1 if P_ else 2.7), "끈을 당기면" if P_ else "벨트를 풀면", "골반으로" if P_ else "다시 어깨로", GOLD[0] if P_ else L.RED)
-    if .4 < t - T8 < 2.2: tag(h, at("i", i, t, "mid"), (96, 464), "끈을 당긴다")
-    if 3.0 < t - T8 < 5.1: tag(h, at("i", i, t, "bl"), (150, 460), "풀린 벨트")
-def follow(h, t, t0): px.tag(h, (22, 460 + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), "이런 군대 원리가 궁금하면 팔로우")      # 가장 큰 궁금증이 풀린 직후 1.5초
+def follow(h, t, t0): px.tag(h, (22, 444 + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), "군대 장비의 이유는 프로필에")      # 가장 큰 궁금증이 풀린 직후
+# ---- 새 첫 장면 글자·마지막 장면 ----
+PK = ("어깨끈", "허리벨트"); PB = ("어깨", "허리"); N1, N2, N3, N4, N5, N6, N7, N8, CB = 3.5, 6.9, 10.3, 13.5, 17.2, 20.2, 23.1, 25.5, 28.8
+def o0(h, t):
+    V.ask(h, t, -1, "행군 배낭, 나는", "몇 번이었나?"); V.timer(h, t, .9, 3.3); hot = V.turn(t, .9, 2, .42)
+    for i in (0, 1): V.badge(h, (70, 216)[i], 446, str(i + 1), t, -1, 2, "hot" if hot == i else "", label=PB[i])
+def s9(t):
+    im, a = lay("p", fr(t, N8, 108), t); x, y = a["hd"]
+    for k in (16, 46, 76, 100): im = L.debris(im, t - N8 - k / 12 - .08, 8, x, y, k, (20, 70), (-170, -10), 160, .45, (E[1], E[2], CREAM[1]))
+    return air(im, t, 40 * (t - N8))
+def o9(h, t):
+    if t < CB: V.ask(h, t, N8 + .1, "힘들 때 뒤에서", "밀어 주던 사람")
+    else: V.combo(h, t, CB, [("배낭은?", list(PK)), ("제일 힘든 때는?", ["출발", "새벽", "오르막"])])
 cam = lambda a, b, z0, z1, x=180, y=330: (lambda t: (x, y, z(t, a, b, z0, z1)))
-ep.scenes = [(0, s1, lambda t: (180, 330, 1.0 + .08 * in_out(seg(t, .2, .5)) - .05 * seg(t, .5, T2)), o1), (T2, s2, cam(T2, T3, 1.0, 1.09, 170, 320), o2), (T3, s3, cam(T3, T4, 1.07, 1.0), o3), (T4, s4, cam(T4, T5, 1.0, 1.05), o4), (T5, s5, cam(T5, T6, 1.0, 1.12, 180, 370), o5),
-             (T6, s6, cam(T6, T7, 1.05, 1.0), o6), (T7, s7, lambda t: (180, 370, z(t, T7, T7B, 1.0, 1.04) + .06 * out_cubic(seg(t, T7B + .4, T7B + .8))), o7), (T8, s8, lambda t: (180, 330, 1.0 + .06 * in_out(seg(t, T8 + 2.7, T))), o8)]
-ep.shakes = [(.25, 3), (T2 + 1.2, 2), (T6 + 1.05, 2), (T7B + .5, 3), (T8 + 3.3, 2)]            # 뒤 숫자 = 흔들리는 프레임 수(최대 3)
+ep.scenes = [(0, s1, lambda t: (180, 330, 1.0 + .08 * in_out(seg(t, .2, .5)) - .05 * seg(t, .5, T2)), o0), (T2, s2, cam(T2, T3, 1.0, 1.09, 170, 320), o2), (T3, s3, cam(T3, T4, 1.07, 1.0), o3), (T4, s4, cam(T4, T5, 1.0, 1.05), o4), (T5, s5, cam(T5, T6, 1.0, 1.12, 180, 370), o5),
+             (T6, s6, cam(T6, T7, 1.05, 1.0), o6), (T7, s7, lambda t: (180, 370, z(t, T7, T7B, 1.0, 1.04) + .06 * out_cubic(seg(t, T7B + .4, T7B + .8))), o7)]
+S7 = ep.scenes.pop(); MAP = [(N1, N2, T2, T3), (N2, N3, T3, T4), (N3, N4, T4, T5), (N4, N5, T5, T6), (N5, N6, T6, T7), (N6, N8, T7, T8)]                                    # 새 시각 ← 옛 시각
+ep.scenes = [(0, s1, lambda t: ep0(t), o0)] + [V.pace(ep, row, *m) for row, m in zip(ep.scenes[1:] + [S7], MAP)] + [(N8, s9, lambda t: (180, 340, 1.04 - .04 * out_cubic(seg(t, N8, N8 + .8)) + .03 * seg(t, CB, T)), o9)]
+ep0 = lambda t: (180, 330, 1.0 + .08 * in_out(seg(t, .2, .5)) - .05 * seg(t, .5, N1))
+NEW = lambda q: next(n0 + (q - a) * (n1 - n0) / (b - a) for n0, n1, a, b in MAP if a <= q < b)
+ep.shakes = [(.25, 3)] + [(NEW(a), k) for a, k in ((T2 + 1.2, 2), (T6 + 1.05, 2), (T7B + .5, 3))] + [(N8 + 1.45, 2)]            # 뒤 숫자 = 흔들리는 프레임 수(최대 3)
 SFX = [(0, "whoosh_rise"), (.25, "hit_crunch"), (.7, "zap"), (1.7, "pop_low"), (2.6, "tick"), (T2, "whoosh_soft"), (T2 + 1.2, "hit_crunch"), (T2 + 1.9, "buzz_down"), (T2 + 2.9, "blip"), (T3, "whoosh_soft"), (T3 + .6, "whoosh_rise"), (T3 + 1.4, "clank"), (T3 + 2.2, "clank"), (T3 + 2.8, "coin_get"), (T4, "whoosh_soft"), (T4 + .5, "tick"), (T4 + 1.0, "tick"), (T4 + 1.5, "tick"), (T4 + 2.0, "blip"), (T4 + 2.5, "tick"), (T4 + 3.0, "tick"),
        (T5, "whoosh_soft"), (T5 + .5, "radar_ping"), (T5 + 1.5, "clank"), (T5 + 2.4, "pop_low"), (T5 + 3.0, "blip"), (T5 + 3.8, "blip_soft"), (T6, "whoosh_soft"), (T6 + 1.05, "hit_crunch"), (T6 + 2.1, "blip"), (T6 + 3.0, "tick"), (T7, "whoosh_soft"), (T7 + .8, "buzz_down"), (T7 + 1.7, "zap"), (T7 + 2.6, "blip_soft"), (T7B, "whoosh_rise"), (T7B + .5, "clank"), (T7B + .95, "coin_get"), (T7B + 1.7, "blip_soft"),
        (T8, "whoosh_soft"), (T8 + .6, "tick"), (T8 + 1.0, "pop_low"), (T8 + 1.9, "coin_get"), (T8 + 2.75, "clank"), (T8 + 3.3, "hit_crunch"), (T8 + 4.0, "zap"), (T8 + 4.9, "whoosh_rise")]
+OLD = SFX; SFX = [(0, "whoosh_rise"), (.25, "hit_crunch"), (.7, "pop_low")] + V.think(.9, 3.3) + sum([V.pacefx(OLD, *m) for m in MAP], []) + [(N1 + .05, "pop_low"), (N3 + .05, "pop_low"), (N6 + .05, "pop_low"), (N8, "whoosh_soft"), (N8 + .1, "pop_low")] + [(N8 + k / 12 + .05, "pop_low") for k in (16, 46, 76)] + [(N8 + .5 * k + .3, "tick") for k in range(6)] + [(T - .5, "whoosh_rise")] + V.combofx(CB, 2, T)
+SFX.sort()
 def frame(t):
     out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .3, T)) if t > T - .3 else out
+
+frame = V.cover(frame, lambda h, t: [V.badge(h, (70, 216)[i], 446, str(i + 1), k=2, label=PB[i]) for i in (0, 1)])
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):

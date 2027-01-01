@@ -2,99 +2,140 @@
  "id": "MD128",
  "series": "군대 공감 원리",
  "sub": "행군 배낭",
- "title": "똑같은 10kg, 어깨 압력은 왜 203과 15일까?",
+ "title": "행군 배낭, 어깨끈파였나요 허리벨트파였나요?",
  "format": "픽셀 v3",
  "script": "mil/px_md128.py",
- "dur": 34.3,
+ "dur": 34.0,
  "thumb": {
   "lines": [
-   "같은 10kg",
-   "203 대 15?"
+   "행군 배낭, 나는",
+   "어깨? 허리?"
   ],
-  "hl": "203",
-  "t": 1.6
+  "hl": "어깨? 허리?",
+  "t": 1.6,
+  "en": "Shoulders or hips?"
  },
  "beats": [
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
     0,
-    3.6
+    3.5
    ],
-   "caption": "같은 10kg, 어깨 압력이 203과 15?",
-   "hl": "같은 10kg"
+   "caption": "행군 때 나는 1 어깨끈파 2 허리벨트파",
+   "hl": "1 어깨끈파 2 허리벨트파",
+   "en": "My pack: 1 shoulders or 2 hips?",
+   "enhl": "1 shoulders or 2 hips?"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    3.6,
-    7.4
+    3.5,
+    4.55
    ],
-   "caption": "미 육군 자료, 틀 없는 배낭은 약 200mmHg",
-   "hl": "약 200mmHg"
+   "caption": "똑같은 10kg, 어깨는 얼마나 눌릴까?",
+   "hl": "얼마나",
+   "en": "Same 10 kg: how hard on you?",
+   "enhl": "how hard"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    7.4,
-    11.3
+    4.55,
+    6.9
+   ],
+   "caption": "미 육군 자료, 틀 없으면 약 200mmHg",
+   "hl": "약 200mmHg",
+   "en": "US data, no frame: ~200 mmHg",
+   "enhl": "~200 mmHg"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    6.9,
+    10.3
    ],
    "caption": "틀과 넓은 허리벨트를 쓰면 15mmHg",
-   "hl": "15mmHg"
+   "hl": "15mmHg",
+   "en": "Frame + wide hip belt: 15 mmHg",
+   "enhl": "15 mmHg"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    11.3,
-    14.9
+    10.3,
+    13.5
    ],
    "caption": "어깨를 누르던 무게는 어디로 갔을까?",
-   "hl": "어디로"
+   "hl": "어디로",
+   "en": "So where did the weight go?",
+   "enhl": "where"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    14.9,
-    19.3
+    13.5,
+    17.2
    ],
-   "caption": "무게의 약 30%는 허리와 골반이 나눠 진다",
-   "hl": "약 30%"
+   "caption": "무게의 약 30%는 허리와 골반이 진다",
+   "hl": "약 30%",
+   "en": "Hips take about 30% of the load",
+   "enhl": "about 30%"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    19.3,
-    23.0
+    17.2,
+    20.2
    ],
    "caption": "골반은 눌리는 힘을 어깨보다 잘 견딘다",
-   "hl": "골반"
+   "hl": "골반",
+   "en": "Hips handle pressure better",
+   "enhl": "Hips"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    23.0,
-    26.3
+    20.2,
+    23.1
    ],
-   "caption": "그런데 벨트가 미끄러지면 다시 어깨로 간다",
-   "hl": "다시 어깨로"
+   "caption": "벨트가 미끄러지면 다시 어깨로 간다",
+   "hl": "다시 어깨로",
+   "en": "Belt slips, and it is back on you",
+   "enhl": "back on you"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    26.3,
-    28.8
+    23.1,
+    25.5
    ],
    "caption": "그래서 벨트는 골반뼈 위에 얹는다",
-   "hl": "골반뼈 위"
+   "hl": "골반뼈 위",
+   "en": "Set the belt on the hip bones",
+   "enhl": "on the hip bones"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
+   "t": [
+    25.5,
+    28.8
+   ],
+   "caption": "오르막에서 말없이 밀어 주던 사람",
+   "hl": "밀어 주던 사람",
+   "en": "Who pushed your pack uphill?",
+   "enhl": "pushed your pack"
+  },
+  {
+   "scene": "px_v2",
    "t": [
     28.8,
-    34.3
+    34.0
    ],
-   "caption": "끈을 당기면 골반으로, 벨트를 풀면 어깨로",
-   "hl": "벨트를 풀면"
+   "caption": "누구 떠올랐어요? 댓글엔 숫자 두 개",
+   "hl": "누구",
+   "en": "Who came to mind? 2 numbers",
+   "enhl": "Who"
   }
  ],
  "sources": [
@@ -105,19 +146,56 @@
   "REI 배낭 맞춤 안내 https://www.rei.com/learn/expert-advice/backpacks-adjusting-fit.html (벨트 위치와 끈 조절)"
  ],
  "verified": "2026-12-25 planning/sources_24.md 5번 표에서 원문과 대조한 표현만 사용(일치 10, 수정 5 반영: '203과 15', '미 육군 자료', '약 13배' 삭제). 우리 군 군장 무게·행군 거리, 80~90% 주장, 부상 배율, 신경 부상 이야기는 뺌",
- "note": "숫자는 미 육군 자료에 실린 실험과 대학 연구 기준이고 우리 군 배낭으로 잰 값이 아니다. 15mmHg는 틀과 넓은 허리벨트를 함께 쓴 결과다. 배낭·압력계·뼈는 원리 설명용 개략 그림",
+ "note": "내 배낭 1 어깨끈 2 허리벨트 + 제일 힘든 때 1 출발 2 새벽 3 마지막 오르막. 숫자 두 개만 적어 주세요 (예: 13) · Your pack and the hardest part? Just 2 numbers\n힘들 때 배낭을 밀어 주던 사람 이야기도 궁금합니다. 숫자는 미 육군 자료에 실린 실험과 대학 연구 기준이고 우리 군 배낭으로 잰 값이 아닙니다. 15mmHg는 틀과 넓은 허리벨트를 함께 쓴 결과입니다. 배낭·압력계·뼈는 원리 설명용 개략 그림입니다.",
  "tags": [
   "#밀리도트",
   "#행군",
-  "#배낭",
-  "#군대공감",
-  "#픽셀아트",
-  "#shorts"
+  "#군대",
+  "#rucking",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "똑같은 10kg인데 어깨 압력은 왜 203과 15일까? 행군 배낭의 원리 #shorts",
-  "body": "미 육군 자료에 실린 실험입니다. 똑같은 10kg인데 틀 없는 배낭은 어깨를 약 200mmHg로, 틀과 넓은 허리벨트가 있는 배낭은 15mmHg로 눌렀어요.\n\n무게가 사라진 건 아닙니다. 틀과 허리벨트가 있으면 무게의 약 30%를 허리와 골반이 나눠 집니다. 골반은 눌리는 힘을 어깨보다 잘 견디고요.\n\n그래서 벨트는 골반뼈 위에 얹히게 매야 합니다. 그래야 무게가 골반과 다리로 내려가거든요.\n\n※ 미군 자료와 대학 연구 기준이며, 우리 군 배낭으로 잰 값은 아닙니다. 그림은 원리 설명용 개략 그림이에요.\n\n이런 군대 원리가 궁금하다면 팔로우해 두세요.",
-  "insta": "같은 10kg인데 어깨 압력이 203과 15로 달랐어요. 틀과 허리벨트가 있으면 무게의 약 30%를 허리와 골반이 나눠 지거든요. 벨트는 골반뼈 위에! 같이 걷던 동기에게 보내 주세요. 이런 원리가 궁금하면 팔로우해 두세요.",
-  "question": "💬 행군할 때 어깨끈파였나요, 허리벨트파였나요?"
+  "yt_title": "행군 배낭, 1 어깨끈파 2 허리벨트파? 같은 10kg인데 압력은 200과 15 #shorts",
+  "body": "행군할 때 배낭, 어느 쪽이었나요? 1 어깨끈파, 2 허리벨트파.\n\n미 육군 자료에 실린 실험을 보면, 똑같은 10kg인데 틀 없는 배낭은 어깨를 약 200mmHg로 눌렀고 틀과 넓은 허리벨트가 있는 배낭은 15mmHg로 눌렀습니다.\n\n무게가 사라진 건 아니에요. 틀과 허리벨트가 있으면 무게의 약 30%를 허리와 골반이 나눠 집니다. 골반은 눌리는 힘을 어깨보다 잘 견디고요. 벨트가 흘러내리면 무게가 다시 어깨로 돌아가니, 골반뼈 위에 얹히게 매야 합니다.\n\n그런데 정말 힘들 때 어깨를 가볍게 해 준 건, 뒤에서 말없이 배낭을 밀어 주던 사람이었죠. 누가 떠올랐나요?\n\n※ 미군 자료와 대학 연구 기준이며, 우리 군 배낭으로 잰 값은 아닙니다. 그림은 원리 설명용 개략 그림이에요.",
+  "insta": "행군할 때 배낭, 나는? 🎒\n\n1 어깨끈파\n2 허리벨트파\n\n똑같은 10kg인데 어깨가 눌리는 압력은 약 200과 15로 달랐대요. 사라진 무게가 어디로 갔는지는 영상에 있어요. (미 육군 자료 기준)\n\n그리고 마지막 오르막에서 뒤에서 말없이 배낭을 밀어 주던 사람. 지금 떠오른 그 사람, 이름이 뭐였나요?\n\n이런 군대 장비의 이유, 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Same 10 kg pack, very different shoulder pressure. Where does the weight go? English subtitles included.",
+  "question": "💬 배낭 밀어 주던 그 사람, 지금도 연락하나요?"
+ },
+ "tr": {
+  "행군 배낭": "Ruck march",
+  "어깨": "Shoulder",
+  "허리": "Hips",
+  "어깨끈": "Shoulders",
+  "허리벨트": "Hip belt",
+  "행군 배낭, 나는 몇 번이었나?": "Your pack: 1 or 2?",
+  "얼마나 눌릴까?": "How hard does it press?",
+  "틀 없는 배낭은 약 200mmHg": "No frame: about 200 mmHg",
+  "축 처진 배낭": "Sagging pack",
+  "파고드는 어깨끈": "Straps dig in",
+  "틀 + 넓은 허리벨트 15mmHg": "Frame + hip belt: 15 mmHg",
+  "틀": "Frame",
+  "넓은 허리벨트": "Wide hip belt",
+  "무게는 어디로?": "Where does it go?",
+  "어깨를 누르던 무게 어디로?": "Where did the weight go?",
+  "열쇠는 벨트 자리": "Key: belt position",
+  "허리와 골반이 약 30%": "Hips take about 30%",
+  "골반": "Pelvis",
+  "다리 → 땅": "Legs → ground",
+  "벨트는 어디에 얹어야 할까?": "Where should it sit?",
+  "눌림을 잘 견디는 곳 골반": "Hips handle pressure better",
+  "어깨: 빨갛게": "Shoulder: red",
+  "골반: 덜 붉게": "Hip: less red",
+  "벨트 자리는?": "Where does it sit?",
+  "벨트가 미끄러지면 다시 어깨?": "If the belt slips down...",
+  "흘러내린 벨트": "Slipped belt",
+  "다시 눌리는 어깨": "Shoulder again",
+  "벨트가 걸리는 자리 골반뼈 위": "On top of the hip bones",
+  "딱 걸렸다": "Locked in",
+  "군대 장비의 이유는 프로필에": "More on our profile",
+  "힘들 때 뒤에서 밀어 주던 사람": "The one who pushed you",
+  "배낭은?": "Your pack?",
+  "제일 힘든 때는?": "Hardest part?",
+  "출발": "Start",
+  "새벽": "Dawn",
+  "오르막": "Last hill"
  }
 }

@@ -136,7 +136,7 @@ class Man:
         k = 1 - .82 * min(1, max(0, drop) / .22); return s.M @ T3(-.17, 0, 0) @ Matrix.Diagonal((k, 1, 1, 1)) @ T3(.17, 0, 0) @ s.M.inverted()
     def at(s, i, pack=0, strap=.5, belt=None, dz=-.02, tilt=0.0, red=0, hot=0, pv=0, sw=1.0, ph=0.0, drop=0.0, sq=0.0, mv=0.0, slack=0.0):
         """drop=배낭이 떠 있는 높이, sq=눌려 납작해진 정도, mv=앞으로 걸어간 거리"""
-        a = 6.2832 * (i / 24 + ph); s.X = X = T3(mv, 0, 0) @ s.M @ Matrix.Diagonal((1 + .5 * sq, 1 + .5 * sq, 1 - sq, 1)) @ T3(0, 0, .004 * math.sin(a * 2) * sw) @ E(1.3 * math.sin(a) * sw, .8 * math.cos(a) * sw, 0) @ s.M.inverted()
+        a = 6.2832 * (i / 24 + ph); s.X = X = T3(mv, 0, getattr(s, "gz", 0) * mv) @ s.M @ Matrix.Diagonal((1 + .5 * sq, 1 + .5 * sq, 1 - sq, 1)) @ T3(0, 0, .004 * math.sin(a * 2) * sw) @ E(1.3 * math.sin(a) * sw, .8 * math.cos(a) * sw, 0) @ s.M.inverted()
         s.pv.at(pv, X); s.q = s.qs[round(pv * s.pv.n)]; s.pack.at(pack, T3(0, 0, drop) @ X); s.strap(strap, slack, T3(0, 0, drop) @ X @ s.fold(drop)); s.red.at(red, X); s.hot.at(hot, X)
         k = None if belt is None else (round(belt * 14) / 14, round(dz * 200) / 200, round(tilt * 6) / 6)
         for g in s.belt.values(): g.show(False)
