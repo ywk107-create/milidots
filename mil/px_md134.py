@@ -174,6 +174,12 @@ def frame(t):
     out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .3, T)) if t > T - .3 else out
 
 frame = V.cover(frame, lambda h, t: [V.badge(h, *BX[i], str(i + 1), k=2, label=NM[i]) for i in (0, 1)])
+_full = frame
+def frame(t):
+    """표지에서만 그림을 아래로 내려 제목 판이 번호표와 얼굴을 자르지 않게(영상은 그대로)"""
+    im = _full(t)
+    if px.BRAND: return im
+    o = im.copy(); o.paste(im, (0, 62 * im.height // px.H)); return o
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):
