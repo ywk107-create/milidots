@@ -1,5 +1,5 @@
-"""MD136 우리 전차 계보(비교·랭킹, 픽셀 v3, 37초, 맑은 낮 톤 + 첫 장면만 밤). 3D = mil/assets_px_lineage.py → px3/MD136. 전차는 공개 사진·치수 기준 개략, 표식 없음.
-흐름: 어둠 속 세 포구가 차례로 번쩍(90·105·120) → 배에서 M48이 내려옴 → 정비 공장에서 105mm로 → 두 사람이 부탁하고 그린 도면이 K1이 됨 → 88이 쿵, 포구에 대 보다 튕김 → 19가 달려와 1988 → 105를 빼고 120 → K2가 조립되어 나섬 → 다섯 대 앞을 지나 K2 포구 속 어둠 → 첫 장면
+"""MD136 우리 전차 계보(비교·랭킹, 픽셀 v3, 38초 참여형, 맑은 낮 톤 + 숫자 장면만 밤). 3D = mil/assets_px_lineage.py → px3/MD136. 전차는 공개 사진·치수 기준 개략, 표식 없음.
+흐름(가운데는 옛 37초판 시각 그대로 그리고 V.pace가 새 시각에 맞춘다): 88이 쿵, 88은 1 포 굵기 2 올림픽?(맞히기) → 어둠 속 세 포구가 차례로 번쩍(90·105·120) → 배에서 M48이 내려옴 → 정비 공장에서 105mm로 → 두 사람이 부탁하고 그린 도면이 K1이 됨 → 88을 포구에 대 보다 튕김(1 탈락) → 19가 달려와 1988(2 정답) → 105를 빼고 120 → K2가 조립되어 나섬 → 다섯 대 앞을 지나 K2 포구 속 어둠(직접 본 전차는 몇 번?) → 첫 장면. 오른쪽 숫자 자물쇠가 뜻을 알 때마다 하나씩 풀린다
 사용은 mil/px_template.py와 같다"""
 import math, os, random, sys
 import numpy as np
@@ -7,9 +7,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 import px_tone; px_tone.day()
 from px_kit3 import *
-import px_ppl as PP, px_names_mat as NMT; NMT.setup()
+import px_vote as V, px_ppl as PP, px_names_mat as NMT; NMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 37.0; BGM = "hangar"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 38.0; BGM = "hangar"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 4.0, 8.0, 12.5, 17.0, 21.0, 25.0, 29.0, 33.0; F = 15; TF = (.10, .70, 1.30); TS = 2.85; TC = T3 + 1.75; TG = T7 + 1.5
 @lru_cache(None)
@@ -114,9 +114,18 @@ def s9(t):
 
 # ---------------- 글자(고정층) ----------------
 def card(h, t, no, t0, small, large, c=INK, t1=None):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 150 + k + k2), large if on else "?", c if on else L.RED, FB22, "mt")
+    if t < t0: return
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 140 + k + k2), large if on else "?", c if on else L.RED, FB22, "mt")
+    if on: V.sub(h, 180, 168 + k, f"{small} {large}")
+_tag = tag
+def tag(h, p, q, s_): _tag(h, p, (q[0], min(q[1], 444)), s_)
+def keys(h, t):
+    """오른쪽 숫자 자물쇠 넷: 뜻을 알게 된 숫자만 금색으로 풀린다(t는 옛 시각)"""
+    d = ImageDraw.Draw(h)
+    for j, (n, t0) in enumerate((("90", T3 + .6), ("105", TC + .15), ("120", TG + .1), ("88", T6 + .6))):
+        y = 200 + 21 * j; on = t >= t0; k = 3 if 0 <= t - t0 < .15 else 0; px.panel(d, [306 - k, y - k, 340, y + 18 + k], GOLD if on else px.NIGHT, bevel=1); px.text(d, (323 - k // 2, y + 10), n, INK if on else CREAM[0], FB11, "mm")
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k])
-def chip(h, t, t0, s, x=22, y=462): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
+def chip(h, t, t0, s, x=22, y=444): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
 def big(h, x, y, s, c, sc=2): L.title(h, int(x), int(y), s, c, sc)
 def o1(h, t):
     i = fr(t, 0, 60); card(h, t, 1, -1, "90 · 105 · 120", "전차의 이 숫자는?", L.RED)
@@ -134,26 +143,27 @@ def o3(h, t):
 def o4(h, t):
     u = t - T4; i = fr(t, T4, 68); card(h, t, 4, T4 + .1, "K1 전차", "한국 + 미국", INK)
     if .5 < u: tag(h, at("dp", i, t, "list"), (20, 206), "한국: 이런 전차를")
-    if 1.3 < u: tag(h, at("dp", i, t, "bp"), (196, 236), "미국 회사: 설계")
+    if 1.3 < u: tag(h, at("dp", i, t, "bp"), (172, 244), "미국 회사: 설계")
 def o5(h, t):
-    u = t - T5; i = fr(t, T5, 60); card(h, t, 5, T5 + .1, "K1의 옛 별명", "88전차?", L.RED)
-    if .9 < u < 3.0: tag(h, at("e", i, t, "muz"), (22, 214), "포는 105mm")
-    if u > 2.3: x, y = at("e", i, t, "top"); big(h, clamp(x, 60, 270), clamp(y - 60, 200, 330) + 3 * math.sin(t * 7), "?", GOLD[1], 3)
+    u = t - T5; i = fr(t, T5, 60); card(h, t, 5, T5 + .1, "포구에 88을 대면", "K1의 포는 105mm", L.RED, T5 + 2.2)
+    for j in (0, 1): V.badge(h, *BX[j], str(j + 1), t, T5 + .5 + .15 * j, 2, "out" if j == 0 and u > 2.74 else "", T5 + 2.74, NM[j])
 def o6(h, t):
     u = t - T6; i = fr(t, T6, 60); card(h, t, 6, T6 + .1, "88 = 서울올림픽", "1988년", L.RED, T6 + .54)
-    if .9 < u < 2.2: tag(h, at("f", i, t, "k"), (24, 452), "88전차 = K1")
-    if u > 2.35: chip(h, t, T6 + 2.35, "그럼 120은?")
+    V.badge(h, 128, 440, "2", t, T6 + .54, 2, "win", T6 + .54, NM[1])
+    if u > 2.9: px.tag(h, (210, 444), "그럼 120은?")
 def o7(h, t):
-    u = t - T7; i = fr(t, T7, 60); card(h, t, 7, T7 + .1, "K1 → K1A1", "105 → 120mm", L.RED, TG)
+    u = t - T7; i = fr(t, T7, 60); card(h, t, 7, T7 + .1, "K1이 K1A1로", "105 → 120mm", L.RED, TG)
     if u > .9: tag(h, at("g", i, t, "b0"), (206, 206), "105mm")
     if t > TG + .15: tag(h, at("g", i, t, "b1"), (22, 420), "120mm, 더 굵다")
     if u > 2.35: chip(h, t, T7 + 2.35, "전차 속이 궁금하면 프로필에")
 def o8(h, t):
     u = t - T8; i = fr(t, T8, 60); card(h, t, 8, T8 + .1, "K2, 군에 들어온 해", "2014년", L.RED, T8 + 1.68)
     if u > 2.0: tag(h, at("h", i, t, "muz"), (22, 452), "포는 120mm")
-NM5 = ("M48 · 90mm", "M48 · 105mm", "K1 · 105mm", "K1A1 · 120mm", "K2 · 120mm")
+NM5 = ("M48", "M48", "K1", "K1A1", "K2"); NO5 = (0, 0, 1, 2, 3); BX = ((74, 236), (228, 236)); NM = ("포 굵기", "올림픽")
 def o9(h, t):
-    u = t - T9; i = fr(t, T9, 60); a = A(K0("i", i)); x4 = [ep.at(t, *a[f"t{q}"])[0] for q in range(5)]; q = min(range(5), key=lambda k: abs(x4[k] - 180)); card(h, t, 9, T9 + .1, "M48 → K2", NM5[q], L.RED if q % 2 else INK)
+    i = fr(t, T9, 60); a = A(K0("i", i)); x4 = [ep.at(t, *a[f"t{q}"])[0] for q in range(5)]; q = min(range(5), key=lambda k: abs(x4[k] - 180)); V.ask(h, t, T9 + .05, "직접 본 전차는", "몇 번?")
+    for j in range(4): V.badge(h, 48 + 74 * j, 446, str(j + 1), t, T9 + .25 + .1 * j, 2, "hot" if NO5[q] == j else "")
+    V.badge(h, clamp(x4[q], 90, 250), 232, str(NO5[q] + 1), t, T9 + .3, 2, "", label=NM5[q])
 P1 = lambda t, ts, k=.05: sum(k * math.exp(-(t - a) * 9) for a in ts if t >= a)                      # 충격 순간 살짝 당겼다 놓기
 ep.scenes = [(0, s1, lambda t: (180, 350, 1.02 + .05 * seg(t, 0, T2) + P1(t, TF + (TS,), .06)), o1), (T2, s2, lambda t: (190, 360, z(t, T2, T3, 1.08, 1.0) + .04 * seg(t, T2 + 1, T3)), o2),
              (T3, s3, lambda t: (178, 360, 1.0 + .12 * ease_(seg(t, TC, T4)) + P1(t, (TC,))), o3), (T4, s4, lambda t: (180, 370, z(t, T4, T5, 1.0, 1.07)), o4),
@@ -164,8 +174,28 @@ SFX = [(0, "whoosh_soft"), (TF[0], "boom"), (TF[1], "boom"), (TF[2], "boom"), (1
 SFX += [(T4, "whoosh_soft"), (T4 + .25, "tick"), (T4 + .53, "tick"), (T4 + .81, "tick"), (T4 + 1.09, "tick"), (T4 + 1.3, "blip"), (T4 + 2.05, "whoosh_rise"), (T4 + 3.0, "jingle_up"), (T4 + 3.9, "blip_soft"), (T5, "whoosh_rise"), (T5 + .32, "boom"), (T5 + 1.35, "whoosh_soft"), (T5 + 2.12, "clank"), (T5 + 2.2, "buzz_down"), (T5 + 2.74, "hit_crunch"), (T5 + 3.4, "blip"), (T6, "whoosh_rise"), (T6 + .54, "coin_get")] + [(T6 + q[0], "zap" if k % 2 else "pop_8bit") for k, q in enumerate(BURST) if k] + [(T6 + .8, "jingle_up"), (T6 + 2.35, "blip_soft")]
 SFX += [(T7, "whoosh_soft"), (T7 + .1, "clank"), (T7 + .8, "whoosh_rise"), (TG, "hit_crunch"), (TG + .1, "clank"), (T7 + 2.35, "coin_get"), (T7 + 3.1, "tick"), (T7 + 3.6, "blip_soft"), (T8, "whoosh_soft"), (T8 + .3, "whoosh_rise"), (T8 + .64, "clank"), (T8 + 1.16, "clank"), (T8 + 1.68, "hit_crunch"), (T8 + 2.1, "launch_roar"), (T8 + 3.0, "jingle_up"), (T9, "whoosh_soft")] + [(T9 + .55 + .6 * q, "tick" if q % 2 else "pop_low") for q in range(4)] + [(T9 + 2.9, "whoosh_rise"), (T9 + 3.7, "buzz_down")]
 SFX.sort()
+# ---------------- 참여형: 첫 장면·시각 맞추기 ----------------
+N1 = 4.0; O_ = (0, T2, T3, T4, T5, T6, T7, T8, T9, 37.0); N = [N1]
+for q_ in (3.0, 3.3, 3.9, 3.8, 3.9, 4.0, 3.5, 3.4, 5.2): N.append(round(N[-1] + q_, 3))
+MAP = [(N[k], N[k + 1], O_[k], O_[k + 1]) for k in range(9)]; NEW = lambda q: float(np.interp(q, O_, N))
+def s0(t):
+    """88이 쿵 떨어지고, 포구에 대 볼까 말까 오간다(답은 보여 주지 않는다)"""
+    w = (t - 1.0) % 1.5; i = int(4 + t * 15) if t < 1.0 else int(round(20 + 7 * ease_(w / .75 if w < .75 else 2 - w / .75))); im, a = ground("e", min(i, 27), t); v = t - .10; x, y = a["ft"]
+    if 0 < v < .9: k = 1 - seg(v, .35, .9); im = L.smoke(im, [(x + s_ * (70 + 90 * out_cubic(min(1, v * 1.6)) + 14 * j), y + 4 + 3 * math.sin(j * 2), (15 - 2.4 * j) * k) for s_ in (-1, 1) for j in range(4)], 7, PUFF, .9, 12, t) if k > .1 else im
+    if 0 < v < .28: im = L.streaks(im, x, y - 40, -90, 95, 30, 100 + 200 * v, 150 + 420 * v, 6, (CREAM[2], K[5]))
+    return air(im, t, 24, -30)
+def o0(h, t):
+    V.ask(h, t, -1, "K1의 별명 88전차", "88은 무슨 뜻?"); V.timer(h, t, .9, 3.9); hot_ = V.turn(t, .9, 2, .42)
+    for j in (0, 1): V.badge(h, *BX[j], str(j + 1), t, -1, 2, "hot" if hot_ == j else "", label=NM[j])
+def lock(o):
+    def f(h, t): o(h, t); keys(h, t)
+    return f
+ep.scenes = [(0, s0, lambda t: (180, 360, 1.0 + .05 * seg(t, 0, N1) + P1(t, (.10,), .05)), o0)] + [V.pace(ep, (*q[:3], lock(q[3]) if 0 < k < 8 else q[3]), *MAP[k]) for k, q in enumerate(ep.scenes)]
+ep.shakes = [(.10, 3)] + [(NEW(q), k) for q, k in ep.shakes]
+OLD = SFX; SFX = [(0, "whoosh_rise"), (.10, "boom")] + V.think(.9, 3.9) + sum([V.pacefx(OLD, *m) for m in MAP], []) + V.out(NEW(T5 + 2.74)) + V.win(NEW(T6 + .54)) + [(NEW(q), "lock_beep") for q in (T3 + .6, TC + .15, TG + .1)]; SFX.sort()
 def frame(t):
     out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .10, T)) if t > T - .10 else out
+frame = V.cover(frame, lambda h, t: [V.badge(h, *BX[j], str(j + 1), k=2, label=NM[j]) for j in (0, 1)])
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):
