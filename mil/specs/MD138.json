@@ -2,99 +2,129 @@
  "id": "MD138",
  "series": "원리 과학",
  "sub": "공기부양",
- "title": "배가 모래밭 위로 달려 올라온다?",
+ "title": "이건 배일까, 비행기일까, 자동차일까?",
  "format": "픽셀 v3",
  "script": "mil/px_md138.py",
- "dur": 36.0,
+ "dur": 36.6,
  "thumb": {
   "lines": [
-   "배가",
-   "땅으로?"
+   "배? 비행기?",
+   "자동차?"
   ],
-  "hl": "땅으로?",
-  "t": 1.7
+  "hl": "자동차?",
+  "t": 1.7,
+  "en": "Ship, plane or car?"
  },
  "beats": [
   {
    "scene": "px_v3",
    "t": [
     0,
-    3.5
+    3.6
    ],
-   "caption": "배가 바다에서 모래밭으로 올라온다?",
-   "hl": "모래밭"
+   "caption": "이건 1 배 2 비행기 3 자동차?",
+   "hl": "1 배 2 비행기 3 자동차",
+   "en": "Is it 1 ship 2 plane 3 car?",
+   "enhl": "1 ship 2 plane 3 car?"
   },
   {
    "scene": "px_v3",
    "t": [
-    3.5,
-    8
+    3.6,
+    7.4
    ],
    "caption": "미 해군 LCAC, 공기부양 상륙정이다",
-   "hl": "공기부양"
+   "hl": "공기부양",
+   "en": "US Navy LCAC: air-cushion craft",
+   "enhl": "air-cushion"
   },
   {
    "scene": "px_v3",
    "t": [
-    8,
-    12
+    7.4,
+    10.8
    ],
    "caption": "바퀴도 없이 어떻게 땅 위로 갈까?",
-   "hl": "바퀴도 없이"
+   "hl": "바퀴도 없이",
+   "en": "No wheels. So how on land?",
+   "enhl": "No wheels"
   },
   {
    "scene": "px_v3",
    "t": [
-    12,
-    16.5
+    10.8,
+    14.5
    ],
    "caption": "엔진 4개 중 2개는 앞으로 미는 데 쓴다",
-   "hl": "2개는"
+   "hl": "2개는",
+   "en": "2 of 4 engines push it forward",
+   "enhl": "2 of 4 engines"
   },
   {
    "scene": "px_v3",
    "t": [
-    16.5,
-    21
+    14.5,
+    18.2
    ],
    "caption": "그럼 나머지 엔진 2개는 뭘 할까?",
-   "hl": "나머지 엔진 2개"
+   "hl": "나머지 엔진 2개",
+   "en": "So what do the other 2 do?",
+   "enhl": "the other 2"
   },
   {
    "scene": "px_v3",
    "t": [
-    21,
-    25.5
+    18.2,
+    22.1
    ],
    "caption": "바람을 넣자 배의 키가 2m나 커졌다",
-   "hl": "2m나"
+   "hl": "2m나",
+   "en": "Air goes in: it grows 2 m taller",
+   "enhl": "2 m taller"
   },
   {
    "scene": "px_v3",
    "t": [
-    25.5,
-    29.5
+    22.1,
+    25.8
    ],
    "caption": "아래로 민 공기 위에 배가 뜬다",
-   "hl": "공기 위에"
+   "hl": "공기 위에",
+   "en": "It floats on the air pushed down",
+   "enhl": "floats on the air"
   },
   {
    "scene": "px_v3",
    "t": [
-    29.5,
-    33
+    25.8,
+    29.0
    ],
    "caption": "그래서 세계 해안선 70% 넘게 닿는다",
-   "hl": "70% 넘게"
+   "hl": "70% 넘게",
+   "en": "It reaches 70%+ of all coasts",
+   "enhl": "70%+"
   },
   {
    "scene": "px_v3",
    "t": [
-    33,
-    36
+    29.0,
+    31.6
    ],
    "caption": "우리 해군 솔개도 공기부양 방식이다",
-   "hl": "솔개"
+   "hl": "솔개",
+   "en": "Korea's Solgae does this too",
+   "enhl": "Solgae"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    31.6,
+    36.6
+   ],
+   "caption": "1 배 2 비행기 3 자동차, 답이 바뀌었나?",
+   "hl": "답이 바뀌었나",
+   "en": "1 ship 2 plane 3 car. Changed?",
+   "enhl": "Changed?"
   }
  ],
  "sources": [
@@ -105,23 +135,53 @@
   "Scientific American 공기부양정 원리 https://www.scientificamerican.com/article/bring-science-home-hovercraft (고무 치마가 공기를 가두고 마찰을 줄인다. 대본 조사 때 확인)",
   "파이낸셜뉴스 2023-06-12 https://www.fnnews.com/news/202306111320229038 (솔개는 공기부양 방식, 대형수송함에 싣는다, 방위사업청 제공 사진)"
  ],
- "verified": "2026-12-26 미 해군 설명서 보관본(2003년 갱신)·제조사 안내서 PDF·Military.com·파이낸셜뉴스를 직접 열어 확인. navy.mil 현재 화면은 자동 열람이 막혀(403) 보관본과 제조사 자료로 대신 확인. 해안선은 낮은 쪽인 미 해군 70%로 씀(제조사 80%). 엔진 2+2는 미 해군 설명서 분류. 높이 5.8m·7.9m는 제조사 수치이며 LCAC에만 표시. 솔개에는 숫자를 넣지 않음. 모양은 제조사 안내서 사진과 방위사업청 제공 솔개 사진(2023-06)과 비교. 보유 척수·부대·상륙작전 방법·솔개 속도와 탑승 인원은 뺌",
- "note": "높이·엔진·해안선 비율은 모두 미 해군 LCAC 기준이다(미 해군·제조사 자료). 해안 모형 10칸은 비율을 보여 주려고 상상으로 만든 것으로 실제 장소가 아니다. 배 속 팬과 바람길은 원리만 단순하게 그렸고, 국기와 함번은 그리지 않았다",
+ "verified": "2026-12-26 미 해군 설명서 보관본(2003년 갱신)·제조사 안내서 PDF·Military.com·파이낸셜뉴스를 직접 열어 확인. navy.mil 현재 화면은 자동 열람이 막혀(403) 보관본과 제조사 자료로 대신 확인. 해안선은 낮은 쪽인 미 해군 70%로 씀(제조사 80%). 엔진 2+2는 미 해군 설명서 분류. 높이 5.8m·7.9m는 제조사 수치이며 LCAC에만 표시. 솔개에는 숫자를 넣지 않음. 모양은 제조사 안내서 사진과 방위사업청 제공 솔개 사진(2023-06)과 비교. 보유 척수·부대·상륙작전 방법·솔개 속도와 탑승 인원은 뺌 / 2027-01-02 참여형: 첫·끝 장면은 투표, 단서판은 같은 사실을 세 갈래로 나눈 것으로 새 사실·숫자 없음",
+ "note": "이건 1 배 2 비행기 3 자동차? · Is it 1 a ship 2 a plane 3 a car?\n정답을 정하는 문제가 아니라 내 생각을 고르는 질문입니다. 높이·엔진·해안선 비율은 모두 미 해군 LCAC 기준이다(미 해군·제조사 자료). 해안 모형 10칸은 비율을 보여 주려고 상상으로 만든 것으로 실제 장소가 아니다. 배 속 팬과 바람길은 원리만 단순하게 그렸고, 국기와 함번은 그리지 않았다",
  "tags": [
   "#밀리도트",
   "#공기부양정",
-  "#LCAC",
-  "#솔개",
-  "#호버크래프트",
   "#해군",
-  "#과학원리",
-  "#픽셀아트",
-  "#shorts"
+  "#hovercraft",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "배가 모래밭 위로 달려 올라온다? #shorts",
-  "body": "바퀴도 없는 배가 바다에서 모래밭으로 그대로 올라옵니다. 미 해군 공기부양 상륙정 LCAC이에요.\n\n비밀은 배 밑의 바람입니다. 엔진 4개 중 2개는 앞으로 밀고 나머지 2개는 팬을 돌려 바람을 아래로 보내요. 고무 치마가 그 바람을 가두면 높이가 5.8m에서 7.9m로 커지고 배는 공기 위에 뜹니다. 그래서 세계 해안선의 70% 넘는 곳에 닿을 수 있어요.\n\n우리 해군 고속상륙정 솔개도 같은 공기부양 방식입니다.\n\n※ 숫자는 모두 미 해군 LCAC 기준이에요(미 해군·제조사 자료). 해안 모형 10칸은 비율을 보여 주려고 상상으로 만들었습니다.\n\n바다 위 장비 원리는 채널에 더 있어요.",
-  "insta": "바퀴 없는 배가 모래밭을 달리는 비밀은 바람이에요. 미 해군 LCAC은 고무 치마 속에 공기를 가두고 그 위에 떠서 갑니다. 바람을 넣으면 높이가 5.8m에서 7.9m로 커져요. 60톤을 싣고도 40노트(시속 약 74km) 넘게 달립니다. 우리 해군 솔개도 같은 공기부양 방식이에요. (숫자는 LCAC 기준, 미 해군·제조사 자료)\n\n바다 위 장비 원리는 프로필에 더 있어요 👉 @mili__dot",
-  "question": "💬 배일까요, 비행기일까요, 자동차일까요?"
+  "yt_title": "이건 1 배 2 비행기 3 자동차? 바다에서 모래밭으로 그대로 올라온다 #shorts",
+  "body": "바다에서 모래밭으로 그대로 올라옵니다. 이건 1 배, 2 비행기, 3 자동차 중 뭘까요?\n\n미 해군 공기부양 상륙정 LCAC입니다. 바다를 달리니 배 같은데, 뒤에는 큰 프로펠러가 달렸고 모래 언덕도 넘어갑니다. 바퀴는 하나도 없어요.\n\n비밀은 배 밑의 바람입니다. 엔진 4개 중 2개는 앞으로 밀고, 나머지 2개는 팬을 돌려 바람을 아래로 보냅니다. 고무 치마가 그 바람을 가두면 높이가 5.8m에서 7.9m로 커지고 배는 공기 위에 떠요. 그래서 세계 해안선의 70% 넘는 곳에 닿을 수 있습니다.\n\n우리 해군 고속상륙정 솔개도 같은 공기부양 방식이에요.\n\n영상을 다 보고 나서 답이 바뀌었나요?\n\n※ 숫자는 모두 미 해군 LCAC 기준입니다(미 해군·제조사 자료). 해안 모형 10칸은 비율을 보여 주려고 상상으로 만들었습니다.",
+  "insta": "이건 뭘까요? 🌊\n\n1 배\n2 비행기\n3 자동차\n\n바다를 달리다 모래밭으로 그대로 올라옵니다. 바퀴는 0개, 뒤에는 큰 프로펠러. 단서가 하나씩 나올 때마다 답이 흔들려요. (숫자는 미 해군 LCAC 기준)\n\n바다 위 장비 원리, 프로필에 더 있어요 👉 @mili__dot\n\n🌏 It drives out of the sea and up the beach. 1 ship, 2 plane or 3 car? English subtitles included.",
+  "question": "💬 처음 답과 지금 답, 같은가요?"
+ },
+ "tr": {
+  "공기부양": "Air cushion",
+  "바다에서 땅으로 쑥 이건 뭘까?": "From sea to sand. What is it?",
+  "미 해군 LCAC 공기부양 상륙정": "US Navy air-cushion craft",
+  "검은 고무 치마": "Black rubber skirt",
+  "뒤에 큰 프로펠러 2개": "2 big propellers",
+  "모래 언덕도 쓱 어떻게 가지?": "Over dunes too. How?",
+  "바퀴 0개": "0 wheels",
+  "다리도, 무한궤도도 없다": "No legs, no tracks",
+  "LCAC 엔진 4개 중 2개는 앞으로 밀기": "2 of 4 engines: thrust",
+  "윙윙": "WHIRR",
+  "프로펠러가 바람을 뒤로": "Props push air back",
+  "그런데 이건 미는 힘일 뿐이다": "But that is only the push",
+  "나머지 엔진 2개는 뭘 할까?": "What do the other 2 do?",
+  "철컥!": "CLUNK!",
+  "배 속에 숨은 팬": "Fan hidden inside",
+  "바람이 바닥 아래로?": "Air goes under it?",
+  "5.8m에서 7.9m로": "From 5.8 m to 7.9 m tall",
+  "바람 넣기 전: 납작한 치마": "No air yet: flat skirt",
+  "부우욱!": "PUFF!",
+  "치마가 빵처럼 부풀었다": "Skirt puffs up like bread",
+  "배 밑에 가둔 바람 공기 방석!": "Trapped air: a cushion!",
+  "배 밑에 가둔 바람 무엇이 될까?": "Trapped air becomes...?",
+  "둥실!": "FLOAT!",
+  "틈으로 새는 바람": "Air leaks out",
+  "바다 위 장비 원리는 프로필에 더": "More sea gear on our profile",
+  "해안 세기": "Counting 10 coast tiles",
+  "세계의 70% 넘게": "Over 70% of world coasts",
+  "해안 10칸은 상상으로 만든 모형": "10 tiles: an imagined model",
+  "우리 해군 솔개도 공기부양 방식": "Korea's Solgae: same way",
+  "솔개": "Solgae",
+  "큰 수송함": "Transport ship",
+  "단서는 2 대 2 대 2 내 답은?": "Clues tied 2-2-2. Your pick?"
  }
 }
