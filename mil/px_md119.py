@@ -97,14 +97,14 @@ def c_gone(t): return 180, 330, 1.06 + .06 * seg(t, 24, 27)
 def c_crab(t): return 180, 340, 1.30 - .26 * out_cubic(seg(t, 27, 28.2)) + .04 * seg(t, 28.2, 29.6)
 def c_end(t): return 188, 330, 1.12 - .08 * seg(t, 29.6, T)
 def o_pour(h, t): title(h, 180, 112, "섬 앞바다에 어린 조기", CREAM[1], 1); n = int(round(25 * out_cubic(seg(t, .1, 1.2)))); title(h, 180, 142, f"{n}만 마리", GOLD[1], 2)
-def o_map(h, t): lines(h, t, 2.7, "인천 옹진군", "연평도", GOLD[1]); v = M("inc"); K3.tag(h, ep.at(t, *v.px(*YP, .2)), (40, 436), "연평도(위치 표시)"); K3.tag(h, ep.at(t, *v.px(*INC, .2)), (236, 262), "인천") if t < 4.0 else 0
+def o_map(h, t): lines(h, t, 2.7, "인천 옹진군", "연평도", GOLD[1]); v = M("inc"); K3.tag(h, ep.at(t, *v.px(*YP, .2)), (40, 412), "연평도(위치 표시)"); K3.tag(h, ep.at(t, *v.px(*INC, .2)), (232, 250), "인천") if t < 4.0 else 0
 def o_fish(h, t):
     if t < 8:
-        title(h, 180, 112, "어린 참조기 길이", CREAM[1], 1); r = title(h, 160, 142, str(int(round(9 * out_cubic(seg(t, 6.4, 7.4))))), GOLD[1], 3, w=3); title(h, r[2] + 44, r[3] - 26, "cm 안팎", CREAM[2], 1)
+        title(h, 180, 112, "어린 참조기 길이", CREAM[1], 1); r = title(h, 160, 142, str(int(round(9 * out_cubic(seg(t, 6.4, 7.4))))), GOLD[1], 3, w=3); title(h, r[2] + 44, r[3] - 26, "cm 안팎", CREAM[2], 1); px.en_out(h, 180, r[3] + 6, "어린 참조기 길이")
         if t > 6.3:
             d = ImageDraw.Draw(h); u = out_cubic(seg(t, 6.3, 7.4)); x0, x1 = 34, 34 + 258 * u; y = 446
             for w, c in ((5, INK), (1, GOLD[1])): d.line([x0, y, x1, y], fill=c, width=w); [d.line([x0 + 258 * k / 9, y - (8 if k % 9 == 0 else 4), x0 + 258 * k / 9, y], fill=c, width=w) for k in range(10) if k / 9 <= u + .01]
-    else: title(h, 180, 112, "해마다 이어 온 방류", CREAM[1], 1); r = title(h, 160, 142, str(2000 + int(round(13 * out_cubic(seg(t, 8, 8.8))))), GOLD[1], 2); title(h, r[2] + 28, r[3] - 24, "년부터", CREAM[2], 1)
+    else: title(h, 180, 112, "해마다 이어 온 방류", CREAM[1], 1); r = title(h, 160, 142, str(2000 + int(round(13 * out_cubic(seg(t, 8, 8.8))))), GOLD[1], 2); title(h, r[2] + 28, r[3] - 24, "년부터", CREAM[2], 1); px.en_out(h, 180, r[3] + 6, "해마다 이어 온 방류")
 def o_pasi(h, t):
     if t < 14.4: lines(h, t, 11.1, "목표는 다시 살리기", "조기 파시", GOLD[1])
     else: lines(h, t, 14.5, "고기 떼 따라 선 시장", "바다 위 시장", CREAM[2])
@@ -132,7 +132,7 @@ def s_who(t):
     a = np.array(im); m = (a != np.asarray(L.deep(q, 40, dx=q * 24))).any(-1); a[m] = np.where((BT[m] < .18)[:, None], K[0], INK); return Image.fromarray(a)
 def two(h, t, t0, hot, y=440, on=False): [V.badge(h, 84 + 138 * i, y + 4 * math.sin(t * 1.8 + i), str(i + 1), t, t0 + i * .15, 2, ("out" if i else "win") if on else "hot" if hot == i else "", ANS + .12 * i, s) for i, s in enumerate(TWO)]
 def o_hide(h, t): V.ask(h, t, -1, "바다에 25만 마리를", "쏟았다, 정체는?"); V.timer(h, t, 1.1, 3.1); [V.badge(h, 82, 376 + 56 * i, str(i + 1), t, -1, 2, "hot" if V.turn(t, .8, 2, .42) == i else "", 0, s) for i, s in enumerate(TWO)]
-def o_mapb(h, t): o_map(h, t); t > 3.5 and px.tag(h, (40, 462), "보너스: 연평도는 섬이 몇 개? 답은 댓글")
+def o_mapb(h, t): o_map(h, t); t > 3.5 and px.tag(h, (20, 447), "보너스: 연평도는 섬이 몇 개? 답은 댓글")
 def o_ans(h, t):
     if t < 8.3:
         if t < ANS: lines(h, t, N["fs"] + .1, "물속에서 정체 확인", "정체는?", CREAM[2])
