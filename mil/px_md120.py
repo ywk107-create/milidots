@@ -1,13 +1,15 @@
-"""MD120 한국형 3축 체계 (방어망 시뮬레이션, 픽셀 v3 재제작, 34초) → out/MD120/MD120.mp4 + contact.png
+"""MD120 한국형 3축 체계 (방어망 시뮬레이션, 픽셀 v3 재제작, 34.4초) → out/MD120/MD120.mp4 + contact.png
 사용: python mil/px_md120.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_shield.py → px3/MD120)
+참여형(2027-01-01): 2축은 언제 나서나? 1 공격 뒤 2 쏘기 전 3 날아올 때 → 1축에서 2번 탈락 → 요격 순간 정답 3번 → 순서대로 세 칸 → 이름 셋 중 몇 개 들어 봤나.
 흐름: 밤 도시 앞 돌 단에서 기둥 셋이 솟음(찾는 접시·막는 방패·되갚는 화살) → 1축: 밤 언덕의 발사 차량이 미사일을 세우는 징후(10단계) → 발사 전에 타격
 → 2축: 도시 위로 떨어지는 미사일을 공중에서 요격 → 3축: 하나를 쏘면 여럿이 돌아간다 → 기둥 셋으로 시간 순서 → 지붕 '억제'가 얹힘 → 질문.
 사실: 한국민족문화대백과·정책브리핑·YTN·서울신문·아주경제·CFR 중 2곳 이상. 장비 모양·지형은 개략 그림, 타격 대상·보유 무기·반응 시간·도입 연도는 넣지 않는다."""
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
+import px_vote as V
 px.SAFE = True
-D = "px3/MD120"; ep = Ep("MD120", 34.0, D); A = ep.anc
+D = "px3/MD120"; ep = Ep("MD120", 34.4, D); A = ep.anc
 def nite(im, n, dx=0, dy=0, **k): s = ep.spr(n, night=True, **k)[0]; im.paste(s, (int(round(dx)), int(round(dy))), s); return im
 def windows(im, n, t, cls=None):
     """불 켜진 창·가로등: 크림+금색, 몇 개는 깜박"""
@@ -28,7 +30,7 @@ def pillars(t, up=(1, 1, 1), hot=None, roof=None, shakeq=None):
     q = np.array(im); q[16:] = q[:-16].copy(); im = Image.fromarray(q)                          # 큰 제목 자리만큼 아래로
     return L.dust(im, t, 34, 5, 140, 580, -10, (K[4], S[2], CREAM[1]))
 def rise(t, t0): return .80 + .20 * out_back(clamp(seg(t, t0, t0 + .6))) if t > t0 else .80 + .02 * math.sin(t * 9 + t0)   # 첫 화면부터 기둥 머리가 보이게
-def hook(t): return pillars(t, [min(1.03, rise(t, .1 + q * .45)) for q in range(3)])
+def hook(t): return pillars(t, [min(1.03, rise(t, .1 + q * .45)) for q in range(3)], hot=None if t < 1.8 else (1,))
 def three(t): return pillars(t, hot=(min(2, int((t - 2.6) / .75)),) if t < 4.85 else None)
 # ---------------- 1축 ----------------
 HH_ = A("hill")["hz"][1] + 1
@@ -99,25 +101,43 @@ ep.scenes = [(0, hook, lambda t: (180, 205, z(t, 0, 2.6, 1.08, 1.04))), (2.6, th
 def foot(h, t, S_, on=None):
     for q, s in enumerate(S_):
         if on is None or t > on[q]: x, y = ep.at(t, *A(f"pil{q}")["mid"]); w = 11 * len(s) + 8; px.tag(h, (int(clamp(x - w / 2, 18, 294 - w)), 452 - (q % 2) * 0), s)
-def o1(h, t): d = px.sign(h, [34, 104, 326, 190], None); px.text(d, (190, 115), "미사일 위협에 대비하는", INK, FB22, "mt"); px.text(d, (180, 152), "세 개의 축?", GOLD[0], FB22, "mt")
+OPT = (("공격 뒤", 82, 400), ("쏘기 전", 152, 431), ("날아올 때", 214, 462)); WIN = 14.84                      # 계단처럼 놓인 세 칸, 정답은 3번
+def opts(h, t, t0, st=lambda i: ("", 0)): [V.badge(h, x, y, str(i + 1), t, t0 + i * .12, 1, *st(i), s) for i, (s, x, y) in enumerate(OPT)]
+def o1(h, t):
+    V.ask(h, t, -1, "미사일에 대비하는 3축", "2축이 나서는 때는?"); V.timer(h, t, 1.4, 4.1); opts(h, t, -1, lambda i: ("hot", 0) if V.turn(t, .95, 3, .45) == i else ("", 0))
+    if t > 1.8: x, y = ep.at(t, *A("pil1")["top"]); px.tag(h, (int(x) + 34, int(y) + 20), "2축")
 def o2(h, t): lines(h, t, 2.8, "한국형", "3축 체계", GOLD[1]); foot(h, t, ("킬체인", "KAMD", "KMPR"), (2.8, 3.4, 4.1))
 def o3(h, t):
-    lines(h, t, 5.4, "1축 킬체인", "쏘기 전에", GOLD[1])
+    V.step(h, t, 5.25, 1, "뭘 먼저 보나?", 1.0); t > 6.3 and lines(h, t, 6.3, "1축 킬체인", "쏘기 전에", GOLD[1])
     if t > 6.3: tag(h, ep.at(t, *A("tel5")["base"]), (40, 452), "발사 징후")
 def o4(h, t): lines(h, t, 8.4, "발사 원점을", "먼저 타격", L.RED); px.tag(h, (40, 452), "개념 그림")
 def o5(h, t):
-    lines(h, t, 11.6, "2축 KAMD", "공중에서", GOLD[1])
-    if 12 < t < 14.6: u = clamp((t - 11.4) / 3.4); tag(h, ep.at(t, 372 + (KX - 372) * u, 150 + (KY - 150) * u + 20), (30, 330), "날아오는 미사일")
-def o6(h, t): lines(h, t, 14.8, "땅에", "떨어지기 전에", GOLD[1], sc=1)
+    if t < 12.4: V.step(h, t, 11.45, 2, "어디서 막나?", .95)
+    else: V.ask(h, t, 12.4, "2축이 나서는 때는?", "지금 바꿔도 된다"); V.timer(h, t, 12.6, 14.6)
+    opts(h, t, 12.4, lambda i: ("out", 12.9) if i == 1 else ("hot", 0) if t > 13 and V.turn(t, 13, 2, .3) * 2 == i else ("", 0))
+    if 13 < t < 14.6 and 0: u = clamp((t - 11.4) / 3.4); tag(h, ep.at(t, 372 + (KX - 372) * u, 150 + (KY - 150) * u + 20), (30, 330), "날아오는 미사일")
+def o6(h, t):
+    lines(h, t, WIN, "정답은 3번, 2축 KAMD", "공중에서", GOLD[1]) if t > WIN else V.ask(h, t, 0, "2축이 나서는 때는?", "지금 바꿔도 된다")
+    opts(h, t, 0, lambda i: ("win" if i == 2 else "out", WIN if i != 1 else 0)); V.stamp(h, 88, 462, "정답", t, WIN + .2)
 def o7(h, t):
-    if t < 21: lines(h, t, 17.8, "3축 KMPR", "대량 응징·보복", L.RED, sc=1)
+    V.step(h, t, 17.65, 3, "맞으면 끝?", 1.1)
+    if t < 18.75: return
+    if t < 21: lines(h, t, 18.75, "3축 KMPR", "대량 응징·보복", L.RED, sc=1)
     else: lines(h, t, 21.0, "공격하면", "더 크게", L.RED)
-def o8(h, t): q = min(2, int((t - 24.4) / 1.05)); lines(h, t, 24.4 + q * 1.05, "언제 움직이나", ("발사 전", "날아오는 중", "공격받은 뒤")[q], GOLD[1], sc=2 if q == 0 else 1); foot(h, t, ("킬체인", "KAMD", "KMPR"))
+def o8(h, t):
+    q = min(2, int((t - 24.4) / 1.05)); lines(h, t, 24.5, "순서대로 놓으면", ("1축", "2축", "3축")[q], GOLD[1])
+    for i, (s, x, y) in enumerate((("쏘기 전", 82, 400), ("날아올 때", 152, 431), ("공격 뒤", 214, 462))): V.badge(h, x, y, str(i + 1), t, 24.45 + 1.05 * i, 1, "hot" if i == q else "", 0, s)
 def o9(h, t): lines(h, t, 28.5 if t > 28.5 else 27.8, "처음부터 못 쏘게", "억제", GOLD[1])
 def o10(h, t):
-    if t > 30.8: k = pop(t, 30.8); d = px.sign(h, [34, 104 + k, 326, 172 + k], None); px.text(d, (185, 127 + k), "가장 어려운 건?", INK, FB22, "mt")
-    foot(h, t, ("킬체인", "KAMD", "KMPR"))
+    V.ask(h, t, 30.7, "이 이름 셋 중에", "몇 개 들어 봤나요?"); foot(h, t, ("킬체인", "KAMD", "KMPR"))
+    for i in range(4): V.badge(h, 58 + 66 * i, 420, str(i), t, 31.0 + .15 * i, 2, "hot" if V.turn(t, 31.7, 4, .36) == i else "")
 ep.scenes = [(*q, o) for q, o in zip(ep.scenes, (o1, o2, o3, o4, o5, o6, o7, o8, o9, o10))]; ep.shakes = [(.6, 2), (1.05, 2), (1.5, 2), (HIT, 3), (14.8, 3), (28.5, 3)]
-SFX = [(0, "whoosh_rise"), (.55, "boom"), (1.0, "boom"), (1.45, "boom"), (2.1, "clank"), (2.6, "whoosh_soft"), (2.8, "pop_low"), (3.35, "blip"), (4.1, "blip"), (4.85, "coin_get"), (5.2, "whoosh_soft"), (5.4, "pop_low"), (6.2, "lock_beep"), (6.9, "radar_ping"), (7.6, "alarm_2tone"), (8.2, "whoosh_rise"), (8.4, "pop_low"), (9.0, "launch_roar"), (HIT, "boom"), (HIT + .02, "hit_crunch"), (10.7, "clank"), (11.4, "whoosh_soft"), (11.6, "pop_low"), (12, "lock_beep"), (13.1, "launch_roar"), (14.0, "whoosh_rise"), (14.8, "boom"), (14.82, "hit_crunch"), (15.8, "clank"), (16.7, "blip_soft"), (17.6, "whoosh_soft"), (17.8, "pop_low"), (18.7, "hit_crunch"), (19.1, "launch_roar"), (20, "launch_roar"), (21, "pop_low"), (21.4, "launch_roar"), (22.6, "whoosh_rise"), (23.6, "launch_roar"), (24.4, "pop_low"), (25.45, "pop_low"), (26.5, "pop_low"), (27.6, "whoosh_rise"), (28.5, "boom"), (28.52, "clank"), (29.6, "coin_get"), (30.6, "whoosh_soft"), (30.8, "pop_low"), (31.45, "tick"), (32.3, "tick"), (33.15, "tick"), (33.6, "blip_soft")]
-frame = ep.frame
+OLD = [(0, "whoosh_rise"), (.55, "boom"), (1.0, "boom"), (1.45, "boom"), (2.1, "clank"), (2.6, "whoosh_soft"), (2.8, "pop_low"), (3.35, "blip"), (4.1, "blip"), (4.85, "coin_get"), (5.2, "whoosh_soft"), (5.4, "pop_low"), (6.2, "lock_beep"), (6.9, "radar_ping"), (7.6, "alarm_2tone"), (8.2, "whoosh_rise"), (8.4, "pop_low"), (9.0, "launch_roar"), (HIT, "boom"), (HIT + .02, "hit_crunch"), (10.7, "clank"), (11.4, "whoosh_soft"), (11.6, "pop_low"), (12, "lock_beep"), (13.1, "launch_roar"), (14.0, "whoosh_rise"), (14.8, "boom"), (14.82, "hit_crunch"), (15.8, "clank"), (16.7, "blip_soft"), (17.6, "whoosh_soft"), (17.8, "pop_low"), (18.7, "hit_crunch"), (19.1, "launch_roar"), (20, "launch_roar"), (21, "pop_low"), (21.4, "launch_roar"), (22.6, "whoosh_rise"), (23.6, "launch_roar"), (24.4, "pop_low"), (25.45, "pop_low"), (26.5, "pop_low"), (27.6, "whoosh_rise"), (28.5, "boom"), (28.52, "clank"), (29.6, "coin_get"), (30.6, "whoosh_soft"), (30.8, "pop_low"), (31.45, "tick"), (32.3, "tick"), (33.15, "tick"), (33.6, "blip_soft")]
+# ---------------- 새 시각(참여형) ----------------
+MAP = ((4.4, 6.6, 2.6, 5.2), (6.6, 9.6, 5.2, 8.2), (9.6, 12.5, 8.2, 11.4), (12.5, 16.0, 11.4, 14.6), (16.0, 18.5, 14.6, 17.6), (18.5, 24.2, 17.6, 24.4), (24.2, 27.4, 24.4, 27.6), (27.4, 30.0, 27.6, 30.6), (30.0, 34.4, 30.6, 35.0))
+new = lambda q: next(a + (q - c) * (b - a) / (d - c) for a, b, c, d in MAP if c <= q < d)
+ep.scenes = [ep.scenes[0]] + [V.pace(ep, r, *m) for r, m in zip(ep.scenes[1:], MAP)]; ep.shakes = [(t if t < 2.6 else new(t), k) for t, k in ep.shakes]
+OLD = [q for q in OLD if not 30.7 < q[0] and q[0] not in (2.1, 11.6, 12, 17.8)]
+SFX = [q for q in OLD if q[0] < 2.6] + [q for m in MAP for q in V.pacefx(OLD, *m)] + V.think(1.4, 4.1) + [(new(5.25), "clank"), (new(11.45), "clank"), (new(17.65), "clank"), (new(12.9), "buzz_down")] + V.think(new(13), 15.9) + V.win(new(WIN)) + [(new(24.45 + 1.05 * k), "clank") for k in range(3)] + [(30.1, "pop_low")] + [(30.4 + .15 * k, "clank") for k in range(4)] + [(31.1 + .36 * k, "blip_soft") for k in range(9)]; SFX.sort()
+frame = ep.frame = V.cover(ep.frame, lambda h, t: [V.badge(h, 62 + 82 * i, 440, str(i + 1), k=3) for i in range(3)])
 if __name__ == "__main__": ep.run(SFX, "briefing")
