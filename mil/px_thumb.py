@@ -25,7 +25,7 @@ def lines_of(spec):
 def scene(sid, t):
     """편 스크립트의 frame(t)를 자막·고정층 간판 없이 그려 360x640 격자로 되돌린다(제목은 썸네일 명판 하나만)"""
     px.BRAND = False   # 장면만: 맨 위 브랜드 띠는 썸네일 명판과 겹치니 끔(로고는 명판에 따로)
-    m = importlib.import_module(f"px_{sid.lower()}"); m.CAPS = []
+    m = importlib.import_module(f"px_{sid.lower()}"); m.CAPS = []; hasattr(m, "ep") and setattr(m.ep, "caps", [])
     if hasattr(m, "overlay"): m.overlay = lambda out, t_, fn: out
     return m.frame(t).convert("RGB").resize((W, H), Image.NEAREST)
 
