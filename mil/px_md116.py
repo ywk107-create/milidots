@@ -1,19 +1,20 @@
-"""MD116 제설제는 어떻게 눈을 녹일까 (픽셀 v3, 34초) → out/MD116/MD116.mp4 + contact.png
+"""MD116 제설제는 어떻게 눈을 녹일까 (픽셀 v3, 참여형, 37초) → out/MD116/MD116.mp4 + contact.png
 사용: python mil/px_md116.py [--preview 초 초 …]   (3D 층은 mil/assets_px_snow.py → px3/MD116)
 흐름: 눈 오는 새벽 막사 앞에서 제설제를 뿌리는 병사 → 눈 결정 위로 떨어진 알갱이 → 얼음 격자가 소금기에 풀림(어는점 내림) → 염화칼슘 알갱이가 습기를 모아 녹음(조해성)
 → 온도계 0 → 약 영하 50도 → 미리 뿌린 길과 안 뿌린 길 → 녹스는 난간·바퀴 → 넉가래 → 첫 장면으로 이어짐
+참여형(2027-01-01): 눈 오는 날 잡은 도구는 1 넉가래 2 빗자루 3 삽(정답 없음, 3D: mil/assets_px_snowteam.py) → 하얀 가루의 비밀(가운데는 옛 시각 그대로 pace) → 치우고 돌아보면 또 쌓인 길 + 번호 조합.
 사실·출처는 mil/specs/MD116.json. 결정·분자·막사는 설명용 개략 그림. 글자는 모두 px.overlay 고정층."""
 import json, math, os, sys
 from functools import lru_cache
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 from PIL import Image, ImageDraw
-import px, px_ppl as PP
+import px, px_ppl as PP, px_vote as V
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, clamp, overlay
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S = L.K, L.E, L.O, L.S
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD116", "px3/MD116"
+FPS, T, OUT, D = 30, 37.0, "out/MD116", "px3/MD116"
 B0, C0, C1, D0, D1, E0, F0, G0, H0, Z0 = 2.6, 5.2, 8.4, 11.6, 14.8, 18.0, 21.6, 25.2, 28.8, 33.2
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 def over(im, s, dx=0, dy=0): im.paste(s, (int(round(dx)), int(round(dy))), s); return im
@@ -59,7 +60,7 @@ def scene_g(t): return PP.snowfall(outdoor(t, "rust", int(clamp((t - G0) * 12, 0
 def scene_h(t): im = outdoor(t, "push", int(clamp((t - H0) * 12, 0, 63))); return PP.snowfall(nightfall(im, seg(t, 31.4, 32.0)), t, 120, 8, 14, 20)
 
 # ---------------- 카메라 ----------------
-def scene_at(t):
+def mid(t):
     if t < B0: x, y = anc("cast000")["spot"]; u = in_cubic(seg(t, 1.9, B0)); return scene_a, 180 + (x - 180) * u, 320 + (y - 320) * u, 1 + .05 * in_out(seg(t, 0, 1.9)) + 2.6 * u, ov_a
     if t < C0: u = in_cubic(seg(t, 4.7, C0)); return scene_b, 180, 320, 1.6 - .6 * out_cubic(seg(t, B0, B0 + .7)) + 1.6 * u, ov_b
     if t < D0: return scene_c, 180, 320, 1.5 - .5 * out_cubic(seg(t, C0, C0 + .8)) + .06 * seg(t, C0 + .8, D0), ov_c
@@ -69,7 +70,7 @@ def scene_at(t):
     if t < H0: return scene_g, 180, 320, 1.0 + .05 * seg(t, G0, H0), ov_g
     if t < Z0: return scene_h, 180, 320, 1.0, ov_h
     return scene_z, 180, 320, 1.0, ov_h
-def at(t, p): _, cx, cy, z, _ = scene_at(t); x0, y0 = clamp(cx - W / z / 2, 0, W - W / z), clamp(cy - H / z / 2, 0, H - H / z); return (p[0] - x0) * z, (p[1] - y0) * z
+def at(t, p): _, cx, cy, z, _ = mid(t); x0, y0 = clamp(cx - W / z / 2, 0, W - W / z), clamp(cy - H / z / 2, 0, H - H / z); return (p[0] - x0) * z, (p[1] - y0) * z
 
 # ---------------- 글자(고정층) ----------------
 def pop(t, t0, h=26): return max(0, int(round(h * (1 - out_back(seg(t, t0, t0 + .35))))))
@@ -78,15 +79,17 @@ def deg(h, t, t0, a, s, pre=None):
     y = pop(t, t0) if t0 else 0; sign(h, [50, 104 + y, 310, 188 + y], a); b = big(h, (172, 156 + y), s, GOLD[1], scale=2); d = ImageDraw.Draw(h); text(d, (b[2] + 7, b[3] - 24), "°C", INK, FB22); pre and text(d, (b[0] - 6, b[3] - 14), pre, INK, FB11, "ra")
 def lab(h, t, p, dx, dy, s):
     x, y = at(t, p); X, Y = int(clamp(x + dx, 20, 284 - 11 * len(s))), int(clamp(y + dy, 200, 440)); leader(ImageDraw.Draw(h), [int(clamp(x, 20, 292)), int(clamp(y, 200, 450)), X + 10, Y + 8], GOLD[1]); tag(h, (X, Y), s)
-def ov_a(h, t): t < 2.3 and card(h, 9, 0, "하얀 가루 한 줌에", "눈이 녹는다?")
-def ov_b(h, t): t < 5.0 and card(h, t, B0, "비밀은", "물이 어는 온도")
+def ov_a(h, t): t < 2.3 and card(h, t, .1, "그런데 하얀 가루 한 줌에", "왜 눈이 녹지?")
+def ov_b(h, t):
+    V.step(h, t, B0, 1, "왜 녹나?", 1.0); 3.6 <= t < 5.0 and card(h, t, 3.6, "비밀은", "물이 어는 온도")
 def ov_c(h, t):
     if t < C1: deg(h, t, C0 + .1, "물이 어는 온도", "0")
     elif t < D0 - .1: card(h, t, C1, "소금기가 섞이면", "어는점 내림")
     if 6.2 < t < C1: lab(h, t, anc("lat010")["w"], 30, 120, "얼음 = 줄 맞춘 물")
     if t > 9.2: lab(h, t, anc("lat060")["ion"], -60, 200, "끼어든 소금기")
 def ov_d(h, t):
-    if t < D1: card(h, t, D0, "습기를 빨아들인다", "조해성")
+    if t < D0 + 1: V.step(h, t, D0, 2, "혼자 녹아?", 1.0)
+    elif t < D1: card(h, t, D0 + 1, "습기를 빨아들인다", "조해성")
     elif t < E0 - .1: card(h, t, D1, "물에 녹으면서", "열까지 낸다")
     if 12.5 < t < 17.7: lab(h, t, anc(f"grain{gi(t):03d}")["side"], -170, 110, "염화칼슘 알갱이")
 def ov_e(h, t):
@@ -97,23 +100,53 @@ def ov_f(h, t):
     t < G0 - .1 and card(h, t, F0, "눈 오기 전에", "미리 뿌린다"); a = anc("pre020"); x, y = at(t, a["l"]); xr, _ = at(t, a["r"])
     if t > 22.3: tag(h, (int(clamp(x - 30, 18, 200)), 436), "안 뿌림"); tag(h, (int(clamp(xr - 34, 150, 226)), 436), "미리 뿌림")
 def ov_g(h, t):
-    t < H0 - .1 and card(h, t, G0, "단점은", "쇠가 녹슨다"); a = anc(f"rust{int(clamp((t - G0) * 12, 0, 43)):03d}")
+    V.step(h, t, G0, 3, "단점은?", 1.0); G0 + 1 <= t < H0 - .1 and card(h, t, G0 + 1, "단점은", "쇠가 녹슨다"); a = anc(f"rust{int(clamp((t - G0) * 12, 0, 43)):03d}")
     if 26 < t < H0 - .1: lab(h, t, a["rail"], -30, -70, "다리 난간"); lab(h, t, a["rim"], 10, 100, "차 바퀴")
 def ov_h(h, t):
-    if t < 31.6: card(h, t, H0, "쌓인 눈은", "빨리 치운다")
-    else: card(h, t, 31.6, "오늘 밤 제설", "몇 번 밀었나요?")
+    if t: card(h, t, H0, "쌓인 눈은", "빨리 치운다")
+
+# ---------------- 참여형: 셋이 함께 쓸기·돌아보니 또 쌓인 길 ----------------
+TOOLS = ["넉가래", "빗자루", "삽"]; A1, END, CB = 3.2, 30.8, 33.0
+MAP = [(3.2, 0), (5.6, 2.6), (7.8, 5.2), (13.4, 11.6), (19.0, 18.0), (22.2, 21.6), (25.4, 25.2), (28.6, 28.8), (30.8, 31.2)]     # 새 시각 ↔ 옛 시각(34초판)
+def old(t): return float(np.interp(t, [q[0] for q in MAP], [q[1] for q in MAP]))
+def new(o): return round(float(np.interp(o, [q[1] for q in MAP], [q[0] for q in MAP])), 3)
+ASPH = ("asph",)
+@lru_cache(None)
+def lay(): return L.fbm(XS / 30, YS / 11, 9) * .75 + L.fbm(XS / 9, YS / 4, 5) * .25
+XS, YS = L.XS, L.YS
+def street(t, n, i, cover):
+    """막사 앞길 3D + 길바닥에 쌓이는 눈(cover 0~1: 얼룩얼룩 번지다 다 덮인다)"""
+    hz = int(anc(f"{n}{i:03d}")["hz"][1]); im = back(hz, int(t * 5)).copy(); s = PP.seq(D, n, i, hz); a = np.array(s); cls = PP.t3(D, f"{n}{i:03d}", hz)[1]; m = (cls == "asph") & (YS > hz + 30); v = lay() + .10 * (L.BT - .5); on = m & (v < cover * 1.05 - .02); hi = on & (v < cover * 1.05 - .16); sh = (a[..., :3] == L.RAMP["asph"][0]).all(-1)
+    a[on, :3] = L.RAMP["snow"][1]; a[hi & ~sh, :3] = L.RAMP["snow"][2]; a[on & sh, :3] = L.RAMP["snow"][0]; s = Image.fromarray(a); return PP.grade(over(im, s), PP.SNOWY)
+def scene_t(t):
+    i = int(t * 12) % 24; im = street(t, "team", i, .34 + .03 * math.sin(t * 2)); q = (t % 2) - 13 / 12
+    if 0 <= q < .8: im = L.debris(im, q, 16, 322, 330, 4, (40, 120), (-60, 50), 300, .8, (CREAM[2], S[1], (168, 184, 196)))
+    return PP.snowfall(im, t, 90, 7, 10)
+def scene_e2(t): f = int((t - END) * 12); i = f if f < 30 else 30 + (f - 30) % 12; return PP.snowfall(street(t, "back", i, .12 + .80 * in_out(seg(t, END, END + 2.6))), t, 170, 7, 26)
+def marks(h, t, t0, hot): [V.badge(h, (72, 184, 290)[i], 224, str(i + 1), t, t0 + i * .13, 1, "hot" if hot == i else "", 0, TOOLS[i]) for i in range(3)]
+def ov_t(h, t): V.ask(h, t, -1, "눈 오는 날", "뭘 잡았나요?"); V.timer(h, t, 1.1, 3.1); marks(h, t, -1, V.turn(t, .4, 3, .42))
+def ov_e2(h, t):
+    if t < CB: V.ask(h, t, END + .1, "치우고 돌아보면", "또 쌓여 있다")
+    else: V.combo(h, t, CB, [("내 도구는?", TOOLS), ("눈은 꼭 이럴 때 왔다", ["새벽", "주말", "휴가 전날"])])
+def scene_at(t):
+    if t < A1: return scene_t, 180, 320, 1.10 - .06 * out_cubic(seg(t, 0, 1)) + .03 * seg(t, 1, A1), ov_t, t
+    if t < END: o = old(t); return (*mid(o), o)
+    return scene_e2, 180, 320, 1.04 + .05 * in_out(seg(t, END, T)), ov_e2, t
 
 # ---------------- 타임라인 ----------------
 CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD116.json", encoding="utf-8"))["beats"]]
-SFX = [(0.0, "whoosh_soft"), (.2, "whoosh_rise")] + [(round(.7 + i * .07, 2), "tick") for i in range(9)] + [(1.9, "whoosh_rise"), (B0, "pop_low")] + [(round(2.8 + i * .16, 2), "tick") for i in range(5)] + [(3.7, "blip"), (4.7, "whoosh_rise"), (C0, "pop_low"), (6.2, "blip"), (7.2, "tick"), (C1, "whoosh_soft"), (8.5, "pop_8bit"), (8.9, "pop_8bit"), (9.2, "clank"), (9.8, "tick"), (10.4, "tick"), (11.0, "blip"),
+OLD = [(0.0, "whoosh_soft"), (.2, "whoosh_rise")] + [(round(.7 + i * .07, 2), "tick") for i in range(9)] + [(1.9, "whoosh_rise"), (B0, "pop_low")] + [(round(2.8 + i * .16, 2), "tick") for i in range(5)] + [(3.7, "blip"), (4.7, "whoosh_rise"), (C0, "pop_low"), (6.2, "blip"), (7.2, "tick"), (C1, "whoosh_soft"), (8.5, "pop_8bit"), (8.9, "pop_8bit"), (9.2, "clank"), (9.8, "tick"), (10.4, "tick"), (11.0, "blip"),
       (D0, "whoosh_soft"), (11.8, "pop_low")] + [(round(12.4 + i * .3, 2), "blip") for i in range(7)] + [(D1, "whoosh_rise"), (15.0, "pop_low"), (16.0, "whoosh_soft"), (17.0, "blip"), (E0, "pop_low")] + [(round(18.4 + i * .17, 2), "tick") for i in range(12)] + [(20.6, "lock_beep"), (21.2, "blip"), (F0, "whoosh_soft"), (21.8, "pop_low"), (22.9, "tick"), (23.6, "tick"), (24.3, "coin_get"), (G0, "whoosh_soft"), (25.4, "clank"), (26.2, "tick"), (26.8, "clank"), (27.6, "tick"), (28.2, "clank")] + \
       [(round(H0 + i * .667, 2), "whoosh_soft") for i in range(7)] + [(29.0, "pop_low"), (31.6, "pop_low"), (32.4, "clank"), (33.5, "whoosh_soft")]
-BOUNDS = [(D0 - .3, D0), (E0 - .3, E0), (F0 - .3, F0), (G0 - .3, G0), (H0 - .3, H0), (Z0 - .4, Z0)]
+OLD = [(a, b) for a, b in OLD if not (D0 < a < D0 + .4 or G0 < a < G0 + .4 or a > 31.2)] + [(3.6, "pop_low"), (D0 + .1, "pop_low"), (D0 + 1, "pop_low"), (G0 + .1, "pop_low"), (G0 + 1, "pop_low")]
+SFX = [(0, "whoosh_soft"), (.05, "pop_low"), (.4, "blip"), (.8, "blip")] + V.think(1.1, 3.1) + [(1.08, "whoosh_soft")] + [(new(a), b) for a, b in OLD] + [(END, "whoosh_soft"), (END + .1, "pop_low"), (END + .9, "whoosh_rise"), (END + 1.9, "buzz_down")] + V.combofx(CB, 2, T)
+BOUNDS = [(b - .3, b) for b in (A1, 13.4, 19.0, 22.2, 25.4, 28.6, END)]
 def frame(t):
-    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 56), cx, cy, z)
+    fn, cx, cy, z, ov, o = scene_at(t); out = px.cam(px.limit(fn(o), 56), cx, cy, z)
     for a, b in BOUNDS:
-        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 56), ncx, ncy, nz), seg(t, a, b))
-    out = overlay(out, t, ov); return px.hud(out, t, CAPS)
+        if a <= t < b: g, ncx, ncy, nz, _, q = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(q), 56), ncx, ncy, nz), seg(t, a, b))
+    out = overlay(out, t, lambda h, _: ov(h, o)); return px.hud(out, t, CAPS)
+frame = V.cover(frame, lambda h, t: [V.badge(h, (64, 166, 262)[i], 440, str(i + 1), k=3) for i in range(3)])
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD116", SFX, (), only=[float(x) for x in sys.argv[sys.argv.index("--preview") + 1:]] or [.9, 4.2, 7, 10.6, 13.6, 16.6, 20.8, 23.6, 27.6, 30.4, 33.6])
