@@ -2,99 +2,129 @@
  "id": "MD143",
  "series": "비교·랭킹",
  "sub": "전투기 세대",
- "title": "같은 전투기가 1세대도 되고 2세대도 된다?",
+ "title": "이 전투기는 1세대일까, 2세대일까?",
  "format": "픽셀 v3",
  "script": "mil/px_md143.py",
- "dur": 35.5,
+ "dur": 35.4,
  "thumb": {
   "lines": [
-   "1세대인데",
-   "2세대다?"
+   "이 전투기",
+   "몇 세대?"
   ],
-  "hl": "2세대다?",
-  "t": 0.3
+  "hl": "몇 세대?",
+  "t": 0.5,
+  "en": "Gen 1 or gen 2?"
  },
  "beats": [
   {
    "scene": "px_v3",
    "t": [
     0,
-    4
+    3.6
    ],
-   "caption": "같은 전투기가 1세대도 되고 2세대도 된다?",
-   "hl": "1세대도 되고 2세대도"
+   "caption": "이 전투기는 1 1세대 2 2세대?",
+   "hl": "1 1세대 2 2세대",
+   "en": "This jet: 1 gen one 2 gen two?",
+   "enhl": "1 gen one 2 gen two"
   },
   {
    "scene": "px_v3",
    "t": [
-    4,
-    8
+    3.6,
+    7.1
    ],
-   "caption": "1세대는 프로펠러 대신 제트엔진을 달았다",
-   "hl": "제트엔진"
+   "caption": "1세대는 프로펠러 대신 제트엔진",
+   "hl": "제트엔진",
+   "en": "Gen 1: jet engines, no propeller",
+   "enhl": "jet engines"
   },
   {
    "scene": "px_v3",
    "t": [
-    8,
-    12
+    7.1,
+    10.7
    ],
-   "caption": "2세대는 국내 자료에선 '소리보다 빠르게'",
-   "hl": "소리보다 빠르게"
+   "caption": "국내 자료에선 2세대가 '초음속'",
+   "hl": "초음속",
+   "en": "In Korea gen 2 is 'supersonic'",
+   "enhl": "supersonic"
   },
   {
    "scene": "px_v3",
    "t": [
-    12,
-    16
+    10.7,
+    14.4
    ],
-   "caption": "3세대는 레이더와 미사일로 먼 곳까지",
-   "hl": "먼 곳까지"
+   "caption": "3세대는 레이더와 미사일로 멀리",
+   "hl": "레이더와 미사일",
+   "en": "Gen 3: radar and missiles",
+   "enhl": "radar and missiles"
   },
   {
    "scene": "px_v3",
    "t": [
-    16,
-    20
+    14.4,
+    18.0
    ],
-   "caption": "4세대는 조종간 움직임을 전기 신호로 보낸다",
-   "hl": "전기 신호"
+   "caption": "4세대는 조종을 전기 신호로 보낸다",
+   "hl": "전기 신호",
+   "en": "Gen 4: controls by wire signals",
+   "enhl": "wire signals"
   },
   {
    "scene": "px_v3",
    "t": [
-    20,
-    24
+    18.0,
+    21.7
    ],
    "caption": "5세대는 스텔스를 꼭 갖춘다",
-   "hl": "스텔스"
+   "hl": "스텔스",
+   "en": "Gen 5: stealth is a must",
+   "enhl": "stealth"
   },
   {
    "scene": "px_v3",
    "t": [
-    24,
-    27.5
+    21.7,
+    24.9
    ],
-   "caption": "처음 그 전투기는 왜 두 칸을 오갔을까?",
-   "hl": "왜 두 칸"
+   "caption": "처음 그 전투기는 왜 두 칸을 오갈까?",
+   "hl": "왜 두 칸",
+   "en": "Why does that jet fit two slots?",
+   "enhl": "two slots"
   },
   {
    "scene": "px_v3",
    "t": [
-    27.5,
-    31.5
+    24.9,
+    28.6
    ],
-   "caption": "국방일보는 1세대, 미 공군협회지는 2세대",
-   "hl": "1세대, 미 공군협회지는 2세대"
+   "caption": "국방일보 1세대, 미 공군협회지 2세대",
+   "hl": "1세대, 미 공군협회지 2세대",
+   "en": "One says 1, another says 2",
+   "enhl": "1, another says 2"
   },
   {
    "scene": "px_v3",
    "t": [
-    31.5,
-    35.5
+    28.6,
+    31.6
    ],
-   "caption": "나라가 정한 공식 기준이 아니라서다",
-   "hl": "공식 기준이 아니라서"
+   "caption": "나라가 정한 공식 기준은 없다",
+   "hl": "공식 기준은 없다",
+   "en": "There is no official standard",
+   "enhl": "no official standard"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    31.6,
+    35.4
+   ],
+   "caption": "여러분 판정은 1번? 2번?",
+   "hl": "1번? 2번?",
+   "en": "Your call: 1 or 2?",
+   "enhl": "1 or 2?"
   }
  ],
  "sources": [
@@ -104,21 +134,52 @@
   "더 컨버세이션 2014-04-30 https://theconversation.com/the-f-35-jsf-what-is-a-fifth-generation-fighter-aircraft-26088 (5세대에 합의된 객관적 정의가 없음)",
   "캘리포니아 항공우주박물관 F-86F https://www.aerospaceca.org/aircraft-collection/north-american-f-86f-sabre (겉모습·치수 참고)"
  ],
- "verified": "2026-12-26 planning/sources_24.md 16번 표의 '일치' 줄만 사용. 세대별 연도, 다른 기종의 세대, 모의전 기록, 6세대 정의, 성능 우열은 뺌",
- "note": "세대 구분은 자료마다 다르다. 2세대=초음속은 국내 자료 기준. F-86 말고는 특정 기종이 아닌 개략 그림이고, 소리 물결·전파·신호 빛은 원리 설명용이다",
+ "verified": "2026-12-26 planning/sources_24.md 16번 표의 '일치' 줄만 사용. 세대별 연도, 다른 기종의 세대, 모의전 기록, 6세대 정의, 성능 우열은 뺌 / 2027-01-02 참여형: 정답 없는 투표로 바꿈, 새 사실·숫자 없음. 흔들리는 바늘은 마음이 오가는 그림이며 평가가 아님",
+ "note": "F-86은 1 1세대 2 2세대? 여러분 판정은 숫자로! · F-86: gen 1 or gen 2?\n세대 구분은 자료마다 다르다. 2세대=초음속은 국내 자료 기준. F-86 말고는 특정 기종이 아닌 개략 그림이고, 소리 물결·전파·신호 빛은 원리 설명용이다. 흔들리는 바늘은 고민하는 마음을 그린 것으로 어느 쪽이 맞다는 뜻이 아닙니다",
  "tags": [
   "#밀리도트",
   "#전투기",
   "#F86",
-  "#세이버",
-  "#비교",
-  "#픽셀아트",
-  "#shorts"
+  "#fighterjet",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "같은 전투기가 1세대도 되고 2세대도 된다? #shorts",
-  "body": "전투기 1세대, 2세대, 누가 정했을까요?\n\n세대는 그때 새로 나온 큰 기술로 나눕니다. 제트엔진, 레이더와 미사일, 전기 신호 조종, 스텔스 같은 것들이죠.\n\n그런데 같은 F-86을 국방일보는 1세대, 미 공군협회지는 2세대로 봅니다. 나라나 국제기구가 정한 공식 기준이 아니라서 자료마다 나누는 법이 달라요. '초음속은 2세대'도 국내에서 흔히 쓰는 구분입니다.\n\n※ 국방일보 2022년, 미 공군협회지 2008년 글 기준. F-86 말고는 특정 기종이 아닌 개략 그림입니다.\n\n더 신기한 비교 이야기는 채널에서 볼 수 있어요.",
-  "insta": "F-86은 1세대일까요, 2세대일까요? 국방일보는 1세대, 미 공군협회지는 2세대라고 적었습니다. 나라가 정한 공식 기준이 없어서 자료마다 달라요. 비행기 좋아하는 친구에게 물어보세요.\n\n더 신기한 비교 이야기는 프로필에 있어요 👉 @mili__dot",
-  "question": "💬 여러분이라면 F-86을 1세대와 2세대 중 어디에 넣으시겠어요?"
+  "yt_title": "이 전투기, 1세대일까 2세대일까? F-86 투표 #shorts",
+  "body": "F-86 세이버는 1세대 전투기일까요, 2세대 전투기일까요?\n\n세대는 그때 새로 나온 큰 기술로 나눕니다. 제트엔진, 초음속, 레이더와 미사일, 전기 신호 조종, 스텔스까지 단서 다섯 개를 차례로 보여 드려요.\n\n그런데 같은 F-86을 국방일보는 1세대, 미 공군협회지는 2세대로 봅니다. 나라나 국제기구가 정한 공식 기준이 없어서 자료마다 나누는 법이 달라요. '초음속은 2세대'도 국내에서 흔히 쓰는 구분입니다. 그래서 이번 투표에는 정답이 없어요.\n\n※ 국방일보 2022년, 미 공군협회지 2008년 글 기준. F-86 말고는 특정 기종이 아닌 개략 그림입니다.",
+  "insta": "이 전투기, 몇 세대로 보이나요? ✈️\n\n1 1세대\n2 2세대\n\n이름은 F-86 세이버. 단서가 하나씩 켜질 때마다 마음이 흔들릴 거예요. 끝까지 보고 나서도 처음 고른 번호 그대로인지 댓글로 알려 주세요.\n\n전투기와 무기 비교는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 F-86 Sabre: 1 first generation or 2 second generation? Cast your vote.",
+  "question": "💬 단서를 다 본 지금, 여러분 판정은 1 1세대 2 2세대?"
+ },
+ "tr": {
+  "전투기 세대": "Jet generations",
+  "이 전투기는 몇 세대?": "Which generation is it?",
+  "1세대": "Gen 1",
+  "2세대": "Gen 2",
+  "F-86 세이버": "F-86 Sabre",
+  "1세대의 새 기술 제트엔진": "Gen 1's new tech: jet engine",
+  "프로펠러": "Propeller",
+  "제트엔진": "Jet engine",
+  "왜 두 칸일까? 답은 끝에": "Why two slots? Wait for it",
+  "국내 자료에선 2세대: 초음속": "In Korea, gen 2: supersonic",
+  "소리 물결": "Sound waves",
+  "물결보다 앞에 있다": "Ahead of its own sound",
+  "3세대의 새 기술 레이더 · 미사일": "Gen 3: radar and missiles",
+  "맨눈엔 빈 하늘": "Empty to the eye",
+  "레이더엔 보인다": "Radar sees it",
+  "5세대가 꼭 갖춘 것은?": "What must gen 5 have?",
+  "4세대의 새 기술 전기 신호": "Gen 4: electric signals",
+  "조종간": "Control stick",
+  "날개 끝이 움직임": "The wing edge moves",
+  "컴퓨터": "Computer",
+  "5세대의 필수 조건 스텔스": "Gen 5 must-have: stealth",
+  "돌아온 전파: 큰 점": "Echo returns: big dot",
+  "딴 데로 튕김: 작은 점": "Bounced off: small dot",
+  "그런데 F-86만 왜 두 칸?": "But why two for the F-86?",
+  "책마다 다르다 1세대 : 2세대": "Sources differ: gen 1 or 2",
+  "국방일보(2022)": "Kookbang Ilbo (2022)",
+  "미 공군협회지(2008)": "Air Force Magazine (2008)",
+  "더 신기한 비교는 프로필에": "More matchups on our profile",
+  "나라가 정한 기준? 없다!": "An official rule? None!",
+  "어디로 갈까?": "Which way?",
+  "단서를 다 봤으니 여러분 판정은?": "Seen it all. Your verdict?"
  }
 }

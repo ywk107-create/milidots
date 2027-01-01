@@ -1,14 +1,15 @@
-"""MD143 전투기 세대(비교·랭킹, 픽셀 v3, 35.5초, 맑은 낮 톤). 3D = mil/assets_px_gen.py → px3/MD143, 하늘 장면의 땅은 MD156의 산골짜기 층(px3/MD156 ht·lt)을 다시 쓴다. 특정 기종은 F-86 하나뿐이고 나머지는 개략, 국기·글자 없음.
-흐름: F-86이 1번 칸에 쿵 → 2번 칸으로 튕김 → 1 제트엔진 → 2 초음속 → 3 레이더·미사일 → 4 전기 신호 → 5 스텔스 → 다섯 칸이 찼는데 F-86만 사이에 → 팝업북 두 권(1:2) → 머뭇거리다 다시 두 칸을 오가며 첫 장면"""
+"""MD143 전투기 세대(비교·랭킹, 픽셀 v3, 35.4초 참여형, 맑은 낮 톤). 3D = mil/assets_px_gen.py → px3/MD143, 하늘 장면의 땅은 MD156의 산골짜기 층(px3/MD156 ht·lt)을 다시 쓴다. 특정 기종은 F-86 하나뿐이고 나머지는 개략, 국기·글자 없음.
+참여형: 이 전투기는 1 1세대 2 2세대? 투표(정답 없음) → 단서 다섯 개가 켜질 때마다 내 표 바늘이 흔들린다 → 책마다 다르다 → 여러분 판정은? 바늘은 사실이 아니라 마음이 흔들리는 그림이다
+옛 흐름: F-86이 1번 칸에 쿵 → 2번 칸으로 튕김 → 1 제트엔진 → 2 초음속 → 3 레이더·미사일 → 4 전기 신호 → 5 스텔스 → 다섯 칸이 찼는데 F-86만 사이에 → 팝업북 두 권(1:2) → 머뭇거리다 다시 두 칸을 오가며 첫 장면"""
 import math, os, random, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 import px_tone; px_tone.day()
 from px_kit3 import *
-import px_ppl as PP, px_gen_mat as GMT; GMT.setup()
+import px_vote as V, px_ppl as PP, px_gen_mat as GMT; GMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 35.5; BGM = "hangar"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 35.4; TO = 35.5; BGM = "hangar"
 ep = Ep(ID, T, D, colors=56); A = ep.anc; D139 = "px3/MD156"
 T2, T3, T4, T5, T6, T7, T8, T9 = 4.0, 8.0, 12.0, 16.0, 20.0, 24.0, 27.5, 31.5; F = 15
 SCR = ((8, 34, 34), (16, 62, 56), (40, 118, 92), (112, 206, 140), (216, 252, 190)); WAVE = ((46, 104, 178), (120, 196, 236), (250, 252, 246)); px_tone.KEEP.update(SCR + WAVE)
@@ -126,15 +127,21 @@ def s8(t):
     return air(im, t)
 
 # ---------------- 글자(고정층) ----------------
-def card(h, t, no, t0, small, large, c=INK):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
+def card(h, t, no, t0, small, large, c=INK, t1=None):
+    px._NUM["34,326"] = no; k = pop(t, t0) if t1 is None else -int(4 * math.sin(math.pi * seg(t, t1, t1 + .2))); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); px.text(d, (180, 140 + k), large, c, FB22, "mt"); V.sub(h, 180, 168 + k, f"{small} {large}")
+YMIN = 228
+_tag = tag
+def tag(h, p, q, s): _tag(h, p, (q[0], min(max(q[1], YMIN), 446)), s)
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k])
-def chip(h, t, t0, s, x=22, y=460): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
+def chip(h, t, t0, s, x=22, y=444): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
 def strip(h, t, now, t0):
     """1~5번 칸이 하나씩 켜지는 진행 줄(끝이 보이게)"""
-    d = ImageDraw.Draw(h); w, x0, y = 26, 180 - 73, 194
+    d = ImageDraw.Draw(h); w, x0, y = 26, 180 - 73, 199
     for k in range(5):
         x = x0 + k * 30; on = k + 1 < now or (k + 1 == now and t > t0); j = -int(3 * math.sin(math.pi * seg(t, t0, t0 + .25))) if k + 1 == now else 0; d.rectangle([x, y + j, x + w - 1, y + 15 + j], fill=GOLD[1] if on else px.NIGHT[1], outline=INK); d.line([x + 1, y + 1 + j, x + w - 2, y + 1 + j], fill=GOLD[2] if on else px.NIGHT[2]); px.text(d, (x + w // 2, y + 3 + j), str(k + 1), INK if on else CREAM[1], FB11, "mt")
+    u = t - t0; L0 = (.5, .12, .86, .30, .70, .5)                                                     # 단서가 켜질 때마다 바늘이 새 자리로 흔들려 간다(마음 그림)
+    v = L0[now - 1] + (L0[now] - L0[now - 1]) * out_back(seg(u, .05, .55)) + (.16 + .05 * now) * math.exp(-max(0, u - .5) * .9) * math.sin(max(0, u - .5) * 7) * (u > .5) + .03 * math.sin(t * 3); v = clamp(v, 0, 1); X = int(70 + 220 * v)
+    V.badge(h, 46, 207, "1", t, -9, 1, "hot" if v < .45 else ""); V.badge(h, 314, 207, "2", t, -9, 1, "hot" if v > .55 else ""); d = ImageDraw.Draw(h); d.rectangle([68, 218, 292, 223], fill=INK); d.line([70, 220, 290, 220], fill=CREAM[2], width=2); d.line([180, 216, 180, 225], fill=CREAM[2], width=2); d.ellipse([X - 7, 214, X + 7, 228], fill=INK); d.ellipse([X - 5, 216, X + 5, 226], fill=L.RED)
 def o1(h, t):
     card(h, t, 1, -1, "같은 전투기인데", "1세대? 2세대?", L.RED); i = fr(t, 0, 60)
     if 1.35 < t < 2.0: tag(h, at("a", i, t, "nose"), (24, 214), "F-86 세이버")
@@ -146,7 +153,7 @@ def o2(h, t):
     if u > 2.2: chip(h, t, T2 + 2.2, "왜 두 칸일까? 답은 끝에")
 def o3(h, t):
     u = t - T3; card(h, t, 3, T3 + .1, "국내 자료에선", "2세대: 초음속", GOLD[0]); strip(h, t, 2, T3 + .3)
-    if .35 < u < 1.8: tag(h, ep.at(t, 292, 330), (212, 440), "소리 물결")
+    if .35 < u < 1.8: tag(h, ep.at(t, 292, 330), (176, 440), "소리 물결")
     if u > 2.3: chip(h, t, T3 + 2.3, "물결보다 앞에 있다")
 def o4(h, t):
     u = t - T4; i = fr(t, T4, 48, 12); card(h, t, 4, T4 + .1, "3세대의 새 기술", "레이더 · 미사일", GOLD[0]); strip(h, t, 3, T4 + .3)
@@ -179,8 +186,24 @@ ep.shakes = [(.30, 3), (1.14, 3), (2.62, 3), (3.55, 2), (T3 + 1.95, 3), (T5 + 1.
 SFX = [(0, "whoosh_rise"), (.30, "hit_crunch"), (.55, "whoosh_soft"), (1.14, "clank"), (1.4, "blip"), (2.02, "whoosh_soft"), (2.62, "hit_crunch"), (2.98, "whoosh_soft"), (3.55, "clank"), (T2, "whoosh_soft"), (T2 + .35, "blip"), (T2 + .9, "whoosh_rise"), (T2 + 1.75, "launch_roar"), (T2 + 2.25, "blip_soft"), (T2 + 3.2, "tick"), (T3, "whoosh_soft"), (T3 + .35, "blip"), (T3 + 1.1, "whoosh_rise"), (T3 + 1.95, "boom"), (T3 + 2.35, "blip_soft"), (T3 + 3.2, "tick"),
        (T4, "whoosh_soft"), (T4 + .35, "blip"), (T4 + 1.1, "radar_ping"), (T4 + 1.9, "tick"), (T4 + 2.3, "whoosh_rise"), (T4 + 3.1, "lock_beep"), (T5, "whoosh_soft"), (T5 + .1, "clank"), (T5 + .5, "zap"), (T5 + 1.46, "pop_low"), (T5 + 2.05, "clank"), (T5 + 2.5, "zap"), (T5 + 3.42, "pop_low"), (T6, "whoosh_soft"), (T6 + .5, "radar_ping"), (T6 + 1.2, "tick"), (T6 + 1.75, "whoosh_rise"), (T6 + 2.5, "buzz_down"), (T6 + 3.2, "radar_ping")] + \
       [(T7 + .52 + .18 * k, "clank") for k in range(5)] + [(T7 + 1.4, "whoosh_rise"), (T7 + 1.95, "alarm_2tone"), (T7 + 2.8, "tick"), (T8, "whoosh_soft"), (T8 + .62, "coin_get"), (T8 + 1.2, "whoosh_soft"), (T8 + 1.77, "coin_get"), (T8 + 2.45, "blip_soft"), (T8 + 3.3, "tick"), (T9, "whoosh_soft"), (T9 + .4, "blip"), (T9 + .9, "blip"), (T9 + 1.75, "hit_crunch"), (T9 + 2.15, "whoosh_soft"), (T9 + 2.75, "clank"), (T9 + 3.1, "whoosh_rise")]
+# ---------------- 참여형: 첫 장면·시각 맞추기·마지막 ----------------
+O_ = [T2, T3, T4, T5, T6, T7, T8, T9, TO]; N = [3.6]
+for q_ in (3.5, 3.6, 3.7, 3.6, 3.7, 3.2, 3.7, 3.0): N.append(round(N[-1] + q_, 3))
+NZ = N[-1]; NEW = lambda q: float(np.interp(q, O_, N)); q0 = lambda t: t * T2 / N[0]
+def gens(h, t, hot, t0=-1): V.badge(h, 74, 444, "1", t, t0, 2, "hot" if hot == 0 else "", label="1세대"); V.badge(h, 218, 444, "2", t, t0 + .15, 2, "hot" if hot == 1 else "", label="2세대")
+def on_(q): return 0 if .30 <= q < 1.0 or 2.62 <= q < 3.35 else 1 if 1.14 <= q < 2.3 or q >= 3.55 else -1      # 지금 앉은 칸이 켜진다
+def o0(h, t):
+    V.ask(h, t, -1, "이 전투기는", "몇 세대?"); V.timer(h, t, .9, 3.5); gens(h, t, on_(q0(t)))
+    if 1.0 < t < 2.5: tag(h, at("a", fr(q0(t), 0, 60), t, "nose"), (24, 214), "F-86 세이버")
+def oZ(h, t): V.ask(h, t, NZ + .05, "단서를 다 봤으니", "여러분 판정은?"); gens(h, t, on_((t - NZ) * T2 / (T - NZ)) if t > NZ + .7 else -1, NZ + .35)
+SC = ep.scenes; V.pace(ep, SC[0], 0, 1, 0, 1)
+ep.scenes = [(0, lambda t: s1(q0(t)), lambda t: SC[0][2](q0(t)), o0)] + [V.pace(ep, q, N[k], N[k + 1], O_[k], O_[k + 1]) for k, q in enumerate(SC[1:])] + [(NZ, lambda t: s1((t - NZ) * T2 / (T - NZ)), lambda t: (176, 330, 1.10 - .05 * seg(t, NZ, T) + .05 * in_out(seg(t, T - .6, T))), oZ)]
+ep.shakes = [(q * N[0] / T2, k) for q, k in ep.shakes if q < T2] + [(NEW(q), k) for q, k in ep.shakes if q >= T2] + [(NZ + q * (T - NZ) / T2, 2) for q in (.30, 1.14, 2.62, 3.55)]
+OLD = sorted(SFX); SFX = V.pacefx(OLD, 0, N[0], 0, T2) + V.think(.9, 3.5) + sum([V.pacefx(OLD, N[k], N[k + 1], O_[k], O_[k + 1]) for k in range(8)], []) + V.pacefx(OLD, NZ, T, 0, T2) + [(NZ + .35, "pop_8bit"), (NZ + .5, "pop_8bit")] + [(NZ + 1.2 + .5 * k, "blip_soft") for k in range(5)]
+SFX += [(NEW(q + .35) + .22 * k, "tick") for q in (T2, T3, T4, T5, T6) for k in range(4)]; SFX.sort()
 def frame(t):
-    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .15, T)) if t > T - .15 else out
+    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .2, T)) if t > T - .2 else out
+frame = V.cover(frame, lambda h, t: gens(h, 9, -1))
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):
