@@ -2,17 +2,18 @@
  "id": "MD152",
  "series": "원리 과학",
  "sub": "고체 vs 액체 로켓",
- "title": "영하 183도를 싣고 나는 로켓이 있다?",
+ "title": "누리호는 액체 로켓, 그럼 나로호는 1 액체 2 고체 3 둘 다?",
  "format": "픽셀 v3",
  "script": "mil/px_md152.py",
- "dur": 36.5,
+ "dur": 37.1,
  "thumb": {
   "lines": [
-   "영하 183도",
-   "싣고 난다"
+   "나로호는",
+   "무슨 로켓?"
   ],
-  "hl": "183도",
-  "t": 0.8
+  "hl": "무슨 로켓?",
+  "t": 0.8,
+  "en": "Liquid, solid or both?"
  },
  "beats": [
   {
@@ -21,8 +22,10 @@
     0,
     4
    ],
-   "caption": "영하 183도, 누리호는 무엇을 싣고 날까?",
-   "hl": "영하 183도"
+   "caption": "나로호는 1 액체 2 고체 3 둘 다?",
+   "hl": "1 액체 2 고체 3 둘 다",
+   "en": "Naro: 1 liquid 2 solid 3 both?",
+   "enhl": "1 liquid 2 solid 3 both"
   },
   {
    "scene": "px_v3",
@@ -30,8 +33,10 @@
     4,
     8
    ],
-   "caption": "정체는 액체산소, 등유와 함께 태운다",
-   "hl": "액체산소"
+   "caption": "누리호는 영하 183도 액체산소를 쓴다",
+   "hl": "영하 183도",
+   "en": "Nuri uses oxygen at -183°C",
+   "enhl": "-183°C"
   },
   {
    "scene": "px_v3",
@@ -39,8 +44,10 @@
     8,
     12
    ],
-   "caption": "액체 로켓은 연료와 산화제를 따로 담는다",
-   "hl": "따로"
+   "caption": "액체 로켓은 연료·산화제를 따로 담는다",
+   "hl": "따로",
+   "en": "Liquid type: two separate tanks",
+   "enhl": "two separate tanks"
   },
   {
    "scene": "px_v3",
@@ -48,8 +55,10 @@
     12,
     16
    ],
-   "caption": "고체 로켓은 연료와 산화제를 섞어 굳힌다",
-   "hl": "섞어 굳힌다"
+   "caption": "고체 로켓은 둘을 섞어 굳힌다",
+   "hl": "섞어 굳힌다",
+   "en": "Solid type: mixed into one block",
+   "enhl": "one block"
   },
   {
    "scene": "px_v3",
@@ -58,7 +67,9 @@
     20.5
    ],
    "caption": "액체는 밸브로 끄고, 다시 켤 수도 있다",
-   "hl": "다시 켤 수도"
+   "hl": "다시 켤 수도",
+   "en": "Valves can stop and restart it",
+   "enhl": "restart"
   },
   {
    "scene": "px_v3",
@@ -67,7 +78,9 @@
     24.5
    ],
    "caption": "고체는 보통 다 탈 때까지 탄다",
-   "hl": "다 탈 때까지"
+   "hl": "다 탈 때까지",
+   "en": "Solid usually burns to the end",
+   "enhl": "to the end"
   },
   {
    "scene": "px_v3",
@@ -75,26 +88,43 @@
     24.5,
     28
    ],
-   "caption": "그럼 나로호는 둘 중 어느 쪽일까?",
-   "hl": "나로호"
+   "caption": "그럼 나로호는 셋 중 몇 번일까?",
+   "hl": "몇 번",
+   "en": "So which number was Naro?",
+   "enhl": "which number"
   },
   {
    "scene": "px_v3",
    "t": [
     28,
+    30.6
+   ],
+   "caption": "나로호 1단은 액체, 그럼 2단은?",
+   "hl": "2단은",
+   "en": "Stage 1 was liquid. Stage 2?",
+   "enhl": "Stage 2"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    30.6,
     32.5
    ],
-   "caption": "둘 다 썼다. 1단은 액체, 2단은 고체",
-   "hl": "둘 다"
+   "caption": "답은 3번, 2단은 고체였다",
+   "hl": "답은 3번",
+   "en": "It's 3: stage 2 was solid",
+   "enhl": "It's 3"
   },
   {
    "scene": "px_v3",
    "t": [
     32.5,
-    36.5
+    37.1
    ],
-   "caption": "누리호는 액체 로켓, 다시 영하 183도",
-   "hl": "영하 183도"
+   "caption": "내 로켓은 1 액체 2 고체 3 둘 다?",
+   "hl": "1 액체 2 고체 3 둘 다",
+   "en": "Yours: 1 liquid 2 solid 3 both?",
+   "enhl": "1 liquid 2 solid 3 both"
   }
  ],
  "sources": [
@@ -105,21 +135,57 @@
   "한국민족문화대백과 나로호 https://encykorea.aks.ac.kr/Article/E0081037 (1단 액체 엔진, 2단 고체 킥 모터)",
   "한국항공우주연구원 누리호·나로호 https://www.kari.re.kr/kor/contents/51 https://www.kari.re.kr/kor/contents/55 (겉모습 비율 참고)"
  ],
- "verified": "2026-12-25 planning/sources_24.md 17번 표의 '일치' 16줄만 사용. 나로호 1단 제작사, 길이, 엔진 시험 횟수, 무기 이야기, '고체는 절대 못 끈다'는 표현은 뺌",
- "note": "로켓은 실제 비율을 참고한 개략 모양이고, 단면·색(산화제 파랑, 연료 노랑)·알갱이는 원리 설명용 그림이다. 실제 내부 구조와 다르다. 나로호 2단의 불은 1단이 떨어진 바로 뒤처럼 줄여 그렸다",
+ "verified": "2026-12-25 planning/sources_24.md 17번 표의 '일치' 16줄만 사용. 나로호 1단 제작사, 길이, 엔진 시험 횟수, 무기 이야기, '고체는 절대 못 끈다'는 표현은 뺌 / 2027-01-02 참여형: 답(나로호 1단 액체·2단 고체)은 위에서 확인한 내용 그대로. 높이 눈금은 올라가는 느낌만 보이는 연출로 숫자는 적지 않음. 새 사실·숫자 없음",
+ "note": "내가 로켓을 만든다면? 1 액체 2 고체 3 둘 다 · Your rocket: 1 liquid 2 solid 3 both\n로켓은 실제 비율을 참고한 개략 모양이고, 단면·색(산화제 파랑, 연료 노랑)·알갱이·높이 눈금은 원리 설명용 그림이다. 실제 내부 구조와 다르다. 나로호 2단의 불은 1단이 떨어진 바로 뒤처럼 줄여 그렸다",
  "tags": [
   "#밀리도트",
   "#누리호",
   "#나로호",
-  "#로켓",
-  "#원리",
-  "#픽셀아트",
-  "#shorts"
+  "#rocket",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "영하 183도를 싣고 나는 로켓이 있다? 고체 vs 액체 로켓 #shorts",
-  "body": "누리호는 영하 183도의 액체산소를 싣고 납니다.\n\n액체 로켓은 연료와 산화제(타게 해 주는 산소 공급원)를 두 탱크에 따로 담아요. 그래서 밸브로 끄고, 다시 켤 수도 있죠. 고체 로켓은 둘을 섞어 한 덩어리로 굳힙니다. 한 번 불이 붙으면 보통 다 탈 때까지 타요.\n\n그럼 나로호는? 둘 다 썼습니다. 1단은 액체, 2단은 고체였어요. 누리호는 액체 로켓입니다.\n\n※ 단면과 색은 원리 설명용 개략 그림이에요.\n\n더 신기한 원리 이야기는 채널에서 볼 수 있어요.",
-  "insta": "누리호가 싣고 나는 영하 183도, 정체는 액체산소예요. 액체 로켓은 껐다 켤 수도 있고, 고체 로켓은 보통 끝까지 탑니다. 나로호는 둘 다 썼어요. 1단은 액체, 2단은 고체! 우주 좋아하는 친구에게 보내 주세요.\n\n더 신기한 원리 이야기는 프로필에 있어요 👉 @mili__dot",
-  "question": "💬 여러분이 로켓을 만든다면 고체와 액체, 어느 쪽을 고를까요?"
+  "yt_title": "누리호는 액체 로켓, 그럼 나로호는? 1 액체 2 고체 3 둘 다 #shorts",
+  "body": "누리호는 액체 로켓입니다. 그럼 나로호는 1 액체, 2 고체, 3 둘 다?\n\n액체 로켓은 연료와 산화제(타게 해 주는 산소 공급원)를 두 탱크에 따로 담아요. 누리호가 쓰는 산화제는 영하 183도의 액체산소입니다. 밸브가 있어서 끄고 다시 켤 수도 있죠.\n\n고체 로켓은 둘을 섞어 한 덩어리로 굳힙니다. 한 번 불이 붙으면 보통 다 탈 때까지 타요.\n\n나로호의 답은 영상에서 단이 분리되는 순간에 나옵니다. 여러분이 로켓을 만든다면 몇 번을 고르실 건가요?\n\n※ 단면과 색은 원리 설명용 개략 그림이에요.\n\n더 신기한 원리 이야기는 채널에서 볼 수 있어요.",
+  "insta": "누리호는 액체 로켓입니다. 그럼 나로호는요? 🚀\n\n1 액체\n2 고체\n3 둘 다\n\n액체 로켓은 껐다 켤 수도 있고 고체 로켓은 보통 끝까지 탑니다. 여러분이 만든다면 몇 번인가요?\n\n더 신기한 원리 이야기는 프로필에 있어요 👉 @mili__dot\n\n🌏 Korea's Naro rocket: 1 liquid 2 solid 3 both? English subtitles included.",
+  "question": "💬 내가 로켓을 만든다면 1 액체 2 고체 3 둘 다?"
+ },
+ "tr": {
+  "고체 vs 액체 로켓": "Solid vs liquid",
+  "누리호는 액체 로켓 그럼 나로호는?": "Nuri is liquid. And Naro?",
+  "액체": "Liquid",
+  "고체": "Solid",
+  "둘 다": "Both",
+  "누리호가 태우는 것 액체산소+등유": "Liquid oxygen + kerosene",
+  "액체산소": "Liquid oxygen",
+  "등유": "Kerosene",
+  "액체산소는 영하 183도": "Liquid oxygen: -183°C",
+  "액체 로켓은 따로 탱크 2개": "Liquid type: two tanks",
+  "산화제": "Oxidizer",
+  "연료": "Fuel",
+  "여닫는 밸브": "Valves",
+  "고체 로켓은 섞어서 한 덩어리": "Solid type: one block",
+  "산화제 가루": "Oxidizer",
+  "연료 가루": "Fuel powder",
+  "부어서 굳힌다": "Pour and set",
+  "불을 끌 수 있는 쪽은?": "Which one can shut off?",
+  "액체는 밸브로 껐다 · 켰다": "Valves: off and on",
+  "밸브 열림": "Valve open",
+  "밸브 닫힘 = 불 꺼짐": "Valve shut = fire out",
+  "다시 열림 = 다시 점화": "Open again = relit",
+  "고체는 보통 끝까지": "Solid usually burns out",
+  "남은 양": "Left",
+  "줄어드는 덩어리": "Shrinking block",
+  "다 타야 꺼진다": "Stops when it's gone",
+  "이제 골라 보자 나로호는 몇 번?": "Last call: which is Naro?",
+  "1단은?": "Stage 1?",
+  "2단은?": "Stage 2?",
+  "나로호의 정답은 1단은 액체…": "Stage 1 is liquid, and...",
+  "나로호의 정답은 3번, 둘 다!": "It's 3, both!",
+  "높이": "Height",
+  "1단 = 액체": "Stage 1 = liquid",
+  "2단 = 고체 덩어리": "Stage 2 = solid block",
+  "더 신기한 원리는 프로필에": "More on our profile",
+  "내가 로켓을 만든다면 몇 번?": "Which would you build?"
  }
 }

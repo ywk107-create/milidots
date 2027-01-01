@@ -6,9 +6,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 import px_tone; px_tone.day()
 from px_kit3 import *
-import px_ppl as PP, px_sci_mat as SMT; SMT.setup()
+import px_vote as V, px_ppl as PP, px_sci_mat as SMT; SMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.5; BGM = "march"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 37.1; BGM = "march"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T1B, T2, T3, T4, T4B, T5, T6, T7, T8, T9 = 2.3, 4.0, 8.0, 12.0, 13.75, 16.0, 20.5, 24.5, 28.0, 32.5
 WHT = ((168, 200, 222), (214, 230, 236), (250, 250, 242)); SPC = ((14, 22, 58), (22, 44, 104), (38, 84, 158), (84, 150, 206), (170, 214, 234), (240, 246, 238)); px_tone.KEEP.update(SPC)
@@ -141,18 +141,21 @@ def s9(t):
 ease_ = lambda q: q * q * (3 - 2 * q)
 
 # ---------------- 글자(고정층) ----------------
-def card(h, t, no, t0, small, large, c=INK):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
+def card(h, t, no, t0, small, large, c=INK, t1=None, hold="?"):
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 140 + k + k2), large if on else hold, c if on else L.RED, FB22, "mt"); V.sub(h, 180, 168 + k, f"{small} {large if on else hold}")
+_tag = tag
+def tx(q, s): y = min(q[1], 446); return int(min(q[0], (290 if y > 258 else 338) - 10 - max(FB11.getlength(s), FB11.getlength(px.en(s) or "")))), y      # 영어 짝까지 안전 영역 안으로
+def tag(h, p, q, s): _tag(h, p, tx(q, s), s)
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k])
-def chip(h, t, t0, s, x=22, y=460): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
+def chip(h, t, t0, s, x=22, y=444): px.tag(h, tx((x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s), s)
+POS = ((74, 388, "액체"), (222, 388, "고체"), (150, 444, "둘 다"))
+def pick(h, t, hot, t0=-1, win=None): [V.badge(h, x, y, str(i + 1), t, t0 + .12 * i, 2, ("win" if i == 2 else "out") if win else "hot" if hot == i else "", win or 0, label=s) for i, (x, y, s) in enumerate(POS)]
 BL, YE = L.RAMP["xbl"][1], (190, 120, 20)
-def o1(h, t):
-    card(h, t, 1, -1, "누리호가 싣고 나는", "영하 183도?", L.RED)
-    if t > T1B + .45: tag(h, at("b", fr(t, T1B, 22), t, "mid"), (150, 452), "이 파란 액체는?")
+def o1(h, t): V.ask(h, t, -1, "누리호는 액체 로켓", "그럼 나로호는?"); V.timer(h, t, .6, 3.9); pick(h, t, V.turn(t, .6, 3, .3))
 def o2(h, t):
-    i = fr(t, T2, 48); u = t - T2; card(h, t, 2, T2 + .1, "정체는 둘의 만남", "액체산소+등유", GOLD[0])
+    i = fr(t, T2, 48); u = t - T2; card(h, t, 2, T2 + .1, "누리호가 태우는 것", "액체산소+등유", GOLD[0])
     if .45 < u < 2.35: tag(h, at("c", i, t, "lx"), (24, 300), "액체산소"); tag(h, at("c", i, t, "kr"), (232, 300), "등유")
-    if u > 2.35: chip(h, t, T2 + 2.35, "나로호도 같은 로켓일까?")
+    if u > 2.35: chip(h, t, T2 + 2.35, "액체산소는 영하 183도")
 def o3(h, t):
     i = fr(t, T3, 48); u = t - T3; card(h, t, 3, T3 + .1, "액체 로켓은 따로", "탱크 2개", GOLD[0])
     if u > 1.0: tag(h, at("d", i, t, "ox"), (24, 214), "산화제")
@@ -176,19 +179,17 @@ def o6(h, t):
     if u > 3.3: tag(h, at("h", i, t, "bot"), (24, 430), "다 타야 꺼진다")
     elif u > .7: tag(h, at("h", i, t, "face"), (196, 430), "줄어드는 덩어리")
 def o7(h, t):
-    i = fr(t, T7, 42); u = t - T7; card(h, t, 7, T7 + .1, "둘 중 어느 쪽?", "나로호?", L.RED)
+    i = fr(t, T7, 42); u = t - T7; V.ask(h, t, T7 + .1, "이제 골라 보자", "나로호는 몇 번?"); pick(h, t, V.turn(t, T7 + .9, 3, .34), T7 + .35)
     if u > .55:
         k = int((u - .55) / .48) % 2
-        if k == 0: tag(h, at("i", i, t, "s1"), (226, 400), "1단은?")
+        if k == 0: tag(h, at("i", i, t, "s1"), (24, 300), "1단은?")
         else: tag(h, at("i", i, t, "s2"), (226, 240), "2단은?")
 def o8(h, t):
-    i = fr(t, T8, 54); u = t - T8; card(h, t, 8, T8 + .1, "둘 다 썼다", "1단 액체·2단 고체", GOLD[0])
+    i = fr(t, T8, 54); u = t - T8; card(h, t, 8, T8 + .1, "나로호의 정답은", "3번, 둘 다!", L.RED, T8 + 2.6, "1단은 액체…"); V.gauge(h, 74, 212, "높이", None, "", .12 + .8 * u / 4.5, red=2); pick(h, t, -1, T8 + 2.2, T8 + 2.6)
     if u < 1.9 and u > .25: tag(h, at("j", i, t, "e1u" if u < .85 else "s1"), (24, 300), "1단 = 액체")
-    if 2.35 < u < 3.0: tag(h, at("j", i, t, "blk"), (24, 430), "2단 = 고체 덩어리")
-    if u > 3.0: chip(h, t, T8 + 3.0, "더 신기한 원리는 프로필에")
-def o9(h, t):
-    i = fr(t, T9, 48); u = t - T9; card(h, t, 9, T9 + .1, "누리호는 액체 로켓", "영하 183도", L.RED)
-    if u > 2.5: tag(h, at("k", i, t, "wr"), (212, 214), "하얀 김")
+    if 2.35 < u < 3.0: tag(h, at("j", i, t, "blk"), (24, 300), "2단 = 고체 덩어리")
+    if u > 3.0: chip(h, t, T8 + 3.0, "더 신기한 원리는 프로필에", 22, 236)
+def o9(h, t): V.ask(h, t, T9 + .1, "내가 로켓을 만든다면", "몇 번?"); pick(h, t, V.turn(t, T9 + 1.1, 3, .42), T9 + .4)
 ep.scenes = [(0, s1, lambda t: (180, 330, 1.10 - .08 * out_cubic(seg(t, 0, .6)) + 1.3 * in_cubic(seg(t, 1.85, T1B))) if t < T1B else (180, 340, 1.30 - .28 * out_cubic(seg(t, T1B, T1B + .5)) + .04 * seg(t, T1B + .5, T2)), o1),
              (T2, s2, lambda t: (180, 330, 1.0 + .05 * seg(t, T2, T2 + 1.4) + .04 * out_cubic(seg(t, T2 + 1.45, T2 + 1.7))), o2), (T3, s3, lambda t: (180, 330, z(t, T3, T4, 1.0, 1.05)), o3), (T4, s4, lambda t: (180, 320, z(t, T4, T4B, 1.0, 1.05)) if t < T4B else (180, 330, z(t, T4B, T5, 1.0, 1.06)), o4),
              (T5, s5, lambda t: (180, 340, z(t, T5, T6, 1.0, 1.05)), o5), (T6, s6, lambda t: (180, 340, z(t, T6, T7, 1.0, 1.06)), o6), (T7, s7, lambda t: (180, 230, z(t, T7, T8, 1.0, 1.06)), o7), (T8, s8, lambda t: (180, 340, 1.0 + .05 * seg(t, T8 + 2.6, T9)), o8), (T9, s9, lambda t: (180, 330, 1.0 + .10 * in_out(seg(t, T9 + 2.4, T))), o9)]
@@ -196,8 +197,11 @@ ep.shakes = [(.04, 3), (.4, 2), (.9, 2), (T2 + 1.45, 3), (T3 + 1.0, 2), (T4B + 1
 SFX = [(0, "launch_roar"), (.05, "boom"), (1.9, "whoosh_rise"), (T1B + .1, "pop_low"), (T1B + .5, "blip"), (T1B + 1.1, "blip_soft"), (T2, "whoosh_soft"), (T2 + .5, "blip"), (T2 + 1.0, "tick"), (T2 + 1.45, "boom"), (T2 + 2.35, "blip"), (T2 + 3.2, "tick"), (T3, "whoosh_soft"), (T3 + .2, "whoosh_rise"), (T3 + 1.0, "clank"), (T3 + 1.4, "blip"), (T3 + 2.1, "blip"), (T3 + 3.0, "blip_soft"),
        (T4, "whoosh_soft"), (T4 + .35, "blip"), (T4 + 1.0, "tick"), (T4B, "whoosh_soft"), (T4B + .8, "blip"), (T4B + 1.45, "hit_crunch"), (T5, "whoosh_soft"), (T5 + .1, "launch_roar"), (T5 + 1.7, "clank"), (T5 + 2.3, "tick"), (T5 + 3.0, "boom"), (T5 + 3.8, "blip_soft"), (T6, "whoosh_soft"), (T6 + .15, "boom"), (T6 + 1.0, "tick"), (T6 + 1.8, "tick"), (T6 + 2.5, "tick"), (T6 + 3.3, "buzz_down"),
        (T7, "whoosh_soft"), *[(T7 + .55 + .48 * k, "blip" if k % 2 else "pop_low") for k in range(6)], (T8, "whoosh_soft"), (T8 + .1, "launch_roar"), (T8 + 1.12, "clank"), (T8 + 1.8, "whoosh_rise"), (T8 + 2.6, "boom"), (T8 + 3.05, "coin_get"), (T9, "whoosh_soft"), (T9 + 1.0, "tick"), (T9 + 1.9, "pop_low"), (T9 + 2.5, "blip"), (T9 + 3.4, "whoosh_rise")]
-def frame(t):
+SFX = [q for q in SFX if not (T1B < q[0] < T2 or q == (T9 + 2.5, "blip"))] + V.think(.6, 3.9) + [(T7 + .35 + .12 * k, "pop_8bit") for k in range(3)] + V.win(T8 + 2.6) + V.out(T8 + 2.6) + [(T9 + .4 + .12 * k, "pop_8bit") for k in range(3)] + [(T9 + 1.1 + .42 * k, "blip_soft") for k in range(7)]; SFX.sort()
+def _fr(t):
     out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .3, T)) if t > T - .3 else out
+
+frame = V.cover(_fr, lambda h, t: pick(h, 9, -1))
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):
