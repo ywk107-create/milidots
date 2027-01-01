@@ -106,7 +106,7 @@ ep.scenes = [(0, plunge, lambda t: (190, 345, z(t, 0, 2.6, 1.04, 1.22, .4))), (2
     (20, lambda t: swim(t, True, 1.6), lambda t: (190, 340, z(t, 20, 22.6, 1.3, 1.16))), (22.6, climb, lambda t: (190, 350, z(t, 22.6, 25, 1.25, 1.10))), (25.0, road, lambda t: (180, 350, z(t, 25, 26, 1.15, 1.08, .5))), (26, fac, lambda t: (180, 335, z(t, 26, 29.6, 1.35, 1.10))), (29.6, tarp, lambda t: (180, 340, z(t, 29.6, 32.2, 1.35, 1.10))), (32.2, lambda t: swim(t, False, 2.0), lambda t: (180, 340, z(t, 32.2, 34, 1.3, 1.06)))]
 # ---------------- 글자(고정층) ----------------
 def big(h, t, t0, top, n, unit, dur=.8, c=GOLD[1], pre="", sc=3):
-    k = pop(t, t0); u = out_cubic(seg(t, t0, t0 + dur)); title(h, 180, 110 + k, top, CREAM[2], 1); return title(h, 176, 138 + k, f"{pre}{int(round(n * u))}{unit}", c, sc, w=3)
+    k = pop(t, t0); u = out_cubic(seg(t, t0, t0 + dur)); title(h, 180, 110 + k, top, CREAM[2], 1); r = title(h, 176, 138 + k, f"{pre}{int(round(n * u))}{unit}", c, sc, w=3); px.en_out(h, 180, r[3] + 6, f"{top} {n}{unit}"); return r
 def o1_(h, t): d = px.sign(h, [34, 104, 326, 190], None); px.text(d, (190, 115), "배에서 바다로", INK, FB22, "mt"); px.text(d, (180, 152), "뛰어드는 장갑차?", GOLD[0], FB22, "mt")
 def o2(h, t):
     if t < 5.2: lines(h, t, 2.8, "해병대 상륙돌격장갑차", "KAAV", GOLD[1], sc=3)
@@ -121,7 +121,7 @@ def o4(h, t):
 def o5(h, t):
     if t < 17:
         lines(h, t, 13.8, "물을 빨아들여", "뒤로", GOLD[1])
-        if 14.2 < t < 17: tag(h, ep.at(t, IN[0], IN[1]), (208, 452), "흡입구")
+        if 14.2 < t < 17: tag(h, ep.at(t, IN[0], IN[1]), (208, 444), "흡입구")
         if t > 15: tag(h, ep.at(t, *C0["fan"]), (120, 224), "펌프 날개")
         if t > 15.7: tag(h, ep.at(t, NZ[0] + 4, NZ[1] + 6), (24, 440), "분사구")
     else: lines(h, t, 17.2, "반작용으로 차체는", "앞으로", GOLD[1])
@@ -132,7 +132,7 @@ def o9(h, t):
     lines(h, t, 26.2, "미국 AAV7A1을 들여와", "국내 생산", GOLD[1])
 def o10(h, t):
     lines(h, t, 29.8, "후속 시제품", "KAAV-II", GOLD[1])
-    if t > 30.4: px.tag(h, (88, 462), "물 위 시속 20km 안팎")
+    if t > 30.4: px.tag(h, (88, 447), "물 위 시속 20km 안팎")
 def o11(h, t): k = pop(t, 32.4); d = px.sign(h, [34, 104 + k, 326, 190 + k], None) if t > 32.4 else None; d and (px.text(d, (190, 115 + k), "물 위 시속 20km 안팎", INK, FB22, "mt"), px.text(d, (180, 152 + k), "얼마나 달라질까?", GOLD[0], FB22, "mt"))
 N = dict(sw=3.4, se=7.2, re=9.7, cu=12.5, go=15.5, an=18.3, cl=22.3, rd=24.5, fa=25.9, ta=28.5, en=31.3); ANS = 20.4; KM = ("13", "40", "72")
 def float_(h, t, t0, hot=-1, on=False):
@@ -144,10 +144,10 @@ def q2(h, t):
     a = ANS; u = seg(t, a - .55, a); v = 72 - 59 * in_cubic(u)
     if t < a: V.ask(h, t, N["an"] + .1, "물 위 속도, 답은?", "지금 바꿔도 된다"); V.timer(h, t, N["an"] + .3, a)
     else: big(h, t, a, "물 위에서 시속", 13, "km", .01, pre="약 ")
-    V.gauge(h, 280, 250, "속도", int(round(v)) if t > a - .55 else "?", "km/h", v / 72 if t > a - .55 else .5 + .45 * math.sin(t * 9), t, N["an"] + .3); float_(h, t, N["an"] + .2, V.turn(t, N["an"] + .5, 3, .3), t > a)
+    V.gauge(h, 280, 258, "SPEED", int(round(v)) if t > a - .55 else "?", "km/h", v / 72 if t > a - .55 else .5 + .45 * math.sin(t * 9), t, N["an"] + .3); float_(h, t, N["an"] + .2, V.turn(t, N["an"] + .5, 3, .3), t > a)
     if t > a: V.stamp(h, 78, 384, "정답", t, a + .15)
 def o7(h, t): lines(h, t, 22.8, "해변에 오르면", "궤도로 달린다", CREAM[2], sc=1); V.gauge(h, 74, 226, "땅 위 속도", None, "", .18 + .5 * seg(t, 22.8, 25), t, 22.8, red=.9)
-def o8(h, t): big(h, t, 25.1, "땅에서 시속", 72, "km", .5); V.gauge(h, 74, 236, "땅 위 속도", None, "", .68 + .32 * out_cubic(seg(t, 25, 25.5)), t, 20, red=.9)
+def o8(h, t): big(h, t, 25.1, "땅에서 시속", 72, "km", .5); V.gauge(h, 74, 252, "땅 위 속도", None, "", .68 + .32 * out_cubic(seg(t, 25, 25.5)), t, 20, red=.9)
 def o4s(h, t): V.step(h, t, 10.9, 1, "뭐가 미나?", .8); t >= 11.7 and lines(h, t, 11.7, "뒤쪽", "워터젯", GOLD[1]); a = A("rear0"); 11.9 < t < 12.9 and tag(h, ep.at(t, *a["jet"]), (34, 450), "양쪽에 2개")
 def o5b(h, t): V.step(h, t, 17, 2, "왜 앞으로?", .95); t >= 17.95 and lines(h, t, 17.95, "반작용으로 차체는", "앞으로", GOLD[1])
 def dark(t):

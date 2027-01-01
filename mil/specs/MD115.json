@@ -11,7 +11,8 @@
    "물 위에선 몇 번?"
   ],
   "hl": "몇 번?",
-  "t": 0.9
+  "t": 0.9,
+  "en": "72 on land. On water?"
  },
  "sources": [
   "Army Technology 2010-12-19 \"AAV7A1 Amphibious Assault Vehicle (AAVP-7A1), USMC\" https://www.army-technology.com/projects/aav7a1assault/ — 삼성테크윈·United Defense 생산, KAAV7A1은 대한민국 해병대 운용, 승무원/병력 3/21, 최고 속도 육상 72.4km/h·수상 13.2km/h, 14,000gpm 워터젯 펌프 2개, 무장 40mm 유탄발사기(K4)·12.7mm 기관총(K6)",
@@ -23,20 +24,18 @@
   "BAE Systems \"Assault Amphibious Vehicle\" https://www.baesystems.com/en-uk/product/assault-amphibious-vehicle — AAV7A1 워터젯 펌프 2개, 함정에서 해안으로 병력·화물 수송"
  ],
  "verified": "2026-12-20 web-fetch로 원문 확인(2곳 이상 일치한 것만). 해병대 운용(Army Technology·비즈한국·Army Recognition), 미 AAV7A1 기술 도입·국내 생산(비즈한국 '기술도입 방식 국내 생산'·Army Technology '삼성테크윈 생산'·Army Recognition 'AAVP-7A1 파생'), 함정에서 해안까지 병력 수송(FAS·BAE·Army Technology), 승무원 3·병력 21(FAS·Army Technology, Army Recognition은 21~25명이라 AAV7A1 기준 21로 표기), 워터젯 2개(Army Technology·BAE), 수상 약 13km/h(Army Technology 13.2·Army Recognition 13·헤럴드 13.2), 육상 72km/h(Army Technology 72.4·Army Recognition 72), KAAV-II 2026년 5월 시제품 공개(헤럴드·Army Recognition·Defense Post), KAAV-II 수상 20km/h 안팎(헤럴드·Defense Post·Army Recognition). 뺀 것: 도입·양산 연도(1998년은 비즈한국 1곳뿐, 라이선스 계약 연도는 확인 못 함), 무게(25.6t·23t 출처마다 다름), 보유 대수(160여 대는 2019년 1곳·민감), KAAV-II 개발·양산 일정(2028·2029 vs 2032 출처마다 다름)·무장·육상 속도(미공개·출처 차이), 후방 램프 하차·물 위 방향 전환 방식(원문 미확인). 워터젯 원리(빨아들인 물을 뒤로 뿜고 그 반작용으로 전진)는 교과 수준 설명, 단면은 개략 그림",
- "note": "파도치는 바다, 어둑한 장갑차 안. 1 탄다 / 2 못 탄다 (타 본 분은 몇 분 버텼는지도 적어 주세요)\n장갑차와 워터젯 단면은 개략 그림입니다. 승무원 3명·병력 21명은 원형 AAV7A1 기준이고, KAAV-II 속도는 2026년 12월 기준 공개된 시제품 수준입니다.",
+ "note": "파도치는 바다, 어둑한 장갑차 안. 1 탄다 / 2 못 탄다 (타 본 분은 몇 분 버텼는지도 적어 주세요) · Ride the waves in here? 1 Yes / 2 No way\n장갑차와 워터젯 단면은 개략 그림입니다. 승무원 3명·병력 21명은 원형 AAV7A1 기준이고, KAAV-II 속도는 2026년 12월 기준 공개된 시제품 수준입니다.",
  "tags": [
   "#밀리도트",
-  "#KAAV",
   "#상륙돌격장갑차",
-  "#해병대",
-  "#워터젯",
-  "#병기해부",
-  "#shorts"
+  "#KAAV",
+  "#military",
+  "#pixelart"
  ],
  "post": {
   "yt_title": "땅에선 시속 72km, 물 위에선 몇 km? 해병대 KAAV #shorts",
   "body": "땅에서 시속 72km로 달리는 장갑차가 바다로 뛰어듭니다. 물 위에선 시속 몇 km일까요? 1 13km, 2 40km, 3 72km. 영상에서 먼저 골라 보세요.\n\n해병대 상륙돌격장갑차 KAAV는 상륙함에서 바다로 나가 해안까지 병력을 싣고 갑니다. 물 위에서 미는 힘은 차체 뒤쪽 워터젯 2개에서 나옵니다. 펌프가 물을 빨아들여 뒤로 세게 뿜으면 그 반작용으로 차체가 앞으로 나갑니다.\n\n승무원 3명이 병력 21명을 태웁니다(원형 AAV7A1 기준). 미국 AAV7A1을 기술 도입해 국내에서 생산했습니다. 2026년 5월에는 후속 KAAV-II 시제품이 공개됐습니다.\n\n※ 장비와 워터젯 단면은 개략 그림입니다.",
-  "insta": "땅에선 시속 72km, 물 위에선 몇 km일까요? 🌊\n\n1 13km\n2 40km\n3 72km\n\n정답은 영상에서!\n해병대 KAAV는 뒤쪽 워터젯 2개로 물을 뿜으며 나아가요.\n어둑한 차 안에서 파도를 탄다면, 버틸 수 있나요?\n\n다른 장비의 속도가 궁금하다면 프로필에서 이어 보세요 👉 @mili__dot",
+  "insta": "땅에선 시속 72km, 물 위에선 몇 km일까요? 🌊\n\n1 13km\n2 40km\n3 72km\n\n정답은 영상에서!\n해병대 KAAV는 뒤쪽 워터젯 2개로 물을 뿜으며 나아가요.\n어둑한 차 안에서 파도를 탄다면, 버틸 수 있나요?\n\n다른 장비의 속도가 궁금하다면 프로필에서 이어 보세요 👉 @mili__dot\n\n🌏 72 km/h on land. On water: 13, 40 or 72? English subtitles included.",
   "question": "💬 이 안에서 파도를 탈 수 있나요? 1 탄다 2 못 탄다"
  },
  "beats": [
@@ -47,7 +46,9 @@
     3.4
    ],
    "caption": "땅에선 72km, 물 위에선 1·2·3 몇 번?",
-   "hl": "몇 번"
+   "hl": "몇 번",
+   "en": "72 km/h on land. On water?",
+   "enhl": "On water?"
   },
   {
    "scene": "px_v2",
@@ -56,7 +57,9 @@
     5.3
    ],
    "caption": "해병대 상륙돌격장갑차 KAAV",
-   "hl": "KAAV"
+   "hl": "KAAV",
+   "en": "KAAV, Marine assault vehicle",
+   "enhl": "KAAV"
   },
   {
    "scene": "px_v2",
@@ -65,7 +68,9 @@
     7.2
    ],
    "caption": "함정에서 해안까지 바다를 건넌다",
-   "hl": "해안까지"
+   "hl": "해안까지",
+   "en": "It sails from ship to shore",
+   "enhl": "to shore"
   },
   {
    "scene": "px_v2",
@@ -74,7 +79,9 @@
     9.7
    ],
    "caption": "승무원 3명이 병력 21명을 태운다",
-   "hl": "21명"
+   "hl": "21명",
+   "en": "Crew of 3 carries 21 troops",
+   "enhl": "21 troops"
   },
   {
    "scene": "px_v2",
@@ -83,7 +90,9 @@
     12.5
    ],
    "caption": "물 위에서 미는 힘은 뒤쪽 워터젯",
-   "hl": "워터젯"
+   "hl": "워터젯",
+   "en": "At sea, rear water jets push",
+   "enhl": "water jets"
   },
   {
    "scene": "px_v2",
@@ -92,7 +101,9 @@
     15.5
    ],
    "caption": "펌프로 빨아들인 물을 뒤로 뿜고",
-   "hl": "뒤로"
+   "hl": "뒤로",
+   "en": "Pumps suck water, shoot it back",
+   "enhl": "shoot it back"
   },
   {
    "scene": "px_v2",
@@ -101,7 +112,9 @@
     18.3
    ],
    "caption": "그 반작용으로 차체는 앞으로",
-   "hl": "앞으로"
+   "hl": "앞으로",
+   "en": "The reaction drives it forward",
+   "enhl": "forward"
   },
   {
    "scene": "px_v2",
@@ -110,7 +123,9 @@
     20.4
    ],
    "caption": "그럼 속도는? 답 바꿀 사람?",
-   "hl": "답 바꿀"
+   "hl": "답 바꿀",
+   "en": "How fast? Change your answer?",
+   "enhl": "Change"
   },
   {
    "scene": "px_v2",
@@ -119,7 +134,9 @@
     22.3
    ],
    "caption": "정답은 1번, 물 위 시속 약 13km",
-   "hl": "1번"
+   "hl": "1번",
+   "en": "Answer 1: ~13 km/h on water",
+   "enhl": "Answer 1"
   },
   {
    "scene": "px_v2",
@@ -128,7 +145,9 @@
     25.9
    ],
    "caption": "해변에 오르면 땅에선 시속 72km",
-   "hl": "72km"
+   "hl": "72km",
+   "en": "On land, it does 72 km/h",
+   "enhl": "72 km/h"
   },
   {
    "scene": "px_v2",
@@ -137,7 +156,9 @@
     28.5
    ],
    "caption": "미국 AAV7A1을 들여와 국내 생산",
-   "hl": "국내 생산"
+   "hl": "국내 생산",
+   "en": "US AAV7A1, built in Korea",
+   "enhl": "built in Korea"
   },
   {
    "scene": "px_v2",
@@ -145,8 +166,10 @@
     28.5,
     31.3
    ],
-   "caption": "2026년 5월, 후속 KAAV-II 시제품 공개",
-   "hl": "KAAV-II"
+   "caption": "2026년 5월, KAAV-II 시제품 공개",
+   "hl": "KAAV-II",
+   "en": "May 2026: KAAV-II unveiled",
+   "enhl": "KAAV-II"
   },
   {
    "scene": "px_v2",
@@ -154,9 +177,43 @@
     31.3,
     36.6
    ],
-   "caption": "어둑한 안에서 파도 타기, 1 탄다 2 못 탄다",
-   "hl": "1 탄다 2 못 탄다"
+   "caption": "어둑한 안에서 파도, 1 탄다 2 못 탄다",
+   "hl": "1 탄다 2 못 탄다",
+   "en": "Ride waves? 1 Yes 2 No way",
+   "enhl": "1 Yes 2 No way"
   }
  ],
- "dur": 36.6
+ "dur": 36.6,
+ "tr": {
+  "KAAV 상륙돌격장갑차": "Marine AFV",
+  "땅에선 시속 72km 물 위에선 몇 km?": "72 km/h on land. On water?",
+  "땅 위 속도": "On land",
+  "물 위 속도": "On water",
+  "해병대 상륙돌격장갑차 KAAV": "Marines' amphibious vehicle",
+  "함정에서 해안까지 바다를 건넌다": "Ship to shore, across the sea",
+  "승무원 3 + 병력 21명": "Crew 3 + 21 troops",
+  "승무원 3": "Crew 3",
+  "물 위에서 시속 13km": "~13 km/h on water",
+  "명": "people",
+  "약 0km": "~0 km",
+  "병력 21": "Troops 21",
+  "뭐가 미나?": "What pushes it?",
+  "뒤쪽 워터젯": "Water jets at the rear",
+  "양쪽에 2개": "2, one each side",
+  "물을 빨아들여 뒤로": "Suck in water, shoot it back",
+  "흡입구": "Intake",
+  "펌프 날개": "Pump blades",
+  "분사구": "Nozzle",
+  "왜 앞으로?": "Why forward?",
+  "반작용으로 차체는 앞으로": "Reaction pushes it forward",
+  "물 위 속도, 답은? 지금 바꿔도 된다": "Speed on water? Switch now?",
+  "해변에 오르면 궤도로 달린다": "On the beach, it runs on tracks",
+  "땅에서 시속 72km": "72 km/h on land",
+  "미국 AAV7A1을 들여와 국내 생산": "US AAV7A1, built in Korea",
+  "후속 시제품 KAAV-II": "Next-gen prototype",
+  "물 위 시속 20km 안팎": "~20 km/h on water",
+  "이 안에서 파도를 탈 수 있나요?": "Could you ride waves in here?",
+  "탄다": "Yes",
+  "못 탄다": "No way"
+ }
 }
