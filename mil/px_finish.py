@@ -52,7 +52,8 @@ def one(q, render):
         if os.path.getmtime(f"{od}/{q}.mp4") < t0: return f"{q} 실패: 새 mp4가 만들어지지 않았다"
     bad = px.check_motion(f"{od}/{q}.mp4")
     bad += [f"{n} 없음" for n in ("thumb.png", "upload.txt", "contact.png") if not os.path.exists(f"{od}/{n}")]
-    if render and not bad: pin(q); tidy(q); index()
+    if not bad and int(q[2:]) >= 109 and q != "MD132": pin(q)  # 글만 다시 쓴 뒤 --check를 돌려도 고정댓글이 짧아진다. 이미 올라간 편은 그대로
+    if render and not bad: tidy(q); index()
     return f"{q} {'불합격: ' + ', '.join(bad) if bad else '합격'} ({time.time() - t0:.0f}초) → 그림은 {od}/contact.png로 확인"
 
 if __name__ == "__main__":
