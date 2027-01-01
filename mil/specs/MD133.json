@@ -2,100 +2,140 @@
  "id": "MD133",
  "series": "원리 과학",
  "sub": "풍선 전차",
- "title": "약 42kg 전차로 적을 속일 수 있을까? 풍선 전차의 비밀",
+ "title": "셋 중 하나만 진짜 전차, 몇 번일까? 풍선 전차의 비밀",
  "format": "픽셀 v3",
  "script": "mil/px_md133.py",
- "dur": 36.0,
+ "dur": 37.4,
  "thumb": {
   "lines": [
-   "약 42kg",
-   "전차?",
-   "풍선이었다"
+   "진짜 전차는",
+   "몇 번?"
   ],
-  "hl": "풍선이었다",
-  "t": 2.6
+  "hl": "몇 번?",
+  "t": 0.6,
+  "en": "Which tank is real?"
  },
  "beats": [
   {
    "scene": "px_v2",
    "t": [
     0,
-    4
+    3.4
+   ],
+   "caption": "셋 중 하나만 진짜 전차, 몇 번일까?",
+   "hl": "하나만 진짜",
+   "en": "Only one tank is real. Which?",
+   "enhl": "Only one"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    3.4,
+    6.4
    ],
    "caption": "약 42kg 전차로 적을 속인다고?",
-   "hl": "약 42kg"
+   "hl": "약 42kg",
+   "en": "Fooling the enemy with 42 kg?",
+   "enhl": "42 kg"
   },
   {
    "scene": "px_v2",
    "t": [
-    4,
-    8
+    6.4,
+    9.4
    ],
    "caption": "진짜는 30톤이 넘고, 풍선은 약 42kg",
-   "hl": "30톤"
+   "hl": "30톤",
+   "en": "Real: over 30 t. Balloon: 42 kg",
+   "enhl": "over 30 t"
   },
   {
    "scene": "px_v2",
    "t": [
-    8,
-    12
+    9.4,
+    12.2
    ],
-   "caption": "2차 대전 때 미 육군에 속이는 부대가 있었다",
-   "hl": "속이는 부대"
+   "caption": "2차 대전 미군엔 속이는 부대가 있었다",
+   "hl": "속이는 부대",
+   "en": "WWII: a US Army unit of tricks",
+   "enhl": "unit of tricks"
   },
   {
    "scene": "px_v2",
    "t": [
-    12,
-    16
+    12.2,
+    15.4
    ],
    "caption": "그런데 하늘에서 보면 들킨다. 왜?",
-   "hl": "왜?"
+   "hl": "왜?",
+   "en": "But from above it failed. Why?",
+   "enhl": "Why?"
   },
   {
    "scene": "px_v2",
    "t": [
-    16,
-    20.5
+    15.4,
+    19.3
    ],
-   "caption": "답은 자국, 불도저로 가짜 궤도 자국을 냈다",
-   "hl": "가짜 궤도 자국"
+   "caption": "답은 자국, 불도저로 가짜 자국을 냈다",
+   "hl": "가짜 자국",
+   "en": "No tracks! So dozers faked them",
+   "enhl": "No tracks!"
   },
   {
    "scene": "px_v2",
    "t": [
-    20.5,
-    24.5
+    19.3,
+    22.8
    ],
-   "caption": "큰 스피커로 부대가 움직이는 소리도 틀었다",
-   "hl": "소리"
+   "caption": "스피커로 부대 움직이는 소리도 틀었다",
+   "hl": "소리",
+   "en": "Speakers faked army noise too",
+   "enhl": "army noise"
   },
   {
    "scene": "px_v2",
    "t": [
-    24.5,
-    28.5
+    22.8,
+    26.0
    ],
    "caption": "1945년 3월엔 두 개 사단인 척했다",
-   "hl": "두 개 사단"
+   "hl": "두 개 사단",
+   "en": "March 1945: faked 2 divisions",
+   "enhl": "2 divisions"
   },
   {
    "scene": "px_v2",
    "t": [
-    28.5,
-    32.5
+    26.0,
+    29.2
    ],
    "caption": "요즘 풍선은 열도 흉내 낸다(2023년)",
-   "hl": "열도"
+   "hl": "열도",
+   "en": "New balloons fake heat (2023)",
+   "enhl": "fake heat"
   },
   {
    "scene": "px_v2",
    "t": [
-    32.5,
-    36.0
+    29.2,
+    33.3
    ],
-   "caption": "그럼 저 들판의 전차는 진짜일까?",
-   "hl": "진짜일까?"
+   "caption": "푸슉! 그럼 진짜 쇠 전차는?",
+   "hl": "푸슉!",
+   "en": "Pssst! So which one was steel?",
+   "enhl": "Pssst!"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    33.3,
+    37.4
+   ],
+   "caption": "1 속았다 2 아니다, 솔직하게 몇 번?",
+   "hl": "1 속았다 2 아니다",
+   "en": "1 fooled 2 no way. Be honest!",
+   "enhl": "1 fooled 2 no way"
   }
  ],
  "sources": [
@@ -105,22 +145,50 @@
   "알자지라 2023-03-07 https://www.aljazeera.com/news/2023/3/7/czech-company-sees-boom-in-market-for-fake-tanks-himars — 요즘 풍선 장비는 열 흔적이 있고 레이더에도 잡힘",
   "라디오 프라하 2023-03-14 https://english.radio.cz/node/8777506 — 모양·열 수준의 흔적을 만들 수 있음"
  ],
- "verified": "2026-12-25 planning/sources_24.md 1번 표(미국 국립 2차대전 박물관·고스트 아미 자료관·알자지라·라디오 프라하 원문 대조)의 '일치' 줄과 고친 표기(약 42kg)를 그대로 사용. 새 숫자·사실은 넣지 않음. 속인 병력 수·풍선 수·작전 횟수·제조사 탐지 거리·부대 별명은 뺌",
- "note": "풍선 전차·저울·불도저·스피커 차·강가 그림은 모두 원리를 보여 주는 개략 그림입니다. 요즘 풍선 장비 설명은 2023년 보도 기준입니다.",
+ "verified": "2026-12-25 planning/sources_24.md 1번 표(미국 국립 2차대전 박물관·고스트 아미 자료관·알자지라·라디오 프라하 원문 대조)의 '일치' 줄과 고친 표기(약 42kg)를 그대로 사용. 새 숫자·사실은 넣지 않음. 속인 병력 수·풍선 수·작전 횟수·제조사 탐지 거리·부대 별명은 뺌 / 2027-01-02 참여형: 전차 셋 문제는 기존 확인 사실(무게·궤도 자국)로만 구성, 새 사실 없음",
+ "note": "처음 고른 번호, 나는 1 속았다 2 아니다 · Did they fool you? 1 yes 2 no\n풍선 전차·저울·불도저·스피커 차·강가 그림은 모두 원리를 보여 주는 개략 그림입니다. 요즘 풍선 장비 설명은 2023년 보도 기준입니다. 첫 장면의 전차 셋은 문제로 만든 그림이고 실제 사진이 아닙니다.",
  "tags": [
   "#밀리도트",
   "#풍선전차",
-  "#디코이",
-  "#위장",
   "#2차대전",
-  "#원리과학",
-  "#전차",
-  "#shorts"
+  "#inflatabletank",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "약 42kg 전차로 적을 속일 수 있을까? 풍선 전차의 비밀 #shorts",
-  "body": "풍선 셔먼 전차는 약 42kg, 진짜 셔먼은 30톤이 넘었습니다.\n\n모양만 똑같으면 하늘에서 들킵니다. 진짜 전차 뒤에는 궤도 자국이 남거든요. 그래서 2차 대전 때 미 육군 제23본부 특수부대는 불도저로 가짜 궤도 자국을 내고, 큰 스피커로 부대가 움직이는 소리까지 틀었습니다. 소리는 최대 약 24km 밖에서도 들렸다고 합니다.\n\n1945년 3월에는 두 개 사단인 척하면서 독일군의 눈을 엉뚱한 곳으로 돌렸습니다. (미국 박물관 자료 기준)\n\n요즘 풍선 장비는 열까지 흉내 내고 레이더에도 잡힙니다. (2023년 보도 기준)\n\n※ 원리를 보여 주는 개략 그림입니다.",
-  "insta": "무게 약 42kg짜리 전차가 있었어요. 속은 바람입니다. 🎈\n\n모양만으론 모자라서 땅에 자국을 내고 소리도 틀었죠.\n2차 대전 때 미군 부대 이야기입니다.\n\n이런 의외의 원리, 프로필에 더 모아 뒀어요 👉 @mili__dot",
-  "question": "💬 정찰기에서 이 사진을 봤다면, 여러분은 풍선인 줄 알아챘을까요?"
+  "yt_title": "셋 중 하나만 진짜 전차, 몇 번일까? 나머지는 약 42kg #shorts",
+  "body": "새벽 들판에 전차 세 대. 하나만 쇠로 만든 진짜입니다. 몇 번일까요?\n\n풍선 셔먼 전차는 약 42kg, 진짜 셔먼은 30톤이 넘었습니다. 모양은 똑같아도 하늘에서 보면 들켰어요. 진짜 전차 뒤에는 궤도 자국이 남거든요. 그래서 2차 대전 때 미 육군 제23본부 특수부대는 불도저로 가짜 궤도 자국을 내고, 큰 스피커로 부대가 움직이는 소리까지 틀었습니다. 소리는 최대 약 24km 밖에서도 들렸다고 합니다.\n\n1945년 3월에는 두 개 사단인 척하면서 독일군의 눈을 엉뚱한 곳으로 돌렸습니다. (미국 박물관 자료 기준)\n\n요즘 풍선 장비는 열까지 흉내 내고 레이더에도 잡힙니다. (2023년 보도 기준)\n\n※ 원리를 보여 주는 개략 그림입니다.",
+  "insta": "전차 세 대 중 하나만 진짜예요. 몇 번일까요? 🎈\n\n나머지 둘은 속이 바람이고 무게는 약 42kg입니다. 힌트는 전차가 아니라 땅에 있어요. 답은 영상에서 확인해 보세요.\n\n2차 대전 때 미군은 정말 이런 풍선 전차로 상대를 속였습니다.\n\n이런 의외의 원리, 프로필에 더 모아 뒀어요 👉 @mili__dot\n\n🌏 Three tanks, only one is real. Can you spot it? English subtitles included.",
+  "question": "💬 몇 번 골랐나요? 1 속았다 2 아니다, 솔직하게요"
+ },
+ "tr": {
+  "풍선 전차": "Balloon tank",
+  "셋 중 하나만 쇠다 진짜 전차는?": "Only one is steel. Which?",
+  "이 전차, 번쩍 든다? 약 42kg": "Lifted by hand? About 42 kg",
+  "진짜 전차": "Real: 30+ t",
+  "쇠 궤도": "Steel tracks",
+  "이음선·주름": "Seams, wrinkles",
+  "미 육군의 속이는 부대 1944년 창설": "US deception unit, 1944",
+  "바람 넣는 관": "Air hose",
+  "왜 들킬까?": "Why did it fail?",
+  "하늘에서 찍은 사진 뒤가 깨끗하다": "Aerial photo: nothing behind",
+  "불도저로 만든 가짜 궤도 자국": "Fake tracks by bulldozer",
+  "다시 찍은 사진 자국이 있다": "New photo: tracks!",
+  "소리까지?": "Sound too?",
+  "스피커 소리가 닿는 거리 최대 약 24km": "Heard up to about 24 km",
+  "1945년 3월, 가짜 규모 2개 사단": "March 1945: 2 fake divisions",
+  "가짜 행렬": "Fake column",
+  "진짜 도하": "Real crossing",
+  "요즘 풍선 전차가 흉내 내는 것": "Shape + heat + radar",
+  "모양": "Shape",
+  "+ 열": "+ Heat",
+  "+ 레이더": "+ Radar",
+  "엔진 자리": "Engine spot",
+  "처음 그 들판 가짜는 바람이 샌다": "The fakes lose their air",
+  "자국을 남긴 쇠 전차 진짜는 2번": "Number 2 was real",
+  "진짜 궤도 자국": "Real tracks",
+  "처음 고른 번호 나는 속았나?": "Did they fool you?",
+  "속았다": "Fooled",
+  "아니다": "No way",
+  "30톤↑": "30+ t"
  }
 }

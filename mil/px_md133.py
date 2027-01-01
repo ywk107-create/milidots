@@ -1,14 +1,14 @@
-"""MD133 풍선 전차 (원리 과학, 픽셀 v3, 36초) → out/MD133/MD133.mp4 + contact.png
-사용: python mil/px_md133.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_balloon.py → px3/MD133)
-흐름: 새벽 들판의 전차를 병사들이 번쩍 듦 → 저울(쇠 전차 쿵, 풍선 휙) → 천에 바람이 들어가 전차가 됨 → 하늘에서 찍은 사진, 뒤가 깨끗해서 들킴
-→ 불도저로 가짜 궤도 자국 → 사진의 빨간 동그라미가 사라짐 → 스피커 소리 → 먼 보초가 돌아봄 → 강가 가짜 행렬 → 요즘 풍선은 열·레이더까지 → 첫 들판(반복)
+"""MD133 풍선 전차 (원리 과학, 픽셀 v3, 37.4초 참여형) → out/MD133/MD133.mp4 + contact.png
+사용: python mil/px_md133.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_balloon.py, 번호 붙은 전차 셋은 mil/assets_px_balquiz.py(q·r) → px3/MD133)
+흐름(가운데는 옛 36초판 시각 그대로 그리고 V.pace가 새 시각에 맞춘다): 어스름 속 전차 셋, 진짜는 몇 번?(맞히기) → 병사들이 번쩍 듦 → 저울 → 천에 바람이 들어가 전차가 됨 → ① 왜 들킬까? 뒤가 깨끗한 사진
+→ 불도저로 가짜 궤도 자국 → 다시 찍은 사진 → ② 소리까지? 스피커 → 먼 보초 → 강가 가짜 행렬 → 요즘 풍선은 열·레이더까지 → 첫 들판: 3번·1번이 푸슉, 진짜는 2번 → 속았다 1 안 속았다 2 → 첫 장면(반복)
 사실은 대본 verified 그대로. 그림은 모두 개략, 부대 표시·속인 병력 수·탐지 거리 없음."""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
-import px_bal_mat as BM
+import px_bal_mat as BM, px_vote as V
 px.SAFE = True; BM.setup()
-D = "px3/MD133"; ep = Ep("MD133", 36.0, D, colors=40); A = ep.anc
+D = "px3/MD133"; T = 37.4; ep = Ep("MD133", T, D, colors=40); A = ep.anc
 T5B, T6B = 18.6, 22.6
 FAR_ = ("mead", "mead2", "dirt", "dirt2", "grass", "hay", "rock")                                           # 투명도 254 = 땅·나무(안개가 덮는 곳), 255 = 가까운 물체
 @lru_cache(300)
@@ -105,21 +105,23 @@ def mod(t):
 def alone(t): return view(F("alone", t, 32.5, 24, True), t, .8)
 z = lambda t, a, b, z0, z1, d=.7: z0 - (z0 - 1) * out_cubic(seg(t, a, a + d)) + (z1 - 1) * in_out(seg(t, a + d, b))
 # ---------------- 글자(고정층) ----------------
-def card(h, t, t0, a, b, w=292): k = pop(t, t0); d = px.sign(h, [180 - w // 2, 104 + k, 180 + w // 2, 188 + k], None); px.text(d, (188, 115 + k), a, INK, FB22, "mt"); px.text(d, (180, 151 + k), b, GOLD[0], FB22, "mt")
+def card(h, t, t0, a, b, w=292, c=GOLD[0]): k = pop(t, t0); d = px.sign(h, [180 - w // 2, 104 + k, 180 + w // 2, 192 + k], None); px.text(d, (188, 113 + k), a, INK, FB22, "mt"); px.text(d, (180, 140 + k), b, c, FB22, "mt"); V.sub(h, 180, 168 + k, f"{a} {b}")
+_tag = tag
+def tag(h, p, q, s_): _tag(h, p, (q[0], min(q[1], 444)), s_)
 def o1(h, t): card(h, t, .05, "이 전차, 번쩍 든다?", "약 42kg")
 def o2(h, t):
-    k = pop(t, 4.1); title(h, 92, 106 + k, "진짜 전차", CREAM[1], 1); title(h, 92, 136 + k, "30톤↑", L.RED, 2); k = pop(t, 5.0)
-    if t > 5.0: title(h, 262, 106 + k, "풍선 전차", CREAM[1], 1); title(h, 186, 150 + k, "약", GOLD[1], 1); title(h, 270, 136 + k, "42kg", GOLD[1], 2)
+    k = pop(t, 4.1); title(h, 92, 106 + k, "진짜 전차", CREAM[1], 1); r_ = title(h, 92, 136 + k, "30톤↑", L.RED, 2); px.en_out(h, 92, r_[3] + 6, "진짜 전차"); k = pop(t, 5.0)
+    if t > 5.0: title(h, 262, 106 + k, "풍선 전차", CREAM[1], 1); title(h, 186, 150 + k, "약", GOLD[1], 1); r_ = title(h, 270, 136 + k, "42kg", GOLD[1], 2); px.en_out(h, 262, r_[3] + 6, "풍선 전차")
     a = A(F("scl", t, 4.0, 48))
     if t > 6.0: tag(h, ep.at(t, *a["trk"]), (28, 446), "쇠 궤도")
-    if t > 6.7: tag(h, ep.at(t, *a["bal"]), (206, 398), "이음선·주름")
+    if t > 6.7: tag(h, ep.at(t, *a["bal"]), (184, 398), "이음선·주름")
 def o3(h, t): lines(h, t, 8.1, "미 육군의 속이는 부대", "1944년 창설", GOLD[1], 104); t > 9.2 and tag(h, ep.at(t, *A(F("inf", t, 8.0, 48))["hose"]), (60, 450), "바람 넣는 관")
 def corners(h): px.brackets(ImageDraw.Draw(h), [22, 196, 290, 500], CREAM[2], 14, 0)
-def o4(h, t): lines(h, t, 12.1, "하늘에서 찍은 사진", "왜 들킬까?", L.RED, 104); corners(h)
+def o4(h, t): t > 13.3 and lines(h, t, 13.3, "하늘에서 찍은 사진", "뒤가 깨끗하다", L.RED, 104); corners(h)
 def o5(h, t): lines(h, t, 16.1, "불도저로 만든", "가짜 궤도 자국", GOLD[1], 104)
 def o5b(h, t):
     lines(h, t, T5B + .05, "다시 찍은 사진", "자국이 있다", GOLD[1], 104); corners(h)
-def o6(h, t): lines(h, t, 20.6, "스피커 소리가 닿는 거리", "최대 약 24km", GOLD[1], 104)
+def o6(h, t): t > 21.72 and lines(h, t, 21.72, "스피커 소리가 닿는 거리", "최대 약 24km", GOLD[1], 104)
 def o7(h, t):
     lines(h, t, 24.6, "1945년 3월, 가짜 규모", "2개 사단", GOLD[1], 104); a = A(F("riv", t, 24.5, 48))
     if t > 25.2: tag(h, ep.at(t, *a["dm"]), (36, 446), "가짜 행렬")
@@ -127,7 +129,8 @@ def o7(h, t):
 def o8(h, t):
     k = pop(t, 28.6); title(h, 180, 106 + k, "요즘 풍선 전차가 흉내 내는 것", CREAM[1], 1); on = (t > 28.8, t > 29.8, t > 30.9)
     for x, s, q, t0 in ((72, "모양", on[0], 28.8), (164, "+ 열", on[1], 29.8), (274, "+ 레이더", on[2], 30.9)): title(h, x, 136 + (pop(t, t0) if q else 0), s, GOLD[1] if q else S[1], 1, w=2)
-    if t > 30.0: tag(h, ep.at(t, *A(F("mod", t, 28.5, 24, True))["eng"]), (28, 222), "엔진 자리")
+    px.en_out(h, 180, 166, "요즘 풍선 전차가 흉내 내는 것")
+    if t > 30.0: tag(h, ep.at(t, *A(F("mod", t, 28.5, 24, True))["eng"]), (28, 226), "엔진 자리")
     if t > 30.9:                                                                                    # 레이더 화면
         d = ImageDraw.Draw(h); k = pop(t, 30.9, h=60); cx, cy, r = 232, 418 + k, 48; px.panel(d, [cx - 58, cy - 56, cx + 58, cy + 56], (K[0], (30, 40, 48), S[1]), bevel=2); G_ = ((12, 34, 30), (34, 92, 70), (108, 208, 140)); d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=G_[0], outline=G_[1], width=2); [d.ellipse([cx - q, cy - q, cx + q, cy + q], outline=G_[1]) for q in (16, 32)]; d.line([cx - r, cy, cx + r, cy], fill=G_[1]); d.line([cx, cy - r, cx, cy + r], fill=G_[1]); an = t * 4.2
         for j in range(10): b = an - j * .055; d.line([cx, cy, cx + (r - 3) * math.cos(b), cy + (r - 3) * math.sin(b)], fill=G_[2] if j < 2 else G_[1], width=2 if j < 2 else 1)
@@ -139,5 +142,54 @@ ep.scenes = [(0, lift, SC(0, 4.0, 1.12, 1.05), o1), (4.0, scl, SC(4.0, 8.0, 1.0,
              (24.5, riv, SC(24.5, 28.5, 1.06, 1.05, 180, 360), o7), (28.5, mod, SC(28.5, 32.5, 1.0, 1.05, 175, 350), o8), (32.5, alone, SC(32.5, 36.0, 1.0, 1.05), o9)]
 ep.shakes = [(4.74, 3)]
 SFX = [(0, "whoosh_soft"), (.3, "clank"), (.75, "blip_soft"), (1.3, "whoosh_rise"), (1.6, "pop_low"), (2.4, "blip_soft"), (3.0, "tick"), (3.4, "blip_soft"), (4.0, "whoosh_soft"), (4.1, "pop_low"), (4.74, "boom"), (4.76, "hit_crunch"), (5.0, "coin_get"), (5.6, "clank"), (6.0, "blip"), (6.7, "blip"), (7.4, "blip_soft"), (8.0, "whoosh_soft"), (8.1, "pop_low"), (8.4, "launch_roar"), (9.2, "blip"), (10.0, "whoosh_rise"), (11.3, "pop_low"), (12.0, "zap"), (12.1, "buzz_down"), (12.7, "blip"), (13.0, "blip"), (13.8, "launch_roar"), (15.0, "tick"), (15.4, "tick"), (16.0, "whoosh_soft"), (16.1, "pop_low"), (16.2, "launch_roar"), (16.8, "clank"), (17.4, "clank"), (18.0, "hit_crunch"), (T5B, "zap"), (T5B + .8, "coin_get"), (T5B + 1.1, "coin_get"), (20.5, "whoosh_soft"), (20.6, "pop_low"), (20.8, "launch_roar"), (21.4, "clank"), (22.0, "clank"), (T6B, "whoosh_soft"), (23.2, "buzz_down"), (23.8, "blip"), (24.5, "whoosh_soft"), (24.6, "pop_low"), (25.2, "blip"), (25.6, "radar_ping"), (26.7, "blip"), (27.4, "whoosh_soft"), (28.1, "tick"), (28.5, "pop_low"), (28.9, "whoosh_rise"), (29.8, "coin_get"), (30.9, "clank"), (31.3, "radar_ping"), (32.0, "radar_ping"), (32.5, "whoosh_soft"), (32.6, "pop_low"), (33.6, "blip_soft"), (34.4, "tick"), (35.2, "whoosh_rise")]
-frame = ep.frame
+# ---------------- 참여형: 첫 장면·시각 맞추기·답·마지막 ----------------
+N = [3.4, 6.4, 9.4, 12.2, 15.4, 17.5, 19.3, 21.3, 22.8, 26.0, 29.2]; O_ = [0, 4, 8, 12, 16, T5B, 20.5, T6B, 24.5, 28.5, 32.5]; QA = N[-1]; QZ = 33.3
+MAP = [(N[k], N[k + 1], O_[k], O_[k + 1]) for k in range(10)]; STEP = {3: (1, "왜 들킬까?"), 6: (2, "소리까지?")}
+SH = ((14, 20, 26), (30, 40, 40), (62, 72, 56)); OUT = {2: .35, 0: 1.35}; WIN = 2.5
+@lru_cache(8)
+def dusk(n):
+    """어스름 실루엣: 세 전차를 같은 색 3단으로(쇠인지 고무인지 색으로는 모르게)"""
+    a = np.array(lay(n)); m = a[..., 3] == 255; l = a[..., :3].astype(np.float32) @ np.array([.3, .59, .11], np.float32) / 255; b = a.copy(); b[m, :3] = L.steps(np.clip(l * 1.15 - .08, 0, 1), SH, .4)[m]; return Image.fromarray(b), m
+def quiz(t, n, u=0.0):
+    """u=0 어스름 → 1 해가 비쳐 제 색이 드러난다(왼쪽에서 쓸어 온다)"""
+    hz = int(max(60, A(n)["hz"][1])) if "hz" in A(n) else 76; im = bg(hz, int(t * 10)).copy(); s = lay(n); d, m = dusk(n)
+    if u < 1: q = np.array(d); w = (XS + BT * 40 < -50 + 460 * u)[..., None]; s = Image.fromarray(np.where(w, np.asarray(s), q).astype(np.uint8))
+    im.paste(s, (0, 0), s); im = mist(im, hz + 26, t, 1.0, None, 78); return L.dust(im, t * 1.4, 30, 5, 220, 600, -26, (E[2], K[4], CREAM[1]))
+def s0(t): return quiz(t, F("q", t, 0, 42))
+def sA(t):
+    im = quiz(t, F("r", t, QA, 66), in_out(seg(t, QA - .1, QA + .5)))
+    for j, t0 in OUT.items():                                                                          # 바람 새는 김
+        u = t - QA - t0
+        if 0 < u < 1.1: x, y = A("r000")[f"t{j}"]; im = L.smoke(im, [(x + 50 + 74 * f, y - 4 - 34 * f + 5 * math.sin(q * 2), (4 + 11 * f) * (1 - u * .5)) for q in range(6) for f in [(u * 2.2 + q / 6) % 1]], 7, (S[1], K[3], CREAM[1], CREAM[2]), .85 - .6 * u, 9, t=t * 3); im = L.streaks(im, x + 48, y - 4, -24, 30, 7, 12, 40, int(u * 15), (CREAM[2], CREAM[1])) if u < .5 else im
+    return im
+BP = ((212, 236), (322, 256), (250, 396))
+def marks(h, t, t0=-1, hot=-1, ans=None):
+    for i, (x, y) in enumerate(BP):
+        st, ts = ("hot" if hot == i else ""), 0
+        if ans is not None: st, ts = ("win", ans + WIN - .0) if i == 1 else ("out", ans + OUT[i])
+        V.badge(h, x, y, str(i + 1), t, t0, 2, st, ts)
+def o0(h, t): V.ask(h, t, -1, "셋 중 하나만 쇠다", "진짜 전차는?"); V.timer(h, t, .9, 3.3); marks(h, t, -1, V.turn(t, .9, 3, .34))
+def oA(h, t):
+    t < QA + WIN - .1 and card(h, t, QA + .1, "처음 그 들판", "가짜는 바람이 샌다")
+    marks(h, t, -1, -1, QA)
+    if t > QA + WIN - .1: card(h, t, QA + WIN - .1, "자국을 남긴 쇠 전차", "진짜는 2번", c=L.RED); tag(h, ep.at(t, *A("r000")["tr"]), (190, 350), "진짜 궤도 자국")
+def sZ(t): return view(F("alone", t, QZ, 24, True), t, .8)
+def oZ(h, t):
+    V.ask(h, t, QZ + .1, "처음 고른 번호", "나는 속았나?"); hot = V.turn(t, QZ + 1.0, 2, .45)
+    for i, s_ in enumerate(("속았다", "아니다")): V.badge(h, (80, 224)[i], 440, str(i + 1), t, QZ + .5 + .2 * i, 2, "hot" if hot == i else "", label=s_)
+def withstep(o, n0, st):
+    def f(h, t): o(h, t); V.step(h, t, n0, *st)
+    return f
+mid = []
+for k, m in enumerate(MAP):
+    a_, g_, c_, o_ = V.pace(ep, ep.scenes[k], *m); mid.append((a_, g_, c_, withstep(o_, m[0], STEP[k]) if k in STEP else o_))
+NEW = lambda q: next(n0 + (q - a) * (n1 - n0) / (b - a) for n0, n1, a, b in MAP if a <= q < b)
+ep.shakes = [(NEW(q), k) for q, k in ep.shakes] + [(QA + WIN, 2)]
+ep.scenes = [(0, s0, SC(0, 3.4, 1.10, 1.03), o0)] + mid + [(QA, sA, lambda t: (180, 335, 1.0 + .06 * in_out(seg(t, QA + 2.0, QA + 3.0))), oA), (QZ, sZ, SC(QZ, T, 1.0, 1.05), oZ)]
+OLD = SFX; SFX = [(0, "whoosh_rise"), (.05, "launch_roar"), (.3, "pop_low")] + V.think(.9, 3.3) + sum([V.pacefx(OLD, *m) for m in MAP], []) + [(MAP[k][0] + .02, "pop_8bit") for k in STEP]
+SFX += [(QA, "whoosh_soft"), (QA + .35, "zap"), (QA + .4, "buzz_down"), (QA + 1.35, "zap"), (QA + 1.4, "buzz_down"), (QA + 2.1, "tick"), (QA + 2.3, "tick")] + V.win(QA + WIN) + [(QZ, "whoosh_soft"), (QZ + .5, "pop_8bit"), (QZ + .7, "pop_8bit")] + [(QZ + 1.0 + .45 * k, "blip_soft") for k in range(6)] + [(T - .4, "whoosh_rise")]; SFX.sort()
+_fr = ep.frame
+def frame(t): out = _fr(t); return px.dissolve(out, _fr(0), seg(t, T - .3, T)) if t > T - .3 else out
+ep.frame = frame
+frame = ep.frame = V.cover(frame, lambda h, t: [V.badge(h, x, y, str(i + 1), k=2) for i, (x, y) in enumerate(BP)])
 if __name__ == "__main__": ep.run(SFX, "recon")
