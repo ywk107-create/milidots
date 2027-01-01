@@ -3,7 +3,7 @@
 사용: python mil/px_finish.py MD114 [MD104 …]   (여러 편은 차례로. 백그라운드로 돌리고 그동안 다음 편 3D를 준비)
       python mil/px_finish.py --check MD114 …    (렌더 없이 검사만)
 여러 대화가 함께 돌려도 본 렌더는 컴퓨터 전체에서 동시에 2편까지만(out/_slot0·1 잠금, 프로세스가 죽으면 저절로 풀림). 자세한 출력은 out/<ID>/작업/finish.log(실패하면 out/<ID>/finish.log)"""
-import glob, json, msvcrt, os, subprocess, sys, time
+import glob, json, msvcrt, os, re, subprocess, sys, time
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); os.chdir(R); sys.path.insert(0, "mil")
 
 def slot():
@@ -23,6 +23,17 @@ def tidy(q):
             try: os.replace(f"{od}/{n}", f"{od}/작업/{n}")
             except PermissionError: pass  # 다른 창에서 열어 둔 파일은 다음에
 
+def pin(q):
+    """upload.txt의 고정댓글을 짧게: 질문·선택지 → 빈 줄 → 안내 → 출처 이름만(주소와 근거는 유튜브 설명에 그대로). 답할 자리가 보이게(2027-01-01)"""
+    s = json.load(open(f"mil/specs/{q}.json", encoding="utf-8")); f = f"out/{q}/upload.txt"; t = open(f, encoding="utf-8").read()
+    names = [re.split(r"\s*https?://| — |\s['\"“‘]", x)[0].strip(" -—(:,") for x in s["sources"]]
+    names = list(dict.fromkeys(n for n in names if n)); more = f" 외 {len(names) - 4}곳" if len(names) > 4 else ""
+    first, _, rest = s["note"].strip().partition("\n")
+    new = f"[고정댓글]\n📌 {first}\n" + (f"\n{rest.strip()}\n" if rest.strip() else "") + "\n출처: " + " / ".join(names[:4]) + more + "\n\n[자막 원고]"
+    out, n = re.subn(r"\[고정댓글\]\n.*?\n\n\[자막 원고\]", lambda m: new, t, count=1, flags=re.S)
+    if n != 1: raise RuntimeError("upload.txt에서 고정댓글 자리를 못 찾음")
+    if out != t: open(f, "w", encoding="utf-8").write(out)
+
 def index():
     """out/_목록.txt: 번호로 제목 찾기"""
     s = [json.load(open(f, encoding="utf-8")) for f in glob.glob("mil/specs/MD*.json")]
@@ -41,7 +52,7 @@ def one(q, render):
         if os.path.getmtime(f"{od}/{q}.mp4") < t0: return f"{q} 실패: 새 mp4가 만들어지지 않았다"
     bad = px.check_motion(f"{od}/{q}.mp4")
     bad += [f"{n} 없음" for n in ("thumb.png", "upload.txt", "contact.png") if not os.path.exists(f"{od}/{n}")]
-    if render and not bad: tidy(q); index()
+    if render and not bad: pin(q); tidy(q); index()
     return f"{q} {'불합격: ' + ', '.join(bad) if bad else '합격'} ({time.time() - t0:.0f}초) → 그림은 {od}/contact.png로 확인"
 
 if __name__ == "__main__":
