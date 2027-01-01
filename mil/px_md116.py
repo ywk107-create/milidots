@@ -124,10 +124,12 @@ def scene_t(t):
     return PP.snowfall(im, t, 90, 7, 10)
 def scene_e2(t): f = int((t - END) * 12); i = f if f < 30 else 30 + (f - 30) % 12; return PP.snowfall(street(t, "back", i, .12 + .80 * in_out(seg(t, END, END + 2.6))), t, 170, 7, 26)
 def marks(h, t, t0, hot):
-    """머리 위 번호표 + 바로 아래 영어 이름판"""
+    """머리 위 번호표: 작은 번호 + 한글·영어 두 줄을 담은 이름판 한 장"""
     for i, s in enumerate(TOOLS):
-        b = V.badge(h, (72, 184, 290)[i], 218, str(i + 1), t, t0 + i * .13, 1, "hot" if hot == i else "", 0, s)
-        if b: e = px.en(s); w = int(px.cap_w(e)) + 12; x = int(clamp((b[0] + b[2] - w) / 2, 20, 338 - w)); y = b[3] + 1; d = ImageDraw.Draw(h); d.rectangle([x + 2, y + 2, x + w + 2, y + 21], fill=INK); px.panel(d, [x, y, x + w, y + 19], px.NIGHT, bevel=1); px._cap_line(d, x + 6, y + 3, e, e if hot == i else None)
+        e = px.en(s); lw = int(max(FB22.getlength(s), px.cap_w(e))) + 13; x = int((76, 184, 288)[i] - (24 + lw) / 2); on = hot == i
+        if t < t0 + i * .13: continue
+        y = 231 - 3 * on - int(26 * (1 - out_back(seg(t, t0 + i * .13, t0 + i * .13 + .28)))); d = ImageDraw.Draw(h); d.rectangle([x + 26, y - 18, x + 27 + lw, y + 25], fill=INK); px.panel(d, [x + 23, y - 21, x + 24 + lw, y + 22], px.NIGHT, bevel=1)
+        text(d, (x + 31, y - 7), s, CREAM[2], FB22, "lm"); px._cap_line(d, x + 31, y + 4, e, e if on else None); V.badge(h, x + 12, 231, str(i + 1), t, t0 + i * .13, 1, "hot" if on else "")
 def ov_t(h, t): V.ask(h, t, -1, "눈 오는 날", "뭘 잡았나요?"); V.timer(h, t, 1.1, 3.1); marks(h, t, -1, V.turn(t, .4, 3, .42))
 def ov_e2(h, t):
     if t < CB: V.ask(h, t, END + .1, "치우고 돌아보면", "또 쌓여 있다")
@@ -135,7 +137,7 @@ def ov_e2(h, t):
 def scene_at(t):
     if t < A1: return scene_t, 180, 320, 1.10 - .06 * out_cubic(seg(t, 0, 1)) + .03 * seg(t, 1, A1), ov_t, t
     if t < END: o = old(t); return (*mid(o), o)
-    return scene_e2, 180, 320, 1.04 + .05 * in_out(seg(t, END, T)), ov_e2, t
+    return scene_e2, 180, 309, 1.04 + .05 * in_out(seg(t, END, T)), ov_e2, t
 
 # ---------------- 타임라인 ----------------
 CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD116.json", encoding="utf-8"))["beats"]]
