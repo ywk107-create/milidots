@@ -1,18 +1,21 @@
-"""MD112 비행운의 정체 (원리 과학, 픽셀 v3 재제작, 34초) → out/MD112/MD112.mp4 + contact.png
+"""MD112 비행운의 정체 (원리 과학, 픽셀 v3, 참여형, 34.8초) → out/MD112/MD112.mp4 + contact.png
 사용: python mil/px_md112.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_contrail.py → px3/MD112)
+참여형(2027-01-01): '저 하얀 줄, 1 연기 2 얼음' → 영하 40도에서 답 바꿀 기회 → 얼음 결정과 함께 정답 2 → 마지막은 '지금 창밖 하늘에, 1 있다 2 없다'.
 흐름: 노을 구름바다 위 여객기와 엔진 뒤로 자라는 하얀 줄(8~12km) → 엔진으로 줌인 = 단면: 배기 속 수증기·그을음 → 영하 40도
 → 그을음에 맺힌 물이 어는 확대 슬로 모션(3D 30단계) → 겨울 숲에서 입김 부는 사람 → 마른 하늘 / 습한 하늘 비교 → 눈 덮인 마을 위로 번지는 줄 → 첫 장면으로.
 사실은 대본 sources의 2곳 이상 일치한 것만. 여객기는 특정 기종이 아닌 개략 그림, 엔진 단면·분자·결정은 원리 그림."""
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
+import px_vote as V
 px.SAFE = True
-D = "px3/MD112"; ep = Ep("MD112", 34.0, D); A = ep.anc; sky = lru_cache(None)(L.sky)
+D = "px3/MD112"; ep = Ep("MD112", 34.8, D); A = ep.anc; sky = lru_cache(None)(L.sky)
 WHT = (K[2], S[1], CREAM[1], CREAM[2]); ICE = (Q[1], Q[2], Q[3], CREAM[2])
 
 # ---------------- A) 구름바다 위 여객기 (0~5.2초, 끝 29.6~34초) ----------------
+JX = 56                                                                                     # 하얀 줄이 잘 보이게 비행기를 오른쪽으로
 def jet(t):
-    ts = step(t, 15); n = f"jet{int(round(1.5 + 1.4 * math.sin(t * 1.1)))}"; a = A(n); dx, dy = 24 + 5 * math.sin(t * .9), -22 + 4 * math.sin(t * 1.6); im = L.cloudsea(sky(404, 3).copy(), 404, 300 + t * 150, bob=4 * math.sin(t * 1.6))
+    ts = step(t, 15); n = f"jet{int(round(1.5 + 1.4 * math.sin(t * 1.1)))}"; a = A(n); dx, dy = JX + 5 * math.sin(t * .9), -22 + 4 * math.sin(t * 1.6); im = L.cloudsea(sky(404, 3).copy(), 404, 300 + t * 150, bob=4 * math.sin(t * 1.6))
     p = lambda k: (a[k][0] + dx, a[k][1] + dy); far = lambda e: (p(e + "2")[0] + (p(e + "7")[0] - p(e + "2")[0]) * 1.6, p(e + "2")[1] + (p(e + "7")[1] - p(e + "2")[1]) * 1.6)
     im = L.contrail(im, p("f1"), far("f"), 4, 52, t, 330, 1, 0, 1, 8, WHT); im = ep.over(im, n, dx, dy); im = L.contrail(im, (p("n1")[0] - 6, p("n1")[1] - 1), far("n"), 6, 92, t, 360, 1, 0, 1, 6, WHT, 1.15)
     for e in (0, 1):
@@ -105,7 +108,7 @@ def hill(t):
     im = L.ridge(im, HZH, 52, 5, (K[1], K[2], K[3])); im = ep.over(im, "hill"); im = L.smoke(im, [(CH[0] - 1 - q * 5 - q * q * .7 + 2 * math.sin(t + q), CH[1] - 6 - q * 9, 4 + q * 2.0) for q in range(9)], 8, (K[1], K[2], S[1], CREAM[1]), .85, 9, t=t)
     return L.dust(im, t, 54, 15, 60, 620, -16, (CREAM[2], C3["snow"][1]))
 
-ep.scenes = [(0, jet, lambda t: (117 + 63 * (1 - in_cubic(seg(t, 4.5, 5.2))), 325, 1.14 - .14 * out_cubic(seg(t, 0, 1.2)) + .06 * in_out(seg(t, 1.4, 4.5)) + 2.6 * in_cubic(seg(t, 4.5, 5.2))), None),
+ep.scenes = [(0, jet, lambda t: (117 + 63 * (1 - in_cubic(seg(t, 5.1, 5.8))), 325, 1.14 - .14 * out_cubic(seg(t, 0, 1.2)) + .06 * in_out(seg(t, 1.4, 5.1)) + 2.6 * in_cubic(seg(t, 5.1, 5.8))), None),
     (5.2, eng, lambda t: (180 - 60 * in_cubic(seg(t, 9.9, 10.6)), 320, 1.7 - .7 * out_cubic(seg(t, 5.2, 6.1)) + .05 * seg(t, 6.1, 9.9) + 3.0 * in_cubic(seg(t, 9.9, 10.6))), None),
     (10.6, ice, lambda t: (180, 330, 1.5 - .5 * out_cubic(seg(t, 10.6, 11.4)) + .08 * seg(t, 11.4, 13.4)), None),
     (13.4, breath, lambda t: (184, 325, 1.2 - .14 * out_cubic(seg(t, 13.4, 14.2)) + .07 * in_out(seg(t, 14.2, 17))), None),
@@ -113,9 +116,20 @@ ep.scenes = [(0, jet, lambda t: (117 + 63 * (1 - in_cubic(seg(t, 4.5, 5.2))), 32
     (25.0, hill, lambda t: (190, 330, 1.12 - .12 * out_cubic(seg(t, 25, 26)) + .05 * seg(t, 26, 29.6)), None),
     (29.6, jet, lambda t: (180, 325, 1.25 - .25 * out_cubic(seg(t, 29.6, 30.6)) + .14 * in_out(seg(t, 31, 34))), None)]
 # ---------------- 글자(고정층) ----------------
+ANS = 11.0                                                                                  # 정답(밀기 전 시각)
+def trail(t, x):
+    """화면에 보이는 하얀 줄 위의 점(비행기와 함께 흔들린다)"""
+    a = A("jet1"); p, q = a["n1"], a["n5"]; X = x - JX - 5 * math.sin(t * .9); return ep.at(t, x, p[1] + (q[1] - p[1]) * (X - p[0]) / (q[0] - p[0]) - 22 + 4 * math.sin(t * 1.6))
+def vote(h, t, t0, s, hot, sky=False):
+    """하얀 줄에 매달린 번호표 둘"""
+    for i, x in enumerate((74, 222)): V.badge(h, x + 4 * math.sin(t * 1.5 + i), 430 + 4 * math.sin(t * 1.6 + i), str(i + 1), t, t0 + i * .15, 2, "hot" if hot == i else "", 0, s[i], None if i and sky else trail(t, 30 + 32 * i))
+def two(h, t, t0, hot, on=False):
+    """아래쪽에 나란히: 답 바꿀 기회 → 정답"""
+    for i, s in enumerate(("연기", "얼음")): V.badge(h, 74 + 148 * i, 444, str(i + 1), t, t0 + i * .12, 2, ("win" if i else "out") if on else "hot" if hot == i else "", ANS, s)
 def ov_a(h, t):
-    if t < 2.6: d = px.sign(h, [34, 104, 326, 190], None); px.text(d, (190, 118), "비행기 뒤 하얀 줄", INK, FB22, "mt"); r = px.big(h, (180, 164), "연기일까?", GOLD[1], scale=1)
-    elif t < 4.9:
+    if t < 3.2: V.ask(h, t, -1, "비행기 뒤 하얀 줄", "정체는 몇 번?"); V.timer(h, t, 1.1, 3.1); vote(h, t, -1, ("연기", "얼음"), V.turn(t, .5, 2, .45))
+    elif t < 5.5:
+        t -= .6
         k = pop(t, 2.6); title(h, 180, 112 + k, "주로 생기는 높이", CREAM[1], 1); v = seg(t, 2.6, 3.5); r = title(h, 158, 142 + k, f"{int(8 * min(1, v * 2))}~{int(round(12 * v))}", GOLD[1], 3, w=3); title(h, min(r[2] + 34, 314), r[3] - 34, "km", CREAM[2], 2)
 def ov_b(h, t):
     if t < 8:
@@ -124,9 +138,12 @@ def ov_b(h, t):
         if 6.9 < t < 7.9: tag(h, ep.at(t, BU[0] + pan(t), BU[1] + 42), (214, 426), "타는 연료")
     elif t < 10.2:
         k = pop(t, 8); title(h, 180, 112 + k, "그 높이의 공기", CREAM[1], 1); v = int(round(-40 * out_cubic(seg(t, 8.1, 9.2)))); r = title(h, 160, 142 + k, str(v), Q[3], 4, w=3); title(h, min(r[2] + 26, 318), r[3] - 34, "℃", CREAM[2], 2)
+        two(h, t, 8.5, V.turn(t, 8.8, 2, .35)); V.timer(h, t, 8.8, 10.2, 404, x0=26, x1=276)
 def ov_c(h, t):
-    if t > 11: lines(h, t, 11, "그을음에 맺혀 얼면", "얼음 결정", CREAM[2])
-    if 11.2 < t < 12.3: tag(h, ep.at(t, 176, 338), (40, 470), "그을음 알갱이")
+    if t > ANS: lines(h, t, ANS, "그을음에 맺혀 얼면", "얼음 결정", CREAM[2])
+    two(h, t, 0, -1, t >= ANS)
+    if t > ANS: V.stamp(h, 250, 398, "정답", t, ANS + .15)
+    if 11.5 < t < 13: tag(h, ep.at(t, 176, 338), (28, 236), "그을음 알갱이")
 def ov_d(h, t):
     if t > 13.8: lines(h, t, 13.8, "추운 날 하얀", "입김", CREAM[2]); 
     if 15 < t < 16.9: tag(h, ep.at(t, MO[0] + 34, MO[1] - 12), (214, 236), "같은 원리")
@@ -135,11 +152,11 @@ def ov_e(h, t):
     if t > 20.8: k = pop(t, 20.8); px.tag(h, (24, YM + 12 + k), "습한 하늘"); title(h, 170, YM + 32 + k, "몇 시간", GOLD[1], 2)
 def ov_f(h, t):
     if t > 25.4: lines(h, t, 25.4, "넓게 퍼지면", "권운처럼", CREAM[2])
-def ov_g(h, t):
-    if t < 30: return
-    k = pop(t, 30); d = px.sign(h, [34, 104 + k, 326, 190 + k], "같은 원리의 하얀 줄"); px.big(h, (100, 158 + k), "몇 분", E[2], scale=1); d.rectangle([146, 156 + k, 172, 160 + k], fill=INK); d.polygon([(172, 151 + k), (181, 158 + k), (172, 165 + k)], fill=INK); px.big(h, (246, 158 + k), "몇 시간", GOLD[1], scale=1)
-ep.scenes = [(a, b, c, o) for (a, b, c, _), o in zip(ep.scenes, (ov_a, ov_b, ov_c, ov_d, ov_e, ov_f, ov_g))]
-SFX = [(0, "whoosh_rise"), (.05, "pop_low")] + [(2.6 + i * .1, "tick") for i in range(9)] + [(3.5, "clank"), (4.4, "whoosh_rise"), (5.7, "pop_low"), (6.3, "blip"), (6.9, "blip")] + [(8.1 + i * .1, "tick") for i in range(11)] + [(9.2, "lock_beep"), (9.9, "whoosh_rise"), (11, "pop_low"), (11.2, "blip"), (12.2, "coin_get"), (13.4, "whoosh_soft"), (13.8, "pop_low"), (15, "blip"), (15.25, "whoosh_soft"),
+def ov_g(h, t): V.ask(h, t, END + .2, "지금 창밖 하늘에", "하얀 줄, 몇 번?"); vote(h, t, END + .6, ("있다", "없다"), V.turn(t, END + 1.2, 2, .7), True)
+END = 30.2; R_ = [(a, b, c, o) for (a, b, c, _), o in zip(ep.scenes, (ov_a, ov_b, ov_c, ov_d, ov_e, ov_f, ov_g))]
+ep.scenes = [R_[0]] + [V.late(ep, r, .6) for r in R_[1:6]] + [(END, jet, lambda t: (180 - 63 * in_out(seg(t, END, END + 1)), 325, 1.25 - .25 * out_cubic(seg(t, END, END + 1)) + .14 * in_out(seg(t, 31.6, 34.8))), ov_g)]; ep.shakes = [(ANS + .6, 2)]
+OLD = [(0, "whoosh_rise"), (.05, "pop_low")] + [(2.6 + i * .1, "tick") for i in range(9)] + [(3.5, "clank"), (4.4, "whoosh_rise"), (5.7, "pop_low"), (6.3, "blip"), (6.9, "blip")] + [(8.1 + i * .1, "tick") for i in range(11)] + [(9.2, "lock_beep"), (9.9, "whoosh_rise"), (11, "pop_low"), (11.2, "blip"), (12.2, "coin_get"), (13.4, "whoosh_soft"), (13.8, "pop_low"), (15, "blip"), (15.25, "whoosh_soft"),
        (17, "whoosh_soft"), (17.2, "pop_low"), (19.4, "buzz_down"), (20.8, "pop_low"), (22.4, "whoosh_soft"), (25, "whoosh_soft"), (25.4, "pop_low"), (27.4, "blip_soft"), (29.6, "whoosh_rise"), (30, "pop_low"), (30.5, "jingle_up"), (32.6, "blip_soft")]
-frame = ep.frame
+SFX = [(0, "whoosh_rise"), (.05, "pop_low"), (.5, "blip"), (.95, "blip")] + V.think(1.1, 3.1) + V.later(OLD, .6, 2.6, 9.0) + [(9.1, "pop_low")] + V.think(9.4, 10.5) + [(9.8, "lock_beep"), (10.5, "whoosh_rise")] + V.win(ANS + .6) + V.out(ANS + .75) + V.later(OLD, .6, 11.2, 29.0) + [(END, "whoosh_rise"), (END + .2, "pop_low"), (END + .6, "blip"), (END + .75, "blip")] + [(END + 1.2 + i * .7, "blip_soft") for i in range(5)]
+frame = ep.frame = V.cover(ep.frame, lambda h, t: [V.badge(h, x, 420, str(i + 1), k=3, label=s) for i, (x, s) in enumerate(((80, "연기"), (232, "얼음")))])
 if __name__ == "__main__": ep.run(SFX, "horizon")
