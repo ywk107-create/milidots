@@ -1,16 +1,17 @@
-"""MD142 SR-71은 왜 땅에서 기름이 샐까(병기 해부, 픽셀 v3, 36초, 노을 톤). 3D = mil/assets_px_sr71.py → px3/MD142. 부대 표지·번호 없음, 이음매 단면·기름방울 크기는 개략.
-흐름: 방울이 첨벙 → 마하 3+ 순항 → 양동이 든 정비사 "왜?" → 설계도에 '정상' 도장 쾅 → 코끝부터 달아오름 → 뜨거운 판이 쭈욱 → 단면: 데워진 판이 늘어나 틈이 꽉 → 급유하러 속도를 줄이니 식어서 또 샘 → 착륙해 식고 다시 방울, 첫 장면
+"""MD142 SR-71은 왜 땅에서 기름이 샐까(병기 해부, 픽셀 v3, 36.3초 참여형, 노을 톤). 3D = mil/assets_px_sr71.py → px3/MD142. 부대 표지·번호 없음, 이음매 단면·기름방울 크기는 개략.
+참여형: 새는 기름, 1 고장 2 일부러?(맞히기) → 설계도에 정상 도장, 1 탈락 2 정답 → 온도 눈금이 오르면 틈이 닫힌다 → 이 비행기 1 탄다 2 안 탄다. 가운데는 옛 시각 그대로 V.pace
+옛 흐름: 방울이 첨벙 → 마하 3+ 순항 → 양동이 든 정비사 "왜?" → 설계도에 '정상' 도장 쾅 → 코끝부터 달아오름 → 뜨거운 판이 쭈욱 → 단면: 데워진 판이 늘어나 틈이 꽉 → 급유하러 속도를 줄이니 식어서 또 샘 → 착륙해 식고 다시 방울, 첫 장면
 사용은 mil/px_template.py와 같다"""
 import math, os, random, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 from px_kit3 import *
-import px_ppl as PP, px_sr_mat as SMT; SMT.setup()
+import px_vote as V, px_ppl as PP, px_sr_mat as SMT; SMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "recon"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.3; TO = 36.0; BGM = "recon"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
-T2, T3, T4, T5, T6, T7, T8, T9 = 3.5, 7.5, 11.5, 15.5, 19.5, 23.5, 28.0, 32.0; TJ = T - 1.6; F = 15
+T2, T3, T4, T5, T6, T7, T8, T9 = 3.5, 7.5, 11.5, 15.5, 19.5, 23.5, 28.0, 32.0; TJ = TO - 1.6; F = 15
 @lru_cache(None)
 def have(n, i):
     if "--look" not in sys.argv or os.path.exists(f"{D}/{n}{i:03d}_anchors.json"): return i
@@ -95,54 +96,65 @@ def s8(t):
     if u > .5: x, y = a["bt"]; d = ImageDraw.Draw(im); r = 5 + 2 * math.sin(t * 9); d.ellipse([x - r, y - r, x + r, y + r], outline=GOLD[1], width=2)
     return im
 def s9(t):
-    if t >= TJ: return leak("j", fr(t, TJ, 24), t - T)
+    if t >= TJ: return leak("j", fr(t, TJ, 24), t - TO)
     u = t - T9; i = fr(t, T9, 36); q = K0("i", i); a = A(q); hz = int(max(60, min(600, a["hz"][1]))); im = base(hz, int(t * 5)).copy(); k = 1 - ease_(seg(u, .35, 2.0)); s = hotbird(PP.seq(D, q, None, hz), a, 1.0, k * .62, t); s = Image.fromarray(np.where((k > .02), np.asarray(s), np.asarray(PP.seq(D, q, None, hz)))); im.paste(s, (0, 0), s)
     return air(im, t)
 
 # ---------------- 글자(고정층) ----------------
 def card(h, t, no, t0, small, large, c=INK, t1=None, hold="?"):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 150 + k + k2), large if on else hold, c if on else L.RED, FB22, "mt")
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 140 + k + k2), large if on else hold, c if on else L.RED, FB22, "mt")
+    s = f"{small} {large}" if on else f"{small} {hold}"; V.sub(h, 180, 168 + k, s if s in px._spec().get("tr", {}) else f"{small} ?" if not on else s)
+YMIN = 210
+_tag = tag
+def tag(h, p, q, s): _tag(h, p, (q[0], min(max(q[1], YMIN), 446)), s)
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k])
-def chip(h, t, t0, s, x=22, y=462): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
-def big(h, x, y, s, c, sc=2): L.title(h, int(x), int(y), s, c, sc)
-def o1(h, t):
-    card(h, t, 1, -1, "마하 3 정찰기가", "기름이 줄줄?", L.RED)
-    for t0, x, y in ((.42, 92, 330), (1.34, 78, 300), (2.26, 92, 330)):
+def chip(h, t, t0, s, x=22, y=444): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
+def big(h, x, y, s, c, sc=2):
+    r = L.title(h, int(x), int(y), s, c, sc)
+    if s in px._spec()["tr"]: px.en_out(h, (r[0] + r[2]) // 2, r[3] + 3, s)
+def heat_(h, t, u): V.gauge(h, 272, 216, "겉면 온도", None, u=u, t=t, w=112)          # 중간 온도는 확인되지 않아 눈금만
+def drips(h, t, ts):
+    for t0, x, y in ts:
         if t0 < t < t0 + .62: big(h, x, y - 26 * out_cubic(seg(t, t0, t0 + .5)), "똑!", GOLD[1], 3 if t < t0 + .1 else 2)
 def o2(h, t):
-    u = t - T2; v = 3.0 * ease_(seg(u, .2, 2.0)); on = u > 2.0; card(h, t, 2, T2 + .1, "SR-71 정찰기", "마하 3 넘게", L.RED, T2 + 2.0, f"마하 {v:.1f}"); big(h, 96, 424, "마하", CREAM[2], 1); big(h, 168, 408, "3+" if on else f"{v:.1f}", GOLD[1], 3 if on and u < 2.12 else 2)
+    u = t - T2; v = 3.0 * ease_(seg(u, .2, 2.0)); on = u > 2.0; card(h, t, 2, T2 + .1, "SR-71 정찰기", "마하 3 넘게", L.RED, T2 + 2.0, f"마하 {v:.1f}"); big(h, 96, 400, "마하", CREAM[2], 1); big(h, 168, 384, "3+" if on else f"{v:.1f}", GOLD[1], 3 if on and u < 2.12 else 2)
     if u > 2.6: chip(h, t, T2 + 2.6, "땅에선 왜 줄줄 샐까?", 100)
 def o3(h, t):
     u = t - T3; i = fr(t, T3, 60); card(h, t, 3, T3 + .1, "하늘에선 멀쩡한데", "왜 땅에서만?", L.RED)
     if u > 2.5: x, y = at("d", i, t, "head"); big(h, clamp(x - 62, 50, 250), clamp(y - 70 + 4 * math.sin(t * 7), 200, 400), "?", GOLD[1], 4 if u < 2.62 else 3)
 def o4(h, t):
     u = t - T4; i = fr(t, T4, 60); card(h, t, 4, T4 + .1, "땅에서 새는 기름", "고장이 아니다", L.RED, T4 + 1.42, "고장일까?")
-    if u > 1.95: x, y = at("k", i, t, "st"); big(h, min(x, 232), y - 14, "정상", L.RED, 2)
+    if u > 1.95: x, y = at("k", i, t, "st"); big(h, min(x, 232), y - 24, "정상", L.RED, 2)
+    V.badge(h, 72, 444, "1", t, T4 + .5, 2, "out", T4 + 1.5, label="고장"); V.badge(h, 214, 444, "2", t, T4 + .6, 2, "win", T4 + 1.5, label="일부러")
 def o5(h, t):
-    u = t - T5; v = 316 * ease_(seg(u, .3, 2.5)); card(h, t, 5, T5 + .1, "빠르게 날면 겉면이", "약 316도", L.RED, T5 + 2.5, f"{int(v)}도")
-    if u > .3: big(h, 198, 396, f"{int(round(v))}℃" if False else f"{int(round(v))}도", GOLD[1], 3 if 2.5 < u < 2.62 else 2)
+    u = t - T5; v = 316 * ease_(seg(u, .3, 2.5)); card(h, t, 5, T5 + .1, "빠르게 날면 겉면이", "약 316도", L.RED, T5 + 2.5, f"{int(v)}°C")
+    if u > .3: big(h, 198, 396, f"{int(round(v))}°C", GOLD[1], 3 if 2.5 < u < 2.62 else 2)
     if u > 2.8: chip(h, t, T5 + 2.8, "뜨거워지면 무슨 일이?", 100)
 def o6(h, t):
     u = t - T6; i = fr(t, T6, 60); card(h, t, 6, T6 + .1, "금속은 뜨거워지면", "늘어난다", L.RED, T6 + 1.6, "어떻게 될까?")
-    if u > 1.6: x, y = at("m", i, t, "gp"); w = 5 * math.sin(t * 9); big(h, 92 + w, 420, "쭈욱→", GOLD[1], 2); big(h, 262 - w, 420, "←", GOLD[1], 2)
+    if u > 1.6: x, y = at("m", i, t, "gp"); w = 5 * math.sin(t * 9); big(h, 92 + w, 404, "쭈욱→", GOLD[1], 2); big(h, 262 - w, 404, "←", GOLD[1], 2)
     if .4 < u < 1.6: tag(h, at("m", i, t, "gp"), (24, 206), "식었을 땐 벌어진 틈")
+    heat_(h, t, ease_(seg(u, .15, 2.4)))
 def o7(h, t):
     u = t - T7; i = fr(t, T7, 68); card(h, t, 7, T7 + .1, "뜨거워 늘어나면", "틈이 꽉!", L.RED, T7 + 2.75, "틈이 어떻게 될까?")
     if .3 < u < 2.6: tag(h, at("g", i, t, "fu"), (24, 206), "연료탱크 안")
-    if .6 < u < 2.6: tag(h, at("g", i, t, "gb"), (196, 432), "판 사이 이음매")
+    if .6 < u < 2.6: tag(h, at("g", i, t, "gb"), (144, 432), "판 사이 이음매")
     if 1.0 < u < 2.7: x, y = at("g", i, t, "gt"); big(h, 82 + 4 * math.sin(t * 9), y - 2, "늘어난다→", CREAM[2], 1); big(h, 268 - 4 * math.sin(t * 9), y - 2, "←", CREAM[2], 1)
-    if u > 2.75: x, y = at("g", i, t, "gb"); big(h, 150, 386, "꽉!", GOLD[1], 4 if u < 2.87 else 3)
+    if u > 2.75: x, y = at("g", i, t, "gb"); big(h, 150, 344, "꽉!", GOLD[1], 4 if u < 2.87 else 3)
     if u > 2.95: chip(h, t, T7 + 2.95, "신기한 원리 더 보기는 프로필에")
+    heat_(h, t, .22 + .78 * ease_(seg(u, .55, 2.5)))
 def o8(h, t):
     u = t - T8; i = fr(t, T8, 60); card(h, t, 8, T8 + .1, "급유하러 속도를 줄이면", "식어서 또 샌다", L.RED, T8 + 1.8, "이제 안 샐까?")
     if .4 < u < 1.75: big(h, 92, 408, "식는 중…", CREAM[2], 1)
-    if u > 1.8: big(h, 104, 420, "또 샌다!", GOLD[1], 2)
+    if u > 1.8: big(h, 104, 404, "또 샌다!", GOLD[1], 2)
+    heat_(h, t, .25 + .75 * (1 - ease_(seg(u, .2, 1.8))))
     if u > .6: tag(h, at("r", i, t, "bt"), (24, 214), "공중급유 중")
 def o9(h, t):
     card(h, t, 9, T9 + .1, "착륙해 식으면", "다시 똑똑", L.RED, TJ, "또 샐까?")
-    if t < TJ and t > T9 + .5: big(h, 212, 440, f"{int(316 - 290 * ease_(seg(t, T9 + .5, T9 + 2.1)))}도" if False else "식는 중…", CREAM[2], 1)
+    if t < TJ and t > T9 + .5: big(h, 212, 430, "식는 중…", CREAM[2], 1)
+    heat_(h, t, .62 * (1 - ease_(seg(t, T9 + .35, T9 + 2.0))))
 P1 = lambda t, ts, k=.05: sum(k * math.exp(-(t - a) * 9) for a in ts if t >= a)
-ep.scenes = [(0, s1, lambda t: (178, 380, 1.03 + P1(t, (.42, 1.34, 2.26), .05) + .03 * seg(t, 0, T2)), o1), (T2, s2, lambda t: (180, 350, 1.0 + .05 * seg(t, T2, T3) + P1(t, (T2 + 2.0,), .06)), o2), (T3, s3, lambda t: (175, 370, z(t, T3, T4, 1.05, 1.0)), o3),
+ep.scenes = [(0, s1, lambda t: (178, 380, 1.03 + P1(t, (.42, 1.34, 2.26), .05) + .03 * seg(t, 0, T2)), None), (T2, s2, lambda t: (180, 350, 1.0 + .05 * seg(t, T2, T3) + P1(t, (T2 + 2.0,), .06)), o2), (T3, s3, lambda t: (175, 370, z(t, T3, T4, 1.05, 1.0)), o3),
              (T4, s4, lambda t: (190, 340, 1.0 + P1(t, (T4 + 1.42,), .09) + .05 * seg(t, T4 + 1.4, T5)), o4), (T5, s5, lambda t: (190, 340, 1.0 + P1(t, (T5 + 2.5,), .05) + .03 * seg(t, T5, T6)), o5), (T6, s6, lambda t: (180, 330, z(t, T6, T7, 1.0, 1.08) + P1(t, (T6 + 1.6,), .04)), o6),
              (T7, s7, lambda t: (175, 350, z(t, T7, T8, 1.0, 1.06) + P1(t, (T7 + 2.75,), .07)), o7), (T8, s8, lambda t: (170, 350, 1.0 + .05 * seg(t, T8, T9) + P1(t, (T8 + 1.8,), .05)), o8), (T9, s9, lambda t: (180, 350, z(t, T9, TJ, 1.0, 1.06)) if t < TJ else (178, 380, 1.03), o9)]
 ep.shakes = [(.42, 3), (1.34, 2), (2.26, 2), (T2 + 2.0, 2), (T4 + 1.42, 3), (T6 + 1.6, 2), (T7 + 2.75, 3), (T8 + 1.8, 2)]
@@ -151,9 +163,22 @@ SFX += [(T3, "whoosh_soft"), (T3 + .45, "pop_low"), (T3 + .9, "blip_soft"), (T3 
 SFX += [(T5, "whoosh_rise")] + [(T5 + .5 + .3 * k, "tick") for k in range(6)] + [(T5 + 2.5, "alarm_2tone"), (T5 + 2.85, "blip_soft"), (T5 + 3.4, "blip"), (T6, "whoosh_soft"), (T6 + .4, "blip"), (T6 + .8, "tick"), (T6 + 1.2, "tick"), (T6 + 1.6, "whoosh_rise"), (T6 + 2.1, "clank"), (T6 + 2.6, "tick"), (T6 + 3.1, "clank"), (T6 + 3.6, "blip_soft")]
 SFX += [(T7, "whoosh_soft"), (T7 + .4, "pop_low"), (T7 + .85, "blip_soft"), (T7 + 1.3, "whoosh_rise"), (T7 + 1.8, "tick"), (T7 + 2.2, "tick"), (T7 + 2.75, "clank"), (T7 + 2.8, "boom"), (T7 + 2.98, "coin_get"), (T7 + 3.6, "blip"), (T7 + 4.1, "blip_soft")]
 SFX += [(T8, "launch_roar"), (T8 + .6, "clank"), (T8 + 1.1, "tick"), (T8 + 1.8, "buzz_down"), (T8 + 1.85, "pop_low"), (T8 + 2.3, "whoosh_soft"), (T8 + 2.9, "pop_low"), (T8 + 3.5, "blip"), (T9, "whoosh_soft"), (T9 + .7, "buzz_down"), (T9 + 1.5, "tick"), (T9 + 1.9, "tick"), (TJ, "whoosh_soft"), (TJ + .45, "pop_low"), (TJ + 1.0, "blip_soft"), (TJ + 1.35, "pop_8bit")]
-SFX.sort()
+# ---------------- 참여형: 첫 장면·시각 맞추기·마지막 ----------------
+DR = ((.42, 92, 330), (1.34, 78, 300), (2.26, 92, 330)); O_ = [T2, T3, T4, T5, T6, T7, T8, T9, TJ + .8]; N = [3.5]
+for q_ in (3.6, 3.4, 3.9, 3.8, 3.6, 4.2, 3.7, 2.9): N.append(round(N[-1] + q_, 3))
+NZ = N[-1]; NEW = lambda q: float(np.interp(q, O_, N)); ZD = [(NZ + q, 92, 300) for q in (.35, 1.22, 2.14, 3.0)]
+def pick(h, t, hot, t0=-1): V.badge(h, 72, 444, "1", t, t0, 2, "hot" if hot == 0 else "", label="고장"); V.badge(h, 214, 444, "2", t, t0 + .15, 2, "hot" if hot == 1 else "", label="일부러")
+def o0(h, t): V.ask(h, t, -1, "기름이 줄줄 샌다", "고장일까?"); V.timer(h, t, .9, 3.4); pick(h, t, V.turn(t, .9, 2, .31)); drips(h, t, DR)
+def sZ(t): u = t - NZ + .8; return leak("j", fr(u, 0, 24), t) if u < 1.6 else leak("a", fr(u, 1.6, 53), t)
+def oZ(h, t):
+    V.ask(h, t, NZ + .05, "기름 새는 마하 3", "나라면 탄다?"); hot = V.turn(t, NZ + 1.1, 2, .38); V.badge(h, 74, 444, "1", t, NZ + .4, 2, "hot" if hot == 0 else "", label="탄다"); V.badge(h, 216, 444, "2", t, NZ + .55, 2, "hot" if hot == 1 else "", label="안 탄다"); drips(h, t, ZD)
+SC = ep.scenes; ep.scenes = [(*SC[0][:3], o0)] + [V.pace(ep, q, N[k], N[k + 1], O_[k], O_[k + 1]) for k, q in enumerate(SC[1:])] + [(NZ, sZ, lambda t: (178, 380, 1.03 + .03 * seg(t, NZ, T)), oZ)]
+ep.shakes = [q for q in ep.shakes if q[0] < T2] + [(NEW(q), k) for q, k in ep.shakes if q >= T2]
+OLD = sorted(SFX); SFX = [q for q in OLD if q[0] < T2] + V.think(.9, 3.4) + sum([V.pacefx(OLD, N[k], N[k + 1], O_[k], O_[k + 1]) for k in range(8)], []) + V.win(NEW(T4 + 1.55)) + [(NEW(T4 + 1.5), "buzz_down")]
+SFX += [(NZ, "whoosh_soft"), (NZ + .4, "pop_8bit"), (NZ + .55, "pop_8bit")] + [(q[0], "pop_low") for q in ZD] + [(NZ + 1.1 + .38 * k, "blip_soft") for k in range(6)] + [(T - .4, "whoosh_rise")]; SFX.sort()
 def frame(t):
-    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .10, T)) if t > T - .10 else out
+    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .25, T)) if t > T - .25 else out
+frame = V.cover(frame, lambda h, t: pick(h, 9, -1))
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):

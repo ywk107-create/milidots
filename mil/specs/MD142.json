@@ -2,17 +2,18 @@
  "id": "MD142",
  "series": "병기 해부",
  "sub": "SR-71 정찰기",
- "title": "마하 3 정찰기가 땅에선 기름이 샌다?",
+ "title": "마하 3 정찰기에서 새는 기름, 1 고장 2 일부러?",
  "format": "픽셀 v3",
  "script": "mil/px_md142.py",
- "dur": 36.0,
+ "dur": 36.3,
  "thumb": {
   "lines": [
-   "기름이 새는데",
-   "고장이 아니다?"
+   "새는 기름",
+   "고장? 일부러?"
   ],
-  "hl": "고장이 아니다?",
-  "t": 0.55
+  "hl": "고장? 일부러?",
+  "t": 0.55,
+  "en": "Broken or on purpose?"
  },
  "beats": [
   {
@@ -21,80 +22,120 @@
     0,
     3.5
    ],
-   "caption": "마하 3 정찰기가 땅에선 기름이 샌다?",
-   "hl": "기름이 샌다?"
+   "caption": "땅에서 새는 기름, 1 고장 2 일부러?",
+   "hl": "1 고장 2 일부러",
+   "en": "Leak: 1 broken 2 on purpose?",
+   "enhl": "1 broken 2 on purpose?"
   },
   {
    "scene": "px_v3",
    "t": [
     3.5,
-    7.5
+    7.1
    ],
-   "caption": "순항 속도는 마하 3이 넘는다",
-   "hl": "마하 3"
+   "caption": "마하 3 넘게 순항하는 SR-71 정찰기다",
+   "hl": "마하 3",
+   "en": "The SR-71 cruises above Mach 3",
+   "enhl": "Mach 3"
   },
   {
    "scene": "px_v3",
    "t": [
-    7.5,
-    11.5
+    7.1,
+    10.5
    ],
    "caption": "그런데 왜 땅에선 기름이 샐까?",
-   "hl": "왜"
+   "hl": "왜",
+   "en": "But why leak on the ground?",
+   "enhl": "why"
   },
   {
    "scene": "px_v3",
    "t": [
-    11.5,
-    15.5
+    10.5,
+    11.95
    ],
-   "caption": "고장이 아니다. 원래 이렇게 만들었다",
-   "hl": "고장이 아니다"
+   "caption": "설계도를 보면 답이 나온다",
+   "hl": "설계도",
+   "en": "The blueprint has the answer",
+   "enhl": "blueprint"
   },
   {
    "scene": "px_v3",
    "t": [
-    15.5,
-    19.5
+    11.95,
+    14.4
+   ],
+   "caption": "답은 2번, 원래 이렇게 만들었다",
+   "hl": "답은 2번",
+   "en": "It's 2: it was built this way",
+   "enhl": "It's 2"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    14.4,
+    18.2
    ],
    "caption": "날면 겉면이 약 316도까지 달궈진다",
-   "hl": "약 316도"
+   "hl": "약 316도",
+   "en": "In flight the skin hits ~316°C",
+   "enhl": "316°C"
   },
   {
    "scene": "px_v3",
    "t": [
-    19.5,
-    23.5
+    18.2,
+    21.8
    ],
    "caption": "금속은 뜨거워지면 늘어난다",
-   "hl": "늘어난다"
+   "hl": "늘어난다",
+   "en": "Metal expands when it gets hot",
+   "enhl": "expands"
   },
   {
    "scene": "px_v3",
    "t": [
-    23.5,
-    28
+    21.8,
+    26.0
    ],
    "caption": "뜨거워 늘어나면 꽉 막히게 만들었다",
-   "hl": "꽉 막히게"
+   "hl": "꽉 막히게",
+   "en": "Hot metal swells, seals the gap",
+   "enhl": "seals the gap"
   },
   {
    "scene": "px_v3",
    "t": [
-    28,
-    32
+    26.0,
+    29.7
    ],
    "caption": "급유하러 속도를 줄이면 또 샌다",
-   "hl": "또 샌다"
+   "hl": "또 샌다",
+   "en": "Slow to refuel: it leaks again",
+   "enhl": "leaks again"
   },
   {
    "scene": "px_v3",
    "t": [
-    32,
-    36
+    29.7,
+    32.6
    ],
    "caption": "착륙해 식으면 다시 똑똑",
-   "hl": "다시 똑똑"
+   "hl": "다시 똑똑",
+   "en": "Land, cool off, drip drip again",
+   "enhl": "drip drip"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.6,
+    36.3
+   ],
+   "caption": "이 비행기, 1 탄다 2 안 탄다",
+   "hl": "1 탄다 2 안 탄다",
+   "en": "This jet: 1 I'd fly it 2 no way",
+   "enhl": "1 I'd fly it 2 no way"
   }
  ],
  "sources": [
@@ -104,21 +145,59 @@
   "스미스소니언 소장품 설명 https://airandspace.si.edu/collection-objects/lockheed-sr-71-blackbird/nasm_A19920072000 (급유하러 음속 아래로 줄이면 식으면서 겉판이 줄어 연료가 새고 흰 줄이 남음)",
   "미 공군 Airman https://www.airmanmagazine.af.mil/Features/Display/Article/2594085/airframe-the-sr-71-blackbird/ (높은 고도에서 조여지도록 설계, 땅에서는 액체가 샘. 대본 조사 때 확인한 문장)"
  ],
- "verified": "2026-12-26 NASA 자료 2건(누유·이음매·열팽창·표면 온도)과 스미스소니언 2건(316도·마하 3 넘음, 급유 때 다시 샘)을 원문으로 확인. Airman 글은 제작 때 접속이 안 돼 조사 기록만 있고, 자막은 NASA·스미스소니언 원문만으로 성립함. '세계에서 가장 빠른'·최고 속도·티타늄 비율·늘어나는 길이·샌 양·급유 방법은 뺌",
- "note": "기름방울 크기와 이음매 단면은 원리를 보이려고 크게 그린 개략이다. 부대 표지·번호·임무 지역은 넣지 않았다",
+ "verified": "2026-12-26 NASA 자료 2건(누유·이음매·열팽창·표면 온도)과 스미스소니언 2건(316도·마하 3 넘음, 급유 때 다시 샘)을 원문으로 확인. Airman 글은 제작 때 접속이 안 돼 조사 기록만 있고, 자막은 NASA·스미스소니언 원문만으로 성립함. '세계에서 가장 빠른'·최고 속도·티타늄 비율·늘어나는 길이·샌 양·급유 방법은 뺌 / 2027-01-02 참여형: 첫 질문의 답(원래 그런 설계)은 같은 NASA·스미스소니언 자료, 새 사실·숫자 없음. 온도 눈금은 중간값이 확인되지 않아 숫자 없이 표시",
+ "note": "이 비행기 1 탄다 2 안 탄다? · Would you fly it? 1 yes 2 no way\n기름방울 크기와 이음매 단면은 원리를 보이려고 크게 그린 개략이다. 부대 표지·번호·임무 지역은 넣지 않았다. 겉면 온도 눈금은 오르내림만 보여 주는 표시입니다",
  "tags": [
   "#밀리도트",
-  "#SR71",
   "#정찰기",
-  "#블랙버드",
-  "#마하3",
-  "#비행기",
-  "#shorts"
+  "#SR71",
+  "#aviation",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "마하 3 정찰기가 땅에선 기름이 샌다? #shorts",
-  "body": "SR-71은 마하 3이 넘는 속도로 순항하던 정찰기입니다. 그런데 땅에 서 있을 때는 연료탱크에서 기름이 샜습니다. 고장이 아니라 원래 그런 설계였어요.\n\n빠르게 날면 겉면이 약 316도까지 뜨거워지고 금속판이 늘어납니다. 그래서 늘어날 자리를 미리 둔 이음매를 썼습니다. NASA는 비행 중에 기체가 데워져야 탱크가 막힌다고 설명합니다.\n\n공중에서 급유하러 속도를 줄이면 기체가 식으면서 또 샜다고 합니다.\n\n※ 이음매 단면과 기름방울은 원리를 보여 주려고 크게 그린 개략도입니다. (NASA·스미스소니언 자료)\n\n신기한 비행기 원리는 채널에 더 있어요.",
-  "insta": "마하 3이 넘는 정찰기 SR-71은 땅에 서 있으면 연료가 샜습니다. 고장이 아니라 원래 그런 설계였어요. 빠르게 날면 겉면이 약 316도까지 뜨거워지고 늘어난 판이 그제야 틈을 막아 주거든요. (NASA·스미스소니언 자료)\n\n신기한 비행기 원리는 프로필에 더 있어요 👉 @mili__dot",
-  "question": "💬 새는 걸 알면서도 이렇게 만든 이유, 납득되나요?"
+  "yt_title": "마하 3 정찰기에서 새는 기름, 1 고장 2 일부러? #shorts",
+  "body": "마하 3이 넘는 속도로 순항하던 정찰기 SR-71은 땅에 서 있을 때 연료탱크에서 기름이 샜습니다. 1 고장, 2 일부러. 어느 쪽일까요?\n\n빠르게 날면 겉면이 약 316도까지 뜨거워지고 금속판이 늘어납니다. 그래서 늘어날 자리를 미리 둔 이음매를 썼습니다. NASA는 비행 중에 기체가 데워져야 탱크가 막힌다고 설명합니다.\n\n공중에서 급유하러 속도를 줄이면 기체가 식으면서 또 샜다고 합니다.\n\n※ 이음매 단면과 기름방울은 원리를 보여 주려고 크게 그린 개략도입니다. (NASA·스미스소니언 자료)\n\n신기한 비행기 원리는 채널에 더 있어요.",
+  "insta": "땅에 세워 둔 정찰기에서 기름이 줄줄 샙니다. 왜일까요? 💧\n\n1 고장\n2 일부러\n\n마하 3이 넘는 속도로 순항하던 SR-71 이야기예요. 빠르게 날면 겉면이 약 316도까지 뜨거워진다는 게 단서입니다. 답은 영상에서 확인하세요. (NASA·스미스소니언 자료)\n\n신기한 비행기 원리는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 A Mach 3 spy plane leaks fuel on the ground. 1 broken or 2 on purpose? English subtitles included.",
+  "question": "💬 이유를 알고 나면 이 비행기, 1 탄다 2 안 탄다?"
+ },
+ "tr": {
+  "SR-71 정찰기": "SR-71 spy plane",
+  "기름이 줄줄 샌다 고장일까?": "Leaking fuel. Broken?",
+  "고장": "Broken",
+  "일부러": "On purpose",
+  "똑!": "DRIP!",
+  "SR-71 정찰기 ?": "SR-71 speeds up...",
+  "SR-71 정찰기 마하 3 넘게": "SR-71: above Mach 3",
+  "마하": "MACH",
+  "땅에선 왜 줄줄 샐까?": "Why leak on the ground?",
+  "하늘에선 멀쩡한데 왜 땅에서만?": "Fine up high. Why here?",
+  "땅에서 새는 기름 고장일까?": "A leak on the ground: fault?",
+  "땅에서 새는 기름 고장이 아니다": "Leaks on the ground: no fault",
+  "정상": "NORMAL",
+  "빠르게 날면 겉면이 ?": "Flying fast heats the skin",
+  "빠르게 날면 겉면이 약 316도": "Skin heats to about 316°C",
+  "뜨거워지면 무슨 일이?": "What does heat do?",
+  "겉면 온도": "Skin heat",
+  "금속은 뜨거워지면 어떻게 될까?": "Hot metal does what?",
+  "금속은 뜨거워지면 늘어난다": "Hot metal expands",
+  "쭈욱→": "STRETCH",
+  "식었을 땐 벌어진 틈": "Cold: an open gap",
+  "뜨거워 늘어나면 틈이 어떻게 될까?": "It swells. And the gap?",
+  "뜨거워 늘어나면 틈이 꽉!": "It swells: gap sealed!",
+  "연료탱크 안": "Inside the fuel tank",
+  "판 사이 이음매": "Joint between panels",
+  "늘어난다→": "Expands",
+  "꽉!": "SEALED!",
+  "신기한 원리 더 보기는 프로필에": "More on our profile",
+  "급유하러 속도를 줄이면 이제 안 샐까?": "Slow to refuel. No leaks?",
+  "급유하러 속도를 줄이면 식어서 또 샌다": "Slow to refuel: leaks again",
+  "식는 중…": "Cooling...",
+  "또 샌다!": "LEAKS AGAIN!",
+  "공중급유 중": "Refueling in the air",
+  "착륙해 식으면 또 샐까?": "Landed and cool. Again?",
+  "착륙해 식으면 다시 똑똑": "Landed and cool: drip drip",
+  "기름 새는 마하 3 나라면 탄다?": "Leaky Mach 3. Fly it?",
+  "탄다": "I'd fly",
+  "안 탄다": "No way"
  }
 }
