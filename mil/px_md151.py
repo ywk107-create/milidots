@@ -3,12 +3,14 @@
 흐름: 밤 섬마을 길, 수평선 너머 번쩍 → 가로등이 먼 쪽부터 차례로 꺼짐 → 태평양 위 지구 가장자리 → 로켓이 고도 400km까지 → 폭발이 지구를 밝힘
 → 감마선이 공기 분자에서 전자를 떼어냄(슬로 모션) → 휘어 흐르는 전자가 파동을 만듦 → 넓은 땅을 덮음 → 오실로스코프의 짧은 파형
 → 전선을 따라 힘이 달림 → 마을 가로등 약 300개·도난경보기 → 끊긴 전화와 촛불 → 어두운 길, 불이 돌아오며 첫 장면으로.
+참여형(2027-01-02): 첫 질문 '하나만 챙긴다면 1 물 2 손전등 3 라디오'(정답 없음), 마지막은 두 가지 번호 조합.
 사실은 대본 sources의 2곳 이상 일치한 것만. 마을·로켓·분자·높이 비율은 개략 그림."""
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
+import px_vote as V_
 px.SAFE = True
-D = "px3/MD151"; ep = Ep("MD151", 34.0, D); A = ep.anc
+D = "px3/MD151"; ep = Ep("MD151", 34.6, D); A = ep.anc
 nsky = lru_cache(12)(lambda hz, dr, tw, seed, moon: L.night_sky(hz, seed, dr, moon, t=tw))
 def sky_t(t, hz, seed=3, moon=(300, 236, 15), v=5): return nsky(hz, int(t * v), int(t * 5) / 5, seed, moon).copy()
 FLASH = .45; GR = "ABCDEF"
@@ -198,32 +200,39 @@ ep.scenes = [(0, hook, lambda t: (190, 330, z(t, 0, 2.8, 1.10, 1.06)), None), (2
     (11.2, gamma, lambda t: (180, 340, z(t, 11.2, 14, 1.5, 1.08)), None), (14, waves, lambda t: (180, 330, z(t, 14, 16.8, 1.3, 1.04)), None), (16.8, cover, lambda t: (180, 380, z(t, 16.8, 19.6, 1.4, 1.03, 1.1)), None), (19.6, scope, lambda t: (168, 300, z(t, 19.6, 22.4, 1.25, 1.16)), None), (22.4, pole, lambda t: (190, 330, z(t, 22.4, 25.2, 1.25, 1.12)), None),
     (25.2, town, lambda t: (180, 340, z(t, 25.2, 27, 1.15, 1.06, .5)), None), (27.0, bell, lambda t: (172, 320, z(t, 27, 28, 1.3, 1.05, .4)), None), (28.0, phone, lambda t: (176, 350, z(t, 28, 31, 1.2, 1.12)), None), (31.0, dark, lambda t: (190, 330, z(t, 31, 34, 1.25, 1.10)), None)]
 # ---------------- 글자(고정층) ----------------
-def o1(h, t): d = px.sign(h, [34, 104, 326, 190], None); px.text(d, (190, 116), "1,000km 밖", GOLD[0], FB22, "mt"); px.text(d, (180, 150), "가로등이 꺼졌다?", INK, FB22, "mt")
+ITEMS = ("물", "손전등", "라디오")
+def pick(h, t, hot, t0=-1): [V_.badge(h, 82, 332 + 56 * i, str(i + 1), t, t0 + .15 * i, 2, "hot" if hot == i else "", label=s) for i, s in enumerate(ITEMS)]
+def o1(h, t):
+    V_.ask(h, t, -1, "전기가 다 끊겼다", "하나만 챙긴다면?"); V_.timer(h, t, .5, 3.8); pick(h, t, V_.turn(t, .5, 3, .31)); V_.gauge(h, 284, 226, "불빛", None, "", sum(lamp_k(i, t, .95, .21) for i in range(6)) / 6, red=2)
 def o2(h, t):
     k = pop(t, 3.0)
-    if t > 3: title(h, 180, 110 + k, "1962년", GOLD[1], 3, w=3); title(h, 180, 178 + k, "7월 9일", CREAM[2], 1)
+    if t > 3: title(h, 180, 110 + k, "1962년", GOLD[1], 3, w=3); title(h, 180, 178 + k, "7월 9일", CREAM[2], 1); px.en_out(h, 180, 206 + k, "1962년 7월 9일")
     if t > 3.8: tag(h, (ES[0], ES[1] + 4), (66, 486), "태평양 한가운데")
     if t > 4.5: tag(h, (HW[0] - 6, HW[1] - 4), (226, 420), "하와이")
-def o3(h, t): title(h, 180, 112, "고도", CREAM[1], 1); r = title(h, 150, 140, str(int(alt(t))), GOLD[1], 4, w=3); title(h, min(r[2] + 34, 316), r[3] - 34, "km", CREAM[2], 2)
+def o3(h, t): title(h, 180, 104, "고도", CREAM[1], 1); px.en_out(h, 180, 129, "고도"); r = title(h, 156, 154, str(int(alt(t))), GOLD[1], 3, w=3); title(h, min(r[2] + 34, 316), r[3] - 34, "km", CREAM[2], 2)
 def o4(h, t):
-    if t > 9.2: k = pop(t, 9.2); title(h, 180, 112 + k, "스타피시 프라임", CREAM[2], 1); r = title(h, 138, 140 + k, f"{min(1.4, .2 + (t - 9.2) * 2):.1f}", GOLD[1], 3, w=3); title(h, 262, r[3] - 28, "메가톤", CREAM[2], 1)
+    if t > 9.2: k = pop(t, 9.2); title(h, 180, 108 + k, "스타피시 프라임", CREAM[2], 1); r = title(h, 138, 134 + k, f"{min(1.4, .2 + (t - 9.2) * 2):.1f}", GOLD[1], 3, w=3); title(h, 262, r[3] - 28, "메가톤", CREAM[2], 1); px.en_out(h, 180, r[3] + 7, "스타피시 프라임 1.4메가톤")
 def o5(h, t):
     lines(h, t, 11.4, "감마선에 튕겨 나오는", "전자", GOLD[1])
-    if 12.4 < t < 13.9: tag(h, ep.at(t, 236, 326), (212, 420), "공기 분자")
+    if 12.4 < t < 13.9: tag(h, ep.at(t, 236, 326), (196, 420), "공기 분자")
 def o6(h, t): lines(h, t, 14.2, "전자가 한꺼번에 흐르면", "전자기 파동", V[2])
 def o7(h, t): lines(h, t, 17, "높이 터질수록", "넓은 땅", GOLD[1])
 def o8(h, t):
-    if t > 20.2: k = pop(t, 20.2); title(h, 180, 108 + k, "1초도 안 되는", GOLD[1], 1); title(h, 180, 134 + k, "짧은 순간", CREAM[2], 1)
+    if t > 20.2: k = pop(t, 20.2); title(h, 180, 108 + k, "1초도 안 되는", GOLD[1], 1); title(h, 180, 134 + k, "짧은 순간", CREAM[2], 1); px.en_out(h, 180, 161 + k, "1초도 안 되는 짧은 순간")
 def o9(h, t): lines(h, t, 22.7, "긴 전선이 바로", "안테나", V[2])
-def o10(h, t): k = 0; title(h, 180, 108, "꺼진 가로등", CREAM[1], 1); title(h, 116, 148, "약", CREAM[2], 1); r = title(h, 192, 134, str(int(round(300 * front(t)))), GOLD[1], 3, w=3); title(h, r[2] + 20, r[3] - 24, "개", CREAM[2], 1)
-def o11(h, t): title(h, 180, 110, "저절로 울린", CREAM[1], 1); title(h, 180, 138, "도난경보기", L.RED if int(t * 5) % 2 else K[4], 2)
+def o10(h, t): k = 0; title(h, 180, 108, "꺼진 가로등", CREAM[1], 1); title(h, 116, 148, "약", CREAM[2], 1); r = title(h, 192, 134, str(int(round(300 * front(t)))), GOLD[1], 3, w=3); title(h, r[2] + 20, r[3] - 24, "개", CREAM[2], 1); px.en_out(h, 180, r[3] + 7, "꺼진 가로등 약 300개")
+def o11(h, t): title(h, 180, 110, "저절로 울린", CREAM[1], 1); title(h, 180, 138, "도난경보기", L.RED if int(t * 5) % 2 else K[4], 2); px.en_out(h, 180, 189, "저절로 울린 도난경보기")
 def o12(h, t):
-    if t > 28.3: k = pop(t, 28.3); title(h, 180, 108 + k, "전화도 한동안 끊겼다", CREAM[1], 1)
-    if t > 29.3: k = pop(t, 29.3); title(h, 180, 134 + k, "EMP", GOLD[1], 3, w=3)
-def o13(h, t):
-    if t > 31.3: k = pop(t, 31.3); d = px.sign(h, [34, 104 + k, 326, 190 + k], "전기가 다 끊기면"); px.text(d, (180, 146 + k), "뭘 먼저 챙길까?", INK, FB22, "mt")
+    if t > 28.3: k = pop(t, 28.3); title(h, 180, 108 + k, "전화도 한동안 끊겼다", CREAM[1], 1); px.en_out(h, 180, 132 + k, "전화도 한동안 끊겼다")
+    if t > 29.3: k = pop(t, 29.3); title(h, 180, 156 + k, "EMP", GOLD[1], 3, w=3); t > 29.5 and px.tag(h, (22, 444), "더 신기한 원리는 프로필에")
+def o13(h, t): V_.combo(h, t, NZ + .05, [("첫 번째는", list(ITEMS)), ("두 번째는", ["배터리", "양초", "담요"])])
 ep.scenes = [(a, b, c, o) for (a, b, c, _), o in zip(ep.scenes, (o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13))]; ep.shakes = [(BOOM, 3)]
 SFX = [(0, "whoosh_soft"), (FLASH, "boom")] + [(.95 + i * .21, "zap" if i % 2 else "clank") for i in range(6)] + [(2.8, "whoosh_soft"), (3, "pop_low"), (3.8, "blip"), (4.5, "blip"), (5.6, "launch_roar")] + [(5.9 + i * .2, "tick") for i in range(11)] + [(8.1, "lock_beep"), (BOOM, "boom"), (BOOM + .02, "hit_crunch"), (9.2, "pop_low"), (10.6, "whoosh_rise"), (11.4, "pop_low")] + [(11.2 + h, "zap" if i % 3 == 0 else "blip_soft") for i, (_, _, h) in enumerate(MOLS)] + \
       [(14.2, "pop_low"), (14.5, "buzz_down"), (15.6, "whoosh_soft"), (17, "whoosh_rise"), (18.4, "radar_ping"), (19.6, "clank"), (20.17, "zap"), (20.2, "pop_low"), (21.4, "blip_soft"), (22.4, "whoosh_soft"), (22.75, "zap"), (23.6, "zap"), (24.3, "zap"), (24.9, "buzz_down")] + [(25.4 + i * .13, "tick") for i in range(10)] + [(26.7, "clank"), (27.0, "alarm_2tone"), (28.0, "whoosh_soft"), (28.3, "pop_low"), (28.5, "blip_soft"), (29.0, "buzz_down"), (29.3, "pop_low"), (30.2, "blip_soft"), (31.0, "whoosh_soft"), (31.3, "pop_low"), (32.4, "blip"), (33.45, "clank"), (33.6, "blip")]
-frame = ep.frame
+# ---------------- 참여형(2027-01-02): 첫 질문·시각 맞추기·마지막 번호 조합 ----------------
+O_ = [2.8, 5.6, 8.4, 11.2, 14, 16.8, 19.6, 22.4, 25.2, 27.0, 28.0, 31.0]; N = [3.9, 6.4, 8.9, 11.5, 14.1, 16.6, 19.1, 21.3, 23.8, 25.6, 26.6, 29.3]; NZ = N[-1]; SC = ep.scenes
+ep.scenes = [(0, hook, lambda t: (190, 330, z(t, 0, 3.9, 1.10, 1.06)), o1)] + [V_.pace(ep, q, N[k], N[k + 1], O_[k], O_[k + 1]) for k, q in enumerate(SC[1:-1])] + [(NZ, lambda t: dark(t - .6), lambda t: (190, 330, z(t, NZ, 34.6, 1.25, 1.10)), o13)]
+ep.shakes = [(FLASH, 3), (float(np.interp(BOOM, O_, N)), 3)]
+OLD = sorted(SFX); SFX = [q for q in OLD if q[0] < 2.8] + V_.think(.5, 3.8) + sum([V_.pacefx(OLD, N[k], N[k + 1], O_[k], O_[k + 1]) for k in range(11)], []) + [(NZ, "whoosh_soft")] + V_.combofx(NZ + .05, 2, 33.9) + [(34.05, "clank"), (34.2, "blip")]; SFX.sort()
+frame = ep.frame = V_.cover(ep.frame, lambda h, t: pick(h, 9, -1))
 if __name__ == "__main__": ep.run(SFX, "recon")
