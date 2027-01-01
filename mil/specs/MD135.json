@@ -2,23 +2,152 @@
  "id": "MD135",
  "series": "군대 공감 원리",
  "sub": "영점사격",
- "title": "똑바로 겨눴는데 왜 빗나갈까? 영점사격의 원리",
+ "title": "영점 사격, 나는 몇 번 만에 잡았나?",
  "format": "픽셀 v3",
  "script": "mil/px_md135.py",
- "dur": 33.8,
- "thumb": {"lines": ["똑바로 겨눴는데", "왜 빗나갈까?"], "hl": "빗나갈까", "t": 1.6},
+ "dur": 35.4,
+ "thumb": {
+  "lines": [
+   "영점 사격",
+   "몇 번 만에?"
+  ],
+  "hl": "몇 번 만에?",
+  "t": 2.4,
+  "en": "How many tries to zero?"
+ },
  "beats": [
-  {"scene": "px_v3", "t": [0, 2.8], "caption": "똑바로 겨눴는데 왜 빗나갈까?", "hl": "빗나갈까"},
-  {"scene": "px_v3", "t": [2.8, 5.8], "caption": "눈이 보는 길은 곧은 직선, 조준선", "hl": "조준선"},
-  {"scene": "px_v3", "t": [5.8, 8.8], "caption": "총알이 가는 길은 아래로 휘는 곡선", "hl": "곡선"},
-  {"scene": "px_v3", "t": [8.8, 11.8], "caption": "게다가 눈의 선은 총열보다 위에 있다", "hl": "위에"},
-  {"scene": "px_v3", "t": [11.8, 15.0], "caption": "그래서 총알은 조준선을 넘었다가 내려온다", "hl": "넘었다가"},
-  {"scene": "px_v3", "t": [15.0, 18.0], "caption": "정한 거리에서 둘이 만나게 맞추는 게 영점", "hl": "영점"},
-  {"scene": "px_v3", "t": [18.0, 21.0], "caption": "25m 표적을 겨누고 3발을 쏜다", "hl": "3발"},
-  {"scene": "px_v3", "t": [21.0, 24.0], "caption": "중요한 건 가운데보다 모인 자리, 탄착군", "hl": "탄착군"},
-  {"scene": "px_v3", "t": [24.0, 27.0], "caption": "가늠쇠와 가늠자를 옮겨 조준선을 고친다", "hl": "가늠쇠와 가늠자"},
-  {"scene": "px_v3", "t": [27.0, 30.4], "caption": "다시 3발, 탄착군이 가운데로 오면 끝", "hl": "가운데로"},
-  {"scene": "px_v3", "t": [30.4, 33.8], "caption": "그러니 빗나갔다면 영점부터, 몇 번 만에?", "hl": "영점부터"}
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.5
+   ],
+   "caption": "1 한 번에 2 두세 번 3 세다 포기",
+   "hl": "1 한 번에 2 두세 번 3 세다 포기",
+   "en": "1 once 2 a few 3 lost count",
+   "enhl": "1 once 2 a few 3 lost count"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.5,
+    6.23
+   ],
+   "caption": "눈이 보는 길은 곧은 직선, 조준선",
+   "hl": "조준선",
+   "en": "Your eye sees a straight line",
+   "enhl": "straight line"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.23,
+    8.95
+   ],
+   "caption": "총알이 가는 길은 아래로 휘는 곡선",
+   "hl": "곡선",
+   "en": "But the bullet drops in a curve",
+   "enhl": "curve"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    8.95,
+    11.68
+   ],
+   "caption": "게다가 눈의 선은 총열보다 위에 있다",
+   "hl": "위에",
+   "en": "Your eye sits above the barrel",
+   "enhl": "above"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    11.68,
+    14.59
+   ],
+   "caption": "총알은 조준선을 넘었다가 내려온다",
+   "hl": "넘었다가",
+   "en": "It crosses the line, then falls",
+   "enhl": "crosses"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    14.59,
+    17.32
+   ],
+   "caption": "정한 거리에서 둘이 만나게 하면 영점",
+   "hl": "영점",
+   "en": "Make them meet: that is zeroing",
+   "enhl": "zeroing"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    17.32,
+    20.05
+   ],
+   "caption": "25m 표적을 겨누고 3발을 쏜다",
+   "hl": "3발",
+   "en": "Aim at 25 m and fire 3 shots",
+   "enhl": "3 shots"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    20.05,
+    22.77
+   ],
+   "caption": "가운데보다 중요한 건 모인 자리, 탄착군",
+   "hl": "탄착군",
+   "en": "The group matters, not center",
+   "enhl": "The group"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    22.77,
+    25.5
+   ],
+   "caption": "가늠쇠와 가늠자를 옮겨 조준선을 고친다",
+   "hl": "가늠쇠와 가늠자",
+   "en": "Move the sights to fix the line",
+   "enhl": "Move the sights"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    25.5,
+    28.9
+   ],
+   "caption": "다시 3발, 탄착군이 가운데로 오면 끝",
+   "hl": "가운데로",
+   "en": "3 more, group in the center: OK",
+   "enhl": "group in the center"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    28.9,
+    31.9
+   ],
+   "caption": "표적지를 들고 혼자 또 가던 그 사람",
+   "hl": "또 가던",
+   "en": "Back again with that target",
+   "enhl": "Back again"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    31.9,
+    35.4
+   ],
+   "caption": "1 한 번에 2 두세 번 3 세다 포기",
+   "hl": "1 한 번에 2 두세 번 3 세다 포기",
+   "en": "1 once 2 a few 3 lost count",
+   "enhl": "1 once 2 a few 3 lost count"
+  }
  ],
  "sources": [
   "영문 위키백과 'Sighting in' https://en.wikipedia.org/wiki/Sighting_in (영점=조준선과 탄도를 정한 거리에서 맞추는 것, 여러 발의 탄착군 중심을 보고 조준구를 옮김)",
@@ -28,13 +157,46 @@
   "뉴스퀘스트 2021-10-27 권태오 칼럼 https://www.newsquest.co.kr/news/articleView.html?idxno=89952 (25m 표적, 1회 3발, 삼각형 탄착군, 가늠쇠·가늠자 조정, 다시 3발 확인)",
   "마니아리포트 2024-10-01 https://www.maniareport.com/view.php?ud=2024100107595687375e8e941087_19 (같은 내용)"
  ],
- "verified": "2026-12-25 web-fetch로 원문을 직접 열어 확인. 뺀 것: 조정 클릭당 이동량·조정 방향(원문 확인 못 함), K2의 250m 영점(공식 원문 없음), 사람마다 영점이 다르다는 설명(출처끼리 다름), 탄착군 합격 크기(원문 2곳 확인 못 함)",
- "note": "선과 탄도의 휘어짐은 알아보기 쉽게 크게 과장한 개략 그림입니다. 25m·3발은 국내 칼럼에 소개된 영점사격 예이며 부대·교범에 따라 다를 수 있습니다.",
- "tags": ["#밀리도트", "#영점사격", "#군대공감", "#사격", "#K2", "#픽셀아트", "#shorts"],
+ "verified": "2026-12-25 web-fetch로 원문을 직접 열어 확인. 뺀 것: 조정 클릭당 이동량·조정 방향(원문 확인 못 함), K2의 250m 영점(공식 원문 없음), 사람마다 영점이 다르다는 설명(출처끼리 다름), 탄착군 합격 크기(원문 2곳 확인 못 함) / 2027-01-02 참여형: 첫·끝 장면은 경험을 묻는 투표로 새 사실 없음",
+ "note": "영점, 몇 번 만에 잡았나요? 1 한 번에 2 두세 번 3 세다 포기 · Tries to zero: 1 once 2 a few 3 lost count\n숫자만 적어도 됩니다. 25m·3발은 국내 칼럼에 소개된 영점사격 예이며 부대·교범에 따라 다를 수 있습니다. 선과 탄도의 휘어짐은 알아보기 쉽게 크게 과장한 개략 그림입니다.",
+ "tags": [
+  "#밀리도트",
+  "#영점사격",
+  "#군대공감",
+  "#marksmanship",
+  "#pixelart"
+ ],
  "post": {
-  "yt_title": "똑바로 겨눴는데 왜 빗나갈까? 영점사격의 원리 #shorts",
-  "body": "눈이 보는 조준선은 곧은데, 총알이 가는 길은 중력 때문에 휘어집니다. 게다가 눈의 선은 총열보다 조금 위에 있어요.\n\n그래서 정한 거리에서 두 선이 만나도록 맞추는 작업이 필요한데, 이것이 영점입니다. 25m 표적에 3발을 쏘고, 가운데를 맞혔는지보다 탄착군이 어디에 모였는지를 보고 가늠쇠와 가늠자를 옮긴 뒤 다시 확인해요.\n\n※ 그림의 휘어짐은 이해를 돕기 위해 크게 과장했습니다.",
-  "insta": "똑바로 겨눴는데 빗나갔다면? 🎯 눈의 선은 곧지만 총알의 길은 휘어요. 탄착군을 보고 가늠쇠·가늠자를 옮겨 두 선을 맞추는 게 영점입니다.\n\n\"이거 왜 그랬지?\" 싶던 군대 이야기, 프로필에 더 있어요 👉 @mili__dot",
-  "question": "💬 여러분은 영점, 몇 번 만에 잡았나요?"
+  "yt_title": "영점 사격, 몇 번 만에 잡았나요? 1 한 번에 2 두세 번 3 세다 포기 #shorts",
+  "body": "영점 사격, 몇 번 만에 잡았나요? 1 한 번에, 2 두세 번, 3 세다 포기.\n\n분명히 똑바로 겨눴는데 자꾸 빗나간 데는 이유가 있습니다. 눈이 보는 조준선은 곧은데 총알은 중력 때문에 휘어서 날아가고, 눈의 선은 총열보다 조금 위에 있거든요.\n\n그래서 정한 거리에서 두 선이 만나게 맞추는데, 이게 영점입니다. 25m 표적에 3발을 쏘고, 가운데를 맞혔는지보다 탄착군이 어디에 모였는지를 봅니다. 가늠쇠와 가늠자를 옮긴 다음 다시 쏴서 확인하고요.\n\n표적지를 들고 몇 번이고 다시 가던 그 사람, 혹시 본인이었나요?\n\n※ 그림의 휘어짐은 알아보기 쉽게 크게 과장했습니다. 25m·3발은 국내 칼럼에 소개된 예로, 부대와 교범에 따라 다를 수 있어요.",
+  "insta": "영점 사격, 몇 번 만에 잡았나요? 🎯\n\n1 한 번에\n2 두세 번\n3 세다 포기\n\n똑바로 겨눴는데 왜 자꾸 빗나갔는지, 그 이유는 영상에 있어요. 표적지 들고 혼자 또 가던 그 사람도 나옵니다.\n\n\"이거 왜 그랬지?\" 싶던 군대 이야기, 프로필에 더 있어요 👉 @mili__dot\n\n🌏 How many tries did it take you to zero a rifle? 1 once, 2 a few, 3 lost count. English subtitles included.",
+  "question": "💬 표적지 들고 제일 많이 오간 횟수는?"
+ },
+ "tr": {
+  "영점사격": "Zeroing a rifle",
+  "영점 사격, 나는 몇 번 만에?": "How many tries to zero?",
+  "눈이 보는 길 조준선 = 직선": "Line of sight: straight",
+  "총알이 가는 길 탄도 = 곡선": "Bullet path: a curve",
+  "총알": "Bullet",
+  "조준선": "Line of sight",
+  "눈의 선은 총열보다 위": "Your eye is above the barrel",
+  "총열의 선": "Barrel line",
+  "조준선을 두 번 지난다": "It crosses the line twice",
+  "정한 거리에서 만나게 = 영점": "They meet here: zeroed",
+  "표적": "Target",
+  "탄도": "Bullet path",
+  "25m 표적 3발 사격": "25 m target, 3 shots",
+  "가운데보다 모인 자리": "Look where they group",
+  "탄착군": "Shot group",
+  "다시!": "AGAIN!",
+  "가늠쇠·가늠자 옮기기": "Move the sights",
+  "가늠쇠": "Front sight",
+  "가늠자": "Rear sight",
+  "다시 3발 확인 사격": "3 more to check",
+  "탄착군이 가운데로 영점 완료": "Centered: zeroed!",
+  "영점!": "ZEROED!",
+  "이런 군대 이야기는 프로필에 더": "More on our profile",
+  "표적지 들고 또 가던 그 사람": "Back out, one more time",
+  "그 사람이 나였다면 몇 번 만에?": "If that was you: how many?"
  }
 }

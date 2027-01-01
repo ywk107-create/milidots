@@ -1,16 +1,16 @@
-"""MD135 영점사격 (군대 공감 원리, 픽셀 v3 밝은 톤, 33.8초) → out/MD135/MD135.mp4 + contact.png
-사용: python mil/px_md135.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_zero.py → px3/MD135)
-흐름: 맑은 사격장의 엎드려쏴 → 옆에서: 곧은 조준선과 휘는 탄도 → 조준구 확대 → 두 번 가로지름·영점 → 표적지 3발·탄착군
-→ 가늠쇠·가늠자 조정 → 다시 3발 → 첫 장면. 선과 휘어짐은 크게 과장한 개략 그림."""
+"""MD135 영점사격 (군대 공감 원리, 픽셀 v3 밝은 톤, 35.4초 참여형) → out/MD135/MD135.mp4 + contact.png
+사용: python mil/px_md135.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_zero.py, 첫·끝 장면은 mil/assets_px_zerofun.py(f·w) → px3/MD135)
+흐름(가운데는 옛 33.8초판 시각 그대로 그리고 V.pace가 새 시각에 맞춘다): 표적 셋에 구멍이 뚫린다, 영점은 몇 번 만에?(투표, 정답 없음) → 옆에서: 곧은 조준선과 휘는 탄도 → 조준구 확대 → 두 번 가로지름·영점 → 표적지 3발·탄착군
+→ 가늠쇠·가늠자 조정 → 다시 3발 → 구멍 숭숭 난 표적지를 들고 또 가던 사람 → 같은 질문 → 첫 장면. 선과 휘어짐은 크게 과장한 개략 그림."""
 import math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import px
 import px_tone; px_tone.day()
 from px_kit3 import *
-import px_ppl as PP; PP.setup()
+import px_vote as V, px_ppl as PP, px_tank_mat as TK; PP.setup(); TK.setup()
 px.SAFE = True
-D = "px3/MD135"; T = 33.8; ep = Ep("MD135", T, D, colors=22); A = ep.anc
+D = "px3/MD135"; T = 35.4; TO = 33.8; ep = Ep("MD135", T, D, colors=32); A = ep.anc
 z = lambda t, a, b, z0, z1, d=.8: z0 - (z0 - 1) * out_cubic(seg(t, a, a + d)) + (z1 - 1) * in_out(seg(t, a + d, b))
 
 @lru_cache(None)
@@ -92,28 +92,26 @@ def board(t):
 
 c_side = lambda a, b, z0=1.12: (lambda t: (180, 345, z(t, a, b, z0, 1.04)))
 ep.scenes = [(0, hero, lambda t: (196, 326, z(t, 0, 2.8, 1.16, 1.10))), (2.8, side, c_side(2.8, 8.8)), (8.8, sight, lambda t: (180, 320, z(t, 8.8, 11.8, 1.20, 1.02))),
-    (11.8, side, c_side(11.8, 18.0, 1.14)), (18.0, board, lambda t: (180, 318, z(t, 18, 21, 1.02, 1.08))), (21.0, board, lambda t: (184, 322, 1.08 + .16 * in_out(seg(t, 21, 23.6)))),
+    (11.8, side, c_side(11.8, 18.0, 1.14)), (18.0, board, lambda t: (180, 318, z(t, 18, 21, 1.02, 1.08))), (21.0, board, lambda t: (184, 308, 1.08 + .11 * in_out(seg(t, 21, 23)) + .06 * seg(t, 21, 24))),
     (24.0, lambda t: sight(t, True), lambda t: (180, 320, z(t, 24, 27, 1.16, 1.03))), (27.0, board, lambda t: (182, 320, z(t, 27, 30.4, 1.22, 1.08))),
-    (30.4, hero, lambda t: (196, 326, 1.08 + .08 * seg(t, 30.4, T)))]
+    (30.4, hero, lambda t: (196, 326, 1.08 + .08 * seg(t, 30.4, TO)))]
 
 # ---------------- 글자(고정층) ----------------
 def card(h, t, t0, small, large, c=INK):
-    k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
-def mini(h, t, t0):
-    """빗나간 표적 작은 카드"""
-    d = ImageDraw.Draw(h); x, y = 214, 196; d.rectangle([x + 3, y + 3, x + 83, y + 83], fill=INK); d.rectangle([x, y, x + 80, y + 80], fill=CREAM[2], outline=INK)
-    for k in range(1, 4): d.line([x + k * 20, y + 4, x + k * 20, y + 76], fill=S[1]); d.line([x + 4, y + k * 20, x + 76, y + k * 20], fill=S[1])
-    d.rectangle([x + 32, y + 32, x + 48, y + 48], fill=INK)
-    for i, (a, b) in enumerate(((58, 56), (68, 60), (60, 68))):
-        if t >= t0 + i * .3: d.ellipse([x + a - 4, y + b - 4, x + a + 4, y + b + 4], fill=L.RED, outline=INK)
-def o1(h, t): card(h, t, -1, "똑바로 겨눠도 빗나간다?", "답은 25m · 3발", GOLD[0]); mini(h, t, -1 if t < 0 else .5)
+    if t < t0: return
+    px._NUM["34,326"] = 1 + sum(t0 > q for q in (3, 6, 9, 12, 15.2, 18.2, 21.2, 24.2, 27.2, 28.89)) + (small == "표적지 들고")
+    k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); px.text(d, (180, 140 + k), large, c, FB22, "mt"); V.sub(h, 180, 168 + k, f"{small} {large}")
+_tag = tag
+def tag(h, p, q, s_): _tag(h, p, (q[0], min(q[1], 444)), s_)
+def follow(h, t, t0): px.tag(h, (22, 444 + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), "이런 군대 이야기는 프로필에 더")      # 영점이 잡힌 직후 1.5초
+def o1(h, t): pass
 def o2(h, t):
     if t < 5.8:
         card(h, t, 2.9, "눈이 보는 길", "조준선 = 직선", L.RED)
     else:
         card(h, t, 5.9, "총알이 가는 길", "탄도 = 곡선", GOLD[0])
         if t > 6.6: tag(h, ep.at(t, *traj(.5)), (150, 250), "총알")
-    if t > 3.8: tag(h, ep.at(t, *sl(.7)), (210, 438), "조준선")
+    if t > 3.8: tag(h, ep.at(t, *sl(.7)), (190, 438), "조준선")
 def o3(h, t):
     card(h, t, 8.9, "눈의 선은", "총열보다 위", GOLD[0])
     if t > 9.6: tag(h, ep.at(t, RR[0] + 46, RR[1] + (FR[1] - RR[1]) * .2 - 4), (96, 214), "조준선")
@@ -131,18 +129,68 @@ def o5(h, t):
 def o6(h, t):
     card(h, t, 21.1, "가운데보다", "모인 자리", L.RED)
     if t > 21.6: tag(h, ep.at(t, *at_board(.8, 1.1)), (188, 456), "탄착군")
+    if t > 23.05: V.stamp(h, 96, 396, "다시!", t, 23.05); px.en_out(h, 96, 418, "다시!")
 def o7(h, t):
     card(h, t, 24.1, "가늠쇠·가늠자", "옮기기", GOLD[0])
     if t > 24.6: tag(h, ep.at(t, FR[0], FR[1]), (236, 214), "가늠쇠")
     if t > 25.2: tag(h, ep.at(t, RR[0], RR[1] + 14), (40, 452), "가늠자")
 def o8(h, t):
-    card(h, t, 27.1, "다시 3발" if t < 29 else "탄착군이 가운데로", "확인 사격" if t < 29 else "영점 완료", L.RED if t >= 29 else GOLD[0])
-def o9(h, t):
-    if t < 32.4: card(h, t, 30.5, "빗나갔다면", "영점부터!", L.RED)
-    else: card(h, t, 32.4, "똑바로 겨눠도 빗나간다?", "답은 25m · 3발", GOLD[0])
-    mini(h, t, 30.8)
+    if t < 29: card(h, t, 27.1, "다시 3발", "확인 사격", GOLD[0])
+    else: card(h, t, 29.0, "탄착군이 가운데로", "영점 완료", L.RED)
+    V.stamp(h, 232, 396, "영점!", t, 29.05)
+    if t > 29.1: px.en_out(h, 232, 418, "영점!")
+    if 28.85 < t < 30.36: follow(h, t, 28.85)
+def o9(h, t): pass
 ep.scenes = [(*q, o) for q, o in zip(ep.scenes, (o1, o2, o3, o4, o5, o6, o7, o8, o9))]
 SFX = [(0, "whoosh_rise"), (.4, "pop_low"), (1.4, "blip"), (2.8, "whoosh_soft"), (2.9, "lock_beep"), (4.6, "blip_soft"), (5.8, "whoosh_soft"), (6.0, "zap"), (7.8, "blip"), (8.8, "whoosh_soft"), (8.9, "clank"), (9.7, "blip"), (10.5, "tick"), (11.8, "whoosh_rise"), (11.9, "zap"), (13.0, "blip"), (13.8, "coin_get"), (15.0, "pop_low"), (15.8, "lock_beep"), (17.0, "blip_soft"),
        (18.0, "whoosh_soft"), (18.5, "hit_crunch"), (19.2, "hit_crunch"), (19.9, "hit_crunch"), (21.0, "whoosh_soft"), (21.2, "blip"), (22.2, "tick"), (23.0, "pop_low"), (24.0, "whoosh_soft"), (24.6, "clank"), (25.2, "clank"), (26.0, "tick"), (26.4, "tick"), (27.0, "whoosh_soft"), (27.3, "hit_crunch"), (27.85, "hit_crunch"), (28.4, "hit_crunch"), (29.0, "coin_get"), (30.4, "whoosh_rise"), (30.5, "pop_low"), (32.0, "blip"), (33.0, "lock_beep")]
-frame = ep.frame
+# ---------------- 참여형: 첫 장면·시각 맞추기·마지막 ----------------
+SHOT = (.10, .32, .54, .80, 1.02, 1.24, 1.70, 2.20, 2.80, 3.20)                                                     # assets_px_zerofun.py의 SHOT과 같게
+N1 = 3.5; N9 = 28.9; O_ = [2.8, 5.8, 8.8, 11.8, 18.0, 21.0, 24.0, 27.0, 30.4]; kk = (N9 - N1 - 3.4) / (27.0 - 2.8); N = [N1 + kk * (q - 2.8) for q in O_[:-1]] + [N9]
+NB = (((.05, -.18), (-.22, .16), (.24, .20)), ((-1.15, .85), (-.80, 1.22), (-1.25, 1.30), (.12, -.15), (-.18, .10), (.20, .22)), ((-1.3, -1.2), (1.2, .7), (-.5, 1.4), (.9, -1.3), (-1.4, .3), (1.35, -.35), (.2, .9), (-.6, -.7), (1.0, 1.45), (-.1, -1.45)))
+BX = (79, 169, 259)
+def lay(n, i): q = f"{n}{i:03d}"; hz = max(60, min(560, int(A(q)["hz"][1]))); im = backdrop(hz).copy(); g = PP.seq(D, n, i, hz); im.paste(g, (0, 0), g); return im, A(q)
+fr = lambda t, n, fps=12: max(0, min(n - 1, int(t * fps)))
+def s0(t):
+    """사선 뒤에서: 쏠 때마다 몸이 들썩이고 표적 셋에 구멍이 하나씩. 1은 가운데, 2는 빗나갔다 가운데, 3은 여기저기"""
+    im, a = lay("f", fr(t, 48)); d = ImageDraw.Draw(im)
+    for j in range(3):
+        c, ux, uy = a[f"c{j}"], a[f"u{j}"][0] - a[f"c{j}"][0], a[f"d{j}"][1] - a[f"c{j}"][1]
+        for (x, y), s in zip(NB[j], SHOT):
+            g = t - s - .02 * j
+            if g < 0: continue
+            r = 2 + int(5 * max(0, 1 - g * 5)); x, y = c[0] + x * ux, c[1] + y * uy; d.ellipse([x - r - 1, y - r - 1, x + r + 1, y + r + 1], fill=L.RED, outline=INK)
+            if g < .14: px.star(d, x, y, 13)
+    for s in SHOT:                                                                                                # 총구 연기: 철모 너머로 피어오른다
+        g = t - s
+        if 0 <= g < .5: x, y = a["top"]; im = L.smoke(im, [(x + 16 * (q - 1) + 20 * g, y - 4 - 34 * g - 4 * abs(q - 1), 9 * (1 - g * 1.7)) for q in range(3)], 4, (S[1], CREAM[1], CREAM[2]), .85, 8, t)
+    im = L.dust(im, t, 30, 7, 330, 560, -34, (K[5], CREAM[1], E[2])); return front(breeze(im, t), t, 600)
+def o0(h, t):
+    V.ask(h, t, -1, "영점 사격, 나는", "몇 번 만에?"); V.timer(h, t, .9, 3.4); hot_ = V.turn(t, .9, 3, .3)
+    for i in range(3): V.badge(h, BX[i], 324, str(i + 1), t, -1, 2, "hot" if hot_ == i else "")
+QT = N9 + 3.0
+def sZ(t):
+    im, a = lay("w", fr(t - N9, 84)); d = ImageDraw.Draw(im); u = t - N9
+    if 1.9 < u < 2.9:                                                                                             # 한숨
+        x, y = a["head"]; v = seg(u, 1.9, 2.9)
+        for k in range(3): r = 3 + k * 2 - int(3 * v); q = (x + 52 + 30 * v + k * 9, y + 30 - 8 * v - k * 3); r > 1 and d.ellipse([q[0] - r, q[1] - r, q[0] + r, q[1] + r], fill=CREAM[2], outline=S[1])
+    return front(breeze(im, t), t, 600)
+def oZ(h, t):
+    if t < QT: card(h, t, N9 + .1, "표적지 들고", "또 가던 그 사람", L.RED); return
+    V.ask(h, t, QT, "그 사람이 나였다면", "몇 번 만에?"); hot_ = V.turn(t, QT + .7, 3, .36)
+    for i in range(3): V.badge(h, BX[i], 446, str(i + 1), t, QT + .15 + .14 * i, 2, "hot" if hot_ == i else "")
+SC = ep.scenes[1:-1]; EN_ = [q[0] for q in SC[1:]] + [30.4]; NEW = lambda q: float(np.interp(q, O_, N)); MAP = [(NEW(q[0]), NEW(e), q[0], e) for q, e in zip(SC, EN_)]
+ep.scenes = [(0, s0, lambda t: (180, 320, 1.0 + .05 * in_out(seg(t, 0, N1))), o0)] + [V.pace(ep, q, *m) for q, m in zip(SC, MAP)] + [(N9, sZ, lambda t: (180, 320, 1.0 + .05 * seg(t, N9, T)), oZ)]
+ep.shakes = [(s, 2) for s in SHOT[:6]] + [(NEW(23.05), 2), (NEW(29.05), 3)]
+OLD = SFX; SFX = [(s, "hit_crunch") for s in SHOT] + V.think(.9, 3.4) + sum([V.pacefx(OLD, *m) for m in MAP], []) + [(NEW(23.05), "buzz_down"), (NEW(29.05), "jingle_up")]
+SFX += [(N9, "whoosh_soft"), (N9 + .1, "pop_low")] + [(N9 + .25 + .31 * k, "tick") for k in range(4)] + [(N9 + 1.9, "buzz_down"), (N9 + 2.75, "whoosh_soft"), (QT, "pop_8bit")] + [(QT + .7 + .36 * k, "blip_soft") for k in range(7)] + [(T - .45, "whoosh_rise")]; SFX.sort()
+def frame(t):
+    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .3, T)) if t > T - .3 else out
+frame = V.cover(frame, lambda h, t: [V.badge(h, BX[i], 324, str(i + 1), k=3) for i in range(3)])
+_full = frame
+def frame(t):
+    """표지에서만 그림을 아래로 내려 제목 판이 번호표와 얼굴을 자르지 않게(영상은 그대로)"""
+    im = _full(t)
+    if px.BRAND: return im
+    o = im.copy(); o.paste(im, (0, 58 * im.height // px.H)); return o
 if __name__ == "__main__": ep.run(SFX, "briefing")
