@@ -131,7 +131,7 @@ def s_who(t):
     if t >= ANS: return im
     a = np.array(im); m = (a != np.asarray(L.deep(q, 40, dx=q * 24))).any(-1); a[m] = np.where((BT[m] < .18)[:, None], K[0], INK); return Image.fromarray(a)
 def two(h, t, t0, hot, y=440, on=False): [V.badge(h, 84 + 138 * i, y + 4 * math.sin(t * 1.8 + i), str(i + 1), t, t0 + i * .15, 2, ("out" if i else "win") if on else "hot" if hot == i else "", ANS + .12 * i, s) for i, s in enumerate(TWO)]
-def o_hide(h, t): V.ask(h, t, -1, "바다에 25만 마리를", "쏟았다, 정체는?"); V.timer(h, t, 1.1, 3.1); [V.badge(h, 82, 376 + 56 * i, str(i + 1), t, -1, 2, "hot" if V.turn(t, .4, 2, .42) == i else "", 0, s) for i, s in enumerate(TWO)]
+def o_hide(h, t): V.ask(h, t, -1, "바다에 25만 마리를", "쏟았다, 정체는?"); V.timer(h, t, 1.1, 3.1); [V.badge(h, 82, 376 + 56 * i, str(i + 1), t, -1, 2, "hot" if V.turn(t, .8, 2, .42) == i else "", 0, s) for i, s in enumerate(TWO)]
 def o_mapb(h, t): o_map(h, t); t > 3.5 and px.tag(h, (40, 462), "보너스: 연평도는 섬이 몇 개? 답은 댓글")
 def o_ans(h, t):
     if t < 8.3:

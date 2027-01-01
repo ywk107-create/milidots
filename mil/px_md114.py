@@ -108,7 +108,7 @@ Z0, F1, ANS, G1, H1, CB = 4.4, 20.0, 22.5, 24.8, 28.6, 31.9                     
 def votes(h, t, t0, hot=-1, ans=99):
     for i, s in enumerate(("그날 밤", "이틀 뒤")): V.badge(h, 82 + 142 * i, 446, str(i + 1), t, t0 + i * .15, 2, ("win" if i else "out") if t > ans else "hot" if hot == i else "", ans, s)
 def ov_a(h, t):
-    if t < 3.5: V.ask(h, t, -1, "행군 뒤 근육통", "제일 아픈 때는?"); V.timer(h, t, 1.2, 3.4); votes(h, t, -1, V.turn(t, .4, 2, .42))
+    if t < 3.5: V.ask(h, t, -1, "행군 뒤 근육통", "제일 아픈 때는?"); V.timer(h, t, 1.2, 3.4); votes(h, t, -1, V.turn(t, .7, 2, .42))
 def scene_s(t): return L.dust(PP.seq(D, "stairs", int(clamp((t - H1) * 12, 0, 95))).convert("RGB"), t, 26, 9, 120, 560, -8, (CREAM[2], CREAM[1], K[5]))
 def ov_s(h, t):
     a = anc(f"stairs{int(clamp((t - H1) * 12, 0, 95)):03d}")

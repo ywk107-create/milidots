@@ -139,7 +139,7 @@ def float_(h, t, t0, hot=-1, on=False):
     """물결에 떠 있는 번호표 셋"""
     for i, s in enumerate(KM): V.badge(h, 62 + 92 * i + 2 * math.sin(t * 1.3 + i), 440 + 5 * math.sin(t * 2.1 + i * 1.4), str(i + 1), t, t0 + i * .13, 2, ("out" if i else "win") if on else "hot" if hot == i else "", ANS + .12 * i, s)
 def q1(h, t):
-    V.ask(h, t, -1, "땅에선 시속 72km", "물 위에선 몇 km?"); V.timer(h, t, 1.3, 3.3); float_(h, t, -1, V.turn(t, .5, 3, .42)); wet = t > 1.0; V.gauge(h, 280, 240, "물 위 속도" if wet else "땅 위 속도", "?" if wet else 72, "km/h", (.5 + .45 * math.sin(t * 7)) if wet else 1, t, -1)
+    V.ask(h, t, -1, "땅에선 시속 72km", "물 위에선 몇 km?"); V.timer(h, t, 1.3, 3.3); float_(h, t, -1, V.turn(t, .1, 3, .42)); wet = t > 1.0; V.gauge(h, 280, 240, "물 위 속도" if wet else "땅 위 속도", "?" if wet else 72, "km/h", (.5 + .45 * math.sin(t * 7)) if wet else 1, t, -1)
 def q2(h, t):
     a = ANS; u = seg(t, a - .55, a); v = 72 - 59 * in_cubic(u)
     if t < a: V.ask(h, t, N["an"] + .1, "물 위 속도, 답은?", "지금 바꿔도 된다"); V.timer(h, t, N["an"] + .3, a)
