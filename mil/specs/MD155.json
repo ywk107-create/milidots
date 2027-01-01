@@ -2,99 +2,151 @@
  "id": "MD155",
  "series": "원리 과학",
  "sub": "드론 제자리",
- "title": "드론 프로펠러 4개, 왜 2개는 거꾸로 돌까?",
+ "title": "드론 날개 넷이 다 같은 쪽으로 돌면, 1 난다 2 돈다?",
  "format": "픽셀 v3",
  "script": "mil/px_md155.py",
- "dur": 35.5,
+ "dur": 36.9,
  "thumb": {
   "lines": [
-   "4개 중 2개",
-   "거꾸로 돈다"
+   "넷이 다 같은",
+   "쪽으로 돌면?"
   ],
-  "hl": "거꾸로",
-  "t": 3.2
+  "hl": "쪽으로 돌면?",
+  "t": 2.3,
+  "en": "All 4 spin one way?"
  },
  "beats": [
   {
    "scene": "px_v3",
    "t": [
     0,
-    4.2
+    3.6
    ],
-   "caption": "프로펠러 4개, 왜 2개는 거꾸로 돌까?",
-   "hl": "프로펠러 4개"
+   "caption": "다 같은 쪽? 1 난다 2 돈다",
+   "hl": "1 난다 2 돈다",
+   "en": "One way: 1 flies 2 spins?",
+   "enhl": "1 flies 2 spins"
   },
   {
    "scene": "px_v3",
    "t": [
-    4.2,
-    8.0
+    3.6,
+    4.6
    ],
-   "caption": "모두 같은 쪽으로 돌면 몸통이 반대로 돈다",
-   "hl": "몸통이 반대로"
+   "caption": "날개는 한쪽으로, 그럼 몸통은?",
+   "hl": "몸통은?",
+   "en": "All one way. And the body?",
+   "enhl": "And the body?"
   },
   {
    "scene": "px_v3",
    "t": [
-    8.0,
-    12.0
+    4.6,
+    6.6
    ],
-   "caption": "2개씩 반대로 돌려 서로 지운다",
-   "hl": "서로 지운다"
+   "caption": "정답은 2번, 몸통이 반대로 돈다",
+   "hl": "2번",
+   "en": "It's 2: the body spins backward",
+   "enhl": "It's 2"
   },
   {
    "scene": "px_v3",
    "t": [
-    12.0,
-    15.2
+    6.6,
+    8.5
+   ],
+   "caption": "그대로 날리면 드론이 팽이가 된다",
+   "hl": "팽이",
+   "en": "The drone turns into a top",
+   "enhl": "a top"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    8.5,
+    12.4
+   ],
+   "caption": "그래서 2개씩 반대로 돌려 서로 지운다",
+   "hl": "서로 지운다",
+   "en": "So two spin back and cancel it",
+   "enhl": "cancel it"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    12.4,
+    15.3
    ],
    "caption": "같은 쪽으로 도는 짝은 대각선에 있다",
-   "hl": "대각선"
+   "hl": "대각선",
+   "en": "Matching pairs sit diagonally",
+   "enhl": "diagonally"
   },
   {
    "scene": "px_v3",
    "t": [
-    15.2,
-    18.8
+    15.3,
+    18.7
    ],
    "caption": "그런데 바람이 밀면 어떻게 버틸까?",
-   "hl": "바람이 밀면"
+   "hl": "바람이 밀면",
+   "en": "But what if the wind pushes?",
+   "enhl": "wind pushes"
   },
   {
    "scene": "px_v3",
    "t": [
-    18.8,
-    23.3
+    18.7,
+    22.7
    ],
-   "caption": "센서가 기울기를 재고 속도를 계속 고친다",
-   "hl": "기울기"
+   "caption": "센서가 기울기를 재고 속도를 고친다",
+   "hl": "기울기",
+   "en": "Sensors feel tilt and fix speeds",
+   "enhl": "feel tilt"
   },
   {
    "scene": "px_v3",
    "t": [
-    23.3,
-    27.1
+    22.7,
+    26.2
    ],
    "caption": "높이는 공기의 압력으로 잰다",
-   "hl": "공기의 압력"
+   "hl": "공기의 압력",
+   "en": "Air pressure tells the height",
+   "enhl": "Air pressure"
   },
   {
    "scene": "px_v3",
    "t": [
-    27.1,
-    31.3
+    26.2,
+    29.8
    ],
-   "caption": "자리는 위성으로, 카메라가 있으면 더 정확히",
-   "hl": "위성으로"
+   "caption": "자리는 위성으로, 카메라가 돕기도",
+   "hl": "위성으로",
+   "en": "Satellites place it, cameras help",
+   "enhl": "Satellites"
   },
   {
    "scene": "px_v3",
    "t": [
-    31.3,
-    35.5
+    29.8,
+    32.3
    ],
-   "caption": "드는 힘과 중력이 같으면 제자리에 멈춘다",
-   "hl": "제자리"
+   "caption": "드는 힘과 중력이 같으면 제자리",
+   "hl": "제자리",
+   "en": "Lift equals gravity: it hovers",
+   "enhl": "it hovers"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.3,
+    36.9
+   ],
+   "caption": "바람 부는 날 1 띄운다 2 참는다?",
+   "hl": "1 띄운다 2 참는다",
+   "en": "Windy day: 1 fly it or 2 wait?",
+   "enhl": "1 fly it or 2 wait"
   }
  ],
  "sources": [
@@ -104,20 +156,61 @@
   "보쉬 센서텍 2018 https://www.bosch-sensortec.com/en/news/barometric-pressure-sensor-bmp388-ce-drones.html (드론 높이용 기압 센서)",
   "DJI 미니 4 프로 제원 https://www.dji.com/mini-4-pro/specs (위성·아래 카메라, 겉모습 비율 참고)"
  ],
- "verified": "2026-12-25 planning/sources_24.md 10번 표의 '일치' 12줄과 planning/research_queue.md 342번의 확인된 사실 1~7만 사용. 1초에 고치는 횟수, 회전수, 위치 오차, 다른 항공기와의 비교, 공격용 드론은 뺌",
- "note": "들어가는 센서는 기종마다 다르다. 드론은 특정 제품이 아닌 개략 모양이고, 색·화살표·공기 알갱이는 원리 설명용 그림이다. 위성은 여러 개를 쓰지만 하나만 그렸다",
+ "verified": "2026-12-25 planning/sources_24.md 10번 표의 '일치' 12줄과 planning/research_queue.md 342번의 확인된 사실 1~7만 사용. 1초에 고치는 횟수, 회전수, 위치 오차, 다른 항공기와의 비교, 공격용 드론은 뺌 / 2027-01-02 참여형: 새 사실·숫자 없음. 정답(넷이 모두 같은 쪽이면 몸통이 반대로 돈다)은 위에서 확인한 내용 그대로. 마지막 질문은 정답 없는 고르기",
+ "note": "바람 부는 날 내 드론이라면? 1 띄운다 2 참는다 · Windy day: 1 fly it 2 wait\n들어가는 센서는 기종마다 다르다. 드론은 특정 제품이 아닌 개략 모양이고, 색·화살표·공기 알갱이는 원리 설명용 그림이다. 위성은 여러 개를 쓰지만 하나만 그렸다",
  "tags": [
   "#밀리도트",
   "#드론",
-  "#쿼드콥터",
-  "#원리",
-  "#픽셀아트",
-  "#shorts"
+  "#과학",
+  "#drone",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "드론 프로펠러 4개, 왜 2개는 거꾸로 돌까? 제자리 비행의 원리 #shorts",
-  "body": "드론 프로펠러 4개 중 2개는 거꾸로 돕니다.\n\n프로펠러가 한쪽으로 돌면 몸통은 반대로 돌려고 해요. 4개가 모두 같은 쪽이면 드론은 팽이처럼 돌겠죠. 그래서 2개씩 반대로 돌려 서로 지웁니다. 같은 쪽으로 도는 짝은 대각선에 있어요.\n\n바람이 밀면 관성 센서가 기울기를 재고 비행 컴퓨터가 프로펠러마다 속도를 계속 고칩니다. 높이는 공기 압력으로, 자리는 위성 신호로 잡고요. 아래를 보는 카메라가 있으면 더 정확해집니다.\n\n※ 들어가는 센서는 기종마다 다르고, 그림은 원리 설명용 개략 그림이에요.\n\n이런 원리가 궁금하다면 팔로우해 두세요.",
-  "insta": "드론 프로펠러 4개 중 2개는 거꾸로 돌아요. 다 같은 쪽으로 돌면 몸통이 팽이처럼 돌거든요. 바람이 불면? 센서가 재고 프로펠러 속도를 바로 고칩니다. 드론 날리는 친구에게 보내 주세요. 이런 원리가 궁금하면 팔로우해 두세요.",
-  "question": "💬 여러분 드론은 바람 부는 날 제자리를 잘 지키나요?"
+  "yt_title": "드론 날개 넷이 다 같은 쪽으로 돌면? 1 난다 2 돈다 #shorts",
+  "body": "드론 프로펠러 4개를 모두 같은 쪽으로 돌리면 어떻게 될까요? 1 난다, 2 돈다.\n\n프로펠러가 한쪽으로 돌면 몸통은 반대로 돌려고 해요. 4개가 모두 같은 쪽이면 드론은 팽이처럼 돌겠죠. 그래서 2개씩 반대로 돌려 몸통을 돌리는 힘을 서로 지웁니다. 같은 쪽으로 도는 짝은 대각선에 있어요.\n\n바람이 밀면 관성 센서가 기울기를 재고 비행 컴퓨터가 프로펠러마다 속도를 계속 고칩니다. 높이는 공기 압력으로, 자리는 위성 신호로 잡고요. 아래를 보는 카메라가 있으면 더 정확해집니다.\n\n※ 들어가는 센서는 기종마다 다르고, 그림은 원리 설명용 개략 그림이에요.\n\n더 신기한 원리 이야기는 채널에서 볼 수 있어요.",
+  "insta": "드론 날개 넷이 다 같은 쪽으로 돌면 어떻게 될까요? 🚁\n\n1 그대로 난다\n2 몸이 빙빙 돈다\n\n답은 영상에서 철컥 뒤집힙니다. 바람이 불 때 드론이 어떻게 버티는지도 같이 볼 수 있어요. 여러분은 바람 부는 날 띄우는 편인가요, 참는 편인가요?\n\n더 신기한 원리 이야기는 프로필에 있어요 👉 @mili__dot\n\n🌏 If all four drone propellers spin the same way: 1 it flies fine or 2 the body spins? English subtitles included.",
+  "question": "💬 바람 부는 날 내 드론이라면 1 띄운다 2 참는다, 어느 쪽인가요?"
+ },
+ "tr": {
+  "드론 제자리": "How drones hover",
+  "날개 넷이 다 같이 한쪽으로 돌면?": "What if all 4 spin one way?",
+  "난다": "Flies",
+  "돈다": "Spins",
+  "넷 다 같은 쪽이면 몸통은?": "All one way. And the body?",
+  "정답은 2번 몸통이 거꾸로 돈다": "It's 2: the body spins back",
+  "이대로 날리면 팽이처럼 빙빙!": "Fly it like this: a spinning top!",
+  "그럼 어떻게 멈출까?": "So how do you stop it?",
+  "짝을 바꾸면?": "Swap two?",
+  "2개씩 반대로 서로 지운다": "Two each way cancel out",
+  "거꾸로 바뀐 2개": "These two flipped",
+  "딱 멈춘 몸통": "The body stops",
+  "같은 쪽으로 도는 짝 대각선": "Matching pairs: diagonal",
+  "가운데서 만난다": "They cross here",
+  "이제 남은 건 바람": "Now, the wind",
+  "바람이 불면?": "Windy?",
+  "바람이 밀면 어떻게 버틸까?": "Wind pushes. How to hold?",
+  "원래 자리": "Home spot",
+  "기울기": "Tilt",
+  "높이": "Height",
+  "자리": "Place",
+  "기울기를 재는 관성 센서": "Motion sensor: feels the tilt",
+  "깜빡이는 센서": "Motion sensor",
+  "낮아진 쪽을 더 빨리": "Low side spins faster",
+  "수평! 그런데 아직 너무 높다": "Level! But still too high",
+  "높이는 공기의 압력": "Height: by air pressure",
+  "위는 듬성듬성": "Thin air above",
+  "아래는 빽빽": "Dense air below",
+  "공기 압력 눈금": "Pressure dial",
+  "높이도 찾았다. 자리는?": "Height found. And place?",
+  "자리는 위성 + 카메라": "Place: satellite + camera",
+  "위성 신호": "Satellite signal",
+  "바닥을 보는 카메라": "Camera facing down",
+  "더 신기한 원리는 프로필에": "More on our profile",
+  "드는 힘 = 중력 그래서 제자리": "Lift = gravity, so it hovers",
+  "드는 힘": "Lift",
+  "중력": "Gravity",
+  "바람 세게 부는 날 내 드론이라면?": "Windy day. Your drone?",
+  "띄운다": "Fly it",
+  "참는다": "Wait"
  }
 }

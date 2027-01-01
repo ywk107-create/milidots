@@ -2,99 +2,140 @@
  "id": "MD154",
  "series": "병기 해부",
  "sub": "U-2 정찰기",
- "title": "착륙하는 정찰기를 자동차가 쫓아간다?",
+ "title": "착륙하는 U-2 정찰기, 1 비행기 2 추격차?",
  "format": "픽셀 v3",
  "script": "mil/px_md154.py",
- "dur": 36.0,
+ "dur": 37.0,
  "thumb": {
   "lines": [
-   "비행기 뒤에",
-   "자동차가?"
+   "비행기 탈까",
+   "차로 쫓을까?"
   ],
-  "hl": "자동차가?",
-  "t": 2.0
+  "hl": "차로 쫓을까?",
+  "t": 2.2,
+  "en": "Jet or chase car?"
  },
  "beats": [
   {
    "scene": "px_v3",
    "t": [
     0,
-    3.5
+    3.6
    ],
-   "caption": "착륙하는 정찰기를 자동차가 쫓는다?",
-   "hl": "자동차"
+   "caption": "착륙 순간, 1 비행기 2 추격차?",
+   "hl": "1 비행기 2 추격차",
+   "en": "Landing: 1 jet or 2 chase car?",
+   "enhl": "1 jet or 2 chase car"
   },
   {
    "scene": "px_v3",
    "t": [
-    3.5,
-    8
+    3.6,
+    7.6
    ],
    "caption": "미 공군 U-2, 7만 피트 넘게 난다",
-   "hl": "7만 피트"
+   "hl": "7만 피트",
+   "en": "The U-2 flies above 70,000 ft",
+   "enhl": "70,000 ft"
   },
   {
    "scene": "px_v3",
    "t": [
-    8,
-    12
+    7.6,
+    11.3
    ],
    "caption": "그 높이라 조종사는 우주복 같은 옷",
-   "hl": "우주복 같은 옷"
+   "hl": "우주복 같은 옷",
+   "en": "So pilots wear a space-like suit",
+   "enhl": "space-like suit"
   },
   {
    "scene": "px_v3",
    "t": [
-    12,
-    16.5
+    11.3,
+    15.4
    ],
    "caption": "이륙하면 날개 밑 바퀴가 떨어진다",
-   "hl": "떨어진다"
+   "hl": "떨어진다",
+   "en": "Wing wheels drop at takeoff",
+   "enhl": "wheels drop"
   },
   {
    "scene": "px_v3",
    "t": [
-    16.5,
-    21
+    15.4,
+    19.6
    ],
    "caption": "그럼 남은 바퀴는 어디에 있을까?",
-   "hl": "남은 바퀴"
+   "hl": "남은 바퀴",
+   "en": "So where are the other wheels?",
+   "enhl": "other wheels"
   },
   {
    "scene": "px_v3",
    "t": [
-    21,
-    25.5
+    19.6,
+    23.7
    ],
    "caption": "몸통 밑 앞뒤 두 개, 자전거처럼",
-   "hl": "자전거처럼"
+   "hl": "자전거처럼",
+   "en": "Two under the body, like a bike",
+   "enhl": "like a bike"
   },
   {
    "scene": "px_v3",
    "t": [
-    25.5,
-    29.5
+    23.7,
+    25.9
    ],
    "caption": "그래서 다른 U-2 조종사가 차로 쫓는다",
-   "hl": "다른 U-2 조종사"
+   "hl": "다른 U-2 조종사",
+   "en": "Another U-2 pilot chases by car",
+   "enhl": "Another U-2 pilot"
   },
   {
    "scene": "px_v3",
    "t": [
-    29.5,
-    33
+    25.9,
+    27.7
+   ],
+   "caption": "알고 보니 1번도 2번도 U-2 조종사",
+   "hl": "1번도 2번도",
+   "en": "So 1 and 2 are both U-2 pilots",
+   "enhl": "both U-2 pilots"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    27.7,
+    31.1
    ],
    "caption": "약 3m부터 땅까지 높이를 불러 준다",
-   "hl": "약 3m"
+   "hl": "약 3m",
+   "en": "They call the last 3 m or so",
+   "enhl": "last 3 m or so"
   },
   {
    "scene": "px_v3",
    "t": [
-    33,
-    36
+    31.1,
+    33.4
    ],
-   "caption": "시속 170km 넘게, 다음 비행기를 쫓는다",
-   "hl": "시속 170km"
+   "caption": "추격차는 시속 170km 넘게 달린다",
+   "hl": "시속 170km",
+   "en": "The chase car tops 170 km/h",
+   "enhl": "170 km/h"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    33.4,
+    37.0
+   ],
+   "caption": "다시 고른다면 1 비행기 2 추격차?",
+   "hl": "1 비행기 2 추격차",
+   "en": "Pick again: 1 jet or 2 chase car?",
+   "enhl": "1 jet or 2 chase car"
   }
  ],
  "sources": [
@@ -106,22 +147,65 @@
   "미 공군 추격차 소개 글 https://www.7af.pacaf.af.mil/News/Article/408412/chase-cars-keep-u-2-pilots-on-track (시속 110마일 넘게. 대본 검수 때 저장본으로 확인)",
   "U-2 교관 조종사의 글 https://extremeross.com/extreme-stories/the-chase-is-on/ (첫 호출은 보통 10피트, 이어서 낮은 숫자로 부름)"
  ],
- "verified": "2026-12-26 NASA 사진 설명·Popular Science·SlashGear·Jalopnik·U-2 교관 글을 원문으로 열어 고도·여압복·앞뒤 바퀴·보조바퀴·추격차 운전자·무전·10피트부터 부르는 높이·시속 110마일을 확인. 미 공군 공식 쪽은 이번에 접속이 막혀(403) 직접 열지 못했고, 대본 검수 때 저장본으로 대조한 기록을 따름. 약 3m(10피트)·시속 170km 넘게(110마일, 약 177km)·약 21km(7만 피트)는 환산값. '가장 조종하기 어렵다'는 표현, 부대·기지·임무 지역·보유 대수는 넣지 않음",
- "note": "미 공군·NASA 공개 자료 기준(2026년 12월 확인). 약 3m는 10피트, 시속 170km 넘게는 시속 110마일, 약 21km는 7만 피트를 바꾼 값이다. 비행기와 차의 거리는 한 화면에 담으려고 좁혀 그렸다",
+ "verified": "2026-12-26 NASA 사진 설명·Popular Science·SlashGear·Jalopnik·U-2 교관 글을 원문으로 열어 고도·여압복·앞뒤 바퀴·보조바퀴·추격차 운전자·무전·10피트부터 부르는 높이·시속 110마일을 확인. 미 공군 공식 쪽은 이번에 접속이 막혀(403) 직접 열지 못했고, 대본 검수 때 저장본으로 대조한 기록을 따름. 약 3m(10피트)·시속 170km 넘게(110마일, 약 177km)·약 21km(7만 피트)는 환산값. '가장 조종하기 어렵다'는 표현, 부대·기지·임무 지역·보유 대수는 넣지 않음 / 2027-01-02 참여형: 새 사실·숫자 없음. 첫 질문은 정답 없는 고르기이고, 두 쪽 모두 U-2 조종사가 맡는다는 것은 위에서 확인한 내용 그대로. 남은 높이 눈금은 약 3m부터 0까지의 방향만 보이고 중간 숫자는 호출 그림(3·2·1)으로만 씀",
+ "note": "내가 탄다면? 1 비행기 2 추격차 · Which would you take: 1 jet 2 chase car\n미 공군·NASA 공개 자료 기준(2026년 12월 확인). 약 3m는 10피트, 시속 170km 넘게는 시속 110마일, 약 21km는 7만 피트를 바꾼 값이다. 비행기와 차의 거리는 한 화면에 담으려고 좁혀 그렸다",
  "tags": [
   "#밀리도트",
-  "#U2",
   "#정찰기",
-  "#비행기",
-  "#추격차",
-  "#군사",
-  "#픽셀아트",
-  "#shorts"
+  "#U2",
+  "#aviation",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "착륙하는 정찰기를 자동차가 쫓아간다? #shorts",
-  "body": "U-2 정찰기는 7만 피트가 넘는 하늘을 날아요. 이륙하면 날개 밑 보조바퀴가 떨어지고, 몸통 밑에 자전거처럼 앞뒤 바퀴만 남습니다.\n\n조종사는 우주복 같은 옷을 입어 바깥을 보기가 불편해요. 그래서 다른 U-2 조종사가 차로 뒤쫓으며 약 3m 높이부터 땅까지 남은 높이를 무전으로 불러 줍니다.\n\n※ 약 3m는 10피트, 시속 170km 넘게는 시속 110마일, 약 21km는 7만 피트를 바꾼 값이에요. 비행기와 차의 거리는 한 화면에 담으려고 좁혀 그렸습니다.\n\n신기한 비행기 원리는 채널에 더 있어요.",
-  "insta": "U-2 정찰기는 이륙하면 날개 밑 보조바퀴가 떨어지고, 몸통 밑에 자전거처럼 앞뒤 바퀴만 남아요. 조종사는 우주복 같은 옷 때문에 바깥을 보기가 불편해서, 다른 U-2 조종사가 차로 뒤쫓으며 약 3m 높이부터 무전으로 높이를 불러 줍니다. (약 3m는 10피트, 시속 170km 넘게는 시속 110마일을 바꾼 값)\n\n신기한 비행기 원리는 프로필에 더 있어요 👉 @mili__dot",
-  "question": "💬 여러분이라면 비행기를 몰래요, 추격차를 몰래요?"
+  "yt_title": "착륙하는 U-2 정찰기, 1 비행기를 몬다 2 차로 쫓는다? #shorts",
+  "body": "착륙하는 정찰기 뒤로 자동차 한 대가 따라붙습니다. 둘 중 하나에 탈 수 있다면 1 비행기, 2 추격차 중 어느 쪽인가요?\n\nU-2 정찰기는 7만 피트가 넘는 하늘을 날아요. 이륙하면 날개 밑 보조바퀴가 떨어지고 몸통 밑에 자전거처럼 앞뒤 바퀴만 남습니다.\n\n조종사는 우주복 같은 옷을 입어 바깥을 보기가 불편해요. 그래서 다른 U-2 조종사가 차로 뒤쫓으며 약 3m 높이부터 땅까지 남은 높이를 무전으로 불러 줍니다. 비행기에도 차에도 U-2 조종사가 타는 셈이에요.\n\n※ 약 3m는 10피트, 시속 170km 넘게는 시속 110마일, 약 21km는 7만 피트를 바꾼 값이에요. 비행기와 차의 거리는 한 화면에 담으려고 좁혀 그렸습니다.\n\n신기한 비행기 원리는 채널에 더 있어요.",
+  "insta": "착륙하는 정찰기 뒤를 자동차가 쫓아갑니다. 여러분은 어디에 탈래요? ✈️🚗\n\n1 비행기\n2 추격차\n\n차를 모는 사람의 정체가 뜻밖이에요. 바퀴가 몇 개 남는지도 같이 봐 주세요.\n\n신기한 비행기 원리는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 A U-2 is landing. Would you take 1 the jet or 2 the chase car? English subtitles included.",
+  "question": "💬 여러분이라면 1 비행기 2 추격차, 어느 쪽에 탈래요?"
+ },
+ "tr": {
+  "U-2 정찰기": "U-2 spy plane",
+  "착륙하는 U-2 정찰기 어디에 탈까?": "A U-2 is landing. Your seat?",
+  "비행기": "Jet",
+  "추격차": "Chase car",
+  "다시 고른다면? 몇 번에 탈까?": "Pick again. Which one?",
+  "미 공군 U-2 얼마나 높이?": "US Air Force U-2: how high?",
+  "미 공군 U-2 7만 ft 넘게 난다": "U-2: above 70,000 ft",
+  "1만 ft": "10,000 ft",
+  "2만 ft": "20,000 ft",
+  "3만 ft": "30,000 ft",
+  "4만 ft": "40,000 ft",
+  "5만 ft": "50,000 ft",
+  "6만 ft": "60,000 ft",
+  "7만 ft": "70,000 ft",
+  "7만 ft↑": "70,000 ft and up",
+  "약 21km, 구름보다 훨씬 위": "About 21 km, far above the clouds",
+  "그 높이라 조종사는 우주복 같은 옷": "Pilots wear a spacesuit-like suit",
+  "철컥!": "CLUNK!",
+  "딱!": "CLICK!",
+  "여압복: 몸을 감싸 압력을 지켜 준다": "Pressure suit: holds pressure in",
+  "이륙하면 날개 밑 이 바퀴는?": "At takeoff, what about these?",
+  "이륙하면 날개 밑 바퀴가 떨어진다": "At takeoff, they drop off",
+  "날개 밑 보조바퀴": "Helper wheels",
+  "툭!": "POP!",
+  "떨어졌다!": "They fell off!",
+  "남은 바퀴는?": "Wheels left?",
+  "그럼 남은 바퀴는 어디에 있을까?": "So where are the others?",
+  "날개엔 없다": "Not on the wings",
+  "바퀴가 떨어지면 어떻게 내릴까?": "Then how does it land?",
+  "몸통 밑 앞뒤 두 개 어디서 봤더라?": "Front and back. Seen it before?",
+  "몸통 밑 앞뒤 두 개 자전거처럼!": "Front and back, like a bike!",
+  "따르릉": "RING RING",
+  "자리가 똑같다!": "Same spots!",
+  "앞바퀴": "Front",
+  "뒷바퀴": "Back",
+  "누가 운전할까?": "Who drives?",
+  "다른 U-2 조종사가 차로 쫓는다!": "Another U-2 pilot drives!",
+  "이 사람도 U-2 조종사": "Also a U-2 pilot",
+  "조종사": "Pilot",
+  "약 3m부터 땅까지 높이를 불러 준다": "Calling the last 3 m or so",
+  "남은 높이": "Height left",
+  "사뿐!": "TOUCHDOWN!",
+  "신기한 비행기는 프로필에": "More on our profile",
+  "활주로를 달리는 차 시속 170km 넘게": "On the runway: over 170 km/h"
  }
 }

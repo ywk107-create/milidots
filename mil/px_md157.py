@@ -7,9 +7,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 import px_tone; px_tone.day()
 from px_kit3 import *
-import px_ppl as PP, px_pb_mat as CM, assets_px_map as MP; CM.setup()
+import px_vote as V, px_ppl as PP, px_pb_mat as CM, assets_px_map as MP; CM.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "ocean"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.8; TO = 36.0; BGM = "ocean"
 ep = Ep(ID, T, D, colors=60); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 3.5, 8.0, 12.0, 16.5, 21.0, 25.5, 29.5, 33.0; TM = T2 + 1.25; TR = T6 + 1.75; F = 15
 @lru_cache(None)
@@ -187,7 +187,7 @@ def s9(t):
         if (t * 1.3 + rn.random()) % 1 < .86 and tuple(s[int(y), int(x), :3]) in FLD: d.rectangle([x, y, x + 1, y + 1], fill=NW[1])
     for q in range(12): x = rn.uniform(0, 360) + 10 * math.sin(t * 1.5 + q); y = rn.uniform(440, 600) + 8 * math.sin(t * 2 + q * 2); (math.sin(t * 5 + q) > 0) and d.rectangle([x, y, x + 1, y + 1], fill=(214, 244, 120))
     if u > STAR:                                                                                            # 별똥별이 첫 장면의 운석으로 커진다
-        v = seg(u, STAR, T - T9); w = v ** 2.6; x, y = 96 + (330 - 96) * v ** .8, 216 + 12 * v; r = 2.2 + 17 * w
+        v = seg(u, STAR, TO - T9); w = v ** 2.6; x, y = 96 + (330 - 96) * v ** .8, 216 + 12 * v; r = 2.2 + 17 * w
         if r < 5.5: l = 34 + 90 * v; d.line([x, y, x - l, y - l * .22], fill=NW[1], width=2); d.line([x, y, x - l * .5, y - l * .11], fill=NW[0], width=3); d.ellipse([x - r, y - r, x + r, y + r], fill=NW[0])
         else: im = meteor(im, x, y, r, 12 + 118 * v, t)
 
@@ -196,56 +196,67 @@ FLD = {c for k in ("fa1", "fa2", "fa3", "fa4", "vin") for c in CM.NM[k][1]}; px_
 
 # ---------------- 글자(고정층) ----------------
 def card(h, t, no, t0, small, large, c=INK, t1=None, hold="?"):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 150 + k + k2), large if on else hold, c if on else L.RED, FB22, "mt")
+    if t < t0 - .5: return
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 140 + k + k2), large if on else hold, c if on else L.RED, FB22, "mt"); V.sub(h, 180, 168 + k, f"{small} {large if on else hold}")
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k][:2])
-def chip(h, t, t0, s, x=22, y=462): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
+_tag = tag
+def tx(q, s): y = min(q[1], 446); return int(min(q[0], (290 if y > 258 else 338) - 10 - max(FB11.getlength(s), FB11.getlength(px.en(s) or "")))), y      # 영어 짝까지 안전 영역 안으로
+def tag(h, p, q, s): _tag(h, p, tx(q, s), s)
+def chip(h, t, t0, s, x=22, y=444): px.tag(h, tx((x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s), s)
 def big(h, x, y, s, c, sc=2):
-    """큰 외곽선 글자. 앱 안전 영역 안으로 자동으로 밀고, 넓으면 한 단계 줄인다"""
-    l, tp, r, b = FB22.getbbox(s); R = 292 if y + (b - tp) * sc > 284 else 340
+    """큰 외곽선 글자(아래 영어 한 줄). 앱 안전 영역 안으로 자동으로 밀고, 넓으면 한 단계 줄인다"""
+    l, tp, r, b = FB22.getbbox(s); e = px.en(s); R = 292 if y + (b - tp) * sc > 250 else 340
     while sc > 1 and (r - l) * sc > R - 20 - 6: sc -= 1
-    w = (r - l) * sc / 2 + 4; y = min(y, 476 - (b - tp) * sc) if y > 300 else y; L.title(h, int(clamp(x, 20 + w, R - w)), int(y), s, c, sc)
+    w = max((r - l) * sc, px.cap_w(e or "") + 6) / 2 + 4; y = min(y, (452 if e else 474) - (b - tp) * sc) if y > 300 else y; q = L.title(h, int(clamp(x, 20 + w, R - w)), int(y), s, c, sc); px.en_out(h, (q[0] + q[2]) // 2, q[3] + 3, s)
+def ox(h, t, hot, t0=-1, st=("", ""), ts=0, y=444):
+    for k in (0, 1): V.badge(h, (72, 212)[k], y, "OX"[k], t, t0 + .15 * k, 2, st[k] or ("hot" if hot == k else ""), ts, label=("맞다", "아니다")[k])
+def go(h, t, hot, t0):
+    for k in (0, 1): V.badge(h, (72, 212)[k], 444, "12"[k], t, t0 + .15 * k, 2, "hot" if hot == k else "", 0, label=("간다", "안 간다")[k])
+def clue(h, t, t0, n, s):
+    """단서 n: 잠깐 번호표로 묻고, 그다음 카드가 뜬다"""
+    if t < t0 + .95: V.step(h, t, t0, n, s); return False
+    return True
+S1 = 3.6
 def o1(h, t):
-    card(h, t, 1, -1, "운석 구덩이 같은데", "운석이 아니다?", L.RED); chip(h, t, -1, "상상 장면", 22, 198)
-    if HIT <= t < HIT + .8: big(h, 180, 396, "쾅!", GOLD[1], 4 if t < HIT + .3 else 3)
-    if t > 2.0: big(h, 160, 424, "움푹!", CREAM[2], 3 if t < 2.12 else 2)
+    V.ask(h, t, -1, "움푹한 이 땅은", "운석이 떨어진 자리다?"); V.timer(h, t, .6, 3.5); chip(h, t, -1, "상상 장면", 22, 214); ox(h, t, V.turn(t, .6, 2, .36))
+    if HIT <= t < HIT + .8: big(h, 180, 330, "쾅!", GOLD[1], 4 if t < HIT + .3 else 3)
+    if t > 2.0: big(h, 180, 350, "움푹!", CREAM[2], 3 if t < 2.12 else 2)
 def o2(h, t):
     card(h, t, 2, T2 + .1, "강원 양구 해안면", "움푹한 땅", GOLD[0], TM + .5, "어디일까?")
-    if T2 + .35 < t < TM: x, y = ep.at(t, *mpos(t)[2]); tag(h, (x, y - 40), (clamp(x - 96, 24, 200), 214), "양구 해안면")
-    if t > TM + 1.0: i = fr(t, TM, 50); tag(h, at("b", i, t, "rw"), (22, 206), "둘레는 산"); tag(h, at("b", i, t, "c"), (176, 436), "가운데는 밭")
-    if t > TM + 2.0: chip(h, t, TM + 2.0, "왜 하필 가운데만 낮을까?")
+    if T2 + .35 < t < TM: x, y = ep.at(t, *mpos(t)[2]); tag(h, (x, y - 40), (clamp(x - 96, 24, 200), 220), "양구 해안면")
+    if t > TM + 1.0: i = fr(t, TM, 50); tag(h, at("b", i, t, "rw"), (22, 214), "둘레는 산"); tag(h, at("b", i, t, "c"), (176, 430), "가운데는 밭")
 def o3(h, t):
     u = t - T3; i = fr(t, T3, 60); card(h, t, 3, T3 + .1, "산꼭대기와 바닥", "차이가 수백 m", L.RED, T3 + 2.1, "얼마나 깊을까?")
     if .55 < u < 2.1: big(h, 236, 300, "쑤욱", CREAM[2], 2)
-    if u > 2.5: tag(h, at("c", i, t, "top"), (206, 206), "산 800~1,300m"); tag(h, at("c", i, t, "bot"), (186, 452), "바닥 400~500m")
+    if u > 2.5: tag(h, at("c", i, t, "top"), (206, 214), "산 800~1,300m"); tag(h, at("c", i, t, "bot"), (186, 444), "바닥 400~500m")
 def o4(h, t):
-    u = t - T4; i = fr(t, T4, 68); card(h, t, 4, T4 + .1, "운석 충돌 증거는?", "발견되지 않았다", L.RED, T4 + BACK + .15, "찾아보자")
-    if .5 < u < 1.6: big(h, 62, 262, "여기?", CREAM[2], 2)
-    if 1.7 < u < 2.6: big(h, 62, 262, "저기?", CREAM[2], 2)
-    if u > BACK + .3: big(h, 90, 420, "없다!", GOLD[1], 4 if u < BACK + .42 else 3)
+    u = t - T4; i = fr(t, T4, 68)
+    if clue(h, t, T4 + .02, 1, "충돌 증거는?"): card(h, t, 4, T4 + .95, "운석 충돌 증거는", "발견되지 않았다", L.RED, T4 + BACK + .15, "찾아보자")
+    if 1.0 < u < 1.7: big(h, 62, 262, "여기?", CREAM[2], 2)
+    if 1.8 < u < 2.6: big(h, 62, 262, "저기?", CREAM[2], 2)
 def o5(h, t):
-    u = t - T5; i = fr(t, T5, 68); card(h, t, 5, T5 + .1, "누가 가운데만", "파냈을까?", L.RED)
+    u = t - T5; i = fr(t, T5, 68); card(h, t, 5, T5 + .1, "그럼 가운데만", "왜 파였을까?", L.RED)
     if .4 < u < 1.4: big(h, 160, 240, "싹둑!", CREAM[2], 3 if u > .52 else 4)
     if u > 1.9: x, y = at("e", i, t, "c"); big(h, x, y + 14 + 4 * math.sin(t * 7), "?", GOLD[1], 3)
-    if u > 2.4: chip(h, t, T5 + 2.4, "운석이 아니면 무엇이 깎았을까?", 22, 206)
 def o6(h, t):
-    u = t - T6; card(h, t, 6, T6 + .1, "둘레와 가운데는", "서로 다른 돌!", L.RED, T6 + 1.05, "돌을 칠해 보면")
-    if T6 + 1.1 < t < TR - .1: tag(h, ep.at(t, *A("f")["c"]), (110, 440), "가운데가 다르다")
-    if t > TR + .3: i = fr(t, TR, 42); tag(h, at("r", i, t, "g1"), (22, 424), "둘레: 편마암")
-    if t > TR + .8: i = fr(t, TR, 42); tag(h, at("r", i, t, "g2"), (190, 440), "가운데: 화강암")
+    u = t - T6
+    if clue(h, t, T6 + .02, 2, "돌을 칠해 보면?"): card(h, t, 6, T6 + 1.0, "둘레와 가운데는", "서로 다른 돌!", L.RED)
+    if T6 + 1.1 < t < TR - .1: tag(h, ep.at(t, *A("f")["c"]), (110, 436), "가운데가 다르다")
+    if t > TR + .3: i = fr(t, TR, 42); tag(h, at("r", i, t, "g1"), (22, 410), "둘레: 편마암")
+    if t > TR + .8: i = fr(t, TR, 42); tag(h, at("r", i, t, "g2"), (176, 444), "가운데: 화강암")
+ANS = T7 + 1.55
 def o7(h, t):
-    u = t - T7; i = fr(t, T7, 60); card(h, t, 7, T7 + .1, "더 유력한 답은", "차별침식", L.RED, T7 + 1.55, "비와 바람?")
+    u = t - T7; i = fr(t, T7, 60)
+    if clue(h, t, T7 + .02, 3, "비를 맞으면?"): card(h, t, 7, T7 + .95, "더 유력한 답은", "차별침식", L.RED, ANS, "비와 바람?")
     if u < .85: big(h, 170, 226, "되감기", CREAM[2], 2)
-    if RAIN + .1 < u < 1.75: big(h, 90, 206, "쏴아아", CREAM[2], 2)
-    if 1.55 < u < 2.55: tag(h, at("g", i, t, "bl"), (22, 440), "틈으로 물이 스민다")
-    if u > 2.6: chip(h, t, T7 + 2.6, "신기한 우리 땅은 프로필에 더 있다")
+    if RAIN + .1 < u < 1.55: big(h, 90, 220, "쏴아아", CREAM[2], 2)
+    if t > ANS - .6: ox(h, t, -1, ANS - .6, ("", "win" if t >= ANS else ""), ANS)
+    if u > 2.5: chip(h, t, T7 + 2.5, "신기한 우리 땅은 프로필에", 60, 214)
 def o8(h, t):
     u = t - T8; i = fr(t, T8, 53); card(h, t, 8, T8 + .1, "약한 가운데만 깎여", "둘레만 남았다", L.RED)
-    if u < 1.3: big(h, 160, 206, "아주 오랜 시간", CREAM[2], 1); big(h, 160, 428, "휘리릭", GOLD[1], 2)
-    if u > 1.5: tag(h, at("h", i, t, "l"), (22, 206), "단단한 둘레"); tag(h, at("h", i, t, "c"), (196, 206), "내려앉은 자리에 밭")
-def o9(h, t):
-    u = t - T9; card(h, t, 9, T9 + .1, "이 땅을 도는 둘레길", "약 73km", L.RED)
-    if .2 < u < STAR + .5: n = int(73 * out_cubic(seg(u, .2, 1.0))); big(h, 230, 420, f"{n}km", GOLD[1], 2)
-    if u > STAR + .5: chip(h, t, T9 + STAR + .5, "어? 저건...", 22, 206)
+    if u < 1.3: big(h, 160, 400, "아주 오랜 시간", GOLD[1], 2)
+    if u > 1.5: tag(h, at("h", i, t, "l"), (22, 214), "단단한 둘레"); tag(h, at("h", i, t, "c"), (196, 214), "내려앉은 자리에 밭")
+def o9(h, t): V.ask(h, t, T9 + .05, "둘레길 약 73km", "나라면 걷는다?"); go(h, t, V.turn(t, T9 + .6, 2, .32), T9 + .15)
 P1 = lambda t, ts, k=.05: sum(k * math.exp(-(t - a) * 9) for a in ts if t >= a)
 ep.scenes = [(0, s1, lambda t: (180, 340, 1.0 + P1(t, (HIT,), .10) + .06 * seg(t, 1.2, T2)), o1), (T2, s2, lambda t: (180, 330, 1.0 + (.05 * seg(t, T2, TM) if t < TM else .05 * seg(t, TM, T3))), o2), (T3, s3, lambda t: (180, 330, 1.0 + P1(t, (T3 + 2.1,), .05) + .05 * seg(t, T3, T4)), o3),
              (T4, s4, lambda t: (180, 360, 1.0 + P1(t, (T4 + BACK + .3,), .05) + .06 * seg(t, T4, T5)), o4), (T5, s5, lambda t: (180, 340, 1.0 + P1(t, (T5 + .4,), .04) + .03 * seg(t, T5 + 1, T6)), o5), (T6, s6, lambda t: (180, 340, 1.03 + .02 * seg(t, T6, TR)) if t < TR else (180, 360, 1.0 + P1(t, (TR + .3, TR + .8), .03) + .05 * seg(t, TR, T7)), o6),
@@ -255,9 +266,15 @@ SFX = [(0, "launch_roar"), (.02, "whoosh_rise"), (HIT, "boom"), (HIT + .02, "hit
 SFX += [(T3, "whoosh_soft"), (T3 + .55, "whoosh_rise")] + [(T3 + .65 + .15 * k, "tick") for k in range(10)] + [(T3 + 2.1, "clank"), (T3 + 2.5, "blip"), (T3 + 3.2, "blip_soft"), (T4, "whoosh_soft"), (T4 + .5, "pop_low"), (T4 + 1.1, "tick"), (T4 + 1.7, "pop_low"), (T4 + 2.2, "tick"), (T4 + BACK - .2, "whoosh_soft"), (T4 + BACK + .3, "buzz_down"), (T4 + 3.6, "blip_soft"), (T4 + 4.1, "tick")]
 SFX += [(T5, "whoosh_soft"), (T5 + .4, "zap"), (T5 + .43, "hit_crunch"), (T5 + 1.2, "whoosh_soft"), (T5 + 1.9, "pop_8bit"), (T5 + 2.4, "pop_low"), (T5 + 3.2, "blip_soft"), (T5 + 3.9, "tick"), (T6 + .1, "whoosh_rise"), (T6 + 1.05, "jingle_up"), (TR, "whoosh_soft"), (TR + .3, "clank"), (TR + .8, "clank"), (TR + 1.5, "blip"), (TR + 2.1, "blip_soft")]
 SFX += [(T7, "whoosh_rise"), (T7 + .3, "zap"), (T7 + .95, "whoosh_soft"), (T7 + 1.2, "tick"), (T7 + 1.55, "jingle_up"), (T7 + 2.0, "whoosh_soft"), (T7 + 2.6, "pop_low"), (T7 + 3.2, "blip_soft"), (T8, "whoosh_rise"), (T8 + .4, "tick"), (T8 + .7, "tick"), (T8 + 1.0, "tick"), (T8 + 1.3, "pop_8bit"), (T8 + 1.6, "coin_get"), (T8 + 2.1, "coin_get"), (T8 + 2.7, "blip_soft"), (T9, "whoosh_soft")] + [(T9 + .2 + .16 * k, "tick") for k in range(5)] + [(T9 + STAR, "coin_get"), (T9 + 1.6, "pop_low"), (T9 + 2.1, "whoosh_rise"), (T9 + 2.6, "launch_roar")]
-SFX.sort()
-def frame(t):
-    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .10, T)) if t > T - .10 else out
+# ---------------- 참여형: 시각 맞추기 ----------------
+SEG = [(S1, 8.1, T2, T3), (8.1, 12.0, T3, T4), (12.0, 16.6, T4, T5), (16.6, 20.6, T5, T6), (20.6, 25.2, T6, T7), (25.2, 29.7, T7, T8), (29.7, 33.1, T8, T9), (33.1, T, T9, TO)]      # (새 시작, 새 끝, 옛 시작, 옛 끝)
+def NEW(q): n0, n1, o0, o1 = next(g for g in SEG if g[2] <= q < g[3]); return n0 + (q - o0) * (n1 - n0) / (o1 - o0)
+SC = ep.scenes; ep.scenes = [SC[0]] + [V.pace(ep, q, *g) for q, g in zip(SC[1:], SEG)]; ep.shakes = [(q if q < T2 else NEW(q), w) for q, w in ep.shakes] + [(NEW(ANS), 2)]
+OLD = sorted(SFX); SFX = [q for q in OLD if q[0] < T2 and q[0] != 2.7] + V.think(.6, 3.5) + sum([V.pacefx(OLD, *g) for g in SEG], []) + V.win(NEW(ANS)) + [(NEW(q + .03), "pop_low") for q in (T4, T6, T7)]
+SFX += [(NEW(T9 + .15), "pop_8bit"), (NEW(T9 + .3), "pop_8bit")] + [(NEW(T9 + .6) + .38 * k, "blip_soft") for k in range(5)]; SFX.sort()
+def _fr(t):
+    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .14, T)) if t > T - .14 else out
+frame = V.cover(_fr, lambda h, t: ox(h, 9, -1, y=452))
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):

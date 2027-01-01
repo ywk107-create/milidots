@@ -8,12 +8,12 @@ from functools import lru_cache
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 from PIL import Image, ImageDraw
-import px, px_ppl as PP, assets_px_map as MP
+import px, px_ppl as PP, px_vote as V, assets_px_map as MP
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, clamp, overlay
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S, XS, YS, BT, title = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT, L.title
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD159", "px3/MD159"
+FPS, T, OUT, D = 30, 36.6, "out/MD159", "px3/MD159"
 B0, C0, D0, E0, F0 = 5.4, 13.8, 19.4, 28.0, 31.0
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 view = lru_cache(None)(lambda n: MP.View(D, n))
@@ -63,7 +63,7 @@ def scene_e(t):
 
 # ---------------- 카메라 ----------------
 def scene_at(t):
-    if t < B0: return scene_a, 180, 320, 1.0 + .06 * in_out(seg(t, 0, B0)), ov_a
+    if t < B0: return scene_a, 180, 320, 1.0 + .06 * in_out(seg(t, 0, B0)), ov_q
     if t < C0: return scene_b, 180, 320, 1.25 - .25 * out_cubic(seg(t, B0, B0 + .9)) + .05 * seg(t, 11, C0), ov_b
     if t < D0: return scene_c, 180, 320, 1.08 - .08 * out_cubic(seg(t, C0, C0 + 1)), ov_c
     if t < E0: return scene_e, 180, 320, 1.0 + .05 * in_out(seg(t, 22.4, E0)), ov_e
@@ -73,43 +73,62 @@ def at(t, p): _, cx, cy, z, _ = scene_at(t); x0, y0 = clamp(cx - W / z / 2, 0, W
 
 # ---------------- 글자(고정층) ----------------
 def pop(t, t0, h=26): return max(0, int(round(h * (1 - out_back(seg(t, t0, t0 + .35))))))
-def unit(h, b, a, s, pre=None): d = ImageDraw.Draw(h); text(d, (b[2] + 7, b[3] - 24), s, INK, FB22); pre and text(d, (b[0] - 6, b[3] - 14), pre, INK, FB11, "ra")
-def ov_a(h, t):
-    if t < 2.6: sign(h, [50, 104, 310, 188], "강화에서 고성까지 걷는 길"); n = int(510 * out_cubic(seg(t, 0, 1.2))) if t > .06 else 510; unit(h, big(h, (160, 156), str(max(60, n)), GOLD[1], scale=2), 0, "km")
-    else: y = pop(t, 2.6); d = sign(h, [50, 104 + y, 310, 180 + y], "휴전선과 가까운 땅을 잇는"); text(d, (180, 138 + y), "DMZ 평화의 길", INK, FB22, "mt")
+def num(t): px._NUM["34,326"] = 1 + sum(t >= s for s in (B0, 8.2, 11.0, C0, 16.6, D0, 22.2, 25.0, E0))   # 카드가 모두 같은 자리라 번호가 01에 머물지 않게 순서대로
+def card(h, t, t0, small, large, c=INK):
+    """작전 문서 카드: 윗줄·큰 줄·영어 한 줄"""
+    if t < t0: return
+    num(t); y = pop(t, t0); d = sign(h, [34, 104 + y, 326, 192 + y]); text(d, (194 if len(small) > 12 else 188, 113 + y), small, INK, FB22, "mt"); text(d, (180, 140 + y), large, c, FB22, "mt"); V.sub(h, 180, 168 + y, f"{small} {large}")
+def lb(h, x, y, s): w = int(max(FB11.getlength(s), FB11.getlength(px.en(s) or ""))) + 12; y = int(min(446, y)); tag(h, (int(clamp(x, 18, (294 if y > 258 else 342) - w)), y), s)      # 영어 짝까지 안전 영역 안으로
+DAY = ("들판", "산길", "동해")
+def pick(h, t, hot, t0=-1, P=((72, 388), (72, 444), (206, 444))):
+    for k in (0, 1, 2): V.badge(h, *P[k], "123"[k], t, t0 + .12 * k, 2, "hot" if hot == k else "", 0, label=DAY[k])
+def left(h, t, t0, v, x=86): V.gauge(h, x, 440, "남은 거리", v, "km", v / 510, t, t0, w=128, red=2)
+def ov_q(h, t):
+    if t < 3.6: V.ask(h, t, -1, "510km 중 하루만", "걷는다면?"); V.timer(h, t, .6, 3.5); pick(h, t, V.turn(t, .6, 3, .32))
+    else: card(h, t, 3.6, "강화에서 고성까지", "DMZ 평화의 길"); left(h, t, 3.9, 510)
 def ov_b(h, t):
-    if t < 8.2: y = pop(t, B0); d = sign(h, [50, 104 + y, 310, 180 + y], "서쪽 끝에서 동쪽 끝까지"); text(d, (180, 138 + y), "강화 → 고성", INK, FB22, "mt")
-    elif t < 11: y = pop(t, 8.2); d = sign(h, [50, 104 + y, 310, 188 + y], "코스 / 시·군"); b = big(h, (118, 156 + y), "35", GOLD[1], scale=2); d = ImageDraw.Draw(h); text(d, (b[2] + 6, b[3] - 14), "개", INK, FB11); b = big(h, (226, 156 + y), str(int(clamp(prog(t) * 9.6 + 1, 1, 10))), GOLD[1], scale=2); text(d, (b[2] + 6, b[3] - 14), "곳", INK, FB11)
-    elif t < C0 - .1: y = pop(t, 11.0); d = sign(h, [50, 104 + y, 310, 180 + y], "인천·경기를 지나"); text(d, (180, 138 + y), "강원 철원~고성", INK, FB22, "mt")
-    v = view("dmz"); u = prog(t)
-    for k, dx, dy in ((0, -10, 14), (3, -30, -48), (5, -22, -50), (9, -40, -52)):
-        if u * 9.6 > k + .4: x, y = at(t, v.px(*TOWNS[k][1:], .06)); tag(h, (int(clamp(x + dx, 18, 252)), int(min(462, y + dy))), TOWNS[k][0])
-    if t > 6.6: x, y = at(t, v.px(127.72, 38.30, .05)); tag(h, (int(x) - 24, int(y) - 42), "휴전선(개략)")
+    if t < 8.2: card(h, t, B0, "서쪽 끝에서 동쪽 끝", "강화 → 고성")
+    elif t < 11: num(t); y = pop(t, 8.2); d = sign(h, [34, 104 + y, 326, 190 + y]); px.head(d, 34, 326, 111 + y, "코스 / 시·군"); b = big(h, (118, 156 + y), "35", GOLD[1], scale=2); d = ImageDraw.Draw(h); text(d, (b[2] + 6, b[3] - 14), "개", INK, FB11); b = big(h, (226, 156 + y), str(int(clamp(prog(t) * 9.6 + 1, 1, 10))), GOLD[1], scale=2); text(d, (b[2] + 6, b[3] - 14), "곳", INK, FB11)
+    elif t < C0 - .1: card(h, t, 11.0, "내가 고른 번호는", "어디쯤일까?", L.RED)
+    v = view("dmz"); u = prog(t); left(h, t, B0 + .2, int(round(510 * (1 - u))), 224)
+    for k, dx, dy in ((0, -10, 14), (3, -30, -60), (5, -22, -62), (9, -40, -64)):
+        if u * 9.6 > k + .4 and t < 11: x, y = at(t, v.px(*TOWNS[k][1:], .06)); lb(h, x + dx, y + dy, TOWNS[k][0])
+    for j, k in enumerate((2, 6, 9)):                                                                      # 고른 번호가 길 위 어디인지
+        if t > 11.2 + .4 * j: x, y = at(t, v.px(*TOWNS[k][1:], .06)); V.badge(h, clamp(x, 30, 276), y - 40, "123"[j], t, 11.2 + .4 * j, 1, "hot")
+    if 6.6 < t < 9: x, y = at(t, v.px(127.72, 38.30, .05)); lb(h, x - 24, y - 54, "휴전선(개략)")
 def ov_c(h, t):
-    if t < 16.6: y = pop(t, C0); d = sign(h, [50, 104 + y, 310, 188 + y], "첫 구간이 열린 날 · 고성"); d = ImageDraw.Draw(h); text(d, (66, 142 + y), "2019년", INK, FB22); big(h, (222, 158 + y), "4.27", GOLD[1], scale=2)
-    elif t < D0 - .1: y = pop(t, 16.6); d = sign(h, [50, 104 + y, 310, 180 + y], "바닷가 철책 옆길"); text(d, (180, 138 + y), "일반인에게 첫 개방", INK, FB22, "mt")
+    if t < 16.6: card(h, t, C0, "첫 구간이 열린 날", "2019.4.27", L.RED)
+    elif t < D0 - .1: card(h, t, 16.6, "바닷가 철책 옆길", "일반인에게 첫 개방")
 def ov_e(h, t):
-    if t < 22.2: y = pop(t, D0); d = sign(h, [50, 104 + y, 310, 188 + y], "DMZ 구간까지 이어진 날"); d = ImageDraw.Draw(h); text(d, (66, 142 + y), "2024년", INK, FB22); big(h, (222, 158 + y), "9.23", GOLD[1], scale=2)
-    elif t < 25: y = pop(t, 22.2); d = sign(h, [50, 104 + y, 310, 180 + y], "네 길이 이어져"); text(d, (180, 138 + y), "한 바퀴", INK, FB22, "mt")
-    elif t < E0 - .1: y = pop(t, 25.0); sign(h, [40, 104 + y, 320, 188 + y], "코리아둘레길"); n = int(4500 * out_cubic(seg(t, 25.0, 26.2))); unit(h, big(h, (170, 156 + y), f"{max(500, n):,}", GOLD[1], scale=2), 0, "km", "약")
+    if t < 22.2: card(h, t, D0, "DMZ 구간까지 이어진 날", "2024.9.23", L.RED)
+    elif t < 25: card(h, t, 22.2, "네 길이 이어져", "한 바퀴")
+    elif t < E0 - .1: num(t); y = pop(t, 25.0); d = sign(h, [34, 104 + y, 326, 190 + y]); px.head(d, 34, 326, 111 + y, "코리아둘레길"); n = int(4500 * out_cubic(seg(t, 25.0, 26.2))); b = big(h, (170, 156 + y), f"{max(500, n):,}", GOLD[1], scale=2); d = ImageDraw.Draw(h); text(d, (b[2] + 7, b[3] - 24), "km", INK, FB22); text(d, (b[0] - 6, b[3] - 14), "약", INK, FB11, "ra")
     v = view("korea")
     for s, a, b, dx, dy, t0 in (("서해랑길", 126.5, 36.3, -78, -4, 20.6), ("남파랑길", 127.7, 34.75, -30, 18, 21.0), ("해파랑길", 129.38, 36.6, 0, -8, 21.4), ("DMZ 평화의 길", 127.4, 38.1, -30, 16, 22.4)):
-        if t > t0: x, y = at(t, v.px(a, b, .05)); tag(h, (int(clamp(x + dx, 18, 284 - 12 * len(s))), int(min(462, y + dy))), s)
+        if t > t0: x, y = at(t, v.px(a, b, .05)); lb(h, x + dx, y + dy, s)
 def ov_f(h, t):
-    y = pop(t, E0); d = sign(h, [50, 104 + y, 310, 188 + y], "미리 신청하고 걷는 테마노선"); b = big(h, (150, 156 + y), "12", GOLD[1], scale=2); text(ImageDraw.Draw(h), (b[2] + 7, b[3] - 24), "개 구간", INK, FB22)
-    if t > 29.0: chip(h, (96, 446), "2026년 운영은 11.30 종료")
-def ov_g(h, t): y = pop(t, F0); d = sign(h, [50, 104 + y, 310, 188 + y], "걸어 보고 싶은 구간은?"); unit(h, big(h, (160, 156 + y), "510", GOLD[1], scale=2), 0, "km")
+    card(h, t, E0, "미리 신청하고 걷는", "테마노선 12개 구간", L.RED)
+    if t < 29.6: px.tag(h, (22, 214), "신기한 우리 땅은 프로필에")
+    if t > 29.0: chip(h, (30, 444), "2026년 운영은 11.30 종료")
+def ov_g(h, t): V.combo(h, t, G0 + .05, [("하루만 걷는다면", list(DAY)), ("같이 걷고 싶은 사람은?", ["혼자", "전우", "가족"])])
 
 # ---------------- 타임라인 ----------------
 CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD159.json", encoding="utf-8"))["beats"]]
+G0 = 31.2; SEG = [(0, 5.8, 0, B0, ov_q), (5.8, 14.2, B0, C0, None), (14.2, 19.8, C0, D0, None), (19.8, 28.3, D0, E0, None), (28.3, G0, E0, F0, None), (G0, T, 0, B0, ov_g)]      # (새 시작, 새 끝, 옛 시작, 옛 끝, 새 글자). 끝은 첫 장면을 다시 걷는다
 SFX = [(round(a + i * 8 / 12, 2), "tick") for a, b in ((.2, 5.2), (C0 + .1, D0 - .3), (F0 + .1, T - .3)) for i in range(int((b - a) * 1.5))] + [(0.0, "whoosh_rise"), (1.2, "clank"), (2.6, "pop_low"), (4.6, "whoosh_soft"), (B0, "whoosh_rise"), (5.6, "pop_low")] + [(round(6.0 + 5.6 * q, 2), "blip") for q in (.12, .24, .33, .41, .48, .53, .58, .66, .76, .92)] + \
       [(8.2, "pop_low"), (11.0, "pop_low"), (12.6, "lock_beep"), (C0, "whoosh_soft"), (13.9, "pop_low"), (15.2, "blip"), (16.6, "pop_low"), (18.2, "coin_get"), (D0, "whoosh_rise"), (19.6, "pop_low"), (20.5, "pop_8bit"), (21.4, "clank"), (22.2, "coin_get"), (23.4, "blip"), (25.0, "pop_low")] + [(25.1 + i * .1, "tick") for i in range(11)] + [(26.2, "lock_beep"), (27.7, "whoosh_soft"), (E0, "pop_low"), (29.0, "blip"), (F0, "whoosh_soft"), (31.1, "pop_low"), (32.0, "clank")]
-BOUNDS = [(B0 - .3, B0), (C0 - .3, C0), (D0 - .3, D0), (E0 - .3, E0), (F0 - .3, F0)]
-def frame(t):
-    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 56), cx, cy, z)
-    for a, b in BOUNDS:
-        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 56), ncx, ncy, nz), seg(t, a, b))
-    out = overlay(out, t, ov); return px.hud(out, t, CAPS)
+def NEW(q): n0, n1, o0, o1, _ = next(g for g in SEG[:5] if g[2] <= q < g[3]); return n0 + (q - o0) * (n1 - n0) / (o1 - o0)
+SFX = [(NEW(q), n) for q, n in SFX if q < F0 and q not in (1.2, 2.6)] + V.think(.6, 3.5) + [(3.6, "pop_low"), (3.6, "coin_get"), (3.9, "blip")] + [(NEW(11.2 + .4 * j), "clank") for j in range(3)]
+SFX += [(G0, "whoosh_soft")] + [(G0 + .2 + .67 * k, "tick") for k in range(8)] + V.combofx(G0 + .05, 2, T); SFX.sort()
+def seg_at(t): return next((g for g in SEG if g[0] <= t < g[1]), SEG[-1])
+def old(t): g = seg_at(t); return g, g[2] + (t - g[0]) * (g[3] - g[2]) / (g[1] - g[0])
+def shot(t): _, q = old(t); fn, cx, cy, z, _ = scene_at(q); return px.cam(px.limit(fn(q), 56), cx, cy, z)
+def lab_over(t): g, q = old(t); return (lambda h, _: g[4](h, t)) if g[4] else (lambda h, _: scene_at(q)[4](h, q))
+def _fr(t):
+    out = shot(t); g = seg_at(t); w = .3 if g[1] < T else .14; a = g[1] - w
+    if t >= a: out = px.dissolve(out, shot(g[1] + .001 if g[1] < T else 0), seg(t, a, g[1]))
+    return px.hud(overlay(out, t, lab_over(t)), t, CAPS)
+frame = V.cover(_fr, lambda h, t: pick(h, 9, -1))
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD159", SFX, (), only=[float(x) for x in sys.argv[sys.argv.index("--preview") + 1:]] or [.5, 4, 6.8, 9.6, 12.6, 14.6, 18, 20.6, 23.4, 26.6, 29.6, 32.5])

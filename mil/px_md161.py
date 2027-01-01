@@ -7,11 +7,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 import px_tone; px_tone.day()
 from px_kit3 import *
-import px_ppl as PP, px_names_mat as NMT; NMT.setup()
+import px_vote as V, px_ppl as PP, px_names_mat as NMT; NMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 37.5; BGM = "lab"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 40.5; BGM = "lab"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
-T2, T3, T4, T5, T6, T7, T8, T9 = 4.0, 8.5, 13.0, 17.0, 21.5, 25.5, 30.0, 34.0; F = 15; TX = 1.95; TS = T7 + 1.6; T9S = 34 + 32 / 15
+T2, T3, T4, T5, T6, T7, T8, T9 = 5.5, 10.0, 14.5, 18.5, 23.0, 27.0, 31.5, 35.5; F = 15; TX = 3.45; TS = T7 + 1.6; T9S = T9 + 56 / 15      # 누르는 박자(1분 112번)가 달라지지 않게 장면을 늘이거나 줄이지 않고 뒤로 민다
 @lru_cache(None)
 def have(n, i):
     if "--look" not in sys.argv or os.path.exists(f"{D}/{n}{i:03d}_anchors.json"): return i
@@ -64,7 +64,7 @@ def s1(t):
         im, a = ground("a", fr(t, 0, 40), t); x, y = a["ch"]; im = thud(im, x + 10, y + 26, t - 1.02); im = air(im, t, 24, -26)
         if .98 < t < 1.25: im = L.streaks(im, x, y, -90, 95, 26, 40 + 200 * (t - .98), 70 + 420 * (t - .98), 5, (CREAM[2], K[5]))
     if v > 0:
-        i = fr(t, TX, 36); lit = 1 - seg(t, 3.0, 3.75); go = min(t, 3.55) - TX; j, b = inner(K0("xa", i), t, 1, 60 * go * (1 - .5 * seg(go, .6, 1.6)), lit)
+        i = fr(t, TX, 36); lit = 1 - seg(t, TX + 1.05, TX + 1.8); go = min(t, TX + 1.6) - TX; j, b = inner(K0("xa", i), t, 1, 60 * go * (1 - .5 * seg(go, .6, 1.6)), lit)
         if lit < 1: R, _ = route(AR(b)); n = int((1 - lit) * (len(R) - 1)); d = ImageDraw.Draw(j); q = [tuple(p) for p in R[:n + 1]]; len(q) > 1 and (d.line(q, fill=INK, width=14, joint="curve"), d.line(q, fill=DK[1], width=9, joint="curve"), d.line([(x, y - 2) for x, y in q], fill=DK[0], width=2))
         for tb in (TX + .25, TX + .95, TX + 1.55):
             f = t - tb
@@ -121,20 +121,30 @@ def s9(t):
 
 # ---------------- 글자(고정층) ----------------
 def card(h, t, no, t0, small, large, c=INK, t1=None):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 150 + k + k2), large if on else "?", c if on else L.RED, FB22, "mt")
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 140 + k + k2), large if on else "?", c if on else L.RED, FB22, "mt"); on and V.sub(h, 180, 168 + k, f"{small} {large}")
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k])
-def chip(h, t, t0, s, x=22, y=462): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
+_tag = tag
+def tx(q, s): y = min(q[1], 446); return int(min(q[0], (290 if y > 258 else 338) - 10 - max(FB11.getlength(s), FB11.getlength(px.en(s) or "")))), y      # 영어 짝까지 안전 영역 안으로
+def tag(h, p, q, s): _tag(h, p, tx(q, s), s)
+def ptag(h, q, s): px.tag(h, tx(q, s), s)
+def chip(h, t, t0, s, x=22, y=444): ptag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
 def big(h, x, y, s, c, sc=2): L.title(h, int(x), int(y), s, c, sc)
+def pick(h, t, hot, y=444):
+    for k in (0, 1): V.badge(h, (72, 212)[k], y, "12"[k], t, -1, 2, "hot" if hot == k else "", 0, label=("60", "100~120")[k])
+def tempo(h, t, t0, x, y, a):
+    """박자 막대: 가슴이 내려갈 때 끝까지 찬다"""
+    V.gauge(h, x, y, "박자", "100~120", "/min", .5 - .5 * math.cos(6.28318 * ph(t, t0)), t, a, w=156, red=2)
 def o1(h, t):
-    card(h, t, 1, -1, "심장이 멈추면", "뇌로 가는 피?", L.RED)
-    if t > TX + .6: a = A(K0("xa", fr(t, TX, 36))); tag(h, ep.at(t, *a["ht"]), (196, 452), "심장"); tag(h, ep.at(t, *a["br"]), (22, 214), "뇌")
+    if t < TX + .05: V.ask(h, t, -1, "멈춘 심장 대신 누른다", "1분에 몇 번?"); V.timer(h, t, .6, 3.4); pick(h, t, V.turn(t, .6, 2, .48)); return
+    card(h, t, 1, TX + .05, "심장이 멈추면", "뇌로 가는 피도 끊긴다", L.RED)
+    if t > TX + .3: a = A(K0("xa", fr(t, TX, 36))); tag(h, ep.at(t, *a["ht"]), (196, 444), "심장"); tag(h, ep.at(t, *a["br"]), (22, 214), "뇌")
 def o2(h, t):
     u = t - T2; i = fr(t, T2, 68); card(h, t, 2, T2 + .1, "반응이 없으면", "119 → 숨 확인", L.RED)
     if .15 < u < 1.3: tag(h, at("b", i, t, "sh"), (22, 452), "1 반응 확인")
-    if 1.5 < u < 2.75: px.tag(h, (22, 214), "2 119 신고")
+    if 1.5 < u < 2.75: ptag(h, (22, 214), "2 119 신고")
     if u > 2.9: tag(h, at("b", i, t, "ch"), (22, 452), "3 숨 확인")
 def o3(h, t):
-    u = t - T3; i = int(u * F + 1e-6); card(h, t, 3, T3 + .1, "어른 가슴 누르기", "1분 100~120번", L.RED)
+    u = t - T3; i = int(u * F + 1e-6); card(h, t, 3, T3 + .1, "정답은 2번, 어른은", "1분 100~120번", L.RED, T3 + .5); tempo(h, t, T3, 256, 226, T3 + .7)
     if .3 < u < 1.8: tag(h, at("c", min(i, 29), t, "ch"), (22, 452), "가슴 한가운데")
     if 2.05 < u < 2.9: tag(h, ep.at(t, *A(K0("xc", i % CY))["top"]), (196, 452), "약 5cm")
     if u > 2.95: chip(h, t, T3 + 2.95, "누른 다음엔 무엇을 할까?")
@@ -149,16 +159,18 @@ def o5(h, t):
 def o6(h, t):
     u = t - T6; i = fr(t, T6, 60); card(h, t, 6, T6 + .1, "누르는 사람 교대", "2분마다", L.RED, T6 + 1.5)
     if .4 < u < 1.5: tag(h, at("f", i, t, "ch"), (22, 456), "점점 얕아진다")
-    if u > 2.0: px.tag(h, (22, 456), "바로 이어서")
+    if u > 2.0: ptag(h, (22, 444), "바로 이어서")
 def o7(h, t):
     u = t - T7; i = fr(t, T7, 68); card(h, t, 7, T7 + .1, "자동심장충격기", "충격 → 누르기", L.RED)
-    if .3 < u < 2.0: px.tag(h, (22, 456), "모두 손 떼기")
+    if .3 < u < 2.0: ptag(h, (22, 444), "모두 손 떼기")
     if u > 2.4: tag(h, at("g", i, t, "ch"), (22, 456), "바로 다시 누르기")
 def o8(h, t):
     u = t - T8; i = fr(t, T8, 60); card(h, t, 8, T8 + .1, "쓰러진 시민을", "실제로 살렸다", L.RED)
     if u > 2.35: chip(h, t, T8 + 2.35, "더 신기한 원리는 프로필에")
 def o9(h, t):
-    card(h, t, 9, T9 + .1, "누르는 손이", "심장 대신", L.RED)
+    if t < T9 + 2.4: card(h, t, 9, T9 + .1, "누르는 손이 심장 대신", "이 박자로!", L.RED)
+    else: V.ask(h, t, T9 + 2.4, "마지막으로", "연습한 해는?")
+    if t < T9S: tempo(h, t, T9, 214, 440, T9 + .2)
     if .4 < t - T9: tag(h, ep.at(t, *A(K0("xc", 0))["br"]), (22, 214), "뇌")
 P1 = lambda t, ts, k=.05: sum(k * math.exp(-(t - a) * 9) for a in ts if t >= a)
 beat = lambda t, t0, k=.012: k * (.5 - .5 * math.cos(6.28318 * ph(t, t0)))                               # 누를 때마다 살짝 다가간다
@@ -169,14 +181,16 @@ ep.scenes = [(0, s1, lambda t: (180, 360, 1.0 + .04 * seg(t, 0, T2) + P1(t, (1.0
              (T9, s9, lambda t: (110, 390, 1.0 + .06 * seg(t, T9, T9S) + .30 * ease_(seg(t, T9S, T)) + beat(t, T9) * (t < T9S)), o9)]
 ep.shakes = [(1.02, 3), (T6 + 1.5, 1), (TS, 3)]
 PR = lambda t0, a, b, s="pop_low": [(t0 + (k + .5) * CY / F, s) for k in range(40) if a <= t0 + (k + .5) * CY / F < b]      # 누르는 순간마다
-SFX = [(0, "whoosh_soft"), (.42, "whoosh_rise"), (1.02, "boom"), (1.35, "whoosh_soft"), (TX, "whoosh_rise"), (TX + .25, "pop_low"), (TX + .95, "pop_low"), (TX + 1.55, "pop_low"), (3.2, "buzz_down")]
+SFX = [(0, "whoosh_soft"), (.42, "whoosh_rise"), (1.02, "boom"), (1.35, "whoosh_soft"), (TX, "whoosh_rise"), (TX + .25, "pop_low"), (TX + .95, "pop_low"), (TX + 1.55, "pop_low"), (TX + 1.25, "buzz_down"), (3.45, "blip_soft")] + [(.6 + .6 * k, "tick") for k in range(5)] + [(-.1 + .1, "pop_low"), (T3 + .5, "jingle_up"), (T9 + 2.4, "pop_low")]
 SFX += [(T2, "whoosh_soft"), (T2 + .2, "tick"), (T2 + .55, "tick"), (T2 + .9, "tick"), (T2 + 1.5, "blip"), (T2 + 1.9, "blip_soft"), (T2 + 2.3, "blip_soft"), (T2 + 2.9, "whoosh_soft"), (T2 + 3.5, "tick"), (T2 + 4.1, "tick"), (T3, "whoosh_rise"), (T3 + 1.9, "whoosh_rise"), (T3 + 2.95, "blip_soft")] + PR(T3, T3, T4)
 SFX += [(T4, "whoosh_soft")] + [q for c in (0, 2) for q in ((T4 + c + .35, "pop_low"), (T4 + c + .8, "whoosh_rise"), (T4 + c + 1.42, "coin_get"))] + [(T5, "whoosh_soft")] + [q for c in (0, 2) for q in ((T5 + c + .35, "pop_low"), (T5 + c + .85, "whoosh_rise"), (T5 + c + 1.4, "pop_8bit"))] + [(T5 + 3.0, "blip_soft"), (T5 + 4.2, "pop_low")]
 SFX += [(T6, "whoosh_soft")] + PR(T6, T6, T6 + 1.5) + [(T6 + 1.5, "jingle_up"), (T6 + 1.62, "whoosh_soft")] + PR(T6 + 28 / F, T6 + 28 / F, T7) + [(T7, "whoosh_soft"), (T7 + .3, "blip"), (T7 + .7, "tick"), (T7 + 1.0, "tick"), (T7 + 1.3, "tick"), (TS, "zap"), (TS + .02, "boom"), (T7 + 2.05, "whoosh_soft")] + PR(T7 + 35 / F, T7 + 35 / F, T8)
 SFX += [(T8, "whoosh_rise"), (T8 + .15, "tick"), (T8 + .4, "tick"), (T8 + .65, "tick"), (T8 + .85, "pop_low")] + PR(T8 + 17 / F, T8 + 17 / F, T8 + 3.1) + [(T8 + 2.0, "whoosh_soft"), (T8 + 2.35, "blip_soft"), (T8 + 3.2, "whoosh_soft")] + PR(T8 + 52 / F, T8 + 52 / F, T9) + [(T9, "whoosh_rise")] + PR(T9, T9, T9S) + [(T9S + .1, "buzz_down"), (T9S + .75, "whoosh_soft")]
 SFX.sort()
-def frame(t):
+def _fr(t):
     out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .10, T)) if t > T - .10 else out
+
+frame = V.cover(_fr, lambda h, t: pick(h, 9, -1, y=452))
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):

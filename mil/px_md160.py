@@ -5,8 +5,9 @@
 import math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
+import px_vote as V
 px.SAFE = True
-D = "px3/MD160"; ep = Ep("MD160", 31.4, D, colors=40); A = ep.anc
+D = "px3/MD160"; T = 33.9; ep = Ep("MD160", T, D, colors=40); A = ep.anc
 T1, T2, T3_, T4, T5, T6, T7, T8, T9, T10, END = 2.9, 5.6, 8.4, 11.2, 13.8, 16.6, 19.6, 22.4, 25.0, 28.4, 31.4
 HIT = 1.6
 @lru_cache(None)
@@ -102,8 +103,17 @@ def steer_u(t): return in_out(seg(t, T7 + .35, T8 - .35))
 def steer(t):
     u = steer_u(t); o = OFF(t); im = sky_only(int(t * 30) % 1000).copy(); im = L.dust(im, t * 4, 26, 9, 150, 500, -150, (K[3], K[4], CREAM[1]))
     f, _ = face_spot(sky_only(int(t * 30) % 1000).copy(), o[0] * (1 - u), o[1] * (1 - u), t); c = A("face")["c"]; R_ = int((c[1] - A("face")["top"][1]) * 1.4); cr = f.crop((int(c[0]) - R_, int(c[1]) - R_, int(c[0]) + R_, int(c[1]) + R_)).resize((124, 124), Image.NEAREST)
-    d = ImageDraw.Draw(im); d.rectangle([154, 196, 282, 324], fill=INK, outline=GOLD[1], width=2); im.paste(cr, (156, 198))
-    k = int(round(4 - 2 * u)) if t < T8 - .35 else 2; bomb(im, f"head{max(0, min(4, k))}", 164 + 14 * u, 410 - 10 * u, None, .9); return im
+    d = ImageDraw.Draw(im); d.rectangle([154, 214, 282, 342], fill=INK, outline=GOLD[1], width=2); im.paste(cr, (156, 216))
+    k = int(round(4 - 2 * u)) if t < T8 - .35 else 2; bomb(im, f"head{max(0, min(4, k))}", 152 + 14 * u, 378 - 8 * u, None, .76); return im
+def split(ox, oy):
+    """빛점 자리 → 칸 넷의 밝기(왼위·오위·왼아·오아)"""
+    g = np.linspace(-1, 1, 41); X, Y = np.meshgrid(g, g); m = np.hypot(X - ox * .55, Y - oy * .55) < .42; m &= np.hypot(X, Y) < .93; return [float((m & (X * a > 0) & (Y * b > 0)).sum() / max(1, m.sum())) for a, b in ((-1, -1), (1, -1), (-1, 1), (1, 1))]
+def quiz(t):
+    """첫 장면: 떨어지는 폭탄의 눈. 오른쪽 위 칸이 가장 밝다. 날개는 아직 정하지 못하고 떤다"""
+    o = OFF(t); g = out_back(seg(t, -.25, .45)); im = sky_only(int(t * 30) % 1000).copy(); im = L.dust(im, t * 4, 34, 9, 150, 560, -150, (K[3], K[4], CREAM[1])); im = L.streaks(im, 90, 640, -62, 40, 12, 240 + (t * 260) % 90, 520, int(t * 15), (K[3], CREAM[1]))
+    bomb(im, f"head{2 + (1, 0, -1, 0)[int(t * 7) % 4]}", 152 + 3 * math.sin(t * 5), 374 + 3 * math.cos(t * 4), None, .78)
+    f, _ = face_spot(sky_only(int(t * 30) % 1000).copy(), o[0] * g, o[1] * g, t); c = A("face")["c"]; R_ = int((c[1] - A("face")["top"][1]) * 1.3); cr = f.crop((int(c[0]) - R_, int(c[1]) - R_, int(c[0]) + R_, int(c[1]) + R_)).resize((140, 140), Image.NEAREST)
+    d = ImageDraw.Draw(im); d.rectangle([150, 210, 294, 354], fill=INK, outline=GOLD[1], width=2); im.paste(cr, (152, 212)); return im
 def keep(t):
     im = view("rng", t); a = A("rng"); l, tg = a["lens"], a["tgt"]; beam(im, tuple(l), tuple(tg), t); dot(im, tg[0], tg[1], t); u = seg(t, T8, T9)
     x = -30 + (tg[0] - 20 + 30) * u * .82; y = 208 + (tg[1] - 208) * (u * .82) ** 1.5; bomb(im, f"air{2 + int(round(1.5 * math.sin(t * 6)))}", x, y, 20 + 24 * u, .52 - .12 * u); return im
@@ -118,7 +128,20 @@ def again(t):
     im = view("tgt", t); tg = A("tgt")["tgt"]; dot(im, tg[0], tg[1], t); return fall(im, .18 + .18 * seg(t, T10, END), t)
 z = lambda t, a, b, z0, z1, d=.7: z0 - (z0 - 1) * out_cubic(seg(t, a, a + d)) + (z1 - 1) * in_out(seg(t, a + d, b))
 # ---------------- 글자(고정층) ----------------
-def o1(h, t): d = px.sign(h, [40, 104, 320, 190], None); px.text(d, (186, 115), "엔진이 없는데 명중?", INK, FB22, "mt"); px.text(d, (128, 154), "엔진", INK, FB22, "mt"); b = px.big(h, (192, 165), "0", GOLD[1], scale=2); px.text(ImageDraw.Draw(h), (b[2] + 8, 154), "개", INK, FB22)
+_tag = tag
+def tx(q, s): y = min(q[1], 446); return int(min(q[0], (290 if y > 258 else 338) - 10 - max(FB11.getlength(s), FB11.getlength(px.en(s) or "")))), y      # 영어 짝까지 안전 영역 안으로
+def tag(h, p, q, s): _tag(h, p, tx(q, s), s)
+def bars(h, x, y, fr, t):
+    """눈 네 칸의 밝기 막대. 아래 작은 네모가 어느 칸인지"""
+    d = ImageDraw.Draw(h); d.rectangle([x + 3, y + 3, x + 115, y + 117], fill=INK); px.panel(d, [x, y, x + 112, y + 114], px.NIGHT, bevel=1); px.brackets(d, [x + 3, y + 3, x + 109, y + 111], GOLD[0], 4, 0); px.text(d, (x + 8, y + 5), "밝기", GOLD[2], FB11); px.text(d, (x + 42, y + 5), px.en("밝기") or "", CREAM[1], FB11); m = max(fr)
+    for k, f in enumerate(fr):
+        X = x + 10 + 25 * k; n = int(round(8 * min(1, f * 1.45 + .03 * math.sin(t * 9 + k * 2)))); hot = f == m and f > .3
+        for j in range(8): Y = y + 79 - j * 7; d.rectangle([X, Y, X + 16, Y + 5], fill=(L.RED if hot else GOLD[1]) if j < n else px.STEEL[0])
+        for q in range(4): u, v = X + 2 + 7 * (q % 2), y + 90 + 7 * (q // 2); d.rectangle([u, v, u + 5, v + 5], fill=(CREAM[2] if q == k else px.STEEL[1]))
+def pick(h, t, hot, t0=-1, L2=("왼쪽", "오른쪽"), st=("", ""), ts=0, y=444):
+    for k in (0, 1): V.badge(h, (72, 206)[k], y, "12"[k], t, t0 + .15 * k, 2, st[k] or ("hot" if hot == k else ""), ts, label=L2[k])
+def oq(h, t): V.ask(h, t, -1, "눈 오른쪽 위가 밝다", "어디로 꺾을까?"); V.timer(h, t, .6, 3.5); g = out_back(seg(t, -.25, .45)); o = OFF(t); bars(h, 22, 214, split(o[0] * g, o[1] * g), t); pick(h, t, V.turn(t, .6, 2, .36))
+def o1(h, t): d = px.sign(h, [34, 104, 326, 190], None); px.head(d, 34, 326, 110, "엔진이 없는데 명중?"); px.text(d, (128, 154), "엔진", INK, FB22, "mt"); b = px.big(h, (192, 160), "0", GOLD[1], scale=2); px.text(ImageDraw.Draw(h), (b[2] + 8, 154), "개", INK, FB22)
 def o2(h, t):
     lines(h, t, T1 + .1, "길잡이는", "레이저 점", GOLD[1])
     if t > T1 + 1.3: tag(h, ep.at(t, *A("rng")["lens"]), (52, 214), "레이저 지시기")
@@ -136,19 +159,36 @@ def o5(h, t):
     if t > T5 + 1.2: tag(h, ep.at(t, *A("tgt")["tgt"]), (40, 438), "반사된 빛")
 def o6(h, t):
     lines(h, t, T6 + .1, "감지기 앞모습", "4칸", GOLD[1])
-    if t > T6 + 1.0: tag(h, ep.at(t, 232, 315), (222, 448), "빛이 센 칸")
+    if t > T6 + .6: o = OFF(t); g = out_cubic(seg(t, T6, T6 + .6)); tag(h, ep.at(t, 232, 315), (212, 222), "빛이 센 칸")
+ANS = T7 + .75
 def o7(h, t):
-    u = steer_u(t); lines(h, t, T7 + .1, "치우친 쪽으로", "날개를 꺾는다" if t < T8 - .5 else "가운데로", GOLD[1])
-    if t > T7 + .5: tag(h, ep.at(t, 219, 262), (40, 232), "빛점" if u < .9 else "정중앙")
-def o8(h, t): lines(h, t, T8 + .1, "맞을 때까지", "계속 비춤", GOLD[1])
+    u = steer_u(t); o = OFF(t); lines(h, t, T7 + .1, "밝은 쪽은" if t < ANS else "정답은 2번" if t < T8 - .8 else "빛을 다시", "어디로 꺾지?" if t < ANS else "밝은 쪽으로" if t < T8 - .8 else "가운데로", GOLD[1])
+    bars(h, 22, 220, split(o[0] * (1 - u), o[1] * (1 - u)), t); pick(h, t, -1, T7 + .2, st=("out", "win"), ts=ANS)
+def o8(h, t):
+    lines(h, t, T8 + .1, "맞을 때까지", "계속 비춤", GOLD[1])
+    if t > T8 + .5: px.tag(h, (22, 444), "더 신기한 원리는 프로필에")
+ANS2 = T9 + 2.35
 def o9(h, t):
-    lines(h, t, T9 + .1, "구름·연기가 가리면", "점을 놓친다", L.RED)
-def o10(h, t): d = px.sign(h, [34, 104, 326, 172], None); px.text(d, (188, 127), "빛 점 하나를 따라", INK, FB22, "mt")
-ep.scenes = [(0, hook, lambda t: (190, 320, z(t, 0, T1, 1.18, 1.04)), o1), (T1, find, lambda t: (180, 320, z(t, T1, T2, 1.2, 1.04)), o2), (T2, parts, lambda t: (180, 320, z(t, T2, T3_, 1.22, 1.04)), o3),
+    if t < ANS2: V.ask(h, t, T9 + .05, "연기가 끼었다", "폭탄은 어떻게 될까?")
+    else: lines(h, t, ANS2, "구름·연기가 가리면", "점을 놓친다", L.RED)
+    pick(h, t, V.turn(t, T9 + .5, 2, .28) if t < ANS2 - .12 else -1, T9 + .15, ("계속", "놓친다"), ("out", "win") if t >= ANS2 else ("", ""), ANS2)
+def o10(h, t):
+    V.ask(h, t, T10 + .05, "두 문제 중에서", "몇 개 맞혔나?")
+    for k in (0, 1, 2): V.badge(h, 62 + 84 * k, 444, "012"[k], t, T10 + .15 + .12 * k, 2, "hot" if V.turn(t, T10 + .6, 3, .28) == k else "")
+ep.scenes = [(-9, quiz, lambda t: (180, 320, 1.06 - .06 * out_cubic(seg(t, 0, .5)) + .05 * in_out(seg(t, .6, 3.6))), oq), (0, hook, lambda t: (190, 320, z(t, 0, T1, 1.18, 1.04)), o1), (T1, find, lambda t: (180, 320, z(t, T1, T2, 1.2, 1.04)), o2), (T2, parts, lambda t: (180, 320, z(t, T2, T3_, 1.22, 1.04)), o3),
     (T3_, aim, lambda t: (150, 360, z(t, T3_, T4, 1.22, 1.08)), o4), (T4, aim, lambda t: (200, 320, z(t, T4, T5, 1.18, 1.04)), o4), (T5, bounce, lambda t: (180, 320, z(t, T5, T6, 1.2, 1.04)), o5),
     (T6, eye, lambda t: (180, 320, z(t, T6, T7, 1.3, 1.06)), o6), (T7, steer, lambda t: (180, 320, 1.0 + .06 * in_out(seg(t, T7, T8))), o7), (T8, keep, lambda t: (180, 320, z(t, T8, T9, 1.14, 1.03)), o8),
     (T9, cloud, lambda t: (180, 320, z(t, T9, T10, 1.16, 1.04)), o9), (T10, again, lambda t: (190, 320, 1.04 + .14 * in_out(seg(t, T10, END))), o10)]
 ep.shakes = [(HIT, 3)]
 SFX = [(0, "whoosh_rise"), (.9, "whoosh_soft"), (HIT, "boom"), (HIT + .02, "hit_crunch"), (2.4, "clank"), (T1, "lock_beep"), (3.6, "zap"), (4.3, "radar_ping"), (5.0, "blip"), (T2, "whoosh_soft"), (6.0, "pop_low"), (6.6, "pop_low"), (7.2, "pop_low"), (7.6, "pop_low"), (T3_, "whoosh_rise"), (9.2, "zap"), (10.0, "blip"), (10.7, "radar_ping"), (T4, "whoosh_soft"), (12.0, "blip_soft"), (12.9, "blip_soft"), (T5, "zap"), (14.9, "radar_ping"), (15.8, "coin_get"), (T6, "whoosh_rise"), (17.2, "lock_beep"), (18.0, "tick"), (18.5, "tick"), (19.0, "tick"), (T7, "clank"), (20.3, "clank"), (21.0, "tick"), (21.7, "coin_get"), (T8, "whoosh_soft"), (23.2, "zap"), (24.0, "radar_ping"), (T9, "whoosh_soft"), (26.0, "buzz_down"), (27.0, "blip"), (27.8, "buzz_down"), (T10, "whoosh_rise"), (29.4, "radar_ping"), (30.2, "lock_beep"), (30.9, "blip_soft")]
-frame = ep.frame
+# ---------------- 참여형: 시각 맞추기 ----------------
+N_ = (3.6, 6.1, 8.3, 10.8, 13.1, 15.2, 17.5, 20.1, 23.2, 25.5, 30.4, T); O_ = (0, T1, T2, T3_, T4, T5, T6, T7, T8, T9, T10, END)      # 새 시각 ↔ 옛 시각(그림 함수는 옛 시각으로 그린다)
+SEG = list(zip(N_, N_[1:], O_, O_[1:]))
+def NEW(q): n0, n1, o0, o1 = next(g for g in SEG if g[2] <= q < g[3]); return n0 + (q - o0) * (n1 - n0) / (o1 - o0)
+SC = ep.scenes; ep.scenes = [(0, *SC[0][1:])] + [V.pace(ep, q, *g) for q, g in zip(SC[1:], SEG)]; ep.shakes = [(NEW(HIT), 3), (NEW(ANS), 2), (NEW(ANS2), 2)]
+OLD = [q for q in sorted(SFX) if not T7 <= q[0] < T8 and q[0] not in (27.0, 27.8)]; SFX = [(0, "whoosh_rise"), (.1, "lock_beep"), (.5, "zap")] + V.think(.6, 3.5) + sum([V.pacefx(OLD, *g) for g in SEG], []) + V.win(NEW(ANS)) + V.out(NEW(ANS)) + V.win(NEW(ANS2)) + V.out(NEW(ANS2))
+SFX += [(NEW(T7 + .2), "pop_8bit"), (NEW(T7 + .35), "pop_8bit"), (NEW(T9 + .15), "pop_8bit"), (NEW(T9 + .3), "pop_8bit")] + V.think(NEW(T9 + .5), NEW(ANS2)) + [(NEW(T10 + .15 + .12 * k), "pop_low") for k in range(3)] + [(NEW(T10 + .6) + .33 * k, "blip_soft") for k in range(7)]; SFX.sort()
+def _fr(t):
+    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .14, T)) if t > T - .14 else out
+frame = V.cover(_fr, lambda h, t: pick(h, 9, -1, y=456))
 if __name__ == "__main__": ep.run(SFX, "horizon")

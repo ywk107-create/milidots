@@ -7,9 +7,9 @@ import math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 from PIL import ImageFilter
-import px_tank_mat as TK
+import px_tank_mat as TK, px_vote as V
 px.SAFE = True; TK.setup()
-D = "px3/MD156"; ep = Ep("MD156", 36.0, D, colors=40); A = ep.anc
+D = "px3/MD156"; T = 36.3; ep = Ep("MD156", T, D, colors=40); A = ep.anc
 T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, END = 3.0, 6.2, 9.0, 11.8, 15.2, 17.8, 20.8, 23.2, 26.2, 29.2, 32.4, 36.0
 F = 15                                                                                          # 3D 장면은 1초에 15장
 z = lambda t, a, b, z0, z1: z0 + (z1 - z0) * in_out(seg(t, a, b))
@@ -70,6 +70,7 @@ def hero(t, i, j, ex=0.0):
         p = (a[w][0] + dx, a[w][1] + dy); im = L.contrail(im, p, (p[0] + v[0] * 210, p[1] + v[1] * 210 + 10), 1.5, 6, t, 150, dens=.25 + .6 * bank, u1=.35 + .65 * bank, seed=6 if w == "w0" else 9)
     b = stick(im, n, x, y); im = flames(im, b, t, 6); return L.streaks(im, 250, 330, 176, 46, 8, 130, 300, int(t * 12), (K[3], K[4]))
 def open_(t): return hero(t, int(t * F), t * F * 1.0 - 4)
+def open2(t): return hero(t, int(t * 13.8), 2.2 - 2.2 * math.cos(t * 3.4))      # 아직 꺾지 않고 좌우로 흔들리며 쫓긴다(답은 나중에)
 def close_(t): k = int(math.ceil((END - t) * F - .001)); return hero(t, -k, min(k, 45), 1)
 
 # ---------------- 2) 내려다보는 레이더 ----------------
@@ -152,52 +153,85 @@ def up(t):
     return L.meadow(L.dust(im, t, 22, 5, 330, 600), t, 588, 3, t * 7)
 
 # ---------------- 글자(고정층) ----------------
-def o1(h, t): px.sign(h, [30, 104, 330, 178], None); d = ImageDraw.Draw(h); px.text(d, (186, 113), "옆으로 꺾었을 뿐인데", INK, FB22, "mt"); px.text(d, (180, 145), "레이더가 놓친다?", L.RED, FB22, "mt")
+_tag = tag
+def tx(q, s): y = min(q[1], 446); return int(min(q[0], (290 if y > 258 else 338) - 10 - max(FB11.getlength(s), FB11.getlength(px.en(s) or "")))), y      # 영어 짝까지 안전 영역 안으로
+def tag(h, p, q, s): _tag(h, p, tx(q, s), s)
+GRN = ((10, 30, 26), (22, 66, 50), (86, 168, 104), (196, 244, 160))
+def scope(h, x, y, t, on, r=31):
+    """작은 레이더 화면: 도는 빛줄기 + 잡힌 점(on=1이면 또렷, 0이면 사라짐)"""
+    d = ImageDraw.Draw(h); d.ellipse([x - r - 1, y - r + 2, x + r + 5, y + r + 6], fill=INK); d.ellipse([x - r - 3, y - r - 3, x + r + 3, y + r + 3], fill=S[1], outline=INK, width=2); d.ellipse([x - r, y - r, x + r, y + r], fill=GRN[0], outline=INK)
+    for q in (r * .36, r * .7): d.ellipse([x - q, y - q, x + q, y + q], outline=GRN[1])
+    d.line([x - r + 2, y, x + r - 2, y], fill=GRN[1]); d.line([x, y - r + 2, x, y + r - 2], fill=GRN[1]); an = t * 3.2
+    for j in range(10): c = an - j * .07; d.line([x, y, x + (r - 3) * math.cos(c), y + (r - 3) * math.sin(c)], fill=GRN[2] if j < 2 else GRN[1], width=2)
+    X, Y = x + 11, y - 9; k = (t * 2.2) % 1
+    if on > .05:
+        q = 3 + 11 * k; d.ellipse([X - q, Y - q, X + q, Y + q], outline=GRN[2 if k < .6 else 1]) if on > .5 else None
+        q = 4 if on > .5 else 2; d.ellipse([X - q, Y - q, X + q, Y + q], fill=(L.RED if int(t * 5) % 2 else (236, 120, 70)) if on > .5 else GRN[2])
+    else: px.text(d, (x + 1, y + 5), "?", GRN[3], FB22, "mm")
+def pick(h, t, hot, t0=-1, st=("", ""), ts=0):
+    for k in (0, 1): V.badge(h, (66, 206)[k], 444, "12"[k], t, t0 + .15 * k, 2, st[k] or ("hot" if hot == k else ""), ts, label=("도망", "꺾기")[k])
+def o1(h, t): V.ask(h, t, -1, "레이더에 쫓기는 중", "사라지려면?"); V.timer(h, t, .6, 3.5); scope(h, 296, 246, t, 1); pick(h, t, V.turn(t, .6, 2, .36))
 def o2(h, t):
     lines(h, t, T1 + .1, "위에서 내려다보면", "땅도 메아리", GOLD[1]); a = look_an(t)
     if t > T1 + .5: tag(h, ep.at(t, 60, 236), (22, 292), "레이더")
-    if t > T1 + 1.5: tag(h, ep.at(t, 262, 442), (196, 466), "땅에서 온 메아리")
-    if t > T1 + 2.0: tag(h, ep.at(t, *a["ls"]), (190, 316), "전투기 메아리")
+    if t > T1 + 1.5: tag(h, ep.at(t, 262, 442), (170, 444), "땅에서 온 메아리")
+    if t > T1 + 2.0: tag(h, ep.at(t, *a["ls"]), (190, 310), "전투기 메아리")
 def o3(h, t):
     a = A("sg000")
     if t < T3:
         lines(h, t, T2 + .1, "메아리를 줄 세운다", "속도 순서로", GOLD[1])
-        if t > T2 + .6: tag(h, ep.at(t, a["rid"][0] - 16, a["rid"][1] + 26), (26, 218), "땅")
-        if t > T2 + 1.1: tag(h, ep.at(t, *a["jet"]), (236, 206), "전투기 신호")
-        if t > T2 + 1.6: tag(h, ep.at(t, *a["zero"]), (40, 452), "땅과 같은 속도"); px.tag(h, (180, 468), "빠르게 다가옴 →")
+        if t > T2 + .6: tag(h, ep.at(t, a["rid"][0] - 16, a["rid"][1] + 26), (22, 222), "땅")
+        if t > T2 + 1.1: tag(h, ep.at(t, *a["jet"]), (236, 222), "전투기 신호")
+        if t > T2 + 1.6: tag(h, ep.at(t, *a["zero"]), (22, 444), "땅과 같은 속도"); px.tag(h, tx((196, 444), "빠르게 다가옴 →"), "빠르게 다가옴 →")
     else:
         lines(h, t, T3 + .1, "땅과 같은 속도는", "통째로 지움", L.RED if t < T3 + 1.5 else GOLD[1])
-        if t > T3 + 1.7: tag(h, ep.at(t, *A("sg014")["jet"]), (214, 206), "전투기만 남음")
+        if t > T3 + 1.7: tag(h, ep.at(t, *A("sg014")["jet"]), (214, 222), "전투기만 남음")
 def pct(h, t, small, u):
-    v = int(round(u * 100)); title(h, 180, 104, small, CREAM[1], 1); title(h, 180, 128, f"{v}%", GOLD[1] if v > 8 else L.RED, 3)
+    v = int(round(u * 100)); title(h, 180, 104, small, CREAM[1], 1); title(h, 180, 128, f"{v}%", GOLD[1] if v > 8 else L.RED, 3); px.en_out(h, 180, 196, small)
 def o5(h, t):
-    pct(h, t, "레이더 쪽으로 다가가는 몫", share(t))
+    if t < T4 + .95: lines(h, t, T4 + .02, "전투기가 옆으로", "꺾으면?", GOLD[1])
+    else: pct(h, t, "레이더 쪽으로 다가가는 몫", share(t))
     if T4 + .6 < t: tag(h, ep.at(t, 212, 262), (240, 236), "레이더")
-    if t > T5 + .5: tag(h, ep.at(t, 258, 418), (196, 452), "빠르기는 그대로")
+    if t > T5 + .5: tag(h, ep.at(t, 258, 418), (196, 444), "빠르기는 그대로")
+ANS = T6 + 1.9                                                                                   # 신호가 홈으로 빠지는 순간
 def o7(h, t):
     a = A(f"sg{sgi(t):03d}")
     if t < T7:
         lines(h, t, T6 + .1, "0에 가까워지면", "빈틈으로 쏙", GOLD[1])
-        if t > T6 + .4: tag(h, ep.at(t, *a["jet"]), (222, 214), "전투기 신호")
+        if T6 + .4 < t < ANS: tag(h, ep.at(t, *a["jet"]), (222, 222), "전투기 신호")
     else:
         lines(h, t, T7 + .1, "땅을 지운 빈틈", "노치", GOLD[1], sc=3)
-        if t > T7 + .6: tag(h, ep.at(t, *a["jet"]), (212, 240), "여기 숨는다")
+        if t > T7 + .6: tag(h, ep.at(t, *a["jet"]), (212, 244), "여기 숨는다")
+    if t > T6 + .3: pick(h, t, -1, T6 + .3, ("out", "win"), ANS)
+    scope(h, 54, 250 if t < T7 else 272, t, 1 - seg(t, ANS - .2, ANS + .1))
 def o9(h, t):
-    u = share(t); pct(h, t, "각도가 틀어지면", u)
-    if t > T8 + .4: px.tag(h, (212, 456), "다시 보임" if u > .2 else "안 보임", on=u > .2)
+    u = share(t); pct(h, t, "각도가 틀어지면", u); scope(h, 54, 250, t, 1 if u > .2 else 0)
+    if t > T8 + .4: px.tag(h, (212, 444), "다시 보임" if u > .2 else "안 보임", on=u > .2)
 def o10(h, t):
-    lines(h, t, T9 + .1, "뒤가 하늘이면", "숨기 어렵다", L.RED)
-    if t > T9 + 1.1: px.tag(h, (24, 226), "섞일 땅이 없음")
+    if t < T9 + .95: lines(h, t, T9 + .02, "레이더가 아래에서", "올려다보면?", GOLD[1])
+    else: lines(h, t, T9 + .95, "뒤가 하늘이면", "숨기 어렵다", L.RED)
+    if t > T9 + 1.3: px.tag(h, (24, 236), "섞일 땅이 없음")
 def o11(h, t):
     lines(h, t, T10 + .1, "옆에서 또 보면", "정면이 된다", GOLD[1])
-    if t > T10 + .5: tag(h, ep.at(t, 124, 318), (168, 296), "여기엔 직각")
-    if t > T10 + 1.6: tag(h, ep.at(t, 164, 414), (176, 466), "여기엔 정면")
-def o12(h, t): px.sign(h, [30, 104, 330, 178], None); d = ImageDraw.Draw(h); px.text(d, (186, 113), "사라진 게 아니라", INK, FB22, "mt"); px.text(d, (180, 145), "땅인 척했을 뿐", L.RED, FB22, "mt")
-ep.scenes = [(0, open_, lambda t: (180, 330, z(t, 0, T1, 1.0, 1.08)), o1), (T1, look, lambda t: (180, 330, z(t, T1, T2, 1.10, 1.02)), o2), (T2, table, lambda t: (210, 300, z(t, T2, T3, 1.16, 1.21) - z(t, T3, T4, 0, .05)), o3),
+    if .9 < t - T10 < 2.5: px.tag(h, (186, 214), "더 신기한 원리는 프로필에")
+    if t > T10 + .5: tag(h, ep.at(t, 124, 318), (196, 296), "여기엔 직각")
+    if t > T10 + 1.6: tag(h, ep.at(t, 164, 414), (176, 444), "여기엔 정면")
+QZ = T11 + 1.25                                                                                  # 마지막 질문이 뜨는 옛 시각(장면이 느리게 흘러 새 시각으로는 1.67초 뒤)
+def o12(h, t):
+    if t < QZ: lines(h, t, T11 + .05, "사라진 게 아니라", "땅인 척했을 뿐", L.RED)
+    else: V.ask(h, t, QZ, "레이더가 둘이라면", "나는 몇 번?"); pick(h, t, V.turn(t, QZ + .6, 2, .32), QZ + .2)
+    scope(h, 296, 246, t, 0 if t < QZ else 1)
+ep.scenes = [(0, open2, lambda t: (180, 330, 1.06 - .06 * out_cubic(seg(t, 0, .5)) + .08 * in_out(seg(t, .6, 3.6))), o1), (T1, look, lambda t: (180, 330, z(t, T1, T2, 1.10, 1.02)), o2), (T2, table, lambda t: (210, 300, z(t, T2, T3, 1.16, 1.21) - z(t, T3, T4, 0, .05)), o3),
     (T4, top, lambda t: (180, 340, z(t, T4, T6, 1.02, 1.10)), o5), (T6, table, lambda t: (210 - 24 * in_out(seg(t, T6 + .3, T7)), 306 + 20 * in_out(seg(t, T6 + .3, T7)), z(t, T6, T7, 1.17, 1.32) + z(t, T7, T8, 0, .18)), o7),
     (T8, wobble, lambda t: (180, 340, z(t, T8, T9, 1.10, 1.03)), o9), (T9, up, lambda t: (180, 330, z(t, T9, T10, 1.02, 1.08)), o10), (T10, two, lambda t: (180, 340, z(t, T10, T11, 1.05, 1.01)), o11), (T11, close_, lambda t: (180, 330, z(t, T11, END, 1.08, 1.0)), o12)]
 SFX = [(0, "whoosh_rise"), (.7, "whoosh_soft"), (1.4, "lock_beep"), (2.1, "buzz_down"), (T1, "whoosh_soft"), (3.6, "radar_ping"), (4.4, "pop_low"), (4.8, "pop_low"), (5.3, "blip_soft"), (T2, "whoosh_rise"), (6.8, "blip"), (7.3, "blip"), (7.8, "tick"), (8.4, "radar_ping"), (T3, "clank"), (9.4, "boom"), (10.7, "coin_get"), (11.3, "blip_soft"),
     (T4, "whoosh_soft"), (12.4, "radar_ping"), *[(12.7 + q * .22, "tick") for q in range(10)], (12.9, "whoosh_rise"), (15.2, "buzz_down"), (16.0, "radar_ping"), (16.9, "blip_soft"), (T6, "whoosh_soft"), (18.6, "blip"), (19.2, "whoosh_rise"), (20.0, "buzz_down"), (T7, "clank"), (21.4, "lock_beep"), (22.4, "blip_soft"),
     (T8, "whoosh_soft"), (24.0, "lock_beep"), (24.6, "buzz_down"), (25.1, "lock_beep"), (25.7, "tick"), (T9, "whoosh_rise"), (27.0, "radar_ping"), (27.5, "lock_beep"), (28.4, "blip"), (T10, "whoosh_soft"), (29.8, "whoosh_rise"), (30.6, "radar_ping"), (31.0, "lock_beep"), (31.7, "blip"), (T11, "whoosh_rise"), (33.4, "whoosh_soft"), (34.4, "radar_ping"), (35.3, "blip_soft")]
-frame = ep.frame
+# ---------------- 참여형: 시각 맞추기 ----------------
+SEG = [(3.6, 6.7, T1, T2), (6.7, 12.1, T2, T4), (12.1, 17.8, T4, T6), (17.8, 23.0, T6, T8), (23.0, 25.8, T8, T9), (25.8, 28.6, T9, T10), (28.6, 31.5, T10, T11), (31.5, T, T11, END)]      # (새 시작, 새 끝, 옛 시작, 옛 끝)
+def NEW(q): n0, n1, o0, o1 = next(g for g in SEG if g[2] <= q < g[3]); return n0 + (q - o0) * (n1 - n0) / (o1 - o0)
+SC = ep.scenes; ep.scenes = [SC[0]] + [V.pace(ep, q, *g) for q, g in zip(SC[1:], SEG)]; ep.shakes = [(NEW(ANS), 2)]
+OLD = sorted(SFX); SFX = [(0, "whoosh_rise"), (.1, "lock_beep"), (.5, "whoosh_soft")] + V.think(.6, 3.5) + [(1.9, "lock_beep"), (3.2, "lock_beep")] + sum([V.pacefx(OLD, *g) for g in SEG], []) + V.win(NEW(ANS)) + V.out(NEW(ANS))
+SFX += [(NEW(T4 + .03), "pop_low"), (NEW(T9 + .03), "pop_low"), (NEW(QZ), "pop_low"), (NEW(QZ + .2), "pop_8bit"), (NEW(QZ + .35), "pop_8bit")] + [(NEW(QZ + .6) + .43 * k, "blip_soft") for k in range(6)]; SFX.sort()
+frame = V.cover(ep.frame, lambda h, t: (scope(h, 266, 276, 1.1, 1, 24), pick(h, 9, -1)))
 if __name__ == "__main__": ep.run(SFX, "lab")

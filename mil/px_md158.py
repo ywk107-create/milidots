@@ -8,11 +8,11 @@ from functools import lru_cache
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 from PIL import Image, ImageDraw
-import px, px_look as L
+import px, px_look as L, px_vote as V
 from px import W, H, INK, CREAM, GOLD, STEEL, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, step, clamp, overlay
 from px_look import K, E, O, S, XS, YS, BT, SEA, put, title
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD158", "px3/MD158"
+FPS, T, OUT, D = 30, 36.9, "out/MD158", "px3/MD158"
 POP, IGN, B0, IGN2, LEAVE, FAIL, BULGE, C0, GEN, EXIT, IGN3, D0, SUBP, IGN4, E0, F0 = .35, 1.55, 5.2, 6.0, 11.0, 14.0, 14.9, 17.0, 17.5, 20.5, 21.7, 24.0, 24.3, 25.9, 27.0, 30.0
 RED = (px.INK, L.RED, CREAM[2])
 GAS, HOT = (K[1], K[2], S[1], CREAM[1]), (K[1], K[2], K[3], K[4])
@@ -203,6 +203,11 @@ def scene_e(t):
     im = L.streaks(im, x + vx * 60, y + vy * 60, an, 26, 14, 30, 150, 4 + int(ts * 15)); b_, _ = dark("fly"); im, m = paste(im, b_, dx, dy); d_, _, s = day("fly"); c = Image.new("RGBA", (W, H)); c.paste(d_, (int(round(dx)), int(round(dy)))); im = L.firelight(im, c, np.roll(s, (int(round(dy)), int(round(dx))), (0, 1)), f)
     return L.streaks(im, 180 - vx * 420, 300 - vy * 420, an, 34, 12, 150 + (a * 300) % 160, 520, 40 + int(ts * 15), (K[2], S[1]))
 
+# ---------------- 두 방식을 나란히, 빠르게 (옛 30초부터) ----------------
+def scene_x(t):
+    u = t - F0; a = np.asarray(scene_b(5.9 + 5 * min(u, 1.3) + .7 * max(0, u - 1.3))); b = np.asarray(scene_c(17.3 + 3.4 * min(u, 1.6) + .68 * max(0, u - 1.6))); o = np.empty_like(a)
+    o[:, :180] = a[:, TB[0] - 90:TB[0] + 90]; o[:, 180:] = b[:, CM[0] - 90:CM[0] + 90]; o[:, 176:184] = INK; o[:, 178:182] = GOLD[1]; return Image.fromarray(o)
+
 # ---------------- 카메라 ----------------
 def scene_at(t):
     if t < B0:
@@ -212,62 +217,70 @@ def scene_at(t):
     if t < D0: z = 1.0 + .85 * (1 - in_out(seg(t, 18.6, 20.4))) - .0; return scene_c, 214, 398, z + .04 * seg(t, 21.7, 24), ov_c
     if t < E0: return scene_d, 200, 330, 1.10 - .10 * out_cubic(seg(t, D0, D0 + 1.2)), ov_d
     if t < F0: return scene_e, 190, 300, 1.12 - .12 * out_cubic(seg(t, E0, E0 + 1.0)) + .05 * seg(t, 28, 30), ov_e
-    return scene_a, 180, 340, 1.0 + .08 * in_out(seg(t, F0 + .6, T)), ov_f
+    return scene_x, 180, 320, 1.0 + .02 * seg(t, F0, F0 + 3.4), ov_x
 def scr(cx, cy, z, x, y): x0, y0 = clamp(cx - W / z / 2, 0, W - W / z), clamp(cy - H / z / 2, 0, H - H / z); return (x - x0) * z, (y - y0) * z
 def at(t, x, y): _, cx, cy, z, _ = scene_at(t); return scr(cx, cy, max(1, z), x, y)
 
 # ---------------- 글자(고정층) ----------------
 def pop(t, t0, d=.35, h=18): return max(0, int(round(-h * (1 - out_back(seg(t, t0, t0 + d)))) + h // 9)) if t < t0 + d else 0
 def lab(h, t, x, y, bx, by, s, side="l"):
-    p = at(t, x, y); w = int(FB11.getlength(s)) + 10; ex = bx - w - 2 if side == "r" else bx; leader(ImageDraw.Draw(h), [int(p[0]), int(p[1]), ex if side == "l" else ex + w // 2, by + 8], GOLD[1]); tag(h, (ex, by), s)
+    p = at(t, x, y); w = int(max(FB11.getlength(s), FB11.getlength(px.en(s) or ""))) + 10; ex = bx - w - 2 if side == "r" else bx; leader(ImageDraw.Draw(h), [int(p[0]), int(p[1]), ex if side == "l" else ex + w // 2, by + 8], GOLD[1]); tag(h, (ex, by), s)
+def card(h, t, t0, x0, x1, small, large, c=L.RED):
+    """작전 문서 카드: 윗줄·큰 줄·영어 한 줄"""
+    if t < t0: return
+    y = pop(t, t0); d = sign(h, [x0, 104, x1, 192]); m = (x0 + x1) // 2; text(d, (max(x0 + 27, int(m + 8 - FB22.getlength(small) / 2)), 113), small, INK, FB22, "lt"); text(d, (m, 140 + y), large, c, FB22, "mt"); V.sub(h, m, 168, f"{small} {large}")
+def pick(h, t, hot, t0=-1, y=444):
+    for k in (0, 1): V.badge(h, (72, 206)[k], y, "12"[k], t, t0 + .15 * k, 2, "hot" if hot == k else "", 0, label=("안에서", "밖에서")[k])
 def ov_a(h, t):
-    if t < 4.5:
-        y = pop(t, IGN, .25) if t >= IGN else 0; d = sign(h, [20, 104, 214, 190], "엔진에 불이 붙는 곳")
-        if t < IGN: big(h, (117, 158), "?", INK, scale=2)
-        else: text(d, (117, 134 + y), "발사관 밖", L.RED, FB22, "mt"); text(d, (117, 164 + y), "공중에서", INK, FB11, "mt")
-        if t >= 2.6: chip(h, (20, 200), "콜드 런치 = 차가운 발사")
+    if t < 3.6: V.ask(h, t, -1, "내가 쏜다면 엔진은", "어디서 켤까?"); V.timer(h, t, .6, 3.5); pick(h, t, V.turn(t, .6, 2, .36))
+    elif t < 5.05: card(h, t, 3.6, 34, 326, "가스로 먼저 밀어내는", "콜드 런치")
 def ov_b(h, t):
-    if B0 + .3 <= t < 8: d = sign(h, [20, 104, 214, 178 + 0], "보통 방식"); text(d, (117, 136 + pop(t, B0 + .3)), "핫 런치", INK, FB22, "mt"); t >= IGN2 and chip(h, (20, 188), "관 안에서 점화", ramp=RED)
+    if B0 + .2 <= t < 8: card(h, t, B0 + .2, 20, 230, "1 안에서 켜면", "핫 런치"); t >= IGN2 and chip(h, (20, 204), "관 안에서 점화", ramp=RED)
     elif 8 <= t < 10.95:
-        n = 2700 if t >= 9.4 else int(2700 * seg(t, 8.1, 9.4)); r = title(h, 136, 114, f"{n:,}", GOLD[1], 3, w=3); title(h, r[2] + 24, r[3] - 26, "℃", CREAM[2], 1); t >= 9.4 and title(h, r[2] + 30, r[1] + 2, "넘게", CREAM[2], 1)
+        n = 2700 if t >= 9.4 else int(2700 * seg(t, 8.1, 9.4)); r = title(h, 136, 114, f"{n:,}", GOLD[1], 3, w=3); title(h, r[2] + 24, r[3] - 26, "℃", CREAM[2], 1); t >= 9.4 and (title(h, r[2] + 30, r[1] + 2, "넘게", CREAM[2], 1), px.en_out(h, 130, r[3] + 5, "2,700℃ 넘게"))
         if t >= 8.6 and t < 10.6: lab(h, t, UPX, 330, 292, 300, "배기 통로", "r")
-    elif LEAVE + .1 <= t < 13.9: d = sign(h, [206, 104, 338, 176], "그 불꽃이"); text(d, (272, 134 + pop(t, LEAVE + .1)), "달군다", L.RED, FB22, "mt"); t >= 11.9 and lab(h, t, TB[0] - 34, 350, 20, 392, "발사관"); t >= 12.4 and lab(h, t, 20, 238, 20, 282, "갑판")
-    elif FAIL + .1 <= t < C0 - .1: d = sign(h, [20, 104, 214, 178], "엔진이 고장 나면"); text(d, (117, 138 + pop(t, FAIL + .1)), "발사관 손상", L.RED, FB22, "mt"); t >= 15.2 and t < 16.8 and lab(h, t, TB[0] + 42, 356, 292, 402, "부풀어 갈라짐", "r")
+    elif LEAVE + .1 <= t < 13.9: card(h, t, LEAVE + .1, 150, 338, "그 불꽃이", "달군다"); t >= 11.9 and lab(h, t, TB[0] - 34, 350, 20, 392, "발사관"); t >= 12.4 and lab(h, t, 20, 238, 20, 282, "갑판")
+    elif FAIL + .1 <= t < C0 - .1: card(h, t, FAIL + .1, 20, 240, "엔진이 고장 나면", "발사관 손상"); t >= 15.2 and t < 16.8 and lab(h, t, TB[0] + 42, 356, 292, 402, "부풀어 갈라짐", "r")
 def ov_c(h, t):
     if t < C0 + .2: return
-    d = sign(h, [20, 104, 186, 190], "콜드 런치")
+    d = sign(h, [20, 104, 186, 226]); px.text(d, (110, 112), "콜드 런치", L.RED, FB22, "mt")
     for k, (s_, t0) in enumerate((("가스발생기 작동", GEN), ("가스가 밀어냄", GEN + 1.0), ("관 밖에서 점화", IGN3))):
-        if t >= t0: d.polygon([(30, 137 + k * 17), (30, 145 + k * 17), (36, 141 + k * 17)], fill=E[2] if k < 2 else L.RED)
-        else: d.rectangle([32, 140 + k * 17, 33, 141 + k * 17], fill=STEEL[1])
-        text(d, (42, 135 + k * 17), s_, INK if t >= t0 else STEEL[1], FB11)
+        y = 138 + k * 28
+        if t >= t0: d.polygon([(28, y + 2), (28, y + 10), (34, y + 6)], fill=E[2] if k < 2 else L.RED)
+        else: d.rectangle([30, y + 5, 31, y + 6], fill=STEEL[1])
+        text(d, (42, y), s_, INK if t >= t0 else STEEL[1], FB11); text(d, (42, y + 13), px.en(s_) or "", px.RED_EN if t >= t0 else STEEL[1], FB11)
     if 17.7 <= t < 19.6: lab(h, t, AC["gg"][0], AC["gg"][1], 292, 430, "가스발생기", "r")
     if 19.6 <= t < 20.5: lab(h, t, CM[0] - 10, CBT[1] - 60, 20, 330, "가스")
 def ov_d(h, t):
-    if t >= D0 + .2: d = sign(h, [20, 104, 190, 178], "잠수함 미사일"); text(d, (105, 138 + pop(t, D0 + .2)), "물 밖 점화", O[1] if t < IGN4 else L.RED, FB22, "mt")
-    if D0 + .9 <= t < IGN4: chip(h, (20, 188), "증기로 밀어 올린다")
+    card(h, t, D0 + .2, 20, 206, "잠수함 미사일", "물 밖 점화", O[1] if t < IGN4 else L.RED)
+    if D0 + .9 <= t < IGN4: chip(h, (20, 204), "증기로 밀어 올린다")
 def ov_e(h, t):
-    if t >= E0 + .2: d = sign(h, [20, 104, 190, 178], "대형 탄도미사일"); text(d, (105, 138 + pop(t, E0 + .2)), "대부분 콜드", O[1], FB22, "mt")
-    if t >= E0 + .8: chip(h, (20, 188), "ICBM · SLBM")
-def ov_f(h, t):
-    if t < F0 + .2: return
-    y = pop(t, F0 + .2); d = sign(h, [20, 104, 338, 190], "불을 언제 켜나"); d.line([179, 134, 179, 182], fill=CREAM[0])
-    text(d, (100, 134 + y), "핫 런치", INK, FB11, "mt"); text(d, (100, 152 + y), "관 안에서", L.RED, FB22, "mt")
-    if t >= F0 + .7: text(d, (258, 134), "콜드 런치", INK, FB11, "mt"); text(d, (258, 152), "관 밖에서", O[1], FB22, "mt")
-    if t >= F0 + 1.3: chip(h, (20, 200), "대신 장치가 더 많고 복잡", ramp=STEEL)
+    card(h, t, E0 + .2, 20, 222, "대형 탄도미사일", "대부분 콜드", O[1])
+    if .9 <= t - E0 < 2.8: chip(h, (20, 204), "더 신기한 원리는 프로필에")
+def ov_x(h, t):
+    """장단점 대결: 장치 한 판, 발사관 한 판"""
+    u = t - F0; k = u >= 1.75; a = F0 + (1.75 if k else .1)
+    for j, (x0, x1) in enumerate(((20, 174), (186, 338))): card(h, t, a + .18 * j, x0, x1, ("1 장치가", "2 장치가", "1 관이", "2 관이")[j + 2 * k], ("단순", "복잡", "뜨겁다", "덜 뜨겁다")[j + 2 * k], (O[1], L.RED, L.RED, O[1])[j + 2 * k])
+def ov_f(h, t): V.ask(h, t, NZ + .05, "내가 설계한다면", "나는 몇 번?"); pick(h, t, V.turn(t, NZ + .7, 2, .36), NZ + .25)
 
 # ---------------- 타임라인 ----------------
 CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD158.json", encoding="utf-8"))["beats"]]
-SHAKES = [(POP, 2), (IGN, 3), (IGN2, 3), (LEAVE, 2), (FAIL + .35, 2), (BULGE, 3), (GEN, 2), (EXIT, 2), (IGN3, 3), (SUBP + .52, 2), (IGN4, 3)]
+NZ = 33.4; SEG = [(0, B0, 0, B0, None, .15), (B0, FAIL, B0, FAIL, None, .15), (FAIL, C0, FAIL, C0, None, .2), (C0, D0, C0, D0, None, .2), (D0, E0, D0, E0, None, .15), (E0, F0, E0, F0, None, .2), (F0, NZ, F0, F0 + 3.4, None, .2), (NZ, T, 0, T - NZ, ov_f, .14)]      # (새 시작, 새 끝, 옛 시작, 옛 끝, 새 글자, 다음 장면과 섞는 시간)
+SHAKES = [(POP, 2), (IGN, 3), (IGN2, 3), (LEAVE, 2), (FAIL + .35, 2), (BULGE, 3), (GEN, 2), (EXIT, 2), (IGN3, 3), (SUBP + .52, 2), (IGN4, 3), (F0 + .2, 2), (F0 + 1.29, 2), (NZ + POP, 2), (NZ + IGN, 3)]
 SFX = [(0.0, "whoosh_soft"), (POP, "pop_low"), (POP + .05, "whoosh_rise"), (IGN, "launch_roar"), (2.6, "pop_8bit"), (3.6, "blip"), (4.2, "whoosh_rise"), (B0, "clank"), (IGN2, "launch_roar"), (7.2, "blip")] + \
       [(8.1 + i * .13, "tick") for i in range(10)] + [(9.4, "coin_get"), (10.2, "blip"), (LEAVE, "whoosh_rise"), (11.3, "launch_roar"), (12.4, "buzz_down"), (13.4, "blip"), (FAIL, "pop_low"), (FAIL + .35, "zap"), (BULGE, "hit_crunch"), (15.5, "alarm_2tone"), (16.3, "clank"),
       (C0, "whoosh_soft"), (GEN, "clank"), (GEN + .2, "whoosh_rise"), (18.5, "tick"), (19.6, "blip"), (EXIT, "pop_low"), (EXIT + .05, "whoosh_rise"), (IGN3, "launch_roar"), (23.6, "whoosh_soft"), (SUBP, "pop_low"), (SUBP + .1, "whoosh_soft"), (SUBP + .52, "hit_crunch"), (IGN4, "launch_roar"),
       (E0, "launch_roar"), (E0 + .8, "blip"), (28.6, "whoosh_soft"), (F0, "whoosh_soft"), (F0 + .2, "pop_low"), (F0 + .7, "blip"), (F0 + 1.3, "blip"), (32.2, "radar_ping"), (33.2, "tick"), (33.6, "tick")]
-BOUNDS = [(5.05, B0), (13.85, FAIL), (16.8, C0), (23.8, D0), (26.85, E0), (29.8, F0)]
-def frame(t):
-    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 20), cx, cy, max(1, z))
-    for a, b in BOUNDS:
-        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 20), ncx, ncy, max(1, nz)), seg(t, a, b))
-    out = px.shake(out, t, SHAKES); out = overlay(out, t, ov); return px.hud(out, t, CAPS)
+SFX = [q for q in SFX if q[0] < F0 and q[0] not in (2.6, 3.6, E0 + .8)] + V.think(.6, 3.5) + [(3.6, "pop_low"), (E0 + .9, "blip"), (F0, "whoosh_rise"), (F0 + .1, "launch_roar"), (F0 + .28, "pop_low"), (F0 + .9, "whoosh_soft"), (F0 + 1.29, "launch_roar"), (F0 + 1.75, "clank"), (F0 + 1.93, "clank"), (F0 + 2.6, "tick"), (F0 + 3.0, "tick")]
+SFX += [(NZ, "whoosh_soft"), (NZ + .25, "pop_8bit"), (NZ + .4, "pop_8bit"), (NZ + POP + .05, "whoosh_rise"), (NZ + IGN, "launch_roar")] + [(NZ + .7 + .36 * k, "blip_soft") for k in range(7)]; SFX.sort()
+def seg_at(t): return next((g for g in SEG if g[0] <= t < g[1]), SEG[-1])
+def shot(t): g = seg_at(t); q = g[2] + (t - g[0]) * (g[3] - g[2]) / (g[1] - g[0]); fn, cx, cy, z, ov = scene_at(q); return px.cam(px.limit(fn(q), 20 if fn is not scene_x else 30), cx, cy, max(1, z))
+def lab_over(t): g = seg_at(t); q = g[2] + (t - g[0]) * (g[3] - g[2]) / (g[1] - g[0]); return (lambda h, _: g[4](h, t)) if g[4] else (lambda h, _: scene_at(q)[4](h, q))
+def _fr(t):
+    out = shot(t); g = seg_at(t); a = g[1] - g[5]
+    if t >= a: out = px.dissolve(out, shot(g[1] + .001 if g[1] < T else 0), seg(t, a, g[1]))
+    out = px.shake(out, t, SHAKES); out = overlay(out, t, lab_over(t)); return px.hud(out, t, CAPS)
+frame = V.cover(_fr, lambda h, t: pick(h, 9, -1, y=452))
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD158", SFX, (), only=[float(x) for x in sys.argv[sys.argv.index("--preview") + 1:]])
