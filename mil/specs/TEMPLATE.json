@@ -2,7 +2,7 @@
  "id": "TEMPLATE",
  "series": "군대 공감 원리",
  "sub": "부제",
- "title": "질문형 제목?",
+ "title": "고르기나 맞히기 제목, 1 이것 2 저것?",
  "format": "픽셀 v3",
  "script": "mil/px_template.py",
  "dur": 6.0,
@@ -12,7 +12,8 @@
    "둘째 줄?"
   ],
   "hl": "둘째",
-  "t": 2.0
+  "t": 2.0,
+  "en": "This or that?"
  },
  "beats": [
   {
@@ -21,8 +22,10 @@
     0,
     3
    ],
-   "caption": "첫 자막은 숫자나 질문으로 시작할까?",
-   "hl": "숫자"
+   "caption": "첫 자막은 1 이것 2 저것?",
+   "hl": "1 이것 2 저것",
+   "en": "Pick one: 1 this or 2 that?",
+   "enhl": "1 this or 2 that"
   },
   {
    "scene": "px_v3",
@@ -30,8 +33,10 @@
     3,
     6
    ],
-   "caption": "자막은 한 줄, 강조어는 자막에 그대로 있는 말",
-   "hl": "강조어"
+   "caption": "다시 고른다면 1 이것 2 저것?",
+   "hl": "다시 고른다면",
+   "en": "Pick again: 1 this or 2 that?",
+   "enhl": "Pick again"
   }
  ],
  "sources": [
@@ -41,13 +46,18 @@
  "note": "고정 댓글에 들어갈 기준 시점·개략 그림 안내",
  "tags": [
   "#밀리도트",
-  "#픽셀아트",
-  "#shorts"
+  "#주제",
+  "#주제2",
+  "#topic",
+  "#pixelart"
  ],
  "post": {
   "yt_title": "제목 #shorts",
   "body": "유튜브 설명",
-  "insta": "인스타 글",
-  "question": "💬 댓글 질문?"
+  "insta": "질문 첫 줄(정답은 적지 않기)\n\n1 이것\n2 저것\n\n🌏 One-line English question. English subtitles included.",
+  "question": "💬 숫자나 한 단어로 답할 질문? 1 이것 2 저것"
+ },
+ "tr": {
+  "화면에 나오는 한글": "English label"
  }
 }

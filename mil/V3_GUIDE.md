@@ -6,7 +6,7 @@
 
 1. 자리 맡기: topics.csv 자기 줄을 'MDnn 제작 중'으로(9절) → 커밋·push
 2. 대본: `planning/scripts_24.md`에서 자기 구간만, 근거는 `planning/sources_24.md`, 겉모습은 `planning/visual_refs.md`에서 grep
-3. 복사: `mil/px_template.py`→`mil/px_mdNN.py`, `mil/assets_px_template.py`→`mil/assets_px_<주제>.py`(이름이 이미 있는지 확인), `mil/specs/TEMPLATE.json`→`mil/specs/MDNN.json`(id·script·dur도 바꾼다). 편 번호와 3D 폴더 `px3/MDNN`은 파일 이름에서 저절로 정해진다
+3. 복사: `mil/px_template.py`→`mil/px_mdNN.py`, `mil/assets_px_template.py`→`mil/assets_px_<주제>.py`(이름이 이미 있는지 확인), `mil/specs/TEMPLATE.json`→`mil/specs/MDNN.json`(id·script·dur도 바꾼다). 짜임은 `CLAUDE.md`의 '참여형' 절, 글자는 '한글·영어 함께' 항목을 따른다. 편 번호와 3D 폴더 `px3/MDNN`은 파일 이름에서 저절로 정해진다
 4. 3D 시험: 샷마다 1~3장만
    `MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_<주제>.py a,b px3/MDNN 0,12`
 5. **정지 그림 관문**: 핵심 장면 4장을 한 장으로 뽑는다
@@ -129,6 +129,8 @@
 - 단면 속 빈 곳이 이상하게 솟음: 부피 함수 안쪽 이음새 → 안에 타원체를 하나 더 채운다
 - 손만 떠 있음 → 소매(`cone` 덩이)를 화면 밖까지 잇는다
 - `_tn*.png`는 도트 변환 캐시다. 색표를 바꾼 게 아니면 지우지 않는다
+
+- 같은 자리에 제목 없는 카드를 여러 장 쓰면 번호가 01에 머문다 → 편 파일에서 `px._NUM["x0,x1"]`로 번호를 정한다(본보기 `px_md159.py`의 `num`)
 
 ## 9. topics.csv·HANDOFF.md(자기 줄만)
 topics.csv는 LF, HANDOFF.md는 CRLF다. 편집기로 저장하지 말고 바이트로 바꾼다.
