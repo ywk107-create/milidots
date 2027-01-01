@@ -154,7 +154,7 @@ def o6(h, t):
 def o7(h, t):
     u = t - T7; i = fr(t, T7, 60); card(h, t, 7, T7 + .1, "K1이 K1A1로", "105 → 120mm", L.RED, TG)
     if u > .9: tag(h, at("g", i, t, "b0"), (206, 206), "105mm")
-    if t > TG + .15: tag(h, at("g", i, t, "b1"), (22, 420), "120mm, 더 굵다")
+    if t > TG + .15: tag(h, at("g", i, t, "b1"), (22, 404), "120mm, 더 굵다")
     if u > 2.35: chip(h, t, T7 + 2.35, "전차 속이 궁금하면 프로필에")
 def o8(h, t):
     u = t - T8; i = fr(t, T8, 60); card(h, t, 8, T8 + .1, "K2, 군에 들어온 해", "2014년", L.RED, T8 + 1.68)
@@ -196,6 +196,12 @@ OLD = SFX; SFX = [(0, "whoosh_rise"), (.10, "boom")] + V.think(.9, 3.9) + sum([V
 def frame(t):
     out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .10, T)) if t > T - .10 else out
 frame = V.cover(frame, lambda h, t: [V.badge(h, *BX[j], str(j + 1), k=2, label=NM[j]) for j in (0, 1)])
+_full = frame
+def frame(t):
+    """표지에서만 그림을 아래로 내려 제목 판이 번호표와 얼굴을 자르지 않게(영상은 그대로)"""
+    im = _full(t)
+    if px.BRAND: return im
+    o = im.copy(); o.paste(im, (0, 52 * im.height // px.H)); return o
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):
