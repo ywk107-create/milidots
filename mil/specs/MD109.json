@@ -12,7 +12,8 @@
    "다르다. 몇 번?"
   ],
   "hl": "몇 번?",
-  "t": 0.2
+  "t": 0.2,
+  "en": "Which one is different?"
  },
  "beats": [
   {
@@ -22,7 +23,9 @@
     3.4
    ],
    "caption": "하나만 총알이 다르다, 몇 번?",
-   "hl": "몇 번"
+   "hl": "몇 번",
+   "en": "One uses different ammo. Which?",
+   "enhl": "Which"
   },
   {
    "scene": "px_v2",
@@ -31,7 +34,9 @@
     5.7
    ],
    "caption": "단서: 둘은 5.56mm, 하나만 5.45mm",
-   "hl": "하나만"
+   "hl": "하나만",
+   "en": "Two are 5.56mm, only one 5.45",
+   "enhl": "only one"
   },
   {
    "scene": "px_v2",
@@ -40,7 +45,9 @@
     7.2
    ],
    "caption": "정답은 3번, AK-74만 5.45mm",
-   "hl": "3번"
+   "hl": "3번",
+   "en": "It's 3: only the AK-74 is 5.45mm",
+   "enhl": "It's 3"
   },
   {
    "scene": "px_v2",
@@ -49,7 +56,9 @@
     9.6
    ],
    "caption": "AK-74의 74는 1974년, 소련군 채택",
-   "hl": "1974년"
+   "hl": "1974년",
+   "en": "74 = 1974, when Soviets took it",
+   "enhl": "1974"
   },
   {
    "scene": "px_v2",
@@ -58,7 +67,9 @@
     12.6
    ],
    "caption": "총 속 가스 길도 하나만 다르다, 몇 번?",
-   "hl": "몇 번"
+   "hl": "몇 번",
+   "en": "One gas path differs. Which?",
+   "enhl": "Which"
   },
   {
    "scene": "px_v2",
@@ -67,7 +78,9 @@
     15.4
    ],
    "caption": "이 총은 가스가 노리쇠를 직접 민다",
-   "hl": "직접"
+   "hl": "직접",
+   "en": "Gas pushes this bolt directly",
+   "enhl": "directly"
   },
   {
    "scene": "px_v2",
@@ -76,7 +89,9 @@
     17.2
    ],
    "caption": "정답은 2번, M4",
-   "hl": "2번"
+   "hl": "2번",
+   "en": "It's 2: the M4",
+   "enhl": "It's 2"
   },
   {
    "scene": "px_v2",
@@ -84,8 +99,10 @@
     17.2,
     21.2
    ],
-   "caption": "K2는 가스가 피스톤을, 피스톤이 노리쇠를",
-   "hl": "피스톤"
+   "caption": "K2는 가스가 피스톤을, 그게 노리쇠를",
+   "hl": "피스톤",
+   "en": "K2: gas, then piston, then bolt",
+   "enhl": "piston"
   },
   {
    "scene": "px_v2",
@@ -94,7 +111,9 @@
     24.4
    ],
    "caption": "AK-74도 피스톤 쪽이다",
-   "hl": "피스톤"
+   "hl": "피스톤",
+   "en": "The AK-74 uses a piston too",
+   "enhl": "piston"
   },
   {
    "scene": "px_v2",
@@ -103,7 +122,9 @@
     27.0
    ],
    "caption": "K2는 M16A1을 대신하려고 만들었다",
-   "hl": "M16A1"
+   "hl": "M16A1",
+   "en": "K2: made to replace the M16A1",
+   "enhl": "M16A1"
   },
   {
    "scene": "px_v2",
@@ -112,7 +133,9 @@
     29.2
    ],
    "caption": "개발은 국방과학연구소",
-   "hl": "국방과학연구소"
+   "hl": "국방과학연구소",
+   "en": "Developed by ADD, South Korea",
+   "enhl": "ADD"
   },
   {
    "scene": "px_v2",
@@ -121,7 +144,9 @@
     32.2
    ],
    "caption": "탄은 3번만, 가스는 2번만 다르다",
-   "hl": "2번만"
+   "hl": "2번만",
+   "en": "Ammo: only 3. Gas path: only 2.",
+   "enhl": "only 2"
   },
   {
    "scene": "px_v2",
@@ -130,7 +155,9 @@
     36.4
    ],
    "caption": "군대에서 잡아 본 총은 몇 번?",
-   "hl": "몇 번"
+   "hl": "몇 번",
+   "en": "Which one have you held?",
+   "enhl": "Which one"
   }
  ],
  "sources": [
@@ -146,20 +173,45 @@
   "The Firearm Blog 2025-01-22 https://www.thefirearmblog.com/blog/shot-2025-snt-brings-the-heat-the-k2-comes-to-america-44818360 — K2 계열 5.56×45mm NATO, 가스 피스톤"
  ],
  "verified": "2026-12-19 web-fetch로 원문 직접 확인(2곳 이상만). 탄: K2 5.56mm(위드뉴스·modernfirearms·FirearmBlog), M4 5.56mm(American Rifleman·위키), AK-74 5.45mm(Small Arms Survey·American Rifleman·Forces News). AK-74의 74=1974년 소련군 채택(Forces News·modernfirearms). M4 직접 가스(American Rifleman·위키·위드뉴스는 M16 계열 직접 가스), K2 장행정 가스피스톤(세계일보·위드뉴스·modernfirearms·FirearmBlog), AK-74 장행정 가스피스톤(American Rifleman·위드뉴스 'AK 계열 기술'). K2는 M16A1 대체·국방과학연구소 개발(세계일보·위드뉴스·modernfirearms). 뺀 것: 무게·총열·전장(K2S 민수형 수치이거나 접철 상태 표기가 엇갈림), K2 채택 연도(1984/1985로 다름), M4 채택 연도(위키 1곳), 분당 발사 속도, 분해·개조 방법(다루지 않음). 단면 그림은 작동 원리 개략",
- "note": "군대에서 잡아 본 총은? 1 K2 / 2 M4 / 3 AK-74 (다른 총이면 이름만 적어 주세요)\n세 소총의 탄 구경과 가스 작동 방식만 비교한 영상입니다. 총 그림과 단면은 이해를 돕는 개략 그림이며, 무게·길이 같은 제원은 형식마다 달라 넣지 않았습니다.",
+ "note": "군대에서 잡아 본 총은? 1 K2 / 2 M4 / 3 AK-74 (다른 총이면 이름만 적어 주세요) · Which one have you held? 1 / 2 / 3\n세 소총의 탄 구경과 가스 작동 방식만 비교한 영상입니다. 총 그림과 단면은 이해를 돕는 개략 그림이며, 무게·길이 같은 제원은 형식마다 달라 넣지 않았습니다.",
  "tags": [
   "#밀리도트",
   "#K2소총",
-  "#M4",
-  "#AK74",
-  "#소총비교",
-  "#비교랭킹",
-  "#shorts"
+  "#rifle",
+  "#military",
+  "#pixelart"
  ],
  "post": {
   "yt_title": "이 중 하나만 총알이 다르다, 몇 번? K2 vs M4 vs AK-74 #shorts",
   "body": "1 K2, 2 M4, 3 AK-74. 셋 중 하나만 총알이 다릅니다. 영상에서 탄 세 발을 보고 먼저 골라 보세요.\n\n두 번째 문제는 총 속에 있습니다. 총을 쏘면 총열 위 작은 구멍으로 가스가 빠져나가 노리쇠를 뒤로 밀어 다음 탄을 준비합니다. 셋 중 하나는 이 가스가 노리쇠를 직접 밀고 나머지 둘은 가스가 피스톤을 먼저 밉니다.\n\nK2는 면허 생산하던 M16A1을 대신하려고 국방과학연구소가 개발한 소총입니다. AK-74의 74는 소련군이 이 총을 채택한 1974년에서 따온 숫자입니다.\n\n※ 총 그림과 단면은 이해를 돕는 개략 그림입니다.",
-  "insta": "이 중 하나만 총알이 달라요. 몇 번일까요? 🔍\n\n1 K2\n2 M4\n3 AK-74\n\n탄 세 발을 나란히 세워 뒀어요. 정답은 영상에서!\n맞혔다면 두 번째 문제도 있어요. 가스가 노리쇠를 직접 미는 총은 몇 번?\n\n다른 비교 편은 프로필에서 이어 보세요 👉 @mili__dot",
+  "insta": "이 중 하나만 총알이 달라요. 몇 번일까요? 🔍\n\n1 K2\n2 M4\n3 AK-74\n\n탄 세 발을 나란히 세워 뒀어요. 정답은 영상에서!\n맞혔다면 두 번째 문제도 있어요. 가스가 노리쇠를 직접 미는 총은 몇 번?\n\n다른 비교 편은 프로필에서 이어 보세요 👉 @mili__dot\n\n🌏 Only one of these fires a different round. Which: 1 K2, 2 M4 or 3 AK-74? English subtitles included.",
   "question": "💬 군대에서 잡아 본 총은 몇 번이었나요?"
+ },
+ "tr": {
+  "소총 3종 비교": "3 rifles",
+  "하나만 총알이 다르다 몇 번?": "One fires a different round",
+  "둘은 5.56mm, 하나만 5.45mm": "Two are 5.56mm, one is not",
+  "정답은 3번 AK-74 5.45mm": "Answer: 3, the AK-74",
+  "가스가 직접 미는 총 이번엔 몇 번?": "Which uses gas directly?",
+  "가스가 직접 미는 총은 M4": "Pushed by gas directly",
+  "가스가 나오는 곳": "Gas exits here",
+  "AK-74의 74 1974년": "The 74 means 1974",
+  "소련군 채택 연도": "Soviet adoption year",
+  "가스 구멍": "Gas port",
+  "피스톤": "Piston",
+  "가스가 바로 민다": "Gas pushes directly",
+  "노리쇠 뭉치": "Bolt carrier",
+  "이 총은 가스가 노리쇠를 직접": "Gas pushes the bolt directly",
+  "K2: 가스가 먼저 미는 건 피스톤": "Gas pushes a piston first",
+  "AK-74도 피스톤": "AK-74: a piston too",
+  "M16A1을 대신하려고 K2": "Made to replace the M16A1",
+  "그전에 쓰던 M16A1": "Used before the K2",
+  "K2를 개발한 곳 국방과학연구소": "Agency for Defense Development",
+  "탄이 다른 건 3번": "Different round: 3",
+  "가스 길이 다른 건 2번": "Different gas path: 2",
+  "5.56mm · 피스톤": "5.56mm piston",
+  "5.56mm · 직접": "5.56mm direct",
+  "5.45mm · 피스톤": "5.45mm piston",
+  "군대에서 잡아 본 총 몇 번?": "Which one have you held?"
  }
 }

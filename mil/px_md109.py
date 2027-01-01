@@ -87,7 +87,7 @@ def eye(q): return tuple("hot" if i == q else "" for i in range(3))
 def o1(h, t): V.ask(h, t, -1, "하나만 총알이 다르다", "몇 번?"); nums(h, t, -1, eye(V.turn(t, .3, 3, .5))); V.timer(h, t, 1.2, 3.4)
 def o2(h, t):
     on = t > A1
-    if not on: lines(h, t, 3.6, "둘은 5.56mm, 하나만", "5.45mm", CREAM[2]); V.timer(h, t, 4.2, A1, 200)
+    if not on: lines(h, t, 3.6, "둘은 5.56mm, 하나만", "5.45mm", CREAM[2]); V.timer(h, t, 4.2, A1, 214)
     else: lines(h, t, A1, "정답은 3번 AK-74", "5.45mm", L.RED)
     for q in range(3):
         x, y = ep.at(t, *A("ammo")[f"b{q}"]); V.badge(h, clamp(x, 36, 270), 452, str(q + 1), t, 3.6 + q * .15, 2, ("win" if q == 2 else "out") if on else eye(V.turn(t, 4.2, 3, .4))[q], A1 + .12 * (q < 2) * (q + 1))
@@ -96,8 +96,8 @@ def oq2(h, t): V.ask(h, t, Q2 + .1, "가스가 직접 미는 총", "이번엔 �
 def oa2(h, t):
     lines(h, t, A2, "가스가 직접 미는 총은", "M4", GOLD[1], sc=3)
     for q in range(3): V.badge(h, 52 + q * 62, 446, str(q + 1), t, -1, 2, "win" if q == 1 else "out", A2 + .1 * (q > 0))
-    V.stamp(h, 236, 446, "정답", t, A2 + .2); x, y = ep.at(t, *G4); px.tag(h, (214, 226), "가스가 나오는 곳")
-def o3(h, t): lines(h, t, 5.4, "AK-74의 74", "1974년", GOLD[1], sc=3); (t > 6.4) and px.tag(h, (112, 462), "소련군 채택 연도")
+    V.stamp(h, 236, 446, "정답", t, A2 + .2); x, y = ep.at(t, *G4); px.tag(h, (206, 236), "가스가 나오는 곳")
+def o3(h, t): lines(h, t, 5.4, "AK-74의 74", "1974년", GOLD[1], sc=3); (t > 6.4) and px.tag(h, (112, 446), "소련군 채택 연도")
 def sect(h, t, t0, pist, nm):
     f, b, g, c = cyc(t, t0); s = lambda n: ep.at(t, S0[n][0], S0[n][1] + 26)
     if f < 1.6 and g > 0: tag(h, s("port"), (190, 452), "가스 구멍")
@@ -114,7 +114,7 @@ def o8(h, t):
 def o9(h, t):
     a = t < 28.7; nums(h, t, 20, ("", "", "win") if a else ("", "win", ""), 27.2 if a else 28.7)
     lines(h, t, 27.2 if a else 28.7, "탄이 다른 건" if a else "가스 길이 다른 건", "3번" if a else "2번", L.RED)
-    for q, s in enumerate(("5.56mm · 피스톤", "5.56mm · 직접", "5.45mm · 피스톤")): x, y = ep.at(t, *R0[f"c{q}"]); (t > 27.4 + q * .25) and px.tag(h, (184, int(y) + 22), s)
+    for q, s in enumerate(("5.56mm · 피스톤", "5.56mm · 직접", "5.45mm · 피스톤")): x, y = ep.at(t, *R0[f"c{q}"]); (t > 27.4 + q * .25) and px.tag(h, (180, int(y) + 22), s)
 def o10(h, t): V.ask(h, t, END + .1, "군대에서 잡아 본 총", "몇 번?"); nums(h, t, 30, eye(V.turn(t, END + .7, 3, .7)))
 la = lambda i, o, off, st=None: V.late(ep, (*ROWS[i], o), off, st)
 ep.scenes = [(*ROWS[0], o1), (*ROWS[1], o2), la(2, o3, 2.0), (*ROWS[3], oq2), la(4, o5, 1.6), (*ROWS[5], oa2), la(6, o6, 2.2), la(7, o7, 2.2), la(8, o8, 2.2), la(9, o9, 2.2), (*ROWS[10], o10)]; ep.shakes = [(A1, 2), (12.85, 2), (A2, 2), (17.45, 2)]
@@ -123,6 +123,12 @@ OLD = [(0, "clank"), (.85, "tick"), (1.7, "tick"), (2.0, "blip_soft"), (2.6, "cl
 LT = lambda off, a, b: V.later(OLD, off, a, b)
 SFX = [(0, "clank"), (.3, "blip"), (.8, "blip")] + V.think(1.2, 3.35) + [(3.4, "clank"), (3.6, "pop_low"), (3.75, "blip"), (3.9, "blip")] + V.think(4.2, A1) + V.win(A1) + V.out(A1 + .15) + LT(2.0, 5.2, 7.5) + [(Q2, "whoosh_soft"), (Q2 + .2, "pop_low"), (Q2 + .5, "blip")] + V.think(Q2 + .8, 12.1) + [(12.1, "whoosh_rise")] + LT(1.6, 11, 13.7) + V.win(A2) + V.out(A2 + .15) + [(16.7, "whoosh_soft")] + LT(2.2, 15, 30.5) + [(END, "whoosh_soft"), (END + .1, "pop_low")] + [(END + .7 + i * .7, "blip_soft") for i in range(5)] + [(35.6, "tick"), (36, "tick")]
 def cov(h, t):
-    for q in range(3): V.badge(h, 50, 277 + q * 82, str(q + 1), k=3)
-frame = ep.frame = V.cover(ep.frame, cov)
+    for q in range(3): V.badge(h, 50, 275 + q * 82, str(q + 1), k=3)
+_fr = ep.frame
+def low(t):
+    """표지에서만 그림을 30칸 내려 맨 위 총이 제목 판에 가리지 않게(영상은 그대로)"""
+    im = _fr(t)
+    if px.BRAND: return im
+    o = im.copy(); o.paste(im, (0, 30 * im.height // px.H)); return o
+frame = ep.frame = V.cover(low, cov)
 if __name__ == "__main__": ep.run(SFX, "hangar")
