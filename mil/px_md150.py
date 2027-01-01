@@ -186,7 +186,12 @@ SFX += [(NZ, "whoosh_soft"), (NZ + .35, "pop_8bit"), (NZ + .5, "pop_8bit")] + [(
 def _fr(t):
     out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .10, T)) if t > T - .10 else out
 
-frame = V.cover(_fr, lambda h, t: pick(h, 9, -1))
+def _cov(t):
+    """표지에서만 그림을 46칸 내려 굵은 통이 제목판에 가리지 않게(영상은 그대로)"""
+    im = _fr(t)
+    if not px.BRAND: o = im.copy(); o.paste(im.crop((0, 0, im.width, im.height - 46 * im.height // H)), (0, 46 * im.height // H)); im = o
+    return im
+frame = V.cover(_cov, lambda h, t: pick(h, 9, -1))
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):
