@@ -1,18 +1,18 @@
-"""MD137 총은 왜 뒤로 튈까 (원리 과학, 픽셀 v3, 34초) → out/MD137/MD137.mp4 + contact.png
-사용: python mil/px_md137.py [--preview 초 초 …]   (3D 층은 mil/assets_px_range.py → px3/MD137)
-흐름: 노을 사격장 엎드려쏴 → 느린 재생(총알은 앞, 총은 뒤) → 총 안 단면: 가스가 양쪽을 밂 → 저울: 총알 1발 vs 소총, 800발 넘게 쌓아야 수평
-→ 줄에 매단 총이 초속 약 1m로 밀림 → 총구 가스 → 어깨: 틈이 있으면 때리고, 붙이면 함께 밀림 → 다시 사격(첫 장면으로 이어짐)
+"""MD137 총은 왜 뒤로 튈까 (원리 과학, 픽셀 v3, 37초 참여형) → out/MD137/MD137.mp4 + contact.png
+사용: python mil/px_md137.py [--preview 초 초 …]   (3D 층은 mil/assets_px_range.py, 첫·끝 장면은 mil/assets_px_firstshot.py(j) → px3/MD137)
+흐름(가운데는 옛 34초판 시각 q로 그리고 old(t)가 새 시각에 맞춘다): 첫 발 탕! 내 어깨는 1 멀쩡 2 멍?(투표) → 노을 사격장 엎드려쏴 → 느린 재생(총알은 앞, 총은 뒤) → 총 안 단면: 가스가 양쪽을 밂 → 저울: 총알 1발 vs 소총, 800발 넘게 쌓아야 수평
+→ 줄에 매단 총이 초속 약 1m로 밀림 → 총구 가스 → 어깨: 틈이 있으면 때리고, 붙이면 함께 밀림 → 다시 사격 → 제일 놀란 그 사람이 어깨를 문지른다, 번호 조합 → 첫 장면
 사실·출처는 mil/specs/MD137.json(초속 약 1m = 0.004kg×920m/s÷3.3kg, 총알만 계산). 총·사수는 개략. 글자는 모두 px.overlay 고정층."""
 import json, math, os, sys
 from functools import lru_cache
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 from PIL import Image, ImageDraw
-import px, px_ppl as PP
+import px, px_vote as V, px_ppl as PP
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, clamp, overlay
 L = PP.setup(); K, E, O, S, XS, YS, BT, title = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT, L.title
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD137", "px3/MD137"
+FPS, T, TO, OUT, D = 30, 37.0, 34.0, "out/MD137", "px3/MD137"
 B0, C0, D0, E0, F0, G0, H0, I0 = 2.8, 5.6, 8.4, 16.8, 19.6, 22.4, 28.0, 31.0
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 def over(im, s, dx=0, dy=0): im.paste(s, (int(round(dx)), int(round(dy))), s); return im
@@ -106,57 +106,91 @@ def scene_at(t):
     if t < F0: return scene_e, 180, 320, 1.0 + .04 * seg(t, E0, F0), ov_e
     if t < G0: return scene_f, 172, 330, 1.15 - .06 * out_cubic(seg(t, F0, F0 + .7)), ov_f   # 반동으로 층이 -15~+2칸 밀려도 끝이 안 비게
     if t < H0: return scene_g, 170, 330, 1.0 + .06 * in_out(seg(t, G0, H0)), ov_g
-    return scene_h, 180, 330, 1.10 - .10 * in_out(seg(t, H0, T - .2)), ov_h
+    return scene_h, 180, 330, 1.10 - .10 * in_out(seg(t, H0, TO - .2)), ov_h
 def at(t, p): _, cx, cy, z, _ = scene_at(t); x0, y0 = clamp(cx - W / z / 2, 0, W - W / z), clamp(cy - H / z / 2, 0, H - H / z); return (p[0] - x0) * z, (p[1] - y0) * z
 
 # ---------------- 글자(고정층) ----------------
 def pop(t, t0, h=26): return max(0, int(round(h * (1 - out_back(seg(t, t0, t0 + .35))))))
-def card(h, t, t0, head, body): y = pop(t, t0); d = sign(h, [50, 104 + y, 310, 180 + y], head); text(d, (180, 138 + y), body, INK, FB22, "mt")
+def card(h, t, t0, small, large, c=INK, show=None):
+    """큰 한글 두 줄 + 영어 짝. show=세는 중인 숫자 글"""
+    px._NUM["34,326"] = 1 + sum(t0 >= q for q in (B0, C0, D0, 11.2, 14.0, E0, F0, G0, 25.2, 28.0, 31.6))
+    k = pop(t, t0); d = sign(h, [34, 104 + k, 326, 192 + k], None); text(d, (190, 113 + k), small, INK, FB22, "mt"); text(d, (180, 140 + k), show or large, c, FB22, "mt"); V.sub(h, 180, 168 + k, f"{small} {large}")
 def ov_a(h, t):
-    y = 0; d = sign(h, [50, 104, 310, 188], "총구를 떠나는 총알 속도"); n = int(920 * out_cubic(seg(t, .35, .9))) if t >= .1 else 920; b = big(h, (160, 156), str(max(n, 100)), GOLD[1], scale=2); d = ImageDraw.Draw(h); text(d, (b[2] + 7, b[3] - 27), "초속", INK, FB11); text(d, (b[2] + 7, b[3] - 14), "m", INK, FB11)
-    if t >= 1.4: chip(h, (124, 198 + pop(t, 1.4, 10)), "그런데 총은 뒤로?")
+    card(h, t, 0, "총알은 초속", "920m", GOLD[0], f"{max(100, int(920 * out_cubic(seg(t, .35, .9))))}m")
+    if t >= 1.3: px.tag(h, (118, 200 + pop(t, 1.3, 10)), "그런데 총은 뒤로?")
 def ov_b(h, t):
     if t > 4.9: return
     card(h, t, B0, "작용 = 반작용", "미는 만큼 밀린다")
-    if t > 3.6: tag(h, (206, 446), "총알은 앞으로"); tag(h, (30, 446), "총은 뒤로")
+    if t > 3.6: tag(h, (190, 444), "총알은 앞으로"); tag(h, (30, 444), "총은 뒤로")
 def ov_c(h, t):
     card(h, t, C0, "총 안을 잘라 보면", "가스가 양쪽을 민다")
-    if t > 6.6: tag(h, (30, 446), "총을 뒤로"); tag(h, (212, 446), "총알을 앞으로")
+    if t > 6.6: tag(h, (30, 444), "총을 뒤로"); tag(h, (184, 444), "총알을 앞으로")
 def ov_d(h, t):
-    if t < 11.2: y = pop(t, D0); d = sign(h, [50, 104 + y, 310, 188 + y], "5.56mm 총알 하나"); b = big(h, (170, 156 + y), "4", GOLD[1], scale=2); d = ImageDraw.Draw(h); text(d, (b[0] - 6, b[3] - 14), "약", INK, FB11, "ra"); text(d, (b[2] + 7, b[3] - 24), "g", INK, FB22)
-    elif t < 14: y = pop(t, 11.2); d = sign(h, [50, 104 + y, 310, 188 + y], "K2 소총(탄창 없이)"); b = big(h, (140, 156 + y), "3", GOLD[1], scale=2); d = ImageDraw.Draw(h); text(d, (b[2] + 7, b[3] - 24), "kg 남짓", INK, FB22)
-    elif t < E0 - .1: y = pop(t, 14.0); d = sign(h, [50, 104 + y, 310, 188 + y], "총이 총알보다 무거운 정도"); n = int(800 * ease2(seg(t, 14.0, 16.0))); b = big(h, (140, 156 + y), str(max(1, n)), GOLD[1], scale=2); d = ImageDraw.Draw(h); text(d, (b[2] + 7, b[3] - 24), "배 넘게", INK, FB22)
+    if t < 11.2: card(h, t, D0, "5.56mm 총알 하나", "약 4g", GOLD[0])
+    elif t < 14: card(h, t, 11.2, "K2 소총, 탄창 없이", "3kg 남짓", GOLD[0])
+    elif t < E0 - .1: card(h, t, 14.0, "총은 총알보다", "800배 넘게 무겁다", L.RED, f"{max(1, int(800 * ease2(seg(t, 14.0, 16.0))))}배 넘게 무겁다")
     A = anc(f"bal{bi(t):03d}")
-    x, y = at(t, (A["panl"][0], A["panl"][1] + 14)); tag(h, (max(20, int(x) - 30), min(478, int(y) + 22)), "총알 1발" if t < 14 else "총알 800발+")
-    if t >= 11.9: x, y = at(t, (A["panr"][0], A["panr"][1] + 14)); tag(h, (min(236, int(x) - 26), min(478, int(y) + 22)), "소총")
+    x, y = at(t, (A["panl"][0], A["panl"][1] + 14)); tag(h, (max(20, int(x) - 30), min(444, int(y) + 22)), "총알 1발" if t < 14 else "총알 800발+")
+    if t >= 11.9: x, y = at(t, (A["panr"][0], A["panr"][1] + 14)); tag(h, (min(236, int(x) - 26), min(444, int(y) + 22)), "소총")
 def ease2(u): return u * u * (3 - 2 * u)
 def ov_e(h, t):
-    y = pop(t, E0); d = sign(h, [50, 104 + y, 310, 188 + y], "총이 뒤로 밀리는 속도"); b = big(h, (180, 156 + y), "1", GOLD[1], scale=2); d = ImageDraw.Draw(h); text(d, (b[0] - 8, b[3] - 24), "초속 약", INK, FB22, "ra"); text(d, (b[2] + 7, b[3] - 24), "m", INK, FB22)
-    if t > 18.0: chip(h, (88, 446), "총알만 계산 · 가스 빼고")
+    card(h, t, E0, "총이 밀리는 속도", "초속 약 1m", GOLD[0])
+    if t > 18.0: px.tag(h, (88, 444), "총알만 계산 · 가스 빼고")
 def ov_f(h, t): card(h, t, F0, "총구 끝에서 한 번 더", "가스도 총을 민다")
 def ov_g(h, t):
-    if t < 25.2: card(h, t, G0, "어깨에서 떨어지면", "총이 어깨를 때린다"); (t > 23.0) and tag(h, (30, 446), "틈")
-    else: card(h, t, 25.2, "어깨에 꽉 붙이면", "총 + 몸 한 덩어리"); (t > 25.8) and tag(h, (30, 446), "꽉 밀착")
+    if t < 25.2: card(h, t, G0, "어깨에서 떨어지면", "총이 어깨를 때린다", L.RED); (t > 23.0) and tag(h, (30, 444), "틈")
+    else: card(h, t, 25.2, "어깨에 꽉 붙이면", "총 + 몸 한 덩어리", GOLD[0]); (t > 25.8) and tag(h, (30, 444), "꽉 밀착")
     A = anc(f"shd{(int(clamp((t - G0) * 12, 0, 33)) if t < 25.2 else 34 + int(clamp((t - 25.2) * 12, 0, 33))):03d}"); x, y = at(t, (A["butt"][0], A["butt"][1] + 40))
-    if t > 23.0 and not 25.2 <= t < 25.8: leader(ImageDraw.Draw(h), [x, y, 60, 446], GOLD[1])
+    if t > 23.0 and not 25.2 <= t < 25.8: leader(ImageDraw.Draw(h), [x, y, 60, 444], GOLD[1])
+    if t > 26.35: px.tag(h, (112, 444 + int(8 * (1 - out_cubic(seg(t, 26.35, 26.55))))), "이런 원리는 프로필에 더")      # 비결이 풀린 직후 1.5초
 def ov_h(h, t):
-    if t < I0: y = pop(t, H0); d = sign(h, [40, 104 + y, 320, 184 + y], "반동으로 밀리는 정도"); d = ImageDraw.Draw(h); a, b = int(168 * out_cubic(seg(t, 28.4, 29.0))), int(40 * out_back(seg(t, 29.3, 29.8)))
-    else: card(h, t, I0, "다음 사격 때", "어깨에 꽉!"); return
-    for yy, w, c, s in ((132 + y, a, (L.RED, (232, 112, 78)), "총만"), (156 + y, b, (GOLD[1], GOLD[2]), "총 + 몸")):
-        text(d, (54, yy + 2), s, INK, FB11)
-        if w > 3: d.rectangle([112, yy, 112 + w, yy + 14], fill=INK); d.rectangle([113, yy + 1, 111 + w, yy + 13], fill=c[0]); d.line([114, yy + 3, 109 + w, yy + 3], fill=c[1], width=2)
+    px._NUM["반동으로 밀리는 정도"] = 11; k = pop(t, H0); d = sign(h, [34, 104 + k, 326, 192 + k], "반동으로 밀리는 정도"); d = ImageDraw.Draw(h); a, b = int(168 * out_cubic(seg(t, 28.4, 29.0))), int(40 * out_back(seg(t, 29.3, 29.8)))
+    for yy, w, c, s in ((130 + k, a, (L.RED, (232, 112, 78)), "총만"), (160 + k, b, (GOLD[1], GOLD[2]), "총 + 몸")):
+        text(d, (44, yy - 1), s, INK, FB11); text(d, (44, yy + 12), px.en(s), INK, FB11)
+        if w > 3: d.rectangle([122, yy, 122 + w, yy + 18], fill=INK); d.rectangle([123, yy + 1, 121 + w, yy + 17], fill=c[0]); d.line([124, yy + 3, 119 + w, yy + 3], fill=c[1], width=2)
 
 # ---------------- 타임라인 ----------------
 CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD137.json", encoding="utf-8"))["beats"]]
-FIRE = [5 / 12, H0 + 5 / 12, H0 + 3 + 5 / 12]
+FIRE = [5 / 12, H0 + 5 / 12]
 SFX = [(q, "boom") for q in FIRE] + [(q + .02, "hit_crunch") for q in FIRE] + [(q + .75, "clank") for q in FIRE] + [(0.0, "whoosh_rise"), (1.4, "pop_low"), (B0, "whoosh_soft"), (B0 + .42, "hit_crunch"), (3.6, "blip"), (4.7, "whoosh_rise"), (C0, "clank"), (C0 + .38, "zap"), (6.6, "pop_8bit"), (7.4, "whoosh_soft"), (D0, "pop_low"), (8.9, "blip"), (10.0, "tick"), (11.2, "pop_low"), (11.95, "clank"), (12.0, "hit_crunch"), (13.2, "blip"), (14.0, "pop_low")] + \
-      [(14.1 + i * .11, "tick") for i in range(18)] + [(16.1, "coin_get"), (E0, "pop_low"), (E0 + 5 / 12, "boom"), (17.6, "whoosh_soft"), (18.0, "blip"), (F0, "zap"), (F0 + .5, "whoosh_rise"), (21.2, "whoosh_soft"), (G0, "pop_low"), (23.0, "blip"), (23.15, "hit_crunch"), (24.4, "buzz_down"), (25.2, "pop_low"), (25.8, "clank"), (25.95, "whoosh_soft"), (27.0, "coin_get"), (28.45, "pop_low"), (29.3, "coin_get"), (30.2, "blip"), (I0, "pop_low"), (32.6, "clank")]
+      [(14.1 + i * .11, "tick") for i in range(18)] + [(16.1, "coin_get"), (E0, "pop_low"), (E0 + 5 / 12, "boom"), (17.6, "whoosh_soft"), (18.0, "blip"), (F0, "zap"), (F0 + .5, "whoosh_rise"), (21.2, "whoosh_soft"), (G0, "pop_low"), (23.0, "blip"), (23.15, "hit_crunch"), (24.4, "buzz_down"), (25.2, "pop_low"), (25.8, "clank"), (25.95, "whoosh_soft"), (27.0, "coin_get"), (28.45, "pop_low"), (29.3, "coin_get"), (30.2, "blip")]
 BOUNDS = [(B0 - .2, B0), (D0 - .3, D0), (E0 - .3, E0), (F0 - .2, F0), (G0 - .3, G0), (H0 - .3, H0)]
-def frame(t):
-    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 22), cx, cy, z)
+SHAKE = [(q, 3) for q in FIRE] + [(E0 + 5 / 12, 3), (23.15, 3), (11.95, 3)]
+# ---------------- 참여형: 첫 장면·시각 맞추기·마지막 ----------------
+N1, N9 = 3.6, 31.8; kk = (N9 - N1) / I0; old = lambda t: (t - N1) / kk; NEW = lambda q: N1 + q * kk; BX = ((84, 446), (212, 446)); NM = ("멀쩡", "멍"); SH0 = 4 / 12; QT = N9 + 1.5
+def first(t, i, dy):
+    im = world(t, "j", i, 0, dy); A = anc(f"j{i:03d}"); a = i / 12 - SH0 + (t * 12 % 1) / 12 if i < 60 else 9; x, y = A["muz"]; y += dy; ang = math.degrees(math.atan2(A["muz"][1] - A["butt"][1], A["muz"][0] - A["butt"][0]))
+    if 0 <= a < 1.3: im = flash(im, x, y, a, ang, 1.35); im = L.debris(im, a, 1, A["ej"][0], A["ej"][1] + dy, 5, (110, 130), (-120, -100), 330, 2.2, (GOLD[1],))
+    if 0 <= a < .22: hx, hy = A["head"]; im = L.streaks(im, hx, hy + dy, -90, 180, 22, 70 + 120 * a, 96 + 420 * a, 4, (CREAM[2], K[5]))
+    if i >= 30: hx, hy = A["sh"]; r = 9 + 4 * math.sin(t * 9); d = ImageDraw.Draw(im); [d.arc([hx - r - 7 * q, hy + dy - r - 7 * q, hx + r + 7 * q, hy + dy + r + 7 * q], 150, 250, fill=(L.RED, K[4])[q], width=2) for q in (0, 1)]      # 욱신
+    return L.meadow(L.dust(im, t, 26, 5, 380, 600), t, 590, 3, 8 * math.sin(t * .2))
+def s0(t): return first(t, int(clamp(t * 12, 0, 43)), 0)
+def s9(t): return first(t, int(clamp(24 + (t - N9) * 11.5, 0, 83)), 62)
+def o0(h, t):
+    V.ask(h, t, -1, "첫 발 쏘던 날", "내 어깨는?"); V.timer(h, t, .9, 3.5); hot_ = V.turn(t, .9, 2, .42)
+    for j in (0, 1): V.badge(h, *BX[j], str(j + 1), t, -1, 2, "hot" if hot_ == j else "", label=NM[j])
+def o9(h, t):
+    if t < QT: card(h, t, N9 + .05, "첫 발 쏘고", "제일 놀란 그 사람", L.RED)
+    else: V.combo(h, t, QT, [("첫 발은", ["덤덤", "떨림"]), ("어깨는", ["멀쩡", "멍"])])
+class ep:                                                                    # 글자층만 빨리 검사할 때 쓰는 입구
+    sc = staticmethod(lambda t: (0, 0, 0, o0 if t < N1 else o9 if t >= N9 else lambda h, _: scene_at(old(t))[4](h, old(t))))
+def shot(t):
+    if t < N1: return px.cam(px.limit(s0(t), 30), 180, 340, 1.0 + .05 * in_out(seg(t, 0, N1)))
+    if t >= N9: return px.cam(px.limit(s9(t), 30), 180, 340, 1.0 + .05 * seg(t, N9, T))
+    q = old(t); fn, cx, cy, z, _ = scene_at(q); out = px.cam(px.limit(fn(q), 22), cx, cy, z)
     for a, b in BOUNDS:
-        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 22), ncx, ncy, nz), seg(t, a, b))
-    out = px.shake(out, t, [(q, 3) for q in FIRE] + [(E0 + 5 / 12, 3), (23.15, 3), (11.95, 3)]); out = overlay(out, t, ov); return px.hud(out, t, CAPS)
+        if a <= q < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 22), ncx, ncy, nz), seg(q, a, b))
+    return out
+SHAKES = [(SH0, 3)] + [(NEW(q), k) for q, k in SHAKE]
+OLD = SFX; SFX = [(0, "whoosh_rise"), (SH0, "boom"), (SH0 + .02, "hit_crunch"), (1.0, "clank")] + V.think(1.1, 3.5) + V.pacefx(OLD, N1, N9, 0, I0) + [(N9, "whoosh_soft"), (N9 + .1, "pop_low")] + [(N9 + .7 + .24 * k, "blip_soft") for k in range(3)] + V.combofx(QT, 2, T) + [(T - .45, "whoosh_rise")]; SFX.sort()
+def frame(t):
+    out = shot(t)
+    for b in (N1, N9):
+        if b - .18 <= t < b: out = px.dissolve(out, shot(b + .001), seg(t, b - .18, b))
+    out = px.shake(out, t, SHAKES); out = overlay(out, t, ep.sc(t)[3]); out = px.hud(out, t, CAPS)
+    return px.dissolve(out, frame_(0), seg(t, T - .25, T)) if t > T - .25 else out
+frame_ = frame
+frame = V.cover(frame_, lambda h, t: [V.badge(h, *BX[j], str(j + 1), k=2, label=NM[j]) for j in (0, 1)])
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD137", SFX, (), only=[float(x) for x in sys.argv[sys.argv.index("--preview") + 1:]] or [.45, 1.8, 4.2, 6.4, 7.6, 10, 12.6, 16.3, 17.8, 21, 23.3, 26.2, 29.9])

@@ -2,126 +2,173 @@
  "id": "MD137",
  "series": "원리 과학",
  "sub": "총의 반동",
- "title": "총알은 초속 920m, 총은 왜 뒤로? 반동의 진짜 원리",
+ "title": "첫 발 쏘던 날, 내 어깨는 멀쩡했나 멍들었나?",
  "format": "픽셀 v3",
  "script": "mil/px_md137.py",
- "dur": 34.0,
+ "dur": 37.0,
  "thumb": {
   "lines": [
-   "총은 왜",
-   "뒤로 튈까?"
+   "첫 발 쏘던 날",
+   "내 어깨는?"
   ],
-  "hl": "뒤로",
-  "t": 0.55
+  "hl": "내 어깨는?",
+  "t": 0.5,
+  "en": "Your first shot?"
  },
  "beats": [
   {
    "scene": "px_v2",
    "t": [
     0,
-    2.8
+    3.6
+   ],
+   "caption": "첫 발 쏘던 날 내 어깨, 1 멀쩡 2 멍?",
+   "hl": "1 멀쩡 2 멍",
+   "en": "First shot: 1 fine 2 bruised?",
+   "enhl": "1 fine 2 bruised?"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    3.6,
+    6.15
    ],
    "caption": "총알은 앞으로 초속 920m, 총은?",
-   "hl": "920m"
+   "hl": "920m",
+   "en": "Bullet: 920 m/s. And the gun?",
+   "enhl": "920 m/s"
   },
   {
    "scene": "px_v2",
    "t": [
-    2.8,
-    5.6
+    6.15,
+    8.69
    ],
    "caption": "미는 만큼 밀려난다, 작용·반작용",
-   "hl": "반작용"
+   "hl": "반작용",
+   "en": "Push, and you get pushed back",
+   "enhl": "pushed back"
   },
   {
    "scene": "px_v2",
    "t": [
-    5.6,
-    8.4
+    8.69,
+    11.24
    ],
    "caption": "총 안에서 화약 가스가 양쪽을 민다",
-   "hl": "양쪽"
+   "hl": "양쪽",
+   "en": "Inside, gas pushes both ways",
+   "enhl": "both ways"
   },
   {
    "scene": "px_v2",
    "t": [
-    8.4,
-    11.2
+    11.24,
+    13.79
    ],
    "caption": "5.56mm 총알 하나는 약 4g",
-   "hl": "4g"
+   "hl": "4g",
+   "en": "One 5.56 mm bullet: about 4 g",
+   "enhl": "4 g"
   },
   {
    "scene": "px_v2",
    "t": [
-    11.2,
-    14.0
+    13.79,
+    16.34
    ],
    "caption": "K2 소총은 탄창 없이 3kg 남짓",
-   "hl": "3kg"
+   "hl": "3kg",
+   "en": "K2 rifle, no magazine: 3 kg+",
+   "enhl": "3 kg+"
   },
   {
    "scene": "px_v2",
    "t": [
-    14.0,
-    16.8
+    16.34,
+    18.88
    ],
    "caption": "무게 차이가 800배가 넘는다",
-   "hl": "800배"
+   "hl": "800배",
+   "en": "That is over 800 times heavier",
+   "enhl": "800 times"
   },
   {
    "scene": "px_v2",
    "t": [
-    16.8,
-    19.6
+    18.88,
+    21.43
    ],
    "caption": "총알만 따지면 총은 초속 약 1m",
-   "hl": "약 1m"
+   "hl": "약 1m",
+   "en": "So the gun goes back at ~1 m/s",
+   "enhl": "~1 m/s"
   },
   {
    "scene": "px_v2",
    "t": [
-    19.6,
-    22.4
+    21.43,
+    23.98
    ],
    "caption": "총구로 뿜는 가스도 총을 뒤로 민다",
-   "hl": "가스"
+   "hl": "가스",
+   "en": "Muzzle gas pushes it back too",
+   "enhl": "gas"
   },
   {
    "scene": "px_v2",
    "t": [
-    22.4,
-    25.2
+    23.98,
+    26.52
    ],
    "caption": "진짜 비결은 어깨에 있다",
-   "hl": "어깨"
+   "hl": "어깨",
+   "en": "The real trick is your shoulder",
+   "enhl": "shoulder"
   },
   {
    "scene": "px_v2",
    "t": [
-    25.2,
-    28.0
+    26.52,
+    29.07
    ],
    "caption": "꽉 붙이면 총과 몸이 한 덩어리",
-   "hl": "한 덩어리"
+   "hl": "한 덩어리",
+   "en": "Hold tight: gun + body are one",
+   "enhl": "one"
   },
   {
    "scene": "px_v2",
    "t": [
-    28.0,
-    31.0
+    29.07,
+    31.8
    ],
    "caption": "무거운 덩어리일수록 덜 밀린다",
-   "hl": "덜"
+   "hl": "덜",
+   "en": "The heavier, the less it moves",
+   "enhl": "less"
   },
   {
    "scene": "px_v2",
    "t": [
-    31.0,
-    34.0
+    31.8,
+    33.3
    ],
-   "caption": "다음 사격 때, 어깨에 꽉 붙여볼까요?",
-   "hl": "꽉"
+   "caption": "첫 발에 제일 놀란 사람, 꼭 있었다",
+   "hl": "제일 놀란",
+   "en": "Someone always jumped most",
+   "enhl": "jumped most"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    33.3,
+    37.0
+   ],
+   "caption": "내 첫 발은 몇 번 몇 번?",
+   "hl": "몇 번 몇 번",
+   "en": "Your first shot: which two?",
+   "enhl": "which two?"
   }
  ],
  "sources": [
@@ -132,21 +179,55 @@
   "위키백과 'Daewoo Precision Industries K2' https://en.wikipedia.org/wiki/Daewoo_Precision_Industries_K2 — 3.37kg(탄창 없이), K100 총구속도 920m/s",
   "위키백과 '5.56×45mm NATO' https://en.wikipedia.org/wiki/5.56×45mm_NATO — 나토 표준 SS109 탄 4g(62그레인)"
  ],
- "verified": "2026-12-24 web-fetch로 원문 직접 확인. 운동량 보존·작용 반작용(위키 Recoil·Physics of firearms·한국어 반작용), 가스가 양쪽을 밀고 총구 가스가 반동을 더함(Recoil '가스 포함' 절), 총알 초속 920m(K2 한·영 위키 K-100 920m/s), 총알 약 4g(5.56 NATO 위키 SS109 4g), K2 탄창 없이 3kg 남짓(한 3.26kg·영 3.37kg이 달라 '3kg 남짓'), 800배가 넘음(3,260g÷4g≈815, 3,370g÷4g≈842), 총알만 따지면 초속 약 1m(0.004kg×920m/s÷3.26~3.37kg ≈ 1.1m/s, 가스 제외 계산이라 화면에 '총알만 계산'), 어깨에 붙이면 총과 몸이 한 덩어리·무거울수록 덜 밀림(Physics of firearms V=mv/M의 M=총+사수, Recoil '사수의 몸이 받침대'·'총이 무거우면 반동 감소'). 뺀 것: 가스가 더하는 반동의 비율(모형 상수뿐), 소염기·제퇴기(topics 95 몫), 사격 자세 교범 세부. 총·사수·사격장·수레·저울은 개략 그림",
- "note": "총·사수·사격장·수레·저울은 개략 그림입니다. '초속 약 1m'는 총알(약 4g, 초속 920m)과 K2 소총 무게(탄창 없이 약 3.3kg)로 운동량 보존을 계산한 값이며, 화약 가스와 사수의 몸은 넣지 않았습니다. 제원은 공개 백과 기준입니다.",
+ "verified": "2026-12-24 web-fetch로 원문 직접 확인. 운동량 보존·작용 반작용(위키 Recoil·Physics of firearms·한국어 반작용), 가스가 양쪽을 밀고 총구 가스가 반동을 더함(Recoil '가스 포함' 절), 총알 초속 920m(K2 한·영 위키 K-100 920m/s), 총알 약 4g(5.56 NATO 위키 SS109 4g), K2 탄창 없이 3kg 남짓(한 3.26kg·영 3.37kg이 달라 '3kg 남짓'), 800배가 넘음(3,260g÷4g≈815, 3,370g÷4g≈842), 총알만 따지면 초속 약 1m(0.004kg×920m/s÷3.26~3.37kg ≈ 1.1m/s, 가스 제외 계산이라 화면에 '총알만 계산'), 어깨에 붙이면 총과 몸이 한 덩어리·무거울수록 덜 밀림(Physics of firearms V=mv/M의 M=총+사수, Recoil '사수의 몸이 받침대'·'총이 무거우면 반동 감소'). 뺀 것: 가스가 더하는 반동의 비율(모형 상수뿐), 소염기·제퇴기(topics 95 몫), 사격 자세 교범 세부. 총·사수·사격장·수레·저울은 개략 그림 / 2027-01-02 참여형: 첫·끝 장면은 경험을 묻는 투표로 새 사실·숫자 없음",
+ "note": "첫 발 쏘던 날 내 어깨는? 1 멀쩡 2 멍 · After your first shot: 1 fine 2 bruised\n떨렸는지까지 적으면 숫자 두 개입니다(첫 발 1 덤덤 2 떨림 + 어깨 1 멀쩡 2 멍). 총·사수·사격장·수레·저울은 개략 그림입니다. '초속 약 1m'는 총알(약 4g, 초속 920m)과 K2 소총 무게(탄창 없이 약 3.3kg)로 운동량 보존을 계산한 값이며, 화약 가스와 사수의 몸은 넣지 않았습니다. 제원은 공개 백과 기준입니다.",
  "tags": [
   "#밀리도트",
-  "#반동",
-  "#원리과학",
-  "#작용반작용",
-  "#K2소총",
   "#사격",
-  "#shorts"
+  "#군대공감",
+  "#recoil",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "총알은 초속 920m, 총은 왜 뒤로? 반동의 진짜 원리 #shorts",
-  "body": "총을 쏘면 총알은 앞으로, 총은 뒤로 밀립니다. 미는 만큼 밀려나는 작용·반작용, 다른 말로 운동량 보존 때문입니다.\n\n총 안에서 터진 화약 가스는 양쪽을 똑같이 밉니다. 앞으로는 총알을, 뒤로는 노리쇠와 총을 밀죠. 5.56mm 총알 하나는 약 4g이고 K2 소총은 탄창 없이 3kg 남짓이라 무게 차이가 800배가 넘습니다. 총알만 따져 계산하면 총은 초속 약 1m로 뒤로 갑니다. 여기에 총구로 뿜어 나가는 가스가 총을 한 번 더 뒤로 밉니다.\n\n그래서 개머리판을 어깨에 꽉 붙이라고 합니다. 붙이면 총과 몸이 한 덩어리가 되고 덩어리가 무거울수록 덜 밀립니다. 떨어져 있으면 총이 혼자 튀어 어깨를 칩니다.\n\n※ 그림은 개략도이며 초속 약 1m는 화약 가스를 뺀 계산값입니다. 제원은 공개 백과 기준입니다.",
-  "insta": "총알은 초속 920m로 앞으로, 총은 왜 뒤로? 🔫 화약 가스가 총알과 총을 양쪽으로 똑같이 밀어요. 총이 총알보다 800배 넘게 무거워서 훨씬 느리게 밀릴 뿐이에요. 개머리판을 어깨에 꽉 붙이면 총과 몸이 한 덩어리가 돼서 덜 밀려요.\n\n이런 의외의 원리, 프로필에 더 모아 뒀어요 👉 @mili__dot",
-  "question": "💬 다음 사격 때, 어깨에 꽉 붙여볼까요?"
+  "yt_title": "첫 발 쏘던 날, 어깨는 1 멀쩡 2 멍? 총이 뒤로 튀는 이유 #shorts",
+  "body": "첫 발 쏘던 날, 어깨는 어땠나요? 1 멀쩡, 2 멍.\n\n총알은 초속 920m로 앞으로 나가고 총은 뒤로 밀립니다. 총 안에서 터진 화약 가스가 양쪽을 똑같이 밀기 때문이에요. 앞으로는 총알을, 뒤로는 노리쇠와 총을 밉니다.\n\n5.56mm 총알 하나는 약 4g, K2 소총은 탄창 없이 3kg 남짓이라 무게 차이가 800배를 넘습니다. 총알만 놓고 계산하면 총은 초속 약 1m로 뒤로 가요. 총구로 뿜어 나가는 가스도 총을 한 번 더 밉니다.\n\n그래서 개머리판을 어깨에 꽉 붙이라고 하죠. 붙이면 총과 몸이 한 덩어리가 되고, 무거운 덩어리는 덜 밀립니다. 떨어져 있으면 총만 혼자 튀어 어깨를 때려요.\n\n첫 발 쏘고 제일 놀랐던 사람, 지금 떠오르는 얼굴이 있나요?\n\n※ 그림은 개략도이고 초속 약 1m는 화약 가스를 뺀 계산값입니다. 제원은 공개 백과 기준이에요.",
+  "insta": "첫 발 쏘던 날, 어깨는 어땠나요? 🎯\n\n1 멀쩡\n2 멍\n\n총알은 초속 920m로 앞으로 가는데 총은 왜 뒤로 튈까요? 어깨에 꽉 붙이라던 말에도 이유가 있었습니다. 영상에서 확인해 보세요.\n\n이런 의외의 원리, 프로필에 더 있어요 👉 @mili__dot\n\n🌏 After your first rifle shot, was your shoulder 1 fine or 2 bruised? English subtitles included.",
+  "question": "💬 첫 발 쏘고 제일 놀란 사람, 누가 떠오르나요?"
+ },
+ "tr": {
+  "총의 반동": "Rifle recoil",
+  "첫 발 쏘던 날 내 어깨는?": "Your shoulder on day one?",
+  "멀쩡": "Fine",
+  "멍": "Bruised",
+  "총알은 초속 920m": "The bullet: 920 m/s",
+  "그런데 총은 뒤로?": "But the gun goes back?",
+  "작용 = 반작용 미는 만큼 밀린다": "Action = reaction",
+  "총알은 앞으로": "Bullet: forward",
+  "총은 뒤로": "Gun: back",
+  "총 안을 잘라 보면 가스가 양쪽을 민다": "Gas pushes both ways",
+  "총을 뒤로": "Gun: back",
+  "총알을 앞으로": "Bullet: forward",
+  "5.56mm 총알 하나 약 4g": "One bullet: about 4 g",
+  "K2 소총, 탄창 없이 3kg 남짓": "K2, no magazine: 3 kg+",
+  "총은 총알보다 800배 넘게 무겁다": "Over 800 times heavier",
+  "총알 1발": "1 bullet",
+  "총알 800발+": "800+ bullets",
+  "소총": "Rifle",
+  "총이 밀리는 속도 초속 약 1m": "Gun moves back: ~1 m/s",
+  "총알만 계산 · 가스 빼고": "Bullet only, gas not counted",
+  "총구 끝에서 한 번 더 가스도 총을 민다": "Muzzle gas pushes too",
+  "어깨에서 떨어지면 총이 어깨를 때린다": "Loose: it hits you",
+  "틈": "Gap",
+  "어깨에 꽉 붙이면 총 + 몸 한 덩어리": "Tight: gun + body as one",
+  "꽉 밀착": "Held tight",
+  "이런 원리는 프로필에 더": "More on our profile",
+  "반동으로 밀리는 정도": "Kick",
+  "총만": "Gun only",
+  "총 + 몸": "Gun + body",
+  "첫 발 쏘고 제일 놀란 그 사람": "The one who jumped most",
+  "첫 발은": "First shot?",
+  "덤덤": "Calm",
+  "떨림": "Shaky",
+  "어깨는": "Shoulder?"
  }
 }
