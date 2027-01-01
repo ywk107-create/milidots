@@ -35,6 +35,8 @@
 - 점검은 contact.png 1장(0·2·5·10·20초·마지막 프레임)으로: 빈 배경 / 접지 그림자 / 명암 3단계 / 전경 / 카메라 움직임 / 큰 숫자 / 블러 여부
 - 출력은 `out/<ID>/`(mp4·contact.png·upload.txt·thumb.png). 렌더·`px.publish` 뒤 **썸네일 `python mil/px_thumb.py <ID>`** 필수(대본 `thumb`의 `lines`·`hl`·`t`=대표 프레임 초, `out/<ID>/thumb.png`. 옛 `mil/thumb.py`는 MD98까지용). 대본·사실 기록은 그대로 `mil/specs/<ID>.json`에 `verified`·`sources`·`post`
 
+- **한글·영어 함께(사용자 지시 2027-01-01, MD109부터·132 제외)**: 하단 자막은 한글 14px와 영어 14px 두 줄(beats의 `en`·`enhl`), 화면 글자는 대본 `tr`의 영어 짝, 표지 `thumb.en`, 해시태그는 5개(영어 2개 이상). UP·STOP·VS·SPEED처럼 쉬운 말은 영어만. 본보기 MD118, 도우미 `px.en`·`px.head`·`px_vote.sub`. 짝이 없으면 렌더가 멈추고 `px_vote.py <ID> --labels`가 찾아 준다
+
 ## 화풍 v3 = 모든 새 편의 화질 기준 (사용자 승인 2026-12-24, MD131부터. 장비가 없는 편도 같은 수준)
 - 기준 그림: `out/px3/stills_contact.png`, 예시 편 `mil/px_md131.py`. v2 규칙·브랜드 층·안전 영역은 그대로 두고 그림 품질만 올린다
 - 공용 도구 `mil/px_look.py`(맨 위 설명): 색 18개 한 벌(남색 하늘·노을 띠·흙·올리브·금속·크림·금색·빨강), `sky`·`ridge` 배경, `toon3` 3D→도트, `fire`·`smoke`·`dust`·`debris`·`light_splash`·`streaks` 효과, `hatch` 단면 금속 결, `title` 큰 외곽선 숫자. 새 효과는 편 안에 만들지 말고 여기에 추가

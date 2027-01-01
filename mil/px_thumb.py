@@ -39,12 +39,14 @@ def outline_text(d, xy, s, font, fill, w=2):
 def make(spec):
     sid = spec["id"]; th = spec.get("thumb") or {}; mem = spec.get("series") == MEMORIAL
     hl = th.get("hl"); hc = CREAM[2] if mem else GOLD[1]; base = CREAM[1]
+    px._ID[0] = int(sid[2:]); px._SPEC.clear(); px._SPEC.update(spec)          # 번호표 영어 짝도 표지에 나오게
     im = scene(sid, th.get("t", 2.0))
     im = Image.fromarray((np.asarray(im) * (0.7 if mem else 0.8)).astype(np.uint8))   # 한 단계 어둡게(평평하게, 그라데이션 없음)
     rows = []   # (문자열, 글꼴 or None=큰 숫자, 높이)
     for ln in lines_of(spec):
         if hl and ln.strip() == hl and FB33.getlength(ln) * 4 / 3 <= 320: rows.append((ln, None, 48))
         else: rows.append((ln, FB33, 40))
+    if px.cap2() and th.get("en"): rows.append((th["en"], px.FB22, 30))       # 표지 영어 한 줄(109번부터)
     # 천장에 매단 큰 명판: 위 간판 자리(격자 y 14~)를 덮고, 글자는 3:4 안전영역(y 80~) 안 아래쪽에
     x0, x1, y0 = 8, W - 8, 14
     ty = 108; y1 = max(196, ty + sum(h for _, _, h in rows) + 14)
@@ -68,7 +70,7 @@ def make(spec):
         if f is None:   # 강조어만 있는 줄: 22px 글꼴 2배 큰 숫자(그림자)
             big(im, (W // 2, y + h // 2), s, hc, scale=2); d = ImageDraw.Draw(im)
         else:
-            x = (W - f.getlength(s)) / 2; parts = [(s, base)]
+            x = (W - f.getlength(s)) / 2; parts = [(s, base)]; assert x >= 14, (sid, "표지 글이 너무 김", s)
             if hl and hl in s:
                 i = s.index(hl); parts = [(s[:i], base), (hl, hc), (s[i + len(hl):], base)]
             for part, col in parts:

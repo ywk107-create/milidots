@@ -7,6 +7,7 @@ W, H, S = 360, 640, 3
 FD = __import__("os").path.join(__import__("os").path.dirname(__file__), "..", "engine", "fonts")
 def _f(n, s): f = ImageFont.truetype(f"{FD}/{n}", s); return f
 F11, FB11, FB22 = _f("Galmuri11.ttf", 11), _f("Galmuri11-Bold.ttf", 11), _f("Galmuri11-Bold.ttf", 22)
+F14, CAP_W = _f("Galmuri14.ttf", 14), 265          # 하단 자막 글꼴과 한 줄 너비(px)
 B4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
 
 # ---- 팔레트 (어두운 채널 톤). 램프 = (그림자, 기본, 하이라이트) ----
@@ -45,11 +46,20 @@ def panel(d, box, ramp, ink=True, bevel=1, light="tl"):
 def screw(d, x, y, ramp=STEEL):
     d.rectangle([x - 1, y - 1, x + 1, y + 1], fill=ramp[0]); d.point((x - 1, y - 1), fill=ramp[2])
 
+_KO, _REC = set(), []                                                                   # 점검 때만(_REC에 값을 넣으면) 화면에 찍힌 한글을 모은다
+def has_ko(s): return any("가" <= c <= "힣" for c in str(s))
+def en(s):
+    """화면 글자의 영어 짝(대본 "tr": {"무게": "Weight"}). 109번부터 한글인데 짝이 없으면 멈춘다. 누구나 아는 말(UP·STOP·VS)은 처음부터 영어로만 쓴다(사용자 지시 2027-01-01)"""
+    if not s or not cap2() or not has_ko(s): return None
+    e = _spec().get("tr", {}).get(s)
+    if not e: raise ValueError(f'영어 짝 없음: 대본 "tr"에 "{s}"를 넣는다')
+    return e
 def text(d, xy, s, c, f=FB11, anchor="la"):
-    d.fontmode = "1"; d.text(xy, s, fill=c, font=f, anchor=anchor)
+    _KO.add(s) if _REC and has_ko(s) else None; d.fontmode = "1"; d.text(xy, s, fill=c, font=f, anchor=anchor)
 
 def big(im, xy, s, c, scale=2, f=FB22, shadow=INK, anchor="mm"):
     """큰 숫자: 22px 픽셀 글꼴을 격자 정수배로 키워 그림자와 함께 찍는다"""
+    _KO.add(s) if _REC and has_ko(s) else None
     l, t, r, b = f.getbbox(s); m = Image.new("L", (r - l + 2, b - t + 2)); md = ImageDraw.Draw(m); md.fontmode = "1"
     md.text((1 - l, 1 - t), s, fill=255, font=f); m = m.resize((m.width * scale, m.height * scale), Image.NEAREST)
     x, y = xy; w, h = m.size
@@ -74,19 +84,70 @@ def sign(im, box, title=None, chains=True, ramp=CREAM, frame=STEEL):
 
 def tag(im, xy, s, on=True, ramp=CREAM, anchor="l"):
     """작은 명판 라벨 (지시선 끝에 붙는 것)"""
-    d = ImageDraw.Draw(im); w = int(FB11.getlength(s)) + 10; x, y = xy
+    e = en(s); d = ImageDraw.Draw(im); w = int(max(FB11.getlength(s), FB11.getlength(e or ""))) + 10; x, y = xy; hh = 29 if e else 15
     if anchor == "r": x -= w
-    x, y = _fit(x, y, w, 15)
+    x, y = _fit(x, y, w, hh)
     rp = ramp if on else NIGHT
-    d.rectangle([x + 2, y + 2, x + w + 2, y + 17], fill=INK); panel(d, [x, y, x + w, y + 15], rp)
+    d.rectangle([x + 2, y + 2, x + w + 2, y + hh + 2], fill=INK); panel(d, [x, y, x + w, y + hh], rp)
     screw(d, x + 3, y + 3); text(d, (x + 5 + 1, y + 2), s, INK if on else NIGHT[2], FB11)
-    return (x, y, x + w, y + 15)
+    if e: text(d, (x + 6, y + 15), e, INK if on else NIGHT[2], FB11)
+    return (x, y, x + w, y + hh)
 
 def leader(d, pts, c=GOLD[1]):
     """지시선: 끝점에 점, 꺾은선 1px"""
     d.line(pts, fill=c, width=1); x, y = pts[:2]; d.rectangle([x - 1, y - 1, x + 1, y + 1], fill=c, outline=INK)
 
+# 14px 글꼴을 한 칸 겹쳐 굵게 그리면 빗금이 있는 영어 글자만 뭉개지거나 끊겨서 직접 찍는다(대문자 13줄, 소문자 9줄, y는 아래로 3줄 더)
+_V = ["##.....##"] * 3 + [".##...##."] * 3 + ["..##.##.."] * 2 + ["...###..."]
+_WW = {"W": ["##..##..##"] * 11 + ["##.####.##", ".###..###."], "w": ["##..##..##"] * 7 + ["##.####.##", ".###..###."],
+       "A": ["...###..."] * 2 + ["..##.##.."] * 3 + [".##...##."] * 3 + [".#######."] + ["##.....##"] * 4,
+       "V": ["##.....##"] * 5 + [".##...##."] * 4 + ["..##.##.."] * 2 + ["...###..."] * 2, "v": _V, "y": _V + ["...##....", "..##.....", "###......"],
+       "M": ["##......##", "###....###", "####..####"] + ["##.####.##"] * 2 + ["##..##..##"] * 2 + ["##......##"] * 6}
+def cap_w(s): return sum(len(_WW[c][0]) + 2 if c in _WW else F14.getlength(c) for c in s)
+def _cap_line(d, x, y, s, hl, col=None):
+    a, b = s.split(hl, 1) if hl and hl in s else (s, ""); hl = hl if hl and hl in s else ""; base = y + F14.getbbox("x")[3]
+    for part, c in ((a, col or CREAM[1]), (hl, GOLD[1]), (b, col or CREAM[1])):
+        for ch in part:
+            if ch in _WW:
+                g = _WW[ch]; d.point([(x + 1 + i, base - len(g) + j + (3 if ch == "y" else 0)) for j, r in enumerate(g) for i, q in enumerate(r) if q == "#"], fill=c); x += len(g[0]) + 2
+            else: text(d, (x, y), ch, c, F14); text(d, (x + 1, y), ch, c, F14); x += int(F14.getlength(ch))
+
+def en_out(h, x, y, s, c=CREAM[2], w=2):
+    """한글 s의 영어 짝을 그림 위에 바로(외곽선 14px 굵게, 가운데 x·윗선 y). 카드 없이 하늘에 쓴 제목 아래에"""
+    e = en(s)
+    if not e: return
+    m = Image.new("L", (int(cap_w(e)) + 4, 22)); _cap_line(ImageDraw.Draw(m), 1, 1, e, None, 255); x0, y0 = int(x - m.width / 2), int(y)
+    for dx in range(-w, w + 1):
+        for dy in range(-w, w + 2): h.paste(INK, (x0 + dx, y0 + dy), m)
+    h.paste(c, (x0, y0), m)
+
 def caption(im, s, hl=None):
+    """하단 자막. 109번부터(132 제외) 한국어와 영어를 같은 크기(14px)·같은 강조색의 두 줄로(사용자 지시 2027-01-01). 영어는 대본 beats의 "en", 강조는 "enhl"."""
+    if not cap2(): return _caption1(im, s, hl)
+    q = next((b for b in _spec().get("beats", ()) if b["caption"] == s), {}); en = q.get("en")
+    d = ImageDraw.Draw(im); y, x0, x1 = SAFE_B - 31, SAFE_L, SAFE_R2 - 3; h = 43 if en else 25
+    d.rectangle([x0 + 2, y + 2, x1 + 2, y + h + 2], fill=INK); panel(d, [x0, y, x1, y + h], NIGHT, bevel=1); d.rectangle([x0, y, x0 + 14, y + 2], fill=GOLD[1])
+    _cap_line(d, x0 + 8, y + 6, s, hl)
+    if en: _cap_line(d, x0 + 8, y + 24, en, q.get("enhl"))
+
+_ID = [0]                                                                           # 썸네일처럼 편 스크립트 밖에서 그릴 때 편 번호
+def cap2(n=None): n = (_ID[0] or _ep()) if n is None else n; return n >= 109 and n != 132          # 108까지와 132는 이미 올라간 편
+def cap_errors(s):
+    """자막·해시태그 검사: 한국어·영어 각각 한 줄, 영어 강조어, 해시태그 5개(인스타 상한) 중 영어 2개 이상"""
+    if not cap2(int(s["id"][2:])): return []
+    ko = lambda x: any("가" <= c <= "힣" for c in x); r = []
+    for b in s["beats"]:
+        k, e, h = b["caption"], b.get("en", ""), b.get("enhl", "")
+        if cap_w(k) > CAP_W: r.append(f"자막이 {int(cap_w(k)) - CAP_W}px 김: {k}")
+        if not e or ko(e): r.append(f"영어 자막(en) 없음: {k}")
+        elif cap_w(e) > CAP_W: r.append(f"영어가 {int(cap_w(e)) - CAP_W}px 김: {e}")
+        if b.get("hl") and (not h or h not in e): r.append(f"영어 강조어(enhl)가 영어 자막에 없음: {e}")
+    if not (s.get("thumb") or {}).get("en"): r.append("표지 영어(thumb.en) 없음")
+    t = s.get("tags") or []
+    if len(t) != 5 or sum(not ko(x) for x in t) < 2 or "#shorts" in t: r.append("해시태그는 5개, 그중 영어 2개 이상(#shorts는 빼기)")
+    return r
+
+def _caption1(im, s, hl=None):
     """하단 자막 1줄 (화면 맨 아래 명판형 바)"""
     d = ImageDraw.Draw(im); y, x0, x1 = (SAFE_B - 27, SAFE_L, SAFE_R2 - 3) if safe_on() else (596, 6, W - 8)
     d.rectangle([x0 + 2, y + 2, x1 + 2, y + 26], fill=INK); panel(d, [x0, y, x1, y + 24], NIGHT, bevel=1)
@@ -197,12 +258,13 @@ def point_on(pts, u):
 
 def chip(im, xy, s, ramp=GOLD, anchor="l"):
     """HUD 숫자 칩: 짙은 판 + 강조색 글자 + 왼쪽 띠 (숫자를 남겨 두는 용도)"""
-    d = ImageDraw.Draw(im); w = int(FB11.getlength(s)) + 12; x, y = xy
+    e = en(s); d = ImageDraw.Draw(im); w = int(max(FB11.getlength(s), FB11.getlength(e or ""))) + 12; x, y = xy; hh = 29 if e else 15
     if anchor == "r": x -= w
     elif anchor == "m": x -= w // 2
-    x, y = _fit(x, y, w, 15)
-    d.rectangle([x + 2, y + 2, x + w + 2, y + 17], fill=INK); panel(d, [x, y, x + w, y + 15], NIGHT); d.rectangle([x, y, x + 2, y + 15], fill=ramp[1])
-    text(d, (x + 7, y + 2), s, ramp[2], FB11); return (x, y, x + w, y + 15)
+    x, y = _fit(x, y, w, hh)
+    d.rectangle([x + 2, y + 2, x + w + 2, y + hh + 2], fill=INK); panel(d, [x, y, x + w, y + hh], NIGHT); d.rectangle([x, y, x + 2, y + hh], fill=ramp[1])
+    if e: text(d, (x + 7, y + 15), e, CREAM[1], FB11)
+    text(d, (x + 7, y + 2), s, ramp[2], FB11); return (x, y, x + w, y + hh)
 
 def rocket2d(d, x, y, L, D, ang=0.0, ramp=CREAM, flame=False, t=0.0):
     """옆에서 본 작은 로켓(몸통·머리 창·날개) — 회전각 ang(라디안). 멀리 나는 로켓·발사 순간용"""
@@ -327,7 +389,7 @@ def safe_on():
     if SAFE is not None: return SAFE
     return _ep() >= 100
 def _hidden():
-    m = np.zeros((H, W), bool); m[:SAFE_T] = m[SAFE_B:] = True; m[:, :SAFE_L] = m[:, SAFE_R:] = True; m[SAFE_Y2:, SAFE_R2:] = True; return m
+    m = np.zeros((H, W), bool); m[:SAFE_T] = m[SAFE_B + (15 if cap2() else 0):] = True; m[:, :SAFE_L] = m[:, SAFE_R:] = True; m[SAFE_Y2:, SAFE_R2:] = True; return m
 def safe_check(h):
     """글자층(자홍 = 투명)이 가려지는 자리에 있으면 렌더를 멈춘다"""
     bad = (np.asarray(h) != (255, 0, 255)).any(-1) & _hidden()
@@ -536,6 +598,12 @@ def brackets(d, box, c, L=7, g=3):
         d.line([x, y, x + sx * L, y], fill=c, width=2); d.line([x, y, x, y + sy * L], fill=c, width=2)
 
 _NUM = {}
+RED_EN = (92, 26, 22)                                                          # 크림 종이 위 영어
+def head(d, x0, x1, y, s):
+    """카드 작은 제목: 한글과 영어 짝을 한 줄에. 번호 탭(왼쪽 26px)을 피해 가운데. 넘치면 멈추니 영어를 짧게 줄인다"""
+    e = en(s) or ""; a = FB11.getlength(s); w = a + 7 + FB11.getlength(e); lo, hi = x0 + 27, x1 - 7
+    if w > hi - lo: raise ValueError(f"카드 작은 제목이 {int(w - (hi - lo)) + 1}px 김: {s} {e}")
+    q = int(min(max((x0 + x1 - w) / 2, lo), hi - w)); text(d, (q, y), s, INK, FB11, "lt"); text(d, (int(q + a + 7), y), e, RED_EN, FB11, "lt")
 def brand_card(im, box, title=None, ramp=CREAM):
     """작전 문서 카드: 크림 종이 + 외곽선 + 드롭 그림자 + 금색 모서리 괄호 + 번호 탭(01, 02…)"""
     d = ImageDraw.Draw(im); x0, y0, x1, y1 = box; mem = memorial()
@@ -546,7 +614,8 @@ def brand_card(im, box, title=None, ramp=CREAM):
     if not mem:
         k = _NUM.setdefault(title or f"{x0},{x1}", len(_NUM) + 1); s = f"{k:02d}"
         w = int(FB11.getlength(s)) + 6; d.rectangle([x0 + 4, y0 + 4, x0 + 4 + w, y0 + 17], fill=GOLD[1], outline=INK); text(d, (x0 + 7, y0 + 5), s, INK, FB11)
-    if title: text(d, ((x0 + x1) // 2, y0 + 14), title, INK, FB11, "mt")   # 제목 위치는 예전 명판과 같게(편 스크립트 배치 유지)
+    if title and en(title): head(d, x0, x1, y0 + 14, title)
+    elif title: text(d, ((x0 + x1) // 2, y0 + 14), title, INK, FB11, "mt")   # 제목 위치는 예전 명판과 같게(편 스크립트 배치 유지)
     return d
 
 def crosshair(d, cx, cy, r, c):
@@ -555,7 +624,8 @@ def crosshair(d, cx, cy, r, c):
 def brand_bar(h):
     """맨 위 띠: [시리즈] [부제]  ……  ⌖ 밀리도트 (카메라와 무관하게 고정)"""
     sp = _spec(); d = ImageDraw.Draw(h); mem = memorial(); safe = safe_on(); x, y = (SAFE_L, SAFE_T) if safe else (4, 0)   # 간판(y0≥14)과 안 겹치게 맨 위 12px 띠
-    for s, bg, fg in ((sp.get("series", ""), STEEL[1] if mem else GOLD[1], INK), (sp.get("sub", ""), NIGHT[1], CREAM[1])):
+    sub = sp.get("sub", ""); sub += " " + sp.get("tr", {}).get(sub, "") if cap2() and sp.get("tr", {}).get(sub) else ""
+    for s, bg, fg in ((sp.get("series", ""), STEEL[1] if mem else GOLD[1], INK), (sub, NIGHT[1], CREAM[1])):
         if not s: continue
         w = int(FB11.getlength(s)) + 8; d.rectangle([x, y, x + w, y + 13], fill=bg, outline=INK)
         text(d, (x + 4, y + 2), s, fg, FB11); x += w + 2

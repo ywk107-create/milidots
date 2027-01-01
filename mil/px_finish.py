@@ -43,6 +43,8 @@ def index():
 def one(q, render):
     import px
     t0 = time.time(); od = f"out/{q}"; spec = f"mil/specs/{q}.json"
+    bad = px.cap_errors(json.load(open(spec, encoding="utf-8")))          # 렌더 전에 먼저 잡는다
+    if bad: return f"{q} 불합격: " + " / ".join(bad)
     if render:
         os.makedirs(od, exist_ok=True)
         with open(f"{od}/finish.log", "w", encoding="utf-8") as log:

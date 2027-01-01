@@ -186,7 +186,7 @@ def streaks(im, x, y, ang, spread, n, r0, r1, seed=1, cols=(K[5], K[4])):
 
 def title(im, x, y, s, c=CREAM[2], scale=2, f=FB22, w=2):
     """외곽선 도트 글자(가운데 맞춤). 반환: (x0,y0,x1,y1)"""
-    l, t, r, b = f.getbbox(s); m = Image.new("L", (r - l, b - t)); d = ImageDraw.Draw(m); d.fontmode = "1"; d.text((-l, -t), s, fill=255, font=f); m = m.resize((m.width * scale, m.height * scale), Image.NEAREST)
+    px._KO.add(s) if px._REC and px.has_ko(s) else None; l, t, r, b = f.getbbox(s); m = Image.new("L", (r - l, b - t)); d = ImageDraw.Draw(m); d.fontmode = "1"; d.text((-l, -t), s, fill=255, font=f); m = m.resize((m.width * scale, m.height * scale), Image.NEAREST)
     x0, y0 = x - m.width // 2, y
     for dx in range(-w, w + 1):
         for dy in range(-w, w + 3): im.paste(INK, (x0 + dx, y0 + dy), m)
