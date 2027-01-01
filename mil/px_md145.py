@@ -1,14 +1,16 @@
-"""MD145 인공위성은 지금도 떨어지는 중(원리 과학, 픽셀 v3, 36초, 우주). 3D = mil/assets_px_orb.py → px3/MD145. 특정 위성의 궤도·성능 없음, 속도·바퀴 수·중력 90%는 모두 우주정거장 기준.
-흐름: 위성이 지구로 떨어지다 빗나간다 → 선실에 둥둥, 중력이 0? → 저울로 재니 약 90% → 중력이 당기는데 왜 안 떨어지나 → 사실은 계속 떨어진다 → 공을 점점 세게 던진다 → 한 바퀴 돌아온다 → 우주정거장 속도 → 하루 16바퀴, 다시 첫 장면
+"""MD145 인공위성은 지금도 떨어지는 중(원리 과학, 픽셀 v3, 35.6초 참여형, 우주). 3D = mil/assets_px_orb.py → px3/MD145. 특정 위성의 궤도·성능 없음, 속도·바퀴 수·중력 90%는 모두 우주정거장 기준.
+참여형: 우주엔 중력이 없다? O X(둥둥 뜬 선실) → 저울로 재니 중력 막대가 거의 안 줄어든다(약 90%), X가 정답 → 그럼 위성은 떨어지는 중? → … → 몰랐다 1 알았다 2(선실을 거꾸로 돌려 첫 장면과 이어짐). 가운데는 옛 시각 V.pace
+옛 흐름: 위성이 지구로 떨어지다 빗나간다 → 선실에 둥둥, 중력이 0? → 저울로 재니 약 90% → 중력이 당기는데 왜 안 떨어지나 → 사실은 계속 떨어진다 → 공을 점점 세게 던진다 → 한 바퀴 돌아온다 → 우주정거장 속도 → 하루 16바퀴, 다시 첫 장면
 사용은 mil/px_template.py와 같다"""
 import math, os, random, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 from px_kit3 import *
+import px_vote as V
 import px_orb_mat as CM; CM.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "lab"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 35.7; TO = 36.0; BGM = "lab"
 ep = Ep(ID, T, D, colors=60); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 3.5, 8.0, 12.0, 16.5, 21.0, 25.5, 29.5, 33.0; F = 15
 K0 = lambda n, i: f"{n}{i:03d}"
@@ -144,27 +146,31 @@ def s8(t):
 LP, LD_ = .15, 2.0; TJ = .62
 def laps(u): return int(clamp((u - LP) / LD_ * 16 + 1, 0, 16))
 def s9(t):
-    u = t - T9; im, a = lay("i", fr(t, T9, 45), halo(space(t, 12), CI, RG, .12, t)); w = seg(t, T - TJ, T)
+    u = t - T9; im, a = lay("i", fr(t, T9, 45), halo(space(t, 12), CI, RG, .12, t)); w = 0
     if w > 0:                                                                                               # 아래로 훑어 첫 장면(떨어지는 위성)으로 이어진다
         k = int(round(H * ease_(w))); n = Image.new("RGB", (W, H)); n.paste(im, (0, -k)); n.paste(s1(0), (0, H - k)); im = n
     return im
 
 # ---------------- 글자(고정층) ----------------
 def card(h, t, no, t0, small, large, c=INK, t1=None, hold="?"):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 150 + k + k2), large if on else hold, c if on else INK, FB22, "mt")
+    px._NUM["34,326"] = {3: 2, 1: 3}.get(no, no); k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 140 + k + k2), large if on else hold, c if on else L.RED, FB22, "mt")
+    s = f"{small} {large}" if on else f"{small} {hold}"; V.sub(h, 180, 168 + k, s if s in px._spec().get("tr", {}) else f"{small} ?" if not on else s)
+YMIN = 0
+_tag = tag
+def tag(h, p, q, s): _tag(h, p, (q[0], min(max(q[1], YMIN), 446)), s)
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k][:2])
-def chip(h, t, t0, s, x=22, y=462): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
+def chip(h, t, t0, s, x=22, y=444): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
 def big(h, x, y, s, c, sc=2):
     """큰 외곽선 글자. 앱 안전 영역 안으로 자동으로 밀고, 넓으면 한 단계 줄인다"""
     l, tp, r, b = FB22.getbbox(s); R = 292 if y + (b - tp) * sc > 284 else 340
     while sc > 1 and (r - l) * sc > R - 20 - 6: sc -= 1
-    w = (r - l) * sc / 2 + 4; y = min(y, 476 - (b - tp) * sc) if y > 300 else y; L.title(h, int(clamp(x, 20 + w, R - w)), int(y), s, c, sc)
+    w = (r - l) * sc / 2 + 4; e = s in px._spec()["tr"]; y = min(y, (458 if e else 476) - (b - tp) * sc) if y > 300 else y; q = L.title(h, int(clamp(x, 20 + w, R - w)), int(y), s, c, sc)
+    if e: px.en_out(h, (q[0] + q[2]) // 2, q[3] + 3, s)
 CR = (255, 96, 76)
 def o1(h, t):
-    card(h, t, 1, -1, "인공위성은 지금도", "떨어지는 중?", L.RED)
+    card(h, t, 1, -1, "그럼 인공위성은", "떨어지는 중?", L.RED)
     if .25 < t < 1.15: big(h, 270, 204, "어어?", GOLD[1], 3)
     if 1.3 < t < 2.2: big(h, 90, 420, "휙!", CREAM[2], 3 if t > 1.4 else 4)
-    if t > 2.0: chip(h, t, 2.0, "위성은 왜 땅에 안 닿을까?")
 def o2(h, t):
     u = t - T2; i = fr(t, T2, 68); card(h, t, 2, T2 + .1, "우주에는", "중력이 있다!", L.RED, T2 + 2.7, "중력이 0일까?")
     if .3 < u < 1.5: big(h, 70, 420, "둥둥", CREAM[2], 2)
@@ -172,7 +178,9 @@ def o2(h, t):
     if u > 2.7: big(h, 160, 380, "아니다!", CR, 4 if u < 2.82 else 3)
     if u > 3.2: chip(h, t, T2 + 3.2, "저울로 직접 재 보자")
 def o3(h, t):
-    u = t - T3; i = fr(t, T3, 60); card(h, t, 3, T3 + .1, "우주정거장 높이 중력", "땅의 약 90%!", L.RED, T3 + 1.75, "얼마나 될까?"); x, y = at("c", i, t, "d1"); u > .15 and tag(h, (x - 44, y + 52), (22, 206), "상상의 탑")
+    u = t - T3; i = fr(t, T3, 60); card(h, t, 3, T3 + .1, "우주정거장 높이 중력", "땅의 약 90%!", L.RED, T3 + 1.75, "얼마나 될까?"); x, y = at("c", i, t, "d1"); .15 < u < 1.45 and tag(h, (x - 44, y + 52), (22, 236), "상상의 탑")
+    V.gauge(h, 84, 214, "중력", None, u=1 - .10 * ease_(seg(u, 1.05, 1.75)) + .008 * math.sin(t * 9), t=t, t0=T3 + .2, w=124, n=20, red=2)
+    V.badge(h, 46, 262, "O", t, T3 + 1.45, 2, "out", T3 + 1.95); V.badge(h, 100, 262, "X", t, T3 + 1.5, 2, "win", T3 + 1.95)
     if u > .75: x, y = at("c", i, t, "d0"); big(h, x, 438, "100", CREAM[2], 2)
     if u > 1.75: x, y = at("c", i, t, "d1"); big(h, x - 6, 438, "약 90", GOLD[1], 2)
 def o4(h, t):
@@ -193,7 +201,7 @@ def o6(h, t):
 def o7(h, t):
     u = t - T7; i = fr(t, T7, 60); card(h, t, 7, T7 + .1, "충분히 빠르면", "떨어져도 빗나간다", L.RED, T7 + 2.1, "어디로 떨어질까?")
     if .55 < u < 1.2: big(h, 270, 204, "슝!", GOLD[1], 2)
-    if 1.25 < u < 2.35: chip(h, t, T7 + 1.25, "떨어지는 만큼 땅도 휘어 있다", 22, 198)
+    if 1.25 < u < 2.35: chip(h, t, T7 + 1.25, "떨어지는 만큼 땅도 휘어 있다", 22, 200)
     if 2.6 < u: big(h, 160, 326, "한 바퀴!", GOLD[1], 2)
     if u > 2.4: chip(h, t, T7 + 2.4, "하늘과 우주 원리는 프로필에 더 있다")
 def o8(h, t):
@@ -202,7 +210,7 @@ def o8(h, t):
     if .7 < u < 2.3: tag(h, at("h", i, t, "s"), (190, 206), "우주정거장")
 def o9(h, t):
     u = t - T9; card(h, t, 9, T9 + .1, "그래서 우주정거장은", "하루 약 16바퀴", L.RED)
-    if u > LP and t < T - TJ + .1: n = laps(u); big(h, 160, 416, f"{n}바퀴", GOLD[1], 3 if n == 16 and u < 2.2 else 2)
+    if u > LP and t < T - TJ + .1: n = laps(u); big(h, 160, 396, f"{n}바퀴", GOLD[1], 3 if n == 16 and u < 2.2 else 2); px.en_out(h, 160, 452, "바퀴")
 P1 = lambda t, ts, k=.05: sum(k * math.exp(-(t - a) * 9) for a in ts if t >= a)
 ep.scenes = [(0, s1, lambda t: (180, 340, 1.0 + .05 * seg(t, 1.2, T2) * (1 - seg(t, 3.0, T2) * 0)), o1), (T2, s2, lambda t: (180, 330, 1.0 + P1(t, (T2 + 2.7,), .05) + .05 * seg(t, T2, T3)), o2), (T3, s3, lambda t: (180, 360, 1.0 + P1(t, (T3 + 1.75,), .05) + .06 * seg(t, T3, T4)), o3),
              (T4, s4, lambda t: (180, 330, 1.0 + P1(t, (T4 + .75,), .07) + .05 * seg(t, T4, T5)), o4), (T5, s5, lambda t: (180, 340, 1.0), o5), (T6, s6, lambda t: (180, 340, 1.0 + P1(t, [T6 + a + b for a, b in zip(TH, DUR)], .03)), o6),
@@ -213,9 +221,30 @@ SFX += [(T2, "whoosh_soft"), (T2 + .3, "pop_low"), (T2 + .8, "blip_soft"), (T2 +
 SFX += [(T4, "whoosh_soft"), (T4 + .55, "whoosh_rise"), (T4 + .75, "hit_crunch"), (T4 + .77, "pop_low"), (T4 + 1.6, "blip"), (T4 + 2.6, "pop_low"), (T4 + 3.3, "blip_soft"), (T4 + 3.9, "tick"), (T5, "whoosh_soft"), (T5 + .5, "tick"), (T5 + 1.0, "whoosh_soft"), (T5 + 1.7, "jingle_up"), (T5 + 2.5, "blip"), (T5 + 3.1, "pop_low"), (T5 + 3.8, "blip_soft")]
 SFX += [(T6, "whoosh_soft")] + [(T6 + a, "whoosh_rise") for a in TH] + [(T6 + a + b, "hit_crunch") for a, b in zip(TH, DUR)] + [(T6 + a + b + .1, "pop_8bit") for a, b in zip(TH, DUR)] + [(T7, "whoosh_soft"), (T7 + OB, "launch_roar"), (T7 + 1.25, "blip"), (T7 + 1.7, "whoosh_soft"), (T7 + 2.1, "blip_soft"), (T7 + 2.6, "jingle_up"), (T7 + 3.3, "coin_get")]
 SFX += [(T8, "launch_roar"), (T8 + .1, "whoosh_rise")] + [(T8 + .3 + .13 * k, "tick") for k in range(8)] + [(T8 + 1.35, "jingle_up"), (T8 + 2.1, "blip_soft"), (T8 + 2.6, "whoosh_rise"), (T9, "whoosh_soft")] + [(T9 + LP + LD_ / 16 * k, "tick") for k in range(16)] + [(T9 + LP + LD_, "coin_get"), (T - TJ, "whoosh_rise")]
-SFX.sort()
+# ---------------- 참여형: O X·시각 맞추기·마지막 ----------------
+ROWS = [(ep.scenes[2], T3, T4, 3.9), (ep.scenes[0], 0, 3.3, 3.0), (ep.scenes[3], T4, T5, 3.7), (ep.scenes[4], T5, T6, 4.0), (ep.scenes[5], T6, T7, 4.1), (ep.scenes[6], T7, T8, 3.7), (ep.scenes[7], T8, T9, 3.0), (ep.scenes[8], T9, 35.9, 2.9)]; N = [3.6]
+for q_ in ROWS: N.append(round(N[-1] + q_[3], 3))
+NZ = N[-1]
+def cabin(i, t): return L.dust(lay("b", max(0, min(67, i)), space(t, 20))[0], t, 16, 7, 190, 600, -10, (CREAM[2], AIR[1], CREAM[1]))
+def ox(h, t, hot, t0=-1): V.badge(h, 56, 414, "O", t, t0, 3, "hot" if hot == 0 else ""); V.badge(h, 258, 414, "X", t, t0 + .15, 3, "hot" if hot == 1 else "")
+def o0(h, t):
+    V.ask(h, t, -1, "우주엔 중력이", "없다?"); V.timer(h, t, .9, 3.5); ox(h, t, V.turn(t, .9, 2, .33))
+    if .4 < t < 3.2: tag(h, at("b", fr(t, 0, 68), t, "wat"), (22, 300), "물방울도 둥둥")
+def oZ(h, t): V.ask(h, t, NZ + .05, "우주에도 중력이 있다", "알고 있었나?"); hot = V.turn(t, NZ + 1.1, 2, .38); V.badge(h, 74, 444, "1", t, NZ + .4, 2, "hot" if hot == 0 else "", label="몰랐다"); V.badge(h, 216, 444, "2", t, NZ + .55, 2, "hot" if hot == 1 else "", label="알았다")
+OS, OF = ep.shakes, sorted(SFX); V.pace(ep, ep.scenes[0], 0, 1, 0, 1)
+ep.scenes = [(0, lambda t: cabin(fr(t, 0, 68), t), lambda t: (180, 330, 1.0 + .05 * seg(t, 0, N[0])), o0)] + [V.pace(ep, r, N[k], N[k + 1], a, b) for k, (r, a, b, _) in enumerate(ROWS)] + [(NZ, lambda t: cabin(int((T - t) * F), t - T), lambda t: (180, 330, 1.05 - .05 * seg(t, NZ, T)), oZ)]
+ep.shakes = []; SFX = [(0, "whoosh_soft"), (.4, "pop_low")] + V.think(.9, 3.5)
+for k, (r, a, b, _) in enumerate(ROWS): g = (N[k + 1] - N[k]) / (b - a); ep.shakes += [(N[k] + (q - a) * g, s) for q, s in OS if a <= q < b]; SFX += V.pacefx(OF, N[k], N[k + 1], a, b)
+TW_ = N[0] + 1.95 * 3.9 / 4; SFX += V.win(TW_) + [(TW_, "buzz_down"), (NZ, "whoosh_soft"), (NZ + .4, "pop_8bit"), (NZ + .55, "pop_8bit")] + [(NZ + 1.1 + .38 * k, "blip_soft") for k in range(6)] + [(T - .4, "whoosh_rise")]; SFX.sort()
 def frame(t):
-    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .10, T)) if t > T - .10 else out
+    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .2, T)) if t > T - .2 else out
+frame = V.cover(frame, lambda h, t: ox(h, 9, -1))
+_full = frame
+def frame(t):
+    """표지에서만 그림을 내려 제목 판이 머리와 번호표를 자르지 않게"""
+    im = _full(t)
+    if px.BRAND: return im
+    o = im.copy(); o.paste(im, (0, 52 * im.height // H)); return o
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):

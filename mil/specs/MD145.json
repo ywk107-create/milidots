@@ -2,99 +2,140 @@
  "id": "MD145",
  "series": "원리 과학",
  "sub": "궤도",
- "title": "인공위성은 지금도 떨어지는 중?",
+ "title": "우주엔 중력이 없다? O X",
  "format": "픽셀 v3",
  "script": "mil/px_md145.py",
- "dur": 36.0,
+ "dur": 35.7,
  "thumb": {
   "lines": [
-   "위성은",
-   "떨어지는 중?"
+   "우주엔 중력이",
+   "없다? O X"
   ],
-  "hl": "떨어지는 중?",
-  "t": 0.55
+  "hl": "없다? O X",
+  "t": 1.2,
+  "en": "No gravity in space?"
  },
  "beats": [
   {
    "scene": "px_v3",
    "t": [
     0,
-    3.5
+    3.6
    ],
-   "caption": "인공위성은 지금도 떨어지는 중?",
-   "hl": "떨어지는 중"
+   "caption": "우주엔 중력이 없다? O X로 골라 보세요",
+   "hl": "O X",
+   "en": "No gravity in space? O or X",
+   "enhl": "O or X"
   },
   {
    "scene": "px_v3",
    "t": [
-    3.5,
-    8
+    3.6,
+    5.501
    ],
-   "caption": "우주엔 중력이 없어서 떠 있는 걸까?",
-   "hl": "중력이 없어서"
+   "caption": "저울로 재면 얼마나 나올까?",
+   "hl": "얼마나",
+   "en": "What will the scales say?",
+   "enhl": "scales"
   },
   {
    "scene": "px_v3",
    "t": [
-    8,
-    12
+    5.501,
+    7.5
    ],
-   "caption": "우주정거장 높이도 중력이 약 90%다",
-   "hl": "약 90%"
+   "caption": "답은 X, 우주정거장도 약 90%다",
+   "hl": "약 90%",
+   "en": "It's X: still ~90% at the ISS",
+   "enhl": "~90%"
   },
   {
    "scene": "px_v3",
    "t": [
-    12,
-    16.5
+    7.5,
+    10.5
    ],
-   "caption": "그런데 위성은 왜 안 떨어질까?",
-   "hl": "왜"
+   "caption": "그럼 위성은 지금도 떨어지는 중?",
+   "hl": "떨어지는 중",
+   "en": "So are satellites falling now?",
+   "enhl": "falling now"
   },
   {
    "scene": "px_v3",
    "t": [
-    16.5,
-    21
+    10.5,
+    14.2
+   ],
+   "caption": "중력이 당기는데 왜 안 떨어질까?",
+   "hl": "왜",
+   "en": "Gravity pulls. Why no crash?",
+   "enhl": "Why"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    14.2,
+    18.2
    ],
    "caption": "사실은 계속 지구로 떨어지고 있다",
-   "hl": "계속"
+   "hl": "계속",
+   "en": "In fact they never stop falling",
+   "enhl": "never stop falling"
   },
   {
    "scene": "px_v3",
    "t": [
-    21,
-    25.5
+    18.2,
+    22.3
    ],
-   "caption": "옆으로 세게 던질수록 더 멀리 떨어진다",
-   "hl": "더 멀리"
+   "caption": "옆으로 세게 던질수록 더 멀리",
+   "hl": "더 멀리",
+   "en": "Throw harder, it lands farther",
+   "enhl": "farther"
   },
   {
    "scene": "px_v3",
    "t": [
-    25.5,
-    29.5
+    22.3,
+    26.0
    ],
    "caption": "충분히 빠르면 땅도 그만큼 휘어 간다",
-   "hl": "휘어 간다"
+   "hl": "휘어 간다",
+   "en": "Fast: the ground curves away",
+   "enhl": "curves away"
   },
   {
    "scene": "px_v3",
    "t": [
-    29.5,
-    33
+    26.0,
+    29.0
    ],
    "caption": "우주정거장은 시속 약 2만 8천 km",
-   "hl": "약 2만 8천 km"
+   "hl": "약 2만 8천 km",
+   "en": "The ISS flies at ~28,000 km/h",
+   "enhl": "~28,000 km/h"
   },
   {
    "scene": "px_v3",
    "t": [
-    33,
-    36
+    29.0,
+    31.9
    ],
    "caption": "그래서 우주정거장은 하루 약 16바퀴",
-   "hl": "약 16바퀴"
+   "hl": "약 16바퀴",
+   "en": "So it circles ~16 times a day",
+   "enhl": "~16 times"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    31.9,
+    35.7
+   ],
+   "caption": "우주 중력, 몰랐다 1 알았다 2",
+   "hl": "몰랐다 1 알았다 2",
+   "en": "Space gravity: 1 new 2 knew it",
+   "enhl": "1 new 2 knew it"
   }
  ],
  "sources": [
@@ -107,22 +148,59 @@
   "NASA 우주정거장 사실과 숫자(2024-07-16 갱신) https://www.nasa.gov/international-space-station/space-station-facts-and-figures/ (24시간에 16바퀴, 전체 길이 109m, 태양전지판 8장)",
   "뉴시스(2023-12-02) https://www.newsis.com/view/NISX20231202_0002543561 (우리 군 첫 정찰위성 발사, 업로드 글의 날짜만 사용)"
  ],
- "verified": "2026-12-26 NASA 네 쪽·스미스소니언·ESA·뉴시스를 원문으로 열어 확인. 시속은 NASA 제원표 17,500마일(대본 조사 때 저장본으로 확인, 약 28,160km)과 이번에 연 ESA 28,800km를 '약 2만 8천 km'로 묶음. 중력 약 90%·속도·16바퀴는 자막마다 주어를 우주정거장으로 적음. 위성은 흔한 모양이며 정찰위성의 높이·성능·운용은 넣지 않음. 우주정거장 모양은 NASA 사진(iss-7)과 비교",
- "note": "지구의 땅은 실제 해안선 데이터가 있는 동아시아만 그리고 나머지는 구름으로 덮었다. 위성·산·사람의 크기와 높이, 거리는 알아보기 쉽게 과장했고 저울을 올린 탑은 상상이다. 위성은 흔한 모양으로 그렸으며 특정 위성이 아니다. 중력 약 90%·시속 약 2만 8천 km·하루 약 16바퀴는 모두 우주정거장 기준이다",
+ "verified": "2026-12-26 NASA 네 쪽·스미스소니언·ESA·뉴시스를 원문으로 열어 확인. 시속은 NASA 제원표 17,500마일(대본 조사 때 저장본으로 확인, 약 28,160km)과 이번에 연 ESA 28,800km를 '약 2만 8천 km'로 묶음. 중력 약 90%·속도·16바퀴는 자막마다 주어를 우주정거장으로 적음. 위성은 흔한 모양이며 정찰위성의 높이·성능·운용은 넣지 않음. 우주정거장 모양은 NASA 사진(iss-7)과 비교 / 2027-01-02 참여형: 첫 질문의 답(X)은 이미 확인한 NASA 미세중력 설명과 같음. 새 숫자 없음",
+ "note": "우주에도 중력이 있다는 것, 몰랐다 1 알았다 2 · Did you know? 1 no 2 yes\n지구의 땅은 실제 해안선 데이터가 있는 동아시아만 그리고 나머지는 구름으로 덮었다. 위성·산·사람의 크기와 높이, 거리는 알아보기 쉽게 과장했고 저울을 올린 탑은 상상이다. 위성은 흔한 모양으로 그렸으며 특정 위성이 아니다. 중력 약 90%·시속 약 2만 8천 km·하루 약 16바퀴는 모두 우주정거장 기준이다. 중력 막대는 땅을 가득 찬 것으로 보고 약 90%로 줄여 그렸다",
  "tags": [
   "#밀리도트",
-  "#인공위성",
   "#우주정거장",
-  "#궤도",
-  "#중력",
-  "#과학원리",
-  "#픽셀아트",
-  "#shorts"
+  "#과학퀴즈",
+  "#spacefacts",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "인공위성은 지금도 떨어지는 중? #shorts",
-  "body": "우주에는 중력이 없어서 떠 있는 걸까요? 우주정거장 높이에서도 중력은 땅의 약 90%예요.\n\n그런데도 땅에 닿지 않는 건 옆으로 아주 빠르게 움직이기 때문입니다. 떨어지는 만큼 둥근 땅도 휘어 있어서 계속 빗나가요. 우주정거장은 시속 약 2만 8천 km로 하루 약 16바퀴를 돕니다.\n\n※ 위성·산·사람의 크기와 거리는 과장했고, 저울을 올린 탑은 상상이에요. 지구의 땅은 동아시아만 그리고 나머지는 구름으로 덮었습니다.\n\n하늘과 우주 원리는 채널에 더 있어요.",
-  "insta": "우주정거장 높이에서도 중력은 땅의 약 90%예요. 떠 있는 게 아니라 계속 떨어지는 중입니다. 옆으로 아주 빠르게 움직이니까, 떨어지는 만큼 둥근 땅도 휘어 있어서 닿지 못해요. 2023년 12월 2일 발사된 우리 군 첫 정찰위성도 같은 원리로 돕니다. (크기·거리는 과장, 탑은 상상)\n\n하늘과 우주 원리는 프로필에 더 있어요 👉 @mili__dot",
-  "question": "💬 우주엔 중력이 없다고 알고 계셨나요?"
+  "yt_title": "우주엔 중력이 없다? O X 퀴즈 #shorts",
+  "body": "우주엔 중력이 없다? O일까요, X일까요?\n\n우주정거장 안에서는 사람도 물방울도 둥둥 떠다니죠. 그 높이에서 중력이 얼마나 되는지 영상에서 저울로 재 봤습니다.\n\n위성이 땅에 닿지 않는 건 옆으로 아주 빠르게 움직이기 때문입니다. 떨어지는 만큼 둥근 땅도 휘어 있어서 계속 빗나가요. 우주정거장은 시속 약 2만 8천 km로 하루 약 16바퀴를 돕니다.\n\n※ 위성·산·사람의 크기와 거리는 과장했고, 저울을 올린 탑은 상상이에요. 지구의 땅은 동아시아만 그리고 나머지는 구름으로 덮었습니다.",
+  "insta": "우주엔 중력이 없다? 🛰️\n\nO 없다\nX 있다\n\n우주정거장 안에서는 사람도 물방울도 둥둥 떠 있는데요. 그 높이에서 저울로 재면 몇이 나올지, 위성은 왜 땅에 안 닿는지 영상에서 확인하세요. 2023년 12월 2일 발사된 우리 군 첫 정찰위성도 같은 원리로 돕니다. (크기·거리는 과장, 탑은 상상)\n\n하늘과 우주 원리는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Is there no gravity in space? O for true, X for false. English subtitles included.",
+  "question": "💬 답을 보고 나니 어떤가요? 몰랐다 1 알았다 2"
+ },
+ "tr": {
+  "궤도": "Orbit",
+  "우주엔 중력이 없다?": "No gravity in space?",
+  "물방울도 둥둥": "Water floats too",
+  "우주정거장 높이 중력 얼마나 될까?": "How much at ISS height?",
+  "우주정거장 높이 중력 땅의 약 90%!": "About 90% of the ground!",
+  "상상의 탑": "Imaginary tower",
+  "중력": "Gravity",
+  "그럼 인공위성은 떨어지는 중?": "So are satellites falling?",
+  "어어?": "WHOA?",
+  "휙!": "SWOOSH!",
+  "이렇게 당기는데 왜 안 떨어질까?": "Pulled this hard. No crash?",
+  "쿵!": "THUD!",
+  "지구가 당기는 힘": "Earth's pull",
+  "얼마나 빨라야 안 떨어질까?": "How fast is fast enough?",
+  "사실 위성은 떠 있는 게 아니다": "They are not floating",
+  "사실 위성은 계속 떨어지는 중!": "They keep on falling!",
+  "중력이 없으면 가는 길": "Path with no gravity",
+  "실제로 가는 길": "Real path",
+  "곧은 길에서 자꾸 아래로 떨어진다": "Always dropping off the line",
+  "옆으로 세게 던질수록 더 멀리 떨어진다": "Harder throw, farther fall",
+  "살살": "SOFT",
+  "세게": "HARD",
+  "더 세게!": "HARDER!",
+  "더, 더 세게 던지면?": "Even harder?",
+  "충분히 빠르면 어디로 떨어질까?": "Fast enough: lands where?",
+  "충분히 빠르면 떨어져도 빗나간다": "Fast enough: it misses Earth",
+  "슝!": "ZOOM!",
+  "떨어지는 만큼 땅도 휘어 있다": "The ground curves just as much",
+  "한 바퀴!": "ONE LAP!",
+  "하늘과 우주 원리는 프로필에 더 있다": "More sky & space on our profile",
+  "우주정거장의 속도 얼마나 빠를까?": "How fast is the ISS?",
+  "우주정거장의 속도 시속 약 2만 8천 km": "ISS: about 28,000 km/h",
+  "우주정거장": "Space station",
+  "그래서 우주정거장은 하루 약 16바퀴": "So: about 16 laps a day",
+  "바퀴": "laps",
+  "우주에도 중력이 있다 알고 있었나?": "Gravity in space. You knew?",
+  "몰랐다": "No idea",
+  "알았다": "I knew"
  }
 }
