@@ -167,7 +167,7 @@ def tx(x, y, s): y = min(y, 446); return int(max(18, min(x, (290 if y > 258 else
 def lab(h, t, p, bx, by, s): x, y = at(t, p); bx, by = tx(bx, by, s); leader(ImageDraw.Draw(h), [int(x), int(y), bx + 12, by + (14 if y < by else 15)], GOLD[1]); tag(h, (bx, by), s)
 def crd(h, t, t0, hd, s, c=INK): d = sign(h, [34, 104, 326, 186], hd); text(d, (180, 134 + pop(t, t0)), s, c, FB22, "mt"); V.sub(h, 180, 163, s)
 def deg(h, x, y, n, c): b = big(h, (x, y), str(n), c, scale=2); ImageDraw.Draw(h).ellipse([b[2] + 3, b[1] + 1, b[2] + 10, b[1] + 8], outline=INK, width=2); return b
-def pick(h, t, hot, t0=-1): V.badge(h, 81, 444, "1", t, t0, 2, "hot" if hot == 0 else "", label="사방"); V.badge(h, 224, 444, "2", t, t0 + .15, 2, "hot" if hot == 1 else "", label="앞쪽만")
+def pick(h, t, hot, t0=-1): V.badge(h, 76, 444, "1", t, t0, 2, "hot" if hot == 0 else "", label="사방"); V.badge(h, 226, 444, "2", t, t0 + .15, 2, "hot" if hot == 1 else "", label="앞쪽만")
 def ov_a(h, t): V.ask(h, t, -1, "크레모아 속 강철 구슬", "어디로 날아갈까?"); V.timer(h, t, .5, 3.4); pick(h, t, V.turn(t, .5, 2, .29))
 def ov_b(h, t):
     if t >= B0 + .15: crd(h, t, B0 + .15, "둥근 폭발물은", "사방 360°로", E[1])
@@ -179,11 +179,11 @@ def ov_d(h, t):
     if D0 + .2 <= t < BOOM - .1: crd(h, t, D0 + .2, "위에서 잘라 보면", "구슬은 앞에만")
     if 12.0 <= t < BOOM - .1: lab(h, t, AS["c4"], 200, 446, "뒤")
     if 12.7 <= t < BOOM - .1: lab(h, t, AS["bd"], 24, 300, "강철 구슬 (앞)")
-    if t >= BOOM + .15: crd(h, t, BOOM + .15, "답은 2번", "구슬은 앞쪽만", L.RED); V.badge(h, 81, 444, "1", t, BOOM + .3, 2, "out", ANS, label="사방"); V.badge(h, 224, 444, "2", t, BOOM + .35, 2, "win", ANS, label="앞쪽만")
+    if t >= BOOM + .15: crd(h, t, BOOM + .15, "답은 2번", "구슬은 앞쪽만", L.RED); V.badge(h, 76, 444, "1", t, BOOM + .3, 2, "out", ANS, label="사방"); V.badge(h, 226, 444, "2", t, BOOM + .35, 2, "win", ANS, label="앞쪽만")
 ANS = BOOM + .6
 def ov_e(h, t):
     if E0 + .2 <= t < 22.4: d = sign(h, [54, 104, 306, 184], None); n = int(60 * out_cubic(seg(t, E0 + .3, E0 + 1.4))); text(d, (90, 120), "부채꼴", INK, FB22); deg(h, 208, 134, n, GOLD[1]); V.sub(h, 180, 160, "부채꼴")
-    elif t >= 22.4: d = sign(h, [34, 104, 326, 170], None); text(d, (66, 116 + pop(t, 22.4)), "50m 앞에서 폭 약 50m", INK, FB22); V.sub(h, 180, 146, "50m 앞에서 폭 약 50m")
+    elif t >= 22.4: d = sign(h, [35, 104, 326, 170], None); text(d, (66, 116 + pop(t, 22.4)), "50m 앞에서 폭 약 50m", INK, FB22); V.sub(h, 180, 146, "50m 앞에서 폭 약 50m")
     if 20.4 < t < 22.4: tag(h, tx(22, 444, "다른 장비의 속은 프로필에"), "다른 장비의 속은 프로필에")
     if t >= 22.8:
         d = ImageDraw.Draw(h); (x0, y0), (x1, y1) = at(t, AT["l50"]), at(t, AT["r50"]); u = out_cubic(seg(t, 22.8, 23.3)); xm = (x0 + x1) / 2; y = int(y0)
@@ -197,7 +197,7 @@ def ov_g(h, t):
     if t >= G0 + 1.1: lab(h, t, ((AG["n2a"][0] + AG["n2b"][0] * 2) / 3, AG["n2b"][1] + 14), 24, 206, "앞면 = 적 쪽")
 def ov_h(h, t):
     V.ask(h, t, H0 + .1, "이 글씨, 어디서", "봤나요?"); hot = V.turn(t, H0 + 1.2, 2, .42)
-    V.badge(h, 82, 444, "1", t, H0 + .45, 2, "hot" if hot == 0 else "", label="훈련 때"); V.badge(h, 224, 444, "2", t, H0 + .65, 2, "hot" if hot == 1 else "", label="영상만")
+    V.badge(h, 82, 444, "1", t, H0 + .45, 2, "hot" if hot == 0 else "", label="훈련 때"); V.badge(h, 226, 444, "2", t, H0 + .65, 2, "hot" if hot == 1 else "", label="영상만")
 
 # ---------------- 타임라인 ----------------
 CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD149.json", encoding="utf-8"))["beats"]]
