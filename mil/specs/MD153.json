@@ -2,17 +2,18 @@
  "id": "MD153",
  "series": "원리 과학",
  "sub": "잠수함 안의 공기",
- "title": "잠수함은 숨 쉴 산소를 바닷물로 만든다?",
+ "title": "잠수함 안의 산소는 1 산소통 2 물에서?",
  "format": "픽셀 v3",
  "script": "mil/px_md153.py",
- "dur": 36.0,
+ "dur": 36.8,
  "thumb": {
   "lines": [
-   "바닷물로",
-   "숨을 쉰다?"
+   "바닷속에서",
+   "산소는 어디서?"
   ],
-  "hl": "바닷물로",
-  "t": 0.3
+  "hl": "산소는",
+  "t": 0.3,
+  "en": "Where is the air from?"
  },
  "beats": [
   {
@@ -21,26 +22,43 @@
     0,
     4
    ],
-   "caption": "숨 쉴 산소를 바닷물로 만든다고?",
-   "hl": "바닷물"
+   "caption": "숨 쉴 산소는 1 산소통 2 물에서?",
+   "hl": "1 산소통 2 물에서",
+   "en": "Oxygen from 1 tanks or 2 water?",
+   "enhl": "1 tanks or 2 water"
   },
   {
    "scene": "px_v3",
    "t": [
     4,
-    8.5
+    7.15
    ],
-   "caption": "미 원자력 잠수함은 물을 전기로 쪼갠다",
-   "hl": "전기로 쪼갠다"
+   "caption": "바닷물로 만든 맑은 물에 전기를 흘리면",
+   "hl": "전기",
+   "en": "Run power through pure water",
+   "enhl": "power"
   },
   {
    "scene": "px_v3",
    "t": [
-    8.5,
+    7.15,
+    9.6
+   ],
+   "caption": "답은 2번, 물을 쪼개 산소를 만든다",
+   "hl": "답은 2번",
+   "en": "It's 2: they split the water",
+   "enhl": "It's 2"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    9.6,
     12.5
    ],
    "caption": "산소는 배 안으로, 수소는 바다로",
-   "hl": "산소는 배 안"
+   "hl": "산소는 배 안",
+   "en": "Oxygen in, hydrogen out to sea",
+   "enhl": "Oxygen in"
   },
   {
    "scene": "px_v3",
@@ -48,8 +66,10 @@
     12.5,
     16.5
    ],
-   "caption": "그런데 산소만 채우면 끝날까?",
-   "hl": "끝날까?"
+   "caption": "진짜 문제는 내쉰 숨이다",
+   "hl": "내쉰 숨",
+   "en": "The real problem: your breath",
+   "enhl": "your breath"
   },
   {
    "scene": "px_v3",
@@ -58,7 +78,9 @@
     21
    ],
    "caption": "내쉰 이산화탄소는 액체로 붙잡는다",
-   "hl": "액체로 붙잡는다"
+   "hl": "액체로 붙잡는다",
+   "en": "A liquid grabs the CO2",
+   "enhl": "grabs the CO2"
   },
   {
    "scene": "px_v3",
@@ -67,7 +89,9 @@
     25
    ],
    "caption": "액체를 데우면 떨어져 배 밖으로 나간다",
-   "hl": "배 밖으로"
+   "hl": "배 밖으로",
+   "en": "Heat it and the CO2 goes out",
+   "enhl": "goes out"
   },
   {
    "scene": "px_v3",
@@ -76,7 +100,9 @@
     28.5
    ],
    "caption": "그럼 비상일 땐 무엇으로 숨을 쉴까?",
-   "hl": "비상일 땐"
+   "hl": "비상일 땐",
+   "en": "And in an emergency?",
+   "enhl": "emergency"
   },
   {
    "scene": "px_v3",
@@ -85,16 +111,20 @@
     32.5
    ],
    "caption": "비상용으로는 산소 나는 양초도 있다",
-   "hl": "산소 나는 양초"
+   "hl": "산소 나는 양초",
+   "en": "A candle that gives off oxygen",
+   "enhl": "gives off oxygen"
   },
   {
    "scene": "px_v3",
    "t": [
     32.5,
-    36
+    36.8
    ],
-   "caption": "깨끗해진 공기로 다시 숨을 쉰다",
-   "hl": "깨끗해진 공기"
+   "caption": "바닷속 한 달, 1 버틴다 2 못 버틴다?",
+   "hl": "1 버틴다 2 못 버틴다",
+   "en": "A month down: 1 easy 2 no way?",
+   "enhl": "1 easy 2 no way"
   }
  ],
  "sources": [
@@ -102,21 +132,53 @@
   "미 잠수함 박물관 https://ussnautilus.org/wp-content/uploads/2022/03/harris-_How-Do-Submariners-Breathe-Underwater.pdf (맑은 물로 산소를 만듦, 액체를 데워 기체를 몰아냄)",
   "NASA 존 그라프 2017 https://ntrs.nasa.gov/api/citations/20170002051/downloads/20170002051.pdf (염소산염 양초는 비상용 산소 공급원)"
  ],
- "verified": "2026-12-26 planning/sources_24.md 2번 표의 '일치' 줄만 사용. 산소·이산화탄소 농도, 전류, 온도, 이산화탄소가 몇 배인지, 촉매 장치, 디젤 잠수함 스노클은 뺌",
- "note": "미국 공개 자료(2007년 책 기준)로 만든 개략 그림이며, 우리 잠수함의 장치를 설명한 것이 아니다. 장치 모양·배치·색(산소 파랑, 수소 노랑, 이산화탄소 회색, 액체 초록)과 알갱이는 원리 설명용이다",
+ "verified": "2026-12-26 planning/sources_24.md 2번 표의 '일치' 줄만 사용. 산소·이산화탄소 농도, 전류, 온도, 이산화탄소가 몇 배인지, 촉매 장치, 디젤 잠수함 스노클은 뺌 / 2027-01-02 참여형: 답(물을 전기로 쪼개 산소를 얻음)은 위에서 확인한 내용 그대로. 마지막 1~30 날짜 세기는 질문용 연출이며 실제 잠항 기간이 아님. 새 사실·숫자 없음",
+ "note": "창문 없는 바닷속에서 한 달, 1 버틴다 2 못 버틴다? · A month underwater with no windows: 1 easy 2 no way\n한 달은 질문을 위한 가정이고 실제 잠항 기간이 아니다. 미국 공개 자료(2007년 책 기준)로 만든 개략 그림이며, 우리 잠수함의 장치를 설명한 것이 아니다. 장치 모양·배치·색(산소 파랑, 수소 노랑, 이산화탄소 회색, 액체 초록)과 알갱이는 원리 설명용이다",
  "tags": [
   "#밀리도트",
   "#잠수함",
-  "#산소",
-  "#원리",
   "#과학",
-  "#픽셀아트",
-  "#shorts"
+  "#submarine",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "잠수함은 숨 쉴 산소를 바닷물로 만든다? #shorts",
-  "body": "깊은 바닷속 잠수함, 숨 쉴 산소는 어디서 날까요?\n\n미국 원자력 잠수함은 바닷물로 만든 맑은 물을 전기로 쪼개 산소를 얻습니다. 함께 나온 수소는 바다로 내보내고요.\n\n그런데 산소만 채운다고 끝이 아니에요. 내쉰 이산화탄소도 빼야 합니다. 액체로 붙잡았다가, 데워서 배 밖으로 내보내죠. 비상용으로는 산소가 나는 양초도 있습니다.\n\n※ 미국 공개 자료(2007년 책 기준)로 만든 개략 그림이며, 우리 잠수함의 장치를 설명한 것이 아닙니다.\n\n더 신기한 원리 이야기는 채널에서 볼 수 있어요.",
-  "insta": "바닷속에서도 숨을 쉴 수 있는 이유, 바닷물에 있어요. 물을 전기로 쪼개 산소는 안으로, 수소는 바다로. 내쉰 이산화탄소까지 빼내야 끝! (미국 원자력 잠수함 공개 자료) 바다 좋아하는 친구에게 보내 주세요.\n\n더 신기한 원리 이야기는 프로필에 있어요 👉 @mili__dot",
-  "question": "💬 산소 만들기와 이산화탄소 빼기, 하나만 고장 난다면 뭐가 더 무서울까요?"
+  "yt_title": "잠수함 안의 산소는 어디서? 1 산소통 2 물에서 #shorts",
+  "body": "깊은 바닷속 잠수함에 타고 있습니다. 숨 쉴 산소는 1 산소통, 2 물에서?\n\n미국 원자력 잠수함은 바닷물로 맑은 물을 만들어 전기를 흘립니다. 그다음은 영상에서 확인해 보세요.\n\n산소만 채운다고 끝이 아니에요. 내쉰 이산화탄소도 빼야 합니다. 액체로 붙잡았다가 데워서 배 밖으로 내보내죠. 비상용으로는 산소가 나는 양초도 있습니다.\n\n창문 없는 곳에서 한 달을 보내야 한다면 버틸 수 있을까요?\n\n※ 미국 공개 자료(2007년 책 기준)로 만든 개략 그림이며 우리 잠수함의 장치를 설명한 것이 아닙니다. 한 달은 질문을 위한 가정이에요.\n\n더 신기한 원리 이야기는 채널에서 볼 수 있어요.",
+  "insta": "당신은 지금 바닷속 잠수함 안입니다. 숨 쉴 산소는 어디서 올까요? 🫧\n\n1 산소통\n2 물에서\n\n그런데 진짜 문제는 산소가 아니라 내쉰 숨이에요. (미국 원자력 잠수함 공개 자료) 창문 없는 곳에서 한 달, 여러분은 버틸 수 있나요?\n\n더 신기한 원리 이야기는 프로필에 있어요 👉 @mili__dot\n\n🌏 Where does a submarine get its oxygen: 1 tanks or 2 water? English subtitles included.",
+  "question": "💬 창문 없는 바닷속 한 달, 1 버틴다 2 못 버틴다?"
+ },
+ "tr": {
+  "잠수함 안의 공기": "Submarine air",
+  "당신은 지금 바닷속 산소는 어디서?": "You're deep down. Oxygen?",
+  "산소통": "Tanks",
+  "물에서": "Water",
+  "미 원자력 잠수함(개략)": "US nuclear sub (sketch)",
+  "바닷물로 만든 맑은 물 + 전기": "Pure water + electricity",
+  "답은 2번 물을 쪼갠 산소": "It's 2: oxygen from water",
+  "바닷물": "Seawater",
+  "맑은 물": "Pure water",
+  "산소": "Oxygen",
+  "수소": "Hydrogen",
+  "쪼개서 나온 둘 산소 · 수소": "Oxygen and hydrogen",
+  "배 안으로": "Into the sub",
+  "배 밖 바다로": "Out to sea",
+  "진짜 문제는 따로 있다": "The real problem is next",
+  "산소만 채우면 끝?": "Just add oxygen. Done?",
+  "내쉰 이산화탄소": "Breathed-out CO2",
+  "액체가 붙잡는다 이산화탄소": "A liquid grabs the CO2",
+  "회색만 붙잡힘": "Only CO2 sticks",
+  "맑은 공기": "Clean air",
+  "붙잡은 다음에는 데우기 → 배출": "Heat it, then push it out",
+  "뜨거운 관": "Hot pipe",
+  "비상일 땐 어떻게 할까?": "What about emergencies?",
+  "산소가 줄어든다면 비상?": "Oxygen dropping. Now what?",
+  "이 원통은?": "What's this can?",
+  "불붙이면 산소가 산소 양초": "An oxygen candle",
+  "타 내려가는 덩어리": "Burning block",
+  "더 신기한 원리는 프로필에": "More on our profile",
+  "창문 없는 곳에서 한 달 버틸 수 있나요?": "A month with no windows?",
+  "버틴다": "Easy",
+  "못 버틴다": "No way",
+  "바닷속": "Day"
  }
 }

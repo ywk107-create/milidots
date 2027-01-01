@@ -7,9 +7,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 import px_tone; px_tone.day()
 from px_kit3 import *
-import px_ppl as PP, px_sci_mat as SMT; SMT.setup()
+import px_vote as V, px_ppl as PP, px_sci_mat as SMT; SMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "ocean"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.8; BGM = "ocean"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T1B, T1C, T2, T3, T4, T5, T6, T7, T8, T9, T9B = 1.5, 2.8, 4.0, 8.5, 12.5, 16.5, 21.0, 25.0, 28.5, 32.5, 34.1
 DEEP = ((10, 30, 66), (16, 52, 100), (24, 84, 142), (46, 128, 182), (112, 190, 214), (196, 236, 236)); DARK = ((9, 13, 34), (15, 23, 52), (24, 38, 76), (38, 58, 104), (62, 88, 138), (98, 130, 176)); BOLT = ((52, 96, 214), (126, 214, 250), (255, 255, 246)); px_tone.KEEP.update(DEEP + DARK + BOLT)
@@ -112,24 +112,27 @@ def s9(t):
 ease_ = lambda q: q * q * (3 - 2 * q)
 
 # ---------------- 글자(고정층) ----------------
-def card(h, t, no, t0, small, large, c=INK):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
+def card(h, t, no, t0, small, large, c=INK, t1=None, hold="?"):
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 140 + k + k2), large if on else hold, c if on else L.RED, FB22, "mt"); V.sub(h, 180, 168 + k, f"{small} {large if on else hold}")
+_tag = tag
+def tx(q, s): y = min(q[1], 446); return int(min(q[0], (290 if y > 258 else 338) - 10 - max(FB11.getlength(s), FB11.getlength(px.en(s) or "")))), y      # 영어 짝까지 안전 영역 안으로
+def tag(h, p, q, s): _tag(h, p, tx(q, s), s)
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k])
-def chip(h, t, t0, s, x=22, y=460): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
+def chip(h, t, t0, s, x=22, y=444): px.tag(h, tx((x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s), s)
+def pick(h, t, hot, t0=-1, lb=("산소통", "물에서"), win=None): [V.badge(h, x, 444, str(i + 1), t, t0 + .15 * i, 2, ("win" if i else "out") if win else "hot" if hot == i else "", win or 0, label=s) for i, (x, s) in enumerate(zip((76, 220), lb))]
 def o1(h, t):
-    card(h, t, 1, -1, "잠수함이 숨 쉬는 법", "바닷물 → 산소?", L.RED)
-    if .35 < t < T1B: tag(h, at("a", fr(t, 0, 20), t, "o"), (212, 262), "산소")
-    if T1B + .55 < t < T1C: tag(h, at("b", fr(t, T1B, 28), t, "mid"), (24, 420), "미 원자력 잠수함(개략)")
+    V.ask(h, t, -1, "당신은 지금 바닷속", "산소는 어디서?"); V.timer(h, t, .6, 3.9); pick(h, t, V.turn(t, .6, 2, .33))
+    if T1B + .3 < t < T1C: tag(h, at("b", fr(t, T1B, 28), t, "mid"), (24, 380), "미 원자력 잠수함(개략)")
 def o2(h, t):
-    i = fr(t, T2, 54); u = t - T2; card(h, t, 2, T2 + .1, "바닷물로 만든", "맑은 물 + 전기", GOLD[0])
+    i = fr(t, T2, 54); u = t - T2; card(h, t, 2, T2 + .1, "바닷물로 만든", "맑은 물 + 전기", GOLD[0]) if u < 3.15 else card(h, t, 2, T2 + 3.15, "답은 2번", "물을 쪼갠 산소", L.RED); pick(h, t, -1, T2 + 2.7, win=T2 + 3.15)
     if .25 < u < 2.0: tag(h, at("d", i, t, "sea"), (24, 292), "바닷물")
     if .85 < u < 2.0: tag(h, at("d", i, t, "pure"), (232, 292), "맑은 물")
-    if u > 3.15: tag(h, at("d", i, t, "o"), (24, 440), "산소"); tag(h, at("d", i, t, "h"), (240, 440), "수소")
+    if u > 3.15: tag(h, at("d", i, t, "o"), (24, 380), "산소"); tag(h, at("d", i, t, "h"), (240, 380), "수소")
 def o3(h, t):
     i = fr(t, T3, 48); u = t - T3; card(h, t, 3, T3 + .1, "쪼개서 나온 둘", "산소 · 수소", GOLD[0])
     if .45 < u < 2.4: tag(h, at("e", i, t, "o"), (24, 440), "배 안으로")
     if 1.45 < u < 2.4: tag(h, at("e", i, t, "h"), (196, 330), "배 밖 바다로")
-    if u > 2.4: chip(h, t, T3 + 2.4, "산소만 채우면 끝일까?")
+    if u > 2.4: chip(h, t, T3 + 2.4, "진짜 문제는 따로 있다")
 def o4(h, t):
     i = fr(t, T4, 48); u = t - T4; card(h, t, 4, T4 + .1, "산소만 채우면", "끝?", L.RED)
     if u > .9: tag(h, at("f", i, t, "g"), (188, 446), "내쉰 이산화탄소")
@@ -149,7 +152,8 @@ def o8(h, t):
     if .7 < u < 2.2: tag(h, at("j", i, t, "fire"), (24, 440), "타 내려가는 덩어리")
     if u > 2.25: chip(h, t, T8 + 2.25, "더 신기한 원리는 프로필에")
 def o9(h, t):
-    card(h, t, 9, T9 + .1, "숨 쉬는 공기의 비밀", "만들기 → 빼기", GOLD[0])
+    V.ask(h, t, T9 + .1, "창문 없는 곳에서 한 달", "버틸 수 있나요?"); pick(h, t, V.turn(t, T9 + 1.1, 2, .42), T9 + .4, ("버틴다", "못 버틴다"))
+    n = 1 + int(29 * seg(t, T9 + .6, T9 + 3.4)); V.gauge(h, 74, 232, "바닷속", n, "", n / 30, t, T9 + .35)
 ep.scenes = [(0, s1, lambda t: (180, 340, 1.20 - .18 * out_cubic(seg(t, 0, .9)) - .02 * seg(t, .9, T1B)) if t < T1B else (180, 330, 1.0) if t < T1C else (180, 280, 1.0 + .10 * out_cubic(seg(t, T1C, T2))), o1),
              (T2, s2, lambda t: (180, 296, z(t, T2, T3, 1.08, 1.12)), o2), (T3, s3, lambda t: (180, 330, z(t, T3, T4, 1.0, 1.05)), o3), (T4, s4, lambda t: (180, 300, z(t, T4, T5, 1.0, 1.08)), o4), (T5, s5, lambda t: (180, 340, z(t, T5, T6, 1.0, 1.05)), o5),
              (T6, s6, lambda t: (180, 340, z(t, T6, T7, 1.0, 1.05)), o6), (T7, s7, lambda t: (230, 330, z(t, T7, T8, 1.0, 1.08)), o7), (T8, s8, lambda t: (190, 320, z(t, T8, T9, 1.06, 1.0)), o8), (T9, s9, lambda t: (180, 300, z(t, T9, T9B, 1.0, 1.05)) if t < T9B else (180, 330, 1.0), o9)]
@@ -157,8 +161,11 @@ ep.shakes = [(.03, 3), (.86, 2), (T2 + 2.12, 3), (T3 + 2.1, 2), (T6 + 2.2, 2), (
 SFX = [(0, "boom"), (.02, "hit_crunch"), (.1, "whoosh_rise"), (.4, "blip"), (.86, "pop_low"), (T1B, "whoosh_soft"), (T1B + .6, "blip"), (T1C, "whoosh_soft"), (T1C + .3, "whoosh_rise"), (T2, "whoosh_soft"), (T2 + .25, "blip"), (T2 + .85, "blip"), (T2 + 1.5, "tick"), (T2 + 2.12, "hit_crunch"), (T2 + 2.5, "pop_low"), (T2 + 3.15, "blip"), (T2 + 3.7, "tick"),
        (T3, "whoosh_soft"), (T3 + .45, "blip"), (T3 + 1.45, "blip"), (T3 + 2.1, "pop_low"), (T3 + 2.45, "blip_soft"), (T3 + 3.2, "tick"), (T4, "whoosh_soft"), (T4 + .5, "pop_low"), (T4 + .9, "blip"), (T4 + 1.8, "pop_low"), (T4 + 2.6, "tick"), (T4 + 3.2, "pop_low"), (T5, "whoosh_soft"), (T5 + .75, "pop_low"), (T5 + 1.2, "blip"), (T5 + 1.8, "tick"), (T5 + 2.4, "blip"), (T5 + 3.2, "tick"), (T5 + 3.9, "blip_soft"),
        (T6, "whoosh_soft"), (T6 + .4, "blip"), (T6 + .9, "whoosh_rise"), (T6 + 1.6, "pop_low"), (T6 + 2.25, "blip_soft"), (T6 + 3.1, "tick"), (T7, "whoosh_soft"), (T7 + .2, "tick"), (T7 + .5, "buzz_down"), (T7 + .82, "clank"), (T7 + 1.9, "blip"), (T7 + 2.7, "tick"), (T8, "whoosh_soft"), (T8 + .24, "boom"), (T8 + .7, "blip"), (T8 + 1.4, "whoosh_rise"), (T8 + 2.3, "coin_get"), (T8 + 3.2, "tick"), (T9, "whoosh_soft"), (T9 + .4, "whoosh_rise"), (T9 + 1.6, "whoosh_soft"), (T9 + 2.4, "blip_soft"), (T9 + 3.1, "whoosh_rise")]
-def frame(t):
+SFX = [q for q in SFX if q != (.4, "blip")] + V.think(.6, 3.9) + V.win(T2 + 3.15) + V.out(T2 + 3.15) + [(T9 + .4, "pop_8bit"), (T9 + .55, "pop_8bit")] + [(T9 + .7 + .2 * k, "tick") for k in range(14)]; SFX.sort()
+def _fr(t):
     out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .3, T)) if t > T - .3 else out
+
+frame = V.cover(_fr, lambda h, t: pick(h, 9, -1))
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):
