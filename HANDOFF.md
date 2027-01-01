@@ -250,6 +250,7 @@
 - 2027-01-01 참여형 2묶음 MD114(36.6초)·MD115(36.6초)·MD116(37.0초)·MD118(35.0초)·MD119(33.8초)·MD120(34.4초)·MD121(34.6초) 한글·영어 함께 방식으로 다시 렌더 완료(MD118은 총괄이 렌더): `mil/px_vote.py`에 계기판 `gauge`·번호 붙은 짧은 질문 `step`·번호 조합 `combo`·시각 맞추기 `pace` 추가. 새 3D `assets_px_stairs.py`·`assets_px_snowteam.py`
 - 2027-01-02 참여형 3묶음 MD124(39.8초)·MD125(33.7초)·MD126(37.2초)·MD127(35.6초)·MD128(34.0초)·MD129(33.0초, BGM recon)·MD130(32.8초) 한글·영어 함께 방식으로 다시 렌더 완료. 새 3D `assets_px_creamfun.py`·`assets_px_clockfun.py`·`assets_px_ruckfun.py`, `assets_px_fa50_v3.py`에 무장 없는 T-50 샷 추가
 - 2027-01-02 참여형 4묶음 MD131(39.4초)·MD133(37.4초)·MD134(38.0초)·MD135(35.4초)·MD136(38.0초)·MD137(37.0초)·MD138(36.6초, BGM ocean) 한글·영어 함께 방식으로 다시 렌더 완료(132는 올라간 편이라 그대로). 새 3D `assets_px_zerofun.py`(사선 뒤·표적지 든 사람)·`assets_px_firstshot.py`(첫 발에 놀란 사람). 표지 제목 판이 그림을 자르면 편 파일 끝 `frame`처럼 표지에서만 그림을 내린다
+- 2027-01-02 참여형 5묶음 MD139(41.4초, BGM briefing)·MD140(32.4초)·MD141(34.3초)·MD142(36.3초)·MD143(35.4초)·MD144(37.5초)·MD145(35.7초)·MD146(36.7초) 한글·영어 함께 방식으로 다시 렌더 완료. 새 3D `assets_px_salutefun.py`(경례 세 명)·`assets_px_crew.py`(장전수)·`assets_px_wintervote.py`(눈밭 병사)·`assets_px_offstep.py`(혼자 발 틀리는 행진). MD144 실제 사고 장면은 계기판·게임 효과음 없이 차분하게. 새 3D 파일 이름은 만들기 전에 이미 있는지 확인한다(`assets_px_cold.py`는 MD158용)
 
 ## 다음 할 일
 - MD51부터 2편씩 새 세션 제작
