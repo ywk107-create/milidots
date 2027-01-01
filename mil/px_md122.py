@@ -54,25 +54,25 @@ def zoom(z0, z1, a, b, cx=180, cy=330, dx=0): return lambda t: (cx + dx * (seg(t
 def c_map(t): u = in_out(seg(t, 8.2, 9.6)); return 214 - 34 * u, 300 + 34 * u, 1.36 - .28 * u
 def c_map2(t): u = in_out(seg(t, 28.8, 30)); return 190 - 40 * u, 330, 1.10 + .24 * u
 memo = lambda h, t, t0, a, b, c=CREAM[2]: lines(h, t, t0, a, b, c)
-def o_riv(h, t): title(h, 180, 112, "첫날 점령될 계획이던 도시", CREAM[1], 1); r = title(h, 160, 142, str(max(1, int(round(6 * out_cubic(seg(t, .3, 1.5)))))), CREAM[2], 4, w=3); title(h, r[2] + 30, r[3] - 36, "일", CREAM[1], 1)
+def o_riv(h, t): title(h, 180, 112, "첫날 점령될 계획이던 도시", CREAM[1], 1); r = title(h, 160, 142, str(max(1, int(round(6 * out_cubic(seg(t, .3, 1.5)))))), CREAM[2], 4, w=3); title(h, r[2] + 30, r[3] - 36, "일", CREAM[1], 1); px.en_out(h, 180, r[3] + 6, "첫날 점령될 계획이던 도시")
 def o_ridge(h, t): memo(h, t, 2.7, "1950년 6월 25일 새벽", "국군 제6사단")
 def city(h, t, v, p, s, at, st=None): K3.tag(h, ep.at(t, *v.px(*p, .15)), at, s)
 def o_map(h, t):
     v = M("chn")
-    if t < 8.2: memo(h, t, 5.5, "북한군 계획", "첫날 목표", K[4]); city(h, t, v, HC, "홍천", (226, 440)); city(h, t, v, GP, "가평", (30, 420)); city(h, t, v, CH, "춘천", (226, 226))
-    else: memo(h, t, 8.3, "이어 수원까지", "퇴로 차단", K[4]); city(h, t, v, SW, "수원", (40, 446)) if t > 9.6 else 0; city(h, t, v, HC, "홍천", (232, 420)) if t > 9.6 else 0
+    if t < 8.2: memo(h, t, 5.5, "북한군 계획", "첫날 목표", K[4]); city(h, t, v, HC, "홍천", (208, 440)); city(h, t, v, GP, "가평", (30, 420)); city(h, t, v, CH, "춘천", (226, 226))
+    else: memo(h, t, 8.3, "이어 수원까지", "퇴로 차단", K[4]); city(h, t, v, SW, "수원", (40, 446)) if t > 9.6 else 0; city(h, t, v, HC, "홍천", (208, 420)) if t > 9.6 else 0
     px.tag(h, (18, 218), "개략도")
 def o_art(h, t): memo(h, t, 11.1, "소양강 앞, 국군 포병", "정확한 사격")
 def o_bank(h, t): memo(h, t, 14.1, "그날 북한군은", "강을 못 넘다")
 def o_col(h, t): memo(h, t, 17.1, "명령에 따라 춘천에서 물러남", "6월 27일")
 def o_pas(h, t): memo(h, t, 20.1, "물러나면서도 다시", "홍천을 막다")
 def o_val(h, t):
-    n = 27 + min(3, int((t - 23) / 2.0 * 3 + .5)); title(h, 180, 112, "홍천을 내준 저녁" if t > 25 else "홍천 길목에서 버틴 날", CREAM[1], 1); title(h, 180, 142, f"6월 {n}일", GOLD[1] if t > 25 else CREAM[2], 2)
+    n = 27 + min(3, int((t - 23) / 2.0 * 3 + .5)); title(h, 180, 112, "홍천을 내준 저녁" if t > 25 else "홍천 길목에서 버틴 날", CREAM[1], 1); r = title(h, 180, 142, f"6월 {n}일", GOLD[1] if t > 25 else CREAM[2], 2); px.en_out(h, 180, r[3] + 6, "홍천을 내준 저녁" if t > 25 else "홍천 길목에서 버틴 날")
 def o_map2(h, t):
     v = M("chn"); px.tag(h, (18, 218), "개략도")
     if t < 29: memo(h, t, 26.1, "북한군의 포위 계획", "어긋났다")
     else: memo(h, t, 29.1, "한강 남쪽 방어선", "벌어 준 시간"); city(h, t, v, SE, "서울", (30, 250)) if t > 30 else 0
-def o_mem(h, t): title(h, 180, 112, "북한군 계획은 첫날", CREAM[1], 1) if t < 33.4 else title(h, 180, 112, "그 6일을 지킨 모든 이를", CREAM[1], 1); title(h, 180, 142, "실제로는 6일" if t < 33.4 else "기억합니다", CREAM[2], 2)
+def o_mem(h, t): title(h, 180, 112, "북한군 계획은 첫날", CREAM[1], 1) if t < 33.4 else title(h, 180, 112, "그 6일을 지킨 모든 이를", CREAM[1], 1); r = title(h, 180, 142, "실제로는 6일" if t < 33.4 else "기억합니다", CREAM[2], 2); px.en_out(h, 180, r[3] + 6, "북한군 계획은 첫날" if t < 33.4 else "그 6일을 지킨 모든 이를")
 ep.scenes = [(0, s_riv, zoom(1.14, 1.04, 0, 2.6, dx=10), o_riv), (2.6, s_ridge, zoom(1.0, 1.08, 2.6, 5.4), o_ridge), (5.4, s_map, c_map, o_map), (11.0, s_art, zoom(1.0, 1.08, 11, 14), o_art), (14.0, s_bank, zoom(1.12, 1.03, 14, 17, dx=-10), o_bank), (17.0, s_col, zoom(1.04, 1.10, 17, 20, dx=14), o_col),
              (20.0, s_pas, zoom(1.0, 1.08, 20, 23), o_pas), (23.0, s_val, zoom(1.0, 1.10, 23, 26), o_val), (26.0, s_map2, c_map2, o_map2), (32.0, s_mem, zoom(1.0, 1.06, 32, T), o_mem)]
 ep.blend = .3; CAPS = ep.caps; _f = ep.frame

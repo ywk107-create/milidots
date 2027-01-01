@@ -75,17 +75,18 @@ def zoom(z0, z1, a, b, cx=180, cy=330): return lambda t: (cx, cy, z0 + (z1 - z0)
 def c_map(t): u = in_out(seg(t, 5.2, 8)); x, y = M("inc").px(*YP); return 180 + (x - 180) * .5, 330 + (y - 330) * .4, 1.12 + .30 * u
 def memo(h, t, t0, small, large, c=CREAM[2], sc=2): return lines(h, t, t0, small, large, c, sc=sc)
 def o_hook(h, t):
-    if t < 2.6: title(h, 180, 112, "첫 번째 연평해전", CREAM[1], 1); r = title(h, 164, 142, str(int(round(14 * out_cubic(seg(t, .1, 1.2))))), CREAM[2], 4, w=3); title(h, r[2] + 28, r[3] - 36, "분", CREAM[1], 1)
+    if t < 2.6: title(h, 180, 112, "첫 번째 연평해전", CREAM[1], 1); r = title(h, 164, 142, str(int(round(14 * out_cubic(seg(t, .1, 1.2))))), CREAM[2], 4, w=3); title(h, r[2] + 28, r[3] - 36, "분", CREAM[1], 1); px.en_out(h, 180, r[3] + 6, "첫 번째 연평해전")
     else: memo(h, t, 2.7, "1999년 6월 15일", "서해 연평도")
-def o_map(h, t): n = min(9, 1 + int((t - 5.5) / .2)) if t > 5.5 else 1; title(h, 180, 112, "북한 경비정이 선을 넘어온 지", CREAM[1], 1); r = title(h, 160, 142, str(n), CREAM[2], 3, w=3); title(h, r[2] + 32, r[3] - 28, "일째", CREAM[1], 1); K3.tag(h, ep.at(t, *M("inc").px(*YP, .2)), (40, 440), "연평도(위치 표시)")
+def o_map(h, t): n = min(9, 1 + int((t - 5.5) / .2)) if t > 5.5 else 1; title(h, 180, 112, "북한 경비정이 선을 넘어온 지", CREAM[1], 1); r = title(h, 160, 142, str(n), CREAM[2], 3, w=3); title(h, r[2] + 32, r[3] - 28, "일째", CREAM[1], 1); px.en_out(h, 180, r[3] + 6, "북한 경비정이 선을 넘어온 지"); K3.tag(h, ep.at(t, *M("inc").px(*YP, .2)), (40, 440), "연평도(위치 표시)")
 def o_duo(h, t): memo(h, t, 8.1, "우리 해군", "막아서다"); e = A("duo"); x, y = ep.at(t, *e["mid"]); K3.tag(h, (x, y - 26), (40, 446), "고속정"); x, y = ep.at(t, *e["cv"]); K3.tag(h, (min(x, 250), y - 34), (196, 446), "초계함") if t > 9 else 0
 def o_push(h, t): memo(h, t, 11.1, "배로 막는 방식", "밀어내기"); e = A("pb"); K3.tag(h, ep.at(t, e["hit"][0] + 8, e["hit"][1]), (180, 446), "선체 뒷부분") if t > HITT + .1 else 0
 def o_en(h, t): memo(h, t, 14.1, "오전, 북한 경비정이 먼저", "9시 28분", CREAM[2])
 def o_gun(h, t): memo(h, t, 17.1, "우리 함정", "대응 사격")
 def o_after(h, t):
-    if t < 23: title(h, 180, 112, "14분 만에 멎은 교전", CREAM[1], 1); title(h, 180, 142, f"9시 {28 + int(round(14 * seg(t, 20, 21.2)))}분", CREAM[2], 2)
+    if t < 23: title(h, 180, 112, "14분 만에 멎은 교전", CREAM[1], 1); r = title(h, 180, 142, f"9시 {28 + int(round(14 * seg(t, 20, 21.2)))}분", CREAM[2], 2); px.en_out(h, 180, r[3] + 6, "14분 만에 멎은 교전")
     else:
-        title(h, 180, 112, "교전 결과(합참 발표)", CREAM[1], 1); title(h, 180, 142, "북 어뢰정 1척 침몰", CREAM[2], 1); title(h, 180, 172, "경비정 5척 대파", CREAM[2], 1) if t > 24.2 else 0
+        for y, s, c, a in ((112, "교전 결과(합참 발표)", CREAM[1], 23), (160, "북 어뢰정 1척 침몰", CREAM[2], 23), (208, "경비정 5척 대파", CREAM[2], 24.2)):
+            if t >= a: r = title(h, 180, y, s, c, 1); px.en_out(h, 180, r[3] + 3, s)
 def o_home(h, t): memo(h, t, 26.1, "우리 장병 7명 부상", "전사자 없음")
 def o_buoy(h, t): memo(h, t, 29.3, "3년 뒤, 같은 바다에서", "두 번째 해전", CREAM[1])
 def o_watch(h, t): memo(h, t, 32.2, "그날 서해를 지킨 장병들", "기억합니다")

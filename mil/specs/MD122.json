@@ -12,7 +12,8 @@
    "6일을 버텼다"
   ],
   "hl": "6일",
-  "t": 2.0
+  "t": 2.0,
+  "en": "Battle of Chuncheon, 1950"
  },
  "beats": [
   {
@@ -21,8 +22,10 @@
     0,
     2.6
    ],
-   "caption": "첫날 점령될 계획이던 춘천·홍천, 6일을 버텼다",
-   "hl": "6일"
+   "caption": "첫날 점령될 계획이던 도시, 6일 버티다",
+   "hl": "6일",
+   "en": "To fall on day 1: it held 6 days",
+   "enhl": "6 days"
   },
   {
    "scene": "px_v2",
@@ -30,8 +33,10 @@
     2.6,
     5.4
    ],
-   "caption": "1950년 6월 25일 새벽, 춘천의 국군 제6사단",
-   "hl": "제6사단"
+   "caption": "1950년 6월 25일 새벽, 국군 제6사단",
+   "hl": "제6사단",
+   "en": "June 25, 1950: ROK 6th Division",
+   "enhl": "6th Division"
   },
   {
    "scene": "px_v2",
@@ -40,7 +45,9 @@
     8.2
    ],
    "caption": "북한군 계획은 첫날 가평~홍천까지",
-   "hl": "첫날"
+   "hl": "첫날",
+   "en": "Day 1: Gapyeong to Hongcheon",
+   "enhl": "Day 1"
   },
   {
    "scene": "px_v2",
@@ -48,8 +55,10 @@
     8.2,
     11.0
    ],
-   "caption": "이어 수원까지 내려가 퇴로를 끊으려 했다",
-   "hl": "퇴로"
+   "caption": "이어 수원까지 가서 퇴로를 끊으려 했다",
+   "hl": "퇴로",
+   "en": "Then Suwon, to cut the retreat",
+   "enhl": "retreat"
   },
   {
    "scene": "px_v2",
@@ -58,7 +67,9 @@
     14.0
    ],
    "caption": "소양강 앞, 국군 포병의 정확한 사격",
-   "hl": "소양강"
+   "hl": "소양강",
+   "en": "Accurate fire at Soyang River",
+   "enhl": "Soyang River"
   },
   {
    "scene": "px_v2",
@@ -67,7 +78,9 @@
     17.0
    ],
    "caption": "그날 북한군은 강을 건너지 못했다",
-   "hl": "건너지"
+   "hl": "건너지",
+   "en": "The North could not cross",
+   "enhl": "could not cross"
   },
   {
    "scene": "px_v2",
@@ -75,8 +88,10 @@
     17.0,
     20.0
    ],
-   "caption": "6월 27일, 명령에 따라 춘천에서 물러났다",
-   "hl": "6월 27일"
+   "caption": "6월 27일, 명령에 따라 춘천을 떠났다",
+   "hl": "6월 27일",
+   "en": "June 27: ordered to pull back",
+   "enhl": "June 27"
   },
   {
    "scene": "px_v2",
@@ -85,7 +100,9 @@
     23.0
    ],
    "caption": "물러나면서도 홍천에서 다시 길을 막았다",
-   "hl": "홍천"
+   "hl": "홍천",
+   "en": "They held again at Hongcheon",
+   "enhl": "Hongcheon"
   },
   {
    "scene": "px_v2",
@@ -94,7 +111,9 @@
     26.0
    ],
    "caption": "홍천을 내준 건 6월 30일 저녁이었다",
-   "hl": "6월 30일"
+   "hl": "6월 30일",
+   "en": "Hongcheon fell June 30, evening",
+   "enhl": "June 30"
   },
   {
    "scene": "px_v2",
@@ -103,7 +122,9 @@
     29.0
    ],
    "caption": "북한군의 포위 계획은 크게 어긋났다",
-   "hl": "어긋났다"
+   "hl": "어긋났다",
+   "en": "The plan to encircle went wrong",
+   "enhl": "went wrong"
   },
   {
    "scene": "px_v2",
@@ -111,8 +132,10 @@
     29.0,
     32.0
    ],
-   "caption": "그 사이 한강 남쪽에 방어선을 세울 시간을 벌었다",
-   "hl": "시간"
+   "caption": "한강 남쪽 방어선을 세울 시간을 벌었다",
+   "hl": "시간",
+   "en": "Time to build a Han River line",
+   "enhl": "Time"
   },
   {
    "scene": "px_v2",
@@ -121,7 +144,9 @@
     35.0
    ],
    "caption": "그 6일을 지킨 모든 이를 기억합니다",
-   "hl": "기억"
+   "hl": "기억",
+   "en": "We remember all who held on",
+   "enhl": "remember"
   }
  ],
  "sources": [
@@ -135,16 +160,38 @@
  "tags": [
   "#밀리도트",
   "#춘천전투",
-  "#6·25전쟁",
-  "#춘천",
-  "#홍천",
   "#그날의기록",
-  "#shorts"
+  "#KoreanWar",
+  "#history"
  ],
  "post": {
   "yt_title": "첫날 점령될 계획이던 도시, 6일을 버티다: 1950 춘천·홍천 전투 #shorts",
   "body": "1950년 6월 25일 새벽, 북한군이 춘천을 공격했습니다. 북한군의 계획은 첫날 가평~홍천까지 점령하고 이어 수원 방향으로 내려가 국군의 퇴로와 증원로를 끊는 것이었습니다.\n\n춘천을 지키던 국군 제6사단은 소양강 앞에서 포병의 정확한 사격으로 맞섰고 그날 북한군은 강을 건너지 못했습니다. 6월 27일 국군은 육군본부의 명령에 따라 춘천에서 물러났지만 물러나면서도 홍천에서 다시 길을 막았습니다. 홍천을 내준 것은 6월 30일 저녁이었습니다.\n\n첫날이어야 했던 계획은 6일이 걸렸고 북한군의 포위 계획은 크게 어긋났습니다. 그 사이 국군은 한강 남쪽에 방어선을 세울 시간을 벌었습니다.\n\n그 6일을 지킨 모든 분을 기억합니다.\n\n※ 지도와 지형은 개략 그림이며, 날짜는 한국민족문화대백과사전 기준입니다.",
   "insta": "첫날 점령될 계획이던 춘천·홍천, 실제로는 6일이 걸렸습니다. 1950년 6월 25일 소양강 앞에서 국군 제6사단은 포병 사격으로 북한군의 도하를 막았고 6월 27일 춘천에서 물러난 뒤에도 6월 30일 저녁까지 홍천에서 길을 막았습니다. 그 6일 동안 국군은 한강 남쪽에 방어선을 세울 시간을 벌었습니다. 그 6일을 지킨 모든 분을 기억합니다.",
   "question": "🕯️ 춘천과 홍천을 지킨 6일, 함께 기억해 주세요."
+ },
+ "tr": {
+  "춘천 전투": "Battle of Chuncheon",
+  "6월": "June",
+  "첫날 점령될 계획이던 도시": "Meant to fall on day one: 6 days",
+  "1950년 6월 25일 새벽 국군 제6사단": "ROK 6th Division, dawn, June 25, 1950",
+  "북한군 계획 첫날 목표": "North Korean plan: day one",
+  "홍천": "Hongcheon",
+  "가평": "Gapyeong",
+  "춘천": "Chuncheon",
+  "이어 수원까지 퇴로 차단": "On to Suwon, to cut the retreat",
+  "수원": "Suwon",
+  "개략도": "Sketch",
+  "소양강 앞, 국군 포병 정확한 사격": "Accurate ROK artillery, Soyang River",
+  "그날 북한군은 강을 못 넘다": "That day, the North could not cross",
+  "명령에 따라 춘천에서 물러남 6월 27일": "Left Chuncheon on orders, June 27",
+  "물러나면서도 다시 홍천을 막다": "Falling back, they held Hongcheon",
+  "홍천을 내준 저녁": "The evening Hongcheon fell, June 30",
+  "홍천 길목에서 버틴 날": "Holding the road at Hongcheon",
+  "북한군의 포위 계획 어긋났다": "The encirclement plan went wrong",
+  "한강 남쪽 방어선 벌어 준 시간": "Time to build a line south of the Han",
+  "서울": "Seoul",
+  "북한군 계획은 첫날": "Planned: day one. It took 6 days",
+  "그 6일을 지킨 모든 이를": "We remember all who held 6 days"
  }
 }

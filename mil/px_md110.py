@@ -40,21 +40,21 @@ def s_smem(t): im = tone(outdoor(ep, "smem", t, 17, water=False, sun=300), WARM)
 def zoom(z0, z1, a, b, cx=180, cy=330, dx=0): return lambda t: (cx + dx * (seg(t, a, b) - .5), cy, z0 + (z1 - z0) * in_out(seg(t, a, b)))
 def c_map(t): u = in_out(seg(t, 3.4, 5.4)); x, y = M("jpy").px(*JP); return 180 + (x - 180) * .8 * u, 330 + (y - 330) * .8 * u, 1.10 + .55 * u
 memo = lambda h, t, t0, a, b, c=CREAM[2]: lines(h, t, t0, a, b, c)
-def o_vil(h, t): title(h, 180, 112, "사방이 포위된 마을", CREAM[1], 1); title(h, 180, 142, "사흘", CREAM[2], 3, w=3)
+def o_vil(h, t): title(h, 180, 112, "사방이 포위된 마을", CREAM[1], 1); r = title(h, 180, 142, "사흘", CREAM[2], 3, w=3); px.en_out(h, 180, r[3] + 6, "사방이 포위된 마을")
 def o_map(h, t): memo(h, t, 2.7, "1951년 2월 13일", "양평 지평리"); v = M("jpy"); K3.tag(h, ep.at(t, *v.px(*JP, .15)), (40, 440), "지평리(위치 표시)"); K3.tag(h, ep.at(t, *v.px(*SE, .15)), (30, 236), "서울") if t < 3.9 else 0
 def o_tr(h, t):
     title(h, 180, 112, "누가 지켰나", CREAM[1], 1); e = A("tr")
-    for k, (n, s_, at) in enumerate((("s0", "미 23연대", (24, 446)), ("s1", "프랑스대대", (120, 420)), ("s2", "한국군도 함께", (196, 446)))):
+    for k, (n, s_, at) in enumerate((("s0", "미 23연대", (24, 446)), ("s1", "프랑스대대", (120, 412)), ("s2", "한국군도 함께", (196, 446)))):
         if t > 5.7 + k * .55: x, y = ep.at(t, *e[n]); K3.tag(h, (x, y + 40), at, s_)
-    title(h, 180, 142, "세 나라 병사들", CREAM[2], 2)
+    r = title(h, 180, 142, "세 나라 병사들", CREAM[2], 2); px.en_out(h, 180, r[3] + 6, "누가 지켰나")
 def o_ring(h, t):
-    if t < 10.6: title(h, 180, 112, "사방에서 다가온 중공군", CREAM[1], 1); r = title(h, 160, 142, "4", K[4], 3, w=3); title(h, r[2] + 44, r[3] - 26, "배 이상", CREAM[1], 1)
+    if t < 10.6: title(h, 180, 112, "사방에서 다가온 중공군", CREAM[1], 1); r = title(h, 160, 142, "4", K[4], 3, w=3); title(h, r[2] + 44, r[3] - 26, "배 이상", CREAM[1], 1); px.en_out(h, 180, r[3] + 6, "사방에서 다가온 중공군")
     else: memo(h, t, 10.7, "마을을 둥글게 감싼", "원형 진지")
     px.tag(h, (18, 446), "개략도")
-def o_hold(h, t): n = 1 + min(2, int((t - 13.2) / 2.8 * 3)); title(h, 180, 112, "밤마다 조명탄 아래에서", CREAM[1], 1); r = title(h, 156, 142, str(n), CREAM[2], 3, w=3); title(h, r[2] + 42, r[3] - 26, "일째", CREAM[1], 1)
+def o_hold(h, t): n = 1 + min(2, int((t - 13.2) / 2.8 * 3)); title(h, 180, 112, "밤마다 조명탄 아래에서", CREAM[1], 1); r = title(h, 156, 142, str(n), CREAM[2], 3, w=3); title(h, r[2] + 42, r[3] - 26, "일째", CREAM[1], 1); px.en_out(h, 180, r[3] + 6, "밤마다 조명탄 아래에서")
 def o_tank(h, t): memo(h, t, 16.1, "기병연대 전차가 포위를 뚫다", "2월 15일")
 def o_far(h, t): memo(h, t, 18.9, "중공군은", "북으로 물러나다", CREAM[1])
-def o_dawn(h, t): memo(h, t, 21.5, "중공군에 맞서 미군이 거둔", "첫 전술적 성공") if False else (title(h, 180, 112, "중공군에 맞서 미군이 거둔", CREAM[1], 1), title(h, 180, 142, "첫 성공", CREAM[2], 2), title(h, 180, 190, "(전술적 성공)", CREAM[1], 1))
+def o_dawn(h, t): memo(h, t, 21.5, "중공군에 맞서 미군이 거둔", "첫 전술적 성공") if False else (title(h, 180, 112, "중공군에 맞서 미군이 거둔", CREAM[1], 1), title(h, 180, 142, "첫 성공", CREAM[2], 2), px.en_out(h, 180, title(h, 180, 190, "(전술적 성공)", CREAM[1], 1)[3] + 6, "중공군에 맞서 미군이 거둔"))
 def o_turn(h, t): memo(h, t, 24.3, "전쟁의 흐름을 바꾼", "전환점"); px.tag(h, (18, 446), "개략도")
 def o_mus(h, t): memo(h, t, 27.1, "경기 양평 지평리, 지금", "전투 기념관")
 def o_smem(h, t): memo(h, t, 30.5, "사흘을 버틴 모든 이를", "기억합니다")

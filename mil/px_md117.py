@@ -56,12 +56,12 @@ def s_mem(t): im = tone(outdoor(ep, "ridge", t, 21, water=False, sun=300), WARM)
 def zoom(z0, z1, a, b, cx=180, cy=330, dx=0): return lambda t: (cx + dx * (seg(t, a, b) - .5), cy, z0 + (z1 - z0) * in_out(seg(t, a, b)))
 def c_map(t): x, y = M("pm").px(126.62, 37.963); u = in_out(seg(t, 3.0, 5.4)); return 180 + (x - 180) * .85 * u, 330 + (y - 330) * .85 * u, 1.10 + .95 * u
 memo = lambda h, t, t0, a, b, c=CREAM[2]: lines(h, t, t0, a, b, c)
-def o_open(h, t): title(h, 180, 112, "총성을 멈추는 데", CREAM[1], 1); title(h, 180, 142, "2년 17일", CREAM[2], 2) if t < .4 else title(h, 180, 142, f"2년 {int(round(1 + 16 * out_cubic(seg(t, .4, 1.4))))}일", CREAM[2], 2)
+def o_open(h, t): title(h, 180, 112, "총성을 멈추는 데", CREAM[1], 1); r = title(h, 180, 142, "2년 17일", CREAM[2], 2) if t < .4 else title(h, 180, 142, f"2년 {int(round(1 + 16 * out_cubic(seg(t, .4, 1.4))))}일", CREAM[2], 2); px.en_out(h, 180, r[3] + 6, "총성을 멈추는 데")
 def o_map(h, t):
     v = M("pm"); memo(h, t, 2.7, "1951년 7월 10일 회담 시작", "개성") if t < 5.4 else memo(h, t, 5.5, "그해 10월, 회담장은", "판문점")
-    K3.tag(h, ep.at(t, *v.px(*KS, .2)), (30, 440), "개성"); K3.tag(h, ep.at(t, *v.px(*PM_, .2)), (224, 440), "판문점") if t > 6.1 else 0; K3.tag(h, ep.at(t, *v.px(*SE, .2)), (232, 420), "서울") if t < 3.6 else 0
-def o_tents(h, t): title(h, 180, 112, "그해 10월, 회담장은", CREAM[1], 1); title(h, 180, 142, "판문점", CREAM[2], 2)
-def o_hall(h, t): title(h, 180, 112, "본회의만", CREAM[1], 1); r = title(h, 156, 142, str(int(round(159 * out_cubic(seg(t, 8.4, 10.3))))), CREAM[2], 3, w=3); title(h, r[2] + 32, r[3] - 26, "차례", CREAM[1], 1)
+    K3.tag(h, ep.at(t, *v.px(*KS, .2)), (30, 440), "개성"); K3.tag(h, ep.at(t, *v.px(*PM_, .2)), (206, 440), "판문점") if t > 6.1 else 0; K3.tag(h, ep.at(t, *v.px(*SE, .2)), (232, 420), "서울") if t < 3.6 else 0
+def o_tents(h, t): title(h, 180, 112, "그해 10월, 회담장은", CREAM[1], 1); r = title(h, 180, 142, "판문점", CREAM[2], 2); px.en_out(h, 180, r[3] + 6, "그해 10월, 회담장은 판문점")
+def o_hall(h, t): title(h, 180, 112, "본회의만", CREAM[1], 1); r = title(h, 156, 142, str(int(round(159 * out_cubic(seg(t, 8.4, 10.3))))), CREAM[2], 3, w=3); title(h, r[2] + 32, r[3] - 26, "차례", CREAM[1], 1); px.en_out(h, 180, r[3] + 6, "본회의만")
 def o_desk(h, t): memo(h, t, 11.1, "가장 오래 맞선 쟁점", "포로 송환")
 def o_fork(h, t):
     memo(h, t, 14.1, "포로가 갈 곳을", "스스로?"); e = A("fork")
@@ -69,11 +69,11 @@ def o_fork(h, t):
     if t > 15.8: K3.tag(h, ep.at(t, *e["sr"]), (232, 420), "남는다")
 def o_docs(h, t):
     memo(h, t, 17.1, "협정문은", "세 언어"); e = A("docs")
-    for k, (n, s_, at) in enumerate((("d0", "영어", (24, 446)), ("d1", "한국어", (136, 446)), ("d2", "중국어", (244, 446)))):
+    for k, (n, s_, at) in enumerate((("d0", "영어", (24, 446)), ("d1", "한국어", (136, 446)), ("d2", "중국어", (232, 446)))):
         if t > 17.4 + k * .4: x, y = ep.at(t, *e[n]); K3.tag(h, (min(292, max(20, x)), y + 30), at, s_)
 def o_sign(h, t): memo(h, t, 20.1, "1953년 7월 27일, 서명", "오전 10시")
 def o_wait(h, t):
-    if t < HIT: n = int(round(12 * seg(t, 23.1, 25.8))); title(h, 180, 112, "총성이 멎기까지", CREAM[1], 1); r = title(h, 156, 142, str(n), CREAM[2], 3, w=3); title(h, r[2] + 46, r[3] - 26, "시간 뒤", CREAM[1], 1)
+    if t < HIT: n = int(round(12 * seg(t, 23.1, 25.8))); title(h, 180, 112, "총성이 멎기까지", CREAM[1], 1); r = title(h, 156, 142, str(n), CREAM[2], 3, w=3); title(h, r[2] + 46, r[3] - 26, "시간 뒤", CREAM[1], 1); px.en_out(h, 180, r[3] + 6, "총성이 멎기까지")
     else: memo(h, t, HIT, "정전이 시작됐다", "밤 10시")
 def o_wire(h, t): memo(h, t, 29.5, "싸움을 멈춘 협정", "정전")
 def o_mem(h, t): memo(h, t, 32.5, "그날까지 지킨 모든 이를", "기억합니다")
