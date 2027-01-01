@@ -24,8 +24,8 @@
    ],
    "caption": "'0600 집합!' 1 아침? 2 저녁?",
    "hl": "1 아침? 2 저녁?",
-   "en": "\"Fall in at 0600!\" 1 AM or 2 PM?",
-   "enhl": "1 AM or 2 PM?"
+   "en": "0600: 1 Morning or 2 Evening?",
+   "enhl": "1 Morning or 2 Evening?"
   },
   {
    "scene": "px_v2",
@@ -79,7 +79,7 @@
    ],
    "caption": "1300은 1 오후 1시? 2 오후 3시?",
    "hl": "1300",
-   "en": "1300 is 1: 1 PM or 2: 3 PM?",
+   "en": "1300: is it 1 PM or 3 PM?",
    "enhl": "1300"
   },
   {
@@ -112,7 +112,7 @@
    ],
    "caption": "2130은 1 밤 8시 반? 2 밤 9시 반?",
    "hl": "2130",
-   "en": "2130 is 1: 8:30 or 2: 9:30 PM?",
+   "en": "2130: is it 8:30 or 9:30 PM?",
    "enhl": "2130"
   },
   {
