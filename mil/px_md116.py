@@ -74,12 +74,12 @@ def at(t, p): _, cx, cy, z, _ = mid(t); x0, y0 = clamp(cx - W / z / 2, 0, W - W 
 
 # ---------------- 글자(고정층) ----------------
 def pop(t, t0, h=26): return max(0, int(round(h * (1 - out_back(seg(t, t0, t0 + .35))))))
-def card(h, t, t0, a, b): y = pop(t, t0); d = sign(h, [50, 104 + y, 310, 180 + y], a); text(d, (180, 138 + y), b, INK, FB22, "mt")
+def card(h, t, t0, a, b): y = pop(t, t0); d = sign(h, [50, 104 + y, 310, 190 + y], a); text(d, (180, 136 + y), b, INK, FB22, "mt"); V.sub(h, 180, 165 + y, b)
 def deg(h, t, t0, a, s, pre=None):
     y = pop(t, t0) if t0 else 0; sign(h, [50, 104 + y, 310, 188 + y], a); b = big(h, (172, 156 + y), s, GOLD[1], scale=2); d = ImageDraw.Draw(h); text(d, (b[2] + 7, b[3] - 24), "°C", INK, FB22); pre and text(d, (b[0] - 6, b[3] - 14), pre, INK, FB11, "ra")
 def lab(h, t, p, dx, dy, s):
-    x, y = at(t, p); X, Y = int(clamp(x + dx, 20, 284 - 11 * len(s))), int(clamp(y + dy, 200, 440)); leader(ImageDraw.Draw(h), [int(clamp(x, 20, 292)), int(clamp(y, 200, 450)), X + 10, Y + 8], GOLD[1]); tag(h, (X, Y), s)
-def ov_a(h, t): t < 2.3 and card(h, t, .1, "그런데 하얀 가루 한 줌에", "왜 눈이 녹지?")
+    x, y = at(t, p); X, Y = int(clamp(x + dx, 20, 282 - max(11 * len(s), int(FB11.getlength(px.en(s) or ""))))), int(clamp(y + dy, 200, 440)); leader(ImageDraw.Draw(h), [int(clamp(x, 20, 292)), int(clamp(y, 200, 450)), X + 10, Y + 8], GOLD[1]); tag(h, (X, Y), s)
+def ov_a(h, t): t < 2.3 and card(h, t, .1, "하얀 가루 한 줌에", "왜 눈이 녹지?")
 def ov_b(h, t):
     V.step(h, t, B0, 1, "왜 녹나?", 1.0); 3.6 <= t < 5.0 and card(h, t, 3.6, "비밀은", "물이 어는 온도")
 def ov_c(h, t):
@@ -93,12 +93,12 @@ def ov_d(h, t):
     elif t < E0 - .1: card(h, t, D1, "물에 녹으면서", "열까지 낸다")
     if 12.5 < t < 17.7: lab(h, t, anc(f"grain{gi(t):03d}")["side"], -170, 110, "염화칼슘 알갱이")
 def ov_e(h, t):
-    u = clamp((ei(t) - 4) / 26); v = int(round(50 * in_out(u))); deg(h, t, E0, "진한 염화칼슘 물이 어는 온도", f"-{v}" if v else "0", "약" if v >= 50 else None)
+    u = clamp((ei(t) - 4) / 26); v = int(round(50 * in_out(u))); deg(h, t, E0, "진한 염화칼슘 물, 어는점", f"-{v}" if v else "0", "약" if v >= 50 else None)
     a = anc(f"therm{ei(t):03d}"); x, y = at(t, a["l"]); xr, _ = at(t, a["r"])
     if t > 18.8: tag(h, (int(clamp(x - 26, 18, 200)), int(min(y + 14, 448))), "그냥 물"); tag(h, (int(clamp(xr - 48, 100, 200)), int(min(y + 14, 448))), "염화칼슘 물")
 def ov_f(h, t):
     t < G0 - .1 and card(h, t, F0, "눈 오기 전에", "미리 뿌린다"); a = anc("pre020"); x, y = at(t, a["l"]); xr, _ = at(t, a["r"])
-    if t > 22.3: tag(h, (int(clamp(x - 30, 18, 200)), 436), "안 뿌림"); tag(h, (int(clamp(xr - 34, 150, 226)), 436), "미리 뿌림")
+    if t > 22.3: tag(h, (int(clamp(x - 30, 18, 200)), 436), "안 뿌림"); tag(h, (int(clamp(xr - 34, 150, 212)), 436), "미리 뿌림")
 def ov_g(h, t):
     V.step(h, t, G0, 3, "단점은?", 1.0); G0 + 1 <= t < H0 - .1 and card(h, t, G0 + 1, "단점은", "쇠가 녹슨다"); a = anc(f"rust{int(clamp((t - G0) * 12, 0, 43)):03d}")
     if 26 < t < H0 - .1: lab(h, t, a["rail"], -30, -70, "다리 난간"); lab(h, t, a["rim"], 10, 100, "차 바퀴")
@@ -123,7 +123,11 @@ def scene_t(t):
     if 0 <= q < .8: im = L.debris(im, q, 16, 322, 330, 4, (40, 120), (-60, 50), 300, .8, (CREAM[2], S[1], (168, 184, 196)))
     return PP.snowfall(im, t, 90, 7, 10)
 def scene_e2(t): f = int((t - END) * 12); i = f if f < 30 else 30 + (f - 30) % 12; return PP.snowfall(street(t, "back", i, .12 + .80 * in_out(seg(t, END, END + 2.6))), t, 170, 7, 26)
-def marks(h, t, t0, hot): [V.badge(h, (72, 184, 290)[i], 224, str(i + 1), t, t0 + i * .13, 1, "hot" if hot == i else "", 0, TOOLS[i]) for i in range(3)]
+def marks(h, t, t0, hot):
+    """머리 위 번호표 + 바로 아래 영어 이름판"""
+    for i, s in enumerate(TOOLS):
+        b = V.badge(h, (72, 184, 290)[i], 218, str(i + 1), t, t0 + i * .13, 1, "hot" if hot == i else "", 0, s)
+        if b: e = px.en(s); w = int(px.cap_w(e)) + 12; x = int(clamp((b[0] + b[2] - w) / 2, 20, 338 - w)); y = b[3] + 1; d = ImageDraw.Draw(h); d.rectangle([x + 2, y + 2, x + w + 2, y + 21], fill=INK); px.panel(d, [x, y, x + w, y + 19], px.NIGHT, bevel=1); px._cap_line(d, x + 6, y + 3, e, e if hot == i else None)
 def ov_t(h, t): V.ask(h, t, -1, "눈 오는 날", "뭘 잡았나요?"); V.timer(h, t, 1.1, 3.1); marks(h, t, -1, V.turn(t, .4, 3, .42))
 def ov_e2(h, t):
     if t < CB: V.ask(h, t, END + .1, "치우고 돌아보면", "또 쌓여 있다")
