@@ -1,5 +1,6 @@
-"""MD111 이어도 해양과학기지 (화풍 v3, 34초) → out/MD111/MD111.mp4 + contact.png
+"""MD111 이어도 해양과학기지 (화풍 v3, 참여형 O/X, 36.4초) → out/MD111/MD111.mp4 + contact.png
 사용: python mil/px_md111.py [--still 초…|--preview 초…]   (3D: mil/assets_px_ieodo.py·assets_px_map.py ty → px3/MD111)
+참여형(2027-01-01): '이어도는 섬이다? O/X'(바다에 뜬 표) → 물속을 내려다본 뒤 정답 X → 마지막은 '혼자 하룻밤, 1 가능 2 절대 불가'.
 흐름: 노을 바다 철탑 → 실제 해안선 지도 149km → 물속 암초 단면(4.6m) → 전체 76m → 태풍 속 자동 관측·위성 → 지도 위 태풍이 기지를 먼저 지남 → 노을 철탑. 기지 모양·태풍 길은 개략, 글자는 고정층."""
 import math, os, sys
 from functools import lru_cache
@@ -7,7 +8,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import px; px.SAFE = True
 import assets_px_map as MP
 from px_kitb import *
-D, T = "px3/MD111", 34.0; ep = K3.Ep("MD111", T, D); M = lru_cache(None)(lambda n: MP.View(D, n)); A = ep.anc
+import px_vote as V
+D, T = "px3/MD111", 36.4; ep = K3.Ep("MD111", T, D); M = lru_cache(None)(lambda n: MP.View(D, n)); A = ep.anc
 IEODO, MARADO = (125.18, 32.12), (126.27, 33.12)
 
 # ---------------- 노을(또는 폭풍) 바다의 철탑 ----------------
@@ -110,22 +112,28 @@ def SAT():
     import px_kitb as KB; return KB.mini(ep, "sat", 132)
 
 # ---------------- 카메라·글자 ----------------
-def c_open(t): u = in_cubic(seg(t, 2.2, 2.6)); return 185, 330 + 60 * u, 1.10 - .06 * out_cubic(seg(t, 0, 1)) + .9 * u
+def c_open(t): u = in_cubic(seg(t, 2.8, 3.2)); return 185, 330 + 60 * u, 1.10 - .06 * out_cubic(seg(t, 0, 1)) + .9 * u
 def c_map(t): return 165, 330, 1.40 - .28 * out_cubic(seg(t, 2.6, 3.4)) + .04 * seg(t, 3.4, 5.2)
-def c_reef(t): u = in_out(seg(t, 7.7, 8.6)); return 180 - 6 * u, 330 - 24 * u, 1.12 - .10 * out_cubic(seg(t, 5.2, 6.2)) + .26 * u
+def c_reef(t): u = in_out(seg(t, 7.7, 8.6)); return 180 - 6 * u, 330 - 24 * u, 1.12 - .10 * out_cubic(seg(t, 4.4, 5.4)) + .26 * u
 def c_all(t): return 180, 330, 1.5 - .48 * out_cubic(seg(t, 11, 12.2)) + .05 * seg(t, 12.2, 17)
 def c_storm(t): return 182 + 4 * math.sin(t * 1.3), 330 + 5 * math.sin(t * 1.9), 1.06 + .03 * math.sin(t * .8) + 1.0 * in_cubic(seg(t, 19.9, 20.4))
 def c_deck(t): return 180 + 2 * math.sin(t * 1.3), 320 + 3 * math.sin(t * 1.9), 1.10 - .06 * out_cubic(seg(t, 20.4, 21.4)) + .03 * seg(t, 21.4, 24)
 def c_ty(t): return 172, 330, 1.14 - .08 * out_cubic(seg(t, 24, 25)) + .06 * seg(t, 25, 29.6)
-def c_end(t): return 185, 330, 1.14 - .06 * seg(t, 29.6, 33) + .02 * seg(t, 33, T)
+def c_end(t): return 185, 330, 1.16 - .08 * out_cubic(seg(t, NIGHT_ + 1.6, 34.5)) + .02 * seg(t, 34.5, T)
 def o_open(h, t):
-    if t < 2.3: lines(h, t, 0, "바다 위 철탑, 그런데 발밑에", "섬이 없다?", GOLD[1])
+    V.ask(h, t, -1, "이어도는 섬이다?", "O일까, X일까?"); V.timer(h, t, 1.1, 3.1); q = V.turn(t, .5, 2, .45)
+    for i, (g, x) in enumerate((("O", 66), ("X", 262))): X, Y = ep.at(t, x, 462 + 6 * math.sin(t * 2.1 + i * 1.7)); V.badge(h, X, Y - 34, g, t, -1, 3, "hot" if q == i else "")
 def o_map(h, t):
     n = int(round(149 * out_cubic(seg(t, 2.8, 4.2)))); title(h, 180, 112, "마라도에서", CREAM[1], 1); r = title(h, 160, 142, str(n), GOLD[1], 3, w=3); title(h, r[2] + 28, r[3] - 26, "km", CREAM[2], 1); v = M("ty")
     K3.tag(h, ep.at(t, *v.px(*MARADO)), (222, 268), "마라도"); K3.tag(h, ep.at(t, *v.px(*IEODO)), (36, 440), "이어도 해양과학기지")
 def o_reef(h, t):
     e = A("reef"); p = ep.at(t, *e["peak"]); s = ep.at(t, 0, e["sea"][1])
-    if t < 8: lines(h, t, 5.3, "섬이 아니라", "물속 암초", GOLD[1]); K3.tag(h, (p[0] + 14, p[1] + 26), (212, 268), "이어도")
+    if t < 8:
+        on = t >= ANS
+        if on: lines(h, t, ANS, "섬이 아니라", "물속 암초", GOLD[1]); K3.tag(h, (p[0] + 14, p[1] + 26), (212, 268), "이어도")
+        else: lines(h, t, 4.5, "철탑 발밑을", "내려다보면?", CREAM[2]); V.timer(h, t, 5.0, ANS, 196)
+        for i, (g, x) in enumerate((("O", 62), ("X", 238))): V.badge(h, x, s[1] + 74 + 5 * math.sin(t * 2.2 + i * 2) + (60 * in_cubic(seg(t, ANS + .5, 7.9)) if on and not i else 0), g, t, 4.5 + i * .12, 3, ("win" if i else "out") if on else "hot" if V.turn(t, 5.0, 2, .3) == i else "", ANS)
+        if on: V.stamp(h, 238, s[1] + 138, "정답", t, ANS + .15)
     else:
         title(h, 180, 112, "가장 얕은 곳도 수면 아래", CREAM[1], 1); r = title(h, 160, 142, f"{4.6 * out_cubic(seg(t, 8, 8.6)):.1f}", GOLD[1], 3, w=3); title(h, r[2] + 22, r[3] - 28, "m", CREAM[2], 1); d = ImageDraw.Draw(h); x = p[0] - 34; u = out_cubic(seg(t, 8.5, 9)); y1 = s[1] + (p[1] - s[1]) * u
         for w, c in ((5, INK), (1, GOLD[1])): d.line([x, s[1], x, y1], fill=c, width=w); d.line([x - 6, s[1], x + 6, s[1]], fill=c, width=w); d.line([x - 6, y1, x + 6, y1], fill=c, width=w)
@@ -147,14 +155,21 @@ def o_deck(h, t):
 def o_ty(h, t):
     title(h, 180, 112, "태풍이 육지에 닿기", CREAM[1], 1); r = title(h, 148, 142, "8~12", GOLD[1] if t >= 25.6 else CREAM[1], 3, w=3); title(h, r[2] + 40, r[3] - 26, "시간 전", CREAM[2], 1); v = M("ty"); K3.tag(h, ep.at(t, *v.px(*IEODO, .3)), (28, 262), "이어도 기지"); K3.tag(h, ep.at(t, *v.px(126.55, 33.38, .2)), (232, 262), "제주")
     if t >= 26.8: px.tag(h, (28, 446), "먼저 만나 먼저 알린다", ramp=GOLD)
-def o_end(h, t): lines(h, t, 29.7, "이어도는", "섬이 아니다", GOLD[1])
-ep.scenes = [(0, s_open, c_open, o_open), (2.6, s_map, c_map, o_map), (5.2, s_reef, c_reef, o_reef), (11.0, s_all, c_all, o_all), (17.0, s_storm, c_storm, o_storm), (20.4, s_deck, c_deck, o_deck), (24.0, s_ty, c_ty, o_ty), (29.6, s_open, c_end, o_end)]
-ep.shakes = [(8.6, 2), (13.5, 2), (14.6, 3)]; CAPS = ep.caps; _f = ep.frame
+def o_alone(h, t): lines(h, t, NIGHT_ + .1, "태풍 오는 밤, 여기", "혼자라면?", CREAM[2])
+def o_end(h, t):
+    V.ask(h, t, NIGHT_ + 1.7, "이 철탑에서 혼자", "하룻밤, 몇 번?"); q = V.turn(t, NIGHT_ + 2.6, 2, .7)
+    for i, (x, y, X, g) in enumerate(((60, 276, 66, "가능"), (168, 322, 214, "절대 불가"))): V.badge(h, X + 5 * math.sin(t * 1.7 + i), 438, str(i + 1), t, NIGHT_ + 2.0 + i * .2, 2, "hot" if q == i else "", 0, g, ep.at(t, x, y))
+ANS, OFF, NIGHT_ = 6.1, 1.4, 31.0                                                        # 정답 X(밀기 전 시각) / 뒤 장면을 미는 초 / 마지막 묶음 시작
+la = lambda a, f, c, o, off=OFF: V.late(ep, (a, f, c, o), off)
+ep.scenes = [(0, s_open, c_open, o_open), la(2.6, s_map, c_map, o_map, .6), la(4.4, s_reef, c_reef, o_reef), la(11.0, s_all, c_all, o_all), la(17.0, s_storm, c_storm, o_storm), la(20.4, s_deck, c_deck, o_deck), la(24.0, s_ty, c_ty, o_ty),
+    (NIGHT_, lambda t: s_storm(t - 13.6), lambda t: (182, 330, 1.25 - .15 * out_cubic(seg(t, NIGHT_, NIGHT_ + 1))), o_alone), (NIGHT_ + 1.6, s_open, c_end, o_end)]
+ep.shakes = [(ANS + OFF, 2), (10.0, 2), (14.9, 2), (16.0, 3)]; CAPS = ep.caps; _f = V.cover(ep.frame, lambda h, t: [V.badge(h, x, 420, g, k=3) for g, x in (("O", 66), ("X", 250))])
 def frame(t): return _f(t)
 ep.frame = frame                                                                                 # 여러 프로세스로 나눠 그리려면 이 파일의 frame이어야 함
-SFX = [(0.0, "whoosh_soft"), (0.05, "pop_low")] + [(0.2 + i * 0.1, "tick") for i in range(10)] + [(1.2, "clank"), (2.6, "blip"), (3.2, "blip_soft"), (4.2, "whoosh_rise"), (5.2, "pop_low"), (5.4, "whoosh_soft"), (6.0, "pop_8bit")] + \
+OLD = [(0.0, "whoosh_soft"), (0.05, "pop_low")] + [(0.2 + i * 0.1, "tick") for i in range(10)] + [(1.2, "clank"), (2.6, "blip"), (3.2, "blip_soft"), (4.2, "whoosh_rise"), (5.2, "pop_low"), (5.4, "whoosh_soft"), (6.0, "pop_8bit")] + \
       [(8.0, "pop_low")] + [(8.05 + i * 0.1, "tick") for i in range(5)] + [(8.6, "hit_crunch"), (9.0, "pop_8bit"), (10.8, "whoosh_soft"), (11.0, "pop_low")] + \
       [(11.4 + i * 0.25, "tick") for i in range(4)] + [(12.4, "blip")] + [(12.6 + i * 0.25, "tick") for i in range(4)] + [(13.5, "clank"), (13.52, "coin_get"), (14.6, "hit_crunch"), (14.62, "boom"), (15.0, "blip")] + \
       [(16.8, "whoosh_soft"), (17.0, "pop_low"), (17.7, "boom"), (18.6, "pop_8bit"), (19.6, "boom"), (20.4, "pop_low"), (20.9, "zap"), (21.4, "radar_ping"), (22.4, "radar_ping")] + \
       [(23.8, "whoosh_soft"), (24.0, "pop_low"), (25.6, "hit_crunch"), (25.8, "lock_beep"), (26.6, "blip"), (28.0, "blip_soft"), (29.4, "whoosh_soft"), (29.8, "pop_low"), (30.3, "jingle_up")]
+SFX = [(0, "whoosh_soft"), (.05, "pop_low"), (.5, "blip"), (.95, "blip")] + V.think(1.1, 3.1) + V.later(OLD, .6, 2.6, 5.0) + [(5.8, "whoosh_soft"), (5.9, "pop_low")] + V.think(6.4, 7.45) + V.win(7.5) + V.out(7.65) + V.later(OLD, OFF, 8.0, 29.0) + [(31.0, "whoosh_soft"), (31.1, "pop_low"), (31.3, "boom"), (32.5, "whoosh_soft"), (32.7, "pop_low"), (33.0, "blip"), (33.2, "blip")] + [(33.6 + i * .7, "blip_soft") for i in range(4)]
 if __name__ == "__main__": ep.run(SFX, "ocean")
