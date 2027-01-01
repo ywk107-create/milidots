@@ -2,99 +2,140 @@
  "id": "MD126",
  "series": "군대 공감 원리",
  "sub": "위장크림",
- "title": "얼굴을 숨기는데 밝은 색을 바른다?",
+ "title": "위장크림, 눈 주위에는 진한 색일까 연한 색일까?",
  "format": "픽셀 v3",
  "script": "mil/px_md126.py",
- "dur": 36.0,
+ "dur": 37.2,
  "thumb": {
   "lines": [
-   "숨기는데",
-   "밝은 색?"
+   "위장크림 눈 주위",
+   "어느 색일까?"
   ],
-  "hl": "밝은 색?",
-  "t": 2.3
+  "hl": "어느 색",
+  "t": 1.15,
+  "en": "Dark or light?"
  },
  "beats": [
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
     0,
-    3.5
+    3.4
    ],
-   "caption": "얼굴을 숨기는데 밝은 색을 바른다?",
-   "hl": "밝은 색"
+   "caption": "눈 주위엔 1 진한 색? 2 연한 색?",
+   "hl": "1 진한 색? 2 연한 색?",
+   "en": "Around eyes: 1 dark or 2 light?",
+   "enhl": "1 dark or 2 light?"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    3.5,
-    8
+    3.4,
+    7.0
    ],
    "caption": "위장크림은 진한 색, 연한 색 두 가지",
-   "hl": "두 가지"
+   "hl": "두 가지",
+   "en": "Camo cream comes in two colors",
+   "enhl": "two colors"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    8,
-    12
+    7.0,
+    10.6
    ],
    "caption": "이마·코·광대·턱엔 진한 색",
-   "hl": "진한 색"
+   "hl": "진한 색",
+   "en": "Brow, nose, cheeks, chin: dark",
+   "enhl": "dark"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    12,
-    16.5
+    10.6,
+    11.5
    ],
-   "caption": "그런데 눈 주위와 턱 밑엔 연한 색?",
-   "hl": "연한 색"
+   "caption": "그럼 눈 주위에는 몇 번?",
+   "hl": "몇 번?",
+   "en": "And around the eyes: 1 or 2?",
+   "enhl": "1 or 2?"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    16.5,
-    21
+    11.5,
+    14.8
    ],
-   "caption": "먼저, 맨살은 빛을 튕겨 눈에 띈다",
-   "hl": "빛을 튕겨"
+   "caption": "눈 주위와 턱 밑엔 연한 색, 2번!",
+   "hl": "2번!",
+   "en": "Eyes and under chin: light. 2!",
+   "enhl": "light. 2!"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    21,
-    25.5
+    14.8,
+    18.2
+   ],
+   "caption": "맨살은 빛을 튕겨서 눈에 띄기 쉽다",
+   "hl": "빛을 튕겨서",
+   "en": "Bare skin reflects light",
+   "enhl": "reflects light"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    18.2,
+    21.8
    ],
    "caption": "튀어나온 곳은 빛을 받아 밝게 보인다",
-   "hl": "튀어나온 곳"
+   "hl": "튀어나온 곳",
+   "en": "Parts that stick out look bright",
+   "enhl": "stick out"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    25.5,
-    29.5
+    21.8,
+    25.6
    ],
    "caption": "밝은 곳은 어둡게, 그늘은 밝게 뒤집는다",
-   "hl": "뒤집는다"
+   "hl": "뒤집는다",
+   "en": "Dark on bright, light on shadow",
+   "enhl": "light on shadow"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    29.5,
-    33
+    25.6,
+    28.6
    ],
    "caption": "칠하기 전과 후, 어느 쪽이 더 보일까?",
-   "hl": "어느 쪽"
+   "hl": "어느 쪽",
+   "en": "Before, after: who stands out?",
+   "enhl": "stands out?"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    33,
-    36
+    28.6,
+    32.0
    ],
-   "caption": "다음 훈련 땐 거울부터 보게 될걸?",
-   "hl": "거울부터"
+   "caption": "거울 앞에서 제일 웃기던 사람",
+   "hl": "제일 웃기던 사람",
+   "en": "There was always that one guy",
+   "enhl": "that one guy"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    32.0,
+    37.2
+   ],
+   "caption": "누구 떠올랐어요? 댓글엔 숫자 두 개",
+   "hl": "누구",
+   "en": "Who came to mind? 2 numbers",
+   "enhl": "Who"
   }
  ],
  "sources": [
@@ -102,20 +143,61 @@
   "미 육군 군사경찰 교재 MP2010 https://armymilitarypolice.tpub.com/mp2010/mp20100123.htm (이마·광대·코·턱은 진한 색, 눈 주위·코 밑·턱 밑은 연한 색, 스틱은 두 색 한 벌, 숲에서는 흙색과 연녹색)"
  ],
  "verified": "2026-12-26 미군 자료 2곳을 원문으로 열어 바르는 자리·색 짝·맨살 반사를 확인. 둘 다 미군 교범 계열이라 업로드 글에 '미군 교육 자료 기준'으로 밝힘. 귀는 자료마다 달라 자막에서 뺌. 한국군 공식 원문은 찾지 못해 우리 군 이야기로 쓰지 않음. '안 보인다'는 표현과 무늬(윤곽 쪼개기, MD23) 설명은 넣지 않음",
- "note": "미군 교육 자료 기준. 스틱 크기·얼굴 생김새·빛의 세기는 원리를 보이려고 그린 개략이다",
+ "note": "내 위장크림 무늬 1 얇게 2 떡칠 3 눈썹까지 + 지울 때 1 비누 2 물티슈 3 포기. 숫자 두 개만 적어 주세요 (예: 21) · Your style and how you washed it off? Just 2 numbers\n거울 앞에서 제일 웃겼던 사람 이야기도 궁금합니다. 바르는 자리는 미군 교육 자료 기준입니다. 스틱 크기·얼굴 생김새·빛의 세기는 원리를 보이려고 그린 개략입니다.",
  "tags": [
   "#밀리도트",
   "#위장크림",
   "#군대",
-  "#군대공감",
-  "#훈련",
-  "#픽셀아트",
-  "#shorts"
+  "#camouflage",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "얼굴을 숨기는데 밝은 색을 바른다? #shorts",
-  "body": "위장크림, 아무 데나 바르는 게 아니에요. 이마·코·광대·턱처럼 튀어나와 빛을 받는 곳에는 진한 색을, 눈 주위와 턱 밑처럼 그늘진 곳에는 연한 색을 발라요.\n\n맨살은 빛을 튕겨 눈에 띄기 쉬워요. 그래서 밝은 곳은 어둡게, 그늘은 밝게 뒤집어 얼굴의 밝기 차이를 줄이는 거죠.\n\n※ 미군 교육 자료 기준이고, 그림은 원리를 보여 주려고 단순하게 그렸습니다.\n\n군대에서 배운 것의 이유는 채널에 더 있어요.",
-  "insta": "위장크림은 이마·코·광대·턱처럼 빛을 받는 곳엔 진한 색, 눈 주위와 턱 밑처럼 그늘진 곳엔 연한 색을 발라요. 맨살은 빛을 튕겨 눈에 띄기 쉬워서, 얼굴의 밝고 어두운 곳을 거꾸로 뒤집는 거예요. (미군 교육 자료 기준)\n\n군대에서 배운 것의 이유는 프로필에 더 있어요 👉 @mili__dot",
-  "question": "💬 위장크림 바를 때 이 순서, 알고 바르셨나요?"
+  "yt_title": "위장크림, 눈 주위에는 1 진한 색 2 연한 색? #shorts",
+  "body": "위장크림, 눈 주위에는 어떤 색을 바를까요? 1 진한 색, 2 연한 색.\n\n얼굴을 숨기려고 바르니 1번 같지만 답은 2번입니다. 이마·코·광대·턱처럼 튀어나와 빛을 받는 곳에는 진한 색을, 눈 주위와 턱 밑처럼 그늘진 곳에는 연한 색을 발라요.\n\n맨살은 빛을 튕겨서 눈에 띄기 쉽습니다. 그래서 밝은 곳은 어둡게, 그늘은 밝게 뒤집어 얼굴의 밝기 차이를 줄이는 거예요.\n\n그런데 꼭 얼굴에 작품을 그리던 사람이 있었죠. 지금 누가 떠올랐나요?\n\n※ 미군 교육 자료 기준이고, 그림은 원리를 보여 주려고 단순하게 그렸습니다.",
+  "insta": "위장크림 바를 때 눈 주위에는 어떤 색일까요? 🎨\n\n1 진한 색\n2 연한 색\n\n얼굴을 숨기는데 밝은 색을 바르는 이유, 영상에 있어요. (미군 교육 자료 기준)\n\n그리고 꼭 있었죠. 거울 앞에서 얼굴에 작품을 그리던 사람. 그 사람은 지울 때도 한참 걸렸어요.\n\n군대에서 배운 것의 이유, 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Camo cream: dark or light around the eyes? The answer is not what you'd expect. English subtitles included.",
+  "question": "💬 내 무늬 + 지울 때, 숫자 두 개로? (1 얇게 2 떡칠 3 눈썹까지 / 1 비누 2 물티슈 3 포기)"
+ },
+ "tr": {
+  "위장크림": "Camo cream",
+  "진한 색": "Dark",
+  "연한 색": "Light",
+  "위장크림, 눈 주위엔 몇 번을 바를까?": "Which color around the eyes?",
+  "위장크림은 뚜껑을 열면?": "Open both caps...",
+  "위장크림은 색이 두 가지": "One stick, two colors",
+  "튀어나온 곳은?": "Parts that stick out?",
+  "튀어나온 곳에는 진한 색": "Dark on what sticks out",
+  "이마": "Forehead",
+  "코": "Nose",
+  "광대": "Cheeks",
+  "턱": "Chin",
+  "턱 밑도": "Under chin",
+  "왜?": "Why?",
+  "그럼 눈 주위는? 1번? 2번?": "And around the eyes?",
+  "2번, 눈 주위는 연한 색": "2: light around the eyes",
+  "왜 밝은 색?": "Why a light color?",
+  "맨살은 햇빛을 튕겨서 눈에 띈다": "Bare skin reflects sunlight",
+  "튀어나온 곳은 위에서 비추면?": "Light from above...",
+  "튀어나온 곳은 빛을 받아 밝다": "What sticks out looks bright",
+  "밝은 곳": "Bright",
+  "그늘진 곳": "Shadow",
+  "밝은 곳은 어둡게 그럼 거꾸로?": "So flip it?",
+  "밝은 곳은 어둡게 그늘은 밝게!": "Dark on bright, light on dark",
+  "맨살: 울퉁불퉁": "Bare: bumpy",
+  "칠한 쪽": "Painted",
+  "납작해졌다!": "Looks flat!",
+  "군대에서 배운 것의 이유는 프로필에": "More on our profile",
+  "칠하기 전 vs 후 어느 쪽이 더 보여?": "Before vs after",
+  "전": "Before",
+  "후": "After",
+  "덜 튄다": "Less shine",
+  "꼭 있었다, 얼굴에 작품을 그리던 사람": "The face-paint artist",
+  "무늬는?": "Your style?",
+  "얇게": "Thin",
+  "떡칠": "Thick",
+  "눈썹까지": "Brows too",
+  "지울 때는?": "Washing off?",
+  "비누": "Soap",
+  "물티슈": "Wipes",
+  "포기": "Gave up"
  }
 }
