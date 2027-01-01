@@ -1,5 +1,6 @@
-"""MD121 방탄유리의 원리 (원리 과학, 픽셀 v3 재제작, 34초) → out/MD121/MD121.mp4 + contact.png
+"""MD121 방탄유리의 원리 (원리 과학, 픽셀 v3 재제작, 34.6초) → out/MD121/MD121.mp4 + contact.png
 사용: python mil/px_md121.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_glass.py → px3/MD121)
+참여형(2027-01-01): 진짜 비밀은 1 두꺼운 한 장 2 얇은 막 → 겹 수를 하나씩 셈 → 접착 막이 빛날 때 정답 2번 → 총알 기세 계기판이 겹마다 줄어듦 → 이 유리 뒤에 1 선다 2 못 선다.
 흐름: 야외 시험장, 유리판에 총알이 박히며 거미줄 금 → 보통 유리 한 장은 그대로 뚫림(조각 14단계) → 겹이 떨어져 보이는 분해 그림이 붙음
 → 단면 슬로 모션(34단계): 앞 유리가 깨지고 총알이 눌림 → 힘이 겹을 따라 옆으로 → 뒤 플라스틱이 휨 → 파편이 막힘 → 금이 가도 서 있는 판
 → 두께 비교 → 여러 발에 번지는 금 → 두꺼운 창의 초소, 첫 장면으로.
@@ -7,8 +8,9 @@
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
+import px_vote as V
 px.SAFE = True
-D = "px3/MD121"; ep = Ep("MD121", 34.0, D); A = ep.anc
+D = "px3/MD121"; ep = Ep("MD121", 34.6, D); A = ep.anc
 GL = ((30, 62, 70), C3["glass"][1], C3["glass"][2]); QD = [A("range")[f"q{i}"] for i in range(4)]
 def uv(u, v): a, b, c, d = QD; x0, y0 = a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u; x1, y1 = d[0] + (c[0] - d[0]) * u, d[1] + (c[1] - d[1]) * u; return x0 + (x1 - x0) * v, y0 + (y1 - y0) * v
 def web(d, u, v, r, seed, c=CREAM[2], c2=None, n=15, clip=True):
@@ -116,16 +118,20 @@ Z4 = lambda t: 1.02 + .10 * in_out(seg(t, 11.0, 12)) - .10 * in_out(seg(t, 13.2,
 ep.scenes = [(0, hook, lambda t: (166, 330, z(t, 0, 2.6, 1.25, 1.10, .9))), (2.6, plain, lambda t: (160, 325, z(t, 2.6, 5.2, 1.12, 1.08))), (5.2, layers, lambda t: (182, 335, z(t, 5.2, 10.8, 1.3, 1.10) + .6 * in_cubic(seg(t, 10.3, 10.8)))),
     (10.8, cut, lambda t: (190 - 30 * in_out(seg(t, 16.4, 17.4)), 340, Z4(t))), (22, after, lambda t: (164, 335, z(t, 22, 25, 1.5, 1.14, 1.2))), (25, thick, lambda t: (180, 340, z(t, 25, 28, 1.2, 1.08))), (28, limit_, lambda t: (166, 330, z(t, 28, 31, 1.2, 1.14))), (31, booth, lambda t: (170, 335, z(t, 31, 34, 1.4, 1.14)))]
 # ---------------- 글자(고정층) ----------------
+OPT = ("두꺼운 한 장", "얇은 막"); WIN = 8.15
 def o1(h, t):
-    d = px.sign(h, [34, 104, 326, 190], None); px.text(d, (190, 115), "총알을 막는 유리", INK, FB22, "mt"); px.text(d, (92, 152), "두께 약", INK, FB22, "lt"); b = px.big(h, (196, 164), "3", GOLD[1], scale=2); px.text(ImageDraw.Draw(h), (b[2] + 8, 152), "cm", INK, FB22, "lt")
+    V.ask(h, t, -1, "총알을 막아 낸 유리", "진짜 비밀은?"); V.timer(h, t, 1.5, 4.0)
+    for i, s in enumerate(OPT): V.badge(h, (106, 200)[i], (402, 453)[i], str(i + 1), t, -1, 2, "hot" if V.turn(t, .48, 2, .42) == i else "", 0, s)
+def mini(h, t, t0, st): [V.badge(h, (93, 216)[i], (433, 464)[i], str(i + 1), t, t0 + .1 * i, 1, *st(i), s) for i, s in enumerate(OPT)]
 def o2(h, t):
     if t > H2 + .1: lines(h, t, H2 + .1, "보통 유리 한 장은", "뚫린다", L.RED)
 def o3(h, t):
     n = f"lay{int(round(11 * in_out(seg(t, 8.9, 10.2)))):02d}"; a = A(n)
     if t < 8: lines(h, t, 5.4, "유리와 플라스틱", "샌드위치", CREAM[2])
-    else: lines(h, t, 8.1, "진짜 비밀은 얇은", "접착 막", GOLD[1])
+    elif t > WIN: lines(h, t, WIN, "정답은 2번, 겹 사이", "접착 막", GOLD[1])
+    n_ = min(5, int((t - 5.5) / .36) + 1); V.gauge(h, 70, 446, "겹 수", n_, "겹", n_ / 5, t, 5.5, 88, 5, 2) if t < 7.2 else mini(h, t, 7.25, lambda i: ("win" if i else "out", WIN) if t >= WIN else ("hot", 0) if V.turn(t, 7.3, 2, .2) == i else ("", 0))
     if t < 8.8:
-        for k, (q, s, tx) in enumerate(((5.7, "유리", 236), (6.3, "플라스틱", 20), (8.2, "접착 막", 136))):
+        for k, (q, s, tx) in enumerate(((5.7, "유리", 236), (6.3, "플라스틱", 20))):
             if t > q: p = a[("l0", "l4", "l1")[k]]; tag(h, ep.at(t, p[0], p[1] + 60 + (120 if k == 2 else 0)), (tx, (186, 196, 486)[k]), s)
 def o4(h, t):
     a = A(f"cut{int(round(33 * ustage(t))):02d}")
@@ -133,6 +139,7 @@ def o4(h, t):
     elif t < 16.4: lines(h, t, 13.6, "충격은 겹을 따라", "옆으로", GOLD[1])
     elif t < 19.4: lines(h, t, 16.4, "뒤쪽 플라스틱이", "휘면서 받는다", CREAM[2], sc=1)
     else: lines(h, t, 19.4, "맨 안쪽 층은", "파편도 막는다", GOLD[1], sc=1)
+    V.gauge(h, 270, 214, "총알 기세", None, "", 1 - ustage(t) * .97, t, 10.95, 116, 14, .7)
     if 11.8 < t < 13.4: tag(h, ep.at(t, a["l0"][0] + 8, 400), (214, 448), "앞 유리")
     if 17.4 < t < 19.3: tag(h, ep.at(t, a["back"][0] + 14, 400), (24, 448), "뒤 플라스틱")
     if 19.8 < t < 21.8: tag(h, ep.at(t, a["l3"][0], 372), (150, 448), "막힌 파편")
@@ -140,9 +147,16 @@ def o5(h, t): lines(h, t, 22.3, "금이 가도", "흩어지지 않는다", CREAM
 def o6(h, t): lines(h, t, 25.2, "겹이 많고", "두꺼울수록", GOLD[1])
 def o7(h, t): lines(h, t, 28.2, "절대 안 뚫리는 유리는", "없다", L.RED)
 def o8(h, t):
-    if t > 31.3: k = pop(t, 31.3); d = px.sign(h, [34, 104 + k, 326, 190 + k], "방탄유리"); px.text(d, (180, 146 + k), "어디서 봤나요?", INK, FB22, "mt")
+    V.ask(h, t, 31.15, "이 유리 바로 뒤에", "설 수 있나요?")
+    for i, s in enumerate(("선다", "못 선다")): V.badge(h, (76, 212)[i], 452, str(i + 1), t, 31.5 + .2 * i, 2, "hot" if V.turn(t, 32.2, 2, .44) == i else "", 0, s)
 ep.scenes = [(*q, o) for q, o in zip(ep.scenes, (o1, o2, o3, o4, o5, o6, o7, o8))]; ep.shakes = [(H1, 3), (H2, 3), (11.05, 3), *[(h, 2) for h, *_ in SH]]
-SFX = [(0, "whoosh_rise"), (H1, "hit_crunch"), (H1 + .02, "boom"), (1.5, "clank"), (2.6, "whoosh_rise"), (H2, "hit_crunch"), (H2 + .1, "zap"), (3.9, "clank"), (4.6, "blip_soft"), (5.2, "whoosh_soft"), (5.7, "blip"), (6.3, "blip"), (7.2, "clank"), (8.1, "pop_low"), (8.2, "blip"), (8.9, "whoosh_soft"), (10.2, "clank"), (10.5, "whoosh_rise"), (11.05, "boom"), (11.07, "hit_crunch"), (11.9, "blip"), (12.6, "zap"), (13.3, "whoosh_rise"), (13.95, "pop_low"), (14.55, "pop_low"), (15.2, "blip_soft"), (16.4, "buzz_down"), (17.4, "clank"), (18.4, "blip_soft"), (19.4, "pop_low"), (19.9, "clank"), (20.8, "blip"), (22, "whoosh_soft"), (22.3, "pop_low"), (23.6, "blip_soft"), (24.4, "clank"),
+OLD = [(0, "whoosh_rise"), (H1, "hit_crunch"), (H1 + .02, "boom"), (1.5, "clank"), (2.6, "whoosh_rise"), (H2, "hit_crunch"), (H2 + .1, "zap"), (3.9, "clank"), (4.6, "blip_soft"), (5.2, "whoosh_soft"), (5.7, "blip"), (6.3, "blip"), (7.2, "clank"), (8.1, "pop_low"), (8.2, "blip"), (8.9, "whoosh_soft"), (10.2, "clank"), (10.5, "whoosh_rise"), (11.05, "boom"), (11.07, "hit_crunch"), (11.9, "blip"), (12.6, "zap"), (13.3, "whoosh_rise"), (13.95, "pop_low"), (14.55, "pop_low"), (15.2, "blip_soft"), (16.4, "buzz_down"), (17.4, "clank"), (18.4, "blip_soft"), (19.4, "pop_low"), (19.9, "clank"), (20.8, "blip"), (22, "whoosh_soft"), (22.3, "pop_low"), (23.6, "blip_soft"), (24.4, "clank"),
        (25.1, "clank"), (25.85, "clank"), (26.6, "clank"), (27.3, "coin_get"), (28.0, "whoosh_rise")] + [q for h, *_ in SH for q in ((h, "hit_crunch"),)] + [(30.4, "buzz_down"), (31, "whoosh_soft"), (31.3, "pop_low"), (32.5, "blip"), (33.4, "blip_soft")]
-frame = ep.frame
+# ---------------- 새 시각(참여형) ----------------
+MAP = ((4.2, 6.6, 2.6, 5.2), (6.6, 12.2, 5.2, 10.8), (12.2, 22.4, 10.8, 22.0), (22.4, 24.8, 22.0, 25.0), (24.8, 27.3, 25.0, 28.0), (27.3, 30.2, 28.0, 31.0), (30.2, 34.6, 31.0, 35.4))
+new = lambda q: next(a + (q - c) * (b - a) / (d - c) for a, b, c, d in MAP if c <= q < d)
+ep.scenes = [ep.scenes[0]] + [V.pace(ep, r, *m) for r, m in zip(ep.scenes[1:], MAP)]; ep.shakes = [(t if t < 2.6 else new(t), k) for t, k in ep.shakes] + [(new(WIN), 2)]
+OLD = [q for q in OLD if not (5.3 < q[0] < 8.3 or q[0] > 31.1 or q[0] == 1.5)]
+SFX = [q for q in OLD if q[0] < 2.6] + [q for m in MAP for q in V.pacefx(OLD, *m)] + V.think(1.5, 4.0) + [(new(5.5 + .36 * k), n) for k in range(5) for n in ("clank", "blip")] + V.win(new(WIN)) + [(new(q), n) for q, n in ((12.4, "hit_crunch"), (13.4, "clank"), (14.9, "hit_crunch"), (16.3, "clank"), (18.0, "hit_crunch"))] + [(30.4, "pop_low"), (30.75, "clank"), (30.95, "clank")] + [(31.4 + .44 * k, "blip_soft") for k in range(7)]; SFX.sort()
+frame = ep.frame = V.cover(ep.frame, lambda h, t: [V.badge(h, (106, 190)[i], (375, 445)[i], str(i + 1), k=2, label=s) for i, s in enumerate(OPT)])
 if __name__ == "__main__": ep.run(SFX, "hangar")
