@@ -12,7 +12,8 @@
    "정체는 몇 번?"
   ],
   "hl": "몇 번?",
-  "t": 0.3
+  "t": 0.3,
+  "en": "Smoke or ice?"
  },
  "beats": [
   {
@@ -22,7 +23,9 @@
     3.2
    ],
    "caption": "저 하얀 줄, 1 연기일까 2 얼음일까?",
-   "hl": "1 연기일까 2 얼음일까"
+   "hl": "1 연기일까 2 얼음일까",
+   "en": "White line: 1 Smoke or 2 Ice?",
+   "enhl": "1 Smoke or 2 Ice"
   },
   {
    "scene": "px_v2",
@@ -31,7 +34,9 @@
     5.8
    ],
    "caption": "주로 8~12km 높이에서 생긴다",
-   "hl": "8~12km"
+   "hl": "8~12km",
+   "en": "It mostly forms 8-12 km up",
+   "enhl": "8-12 km"
   },
   {
    "scene": "px_v2",
@@ -40,7 +45,9 @@
     8.6
    ],
    "caption": "엔진 배기엔 수증기가 섞여 나온다",
-   "hl": "수증기"
+   "hl": "수증기",
+   "en": "Engine exhaust has water vapor",
+   "enhl": "water vapor"
   },
   {
    "scene": "px_v2",
@@ -49,7 +56,9 @@
     11.6
    ],
    "caption": "그곳은 영하 40도 안팎, 답 바꿀 사람?",
-   "hl": "영하 40도"
+   "hl": "영하 40도",
+   "en": "About -40°C. Change answer?",
+   "enhl": "-40°C"
   },
   {
    "scene": "px_v2",
@@ -58,7 +67,9 @@
     14.0
    ],
    "caption": "정답은 2번, 그을음에 맺혀 언 얼음 결정",
-   "hl": "2번"
+   "hl": "2번",
+   "en": "It's 2: ice crystals on soot",
+   "enhl": "It's 2"
   },
   {
    "scene": "px_v2",
@@ -67,7 +78,9 @@
     17.6
    ],
    "caption": "추운 날 입김이 하얗게 보이는 것과 같다",
-   "hl": "입김"
+   "hl": "입김",
+   "en": "Like white breath in the cold",
+   "enhl": "breath"
   },
   {
    "scene": "px_v2",
@@ -76,7 +89,9 @@
     21.4
    ],
    "caption": "공기가 건조하면 몇 분 안에 사라지고",
-   "hl": "몇 분"
+   "hl": "몇 분",
+   "en": "Dry air: gone within minutes",
+   "enhl": "minutes"
   },
   {
    "scene": "px_v2",
@@ -85,7 +100,9 @@
     25.6
    ],
    "caption": "습하면 몇 시간 남아 넓게 퍼진다",
-   "hl": "몇 시간"
+   "hl": "몇 시간",
+   "en": "Humid air: hours, and it spreads",
+   "enhl": "hours"
   },
   {
    "scene": "px_v2",
@@ -94,7 +111,9 @@
     30.2
    ],
    "caption": "오래 남은 줄은 권운처럼 번지기도 한다",
-   "hl": "권운"
+   "hl": "권운",
+   "en": "Old ones can spread like cirrus",
+   "enhl": "cirrus"
   },
   {
    "scene": "px_v2",
@@ -103,7 +122,9 @@
     34.8
    ],
    "caption": "지금 창밖에 하얀 줄, 1 있다 2 없다",
-   "hl": "1 있다 2 없다"
+   "hl": "1 있다 2 없다",
+   "en": "See one now? 1 Yes 2 No",
+   "enhl": "1 Yes 2 No"
   }
  ],
  "sources": [
@@ -115,20 +136,41 @@
   "위키백과 'Contrail' https://en.wikipedia.org/wiki/Contrail — 보통 8,000m 이상·영하 36.5도 아래에서 형성, 몇 초~몇 분 또는 몇 시간 지속, 배기는 주로 수증기와 이산화탄소"
  ],
  "verified": "2026-12-19 web-fetch로 원문 확인(2곳 이상 일치한 것만). 배기에 수증기·이산화탄소(EPA·위키백과, 이산화탄소는 Scientific American도), 수증기가 그을음 등 입자에 맺혀 얼어 얼음 결정(EPA·Scientific American·위키백과), 추운 날 입김과 같은 원리(EPA·Scientific American), 주로 8~12km(IEEE 8~12·DLR 8~13·위키백과 8km 이상·EBSCO 8.53km 이상), 영하 40도 안팎(위키백과 영하 36.5도 아래·EBSCO 영하 40~60도 → '안팎'으로 표기), 건조하면 몇 분 안에 사라지고 습하면 몇 시간 남아 퍼짐(EPA·Scientific American 습도 차이, IEEE·위키백과 몇 분/몇 시간), 오래 남은 줄이 권운처럼 번짐(EPA·위키백과). 뺀 것: 연료 1kg당 물 양(원문에서 수치 미확인), 비행운을 줄이는 항로 조정·기후 영향 수치(편 범위 밖), 2차 세계대전 폭격기 비행운 노출 일화·군의 비행운 회피(원문 미확인), 날개 끝 공기역학 비행운(1곳만 설명이 자세함). 제트기는 특정 기종이 아닌 개략 그림, 입자 크기·개수는 설명용 그림",
- "note": "지금 창밖 하늘에 하얀 줄이 1 있다 / 2 없다\n제트기는 특정 기종이 아닌 개략 그림이고, 배기 속 입자는 설명을 위해 크게 그렸습니다. 고도·기온은 출처마다 범위가 조금씩 다릅니다.",
+ "note": "지금 창밖 하늘에 하얀 줄이 1 있다 / 2 없다 · White line in your sky now? 1 Yes / 2 No\n제트기는 특정 기종이 아닌 개략 그림이고, 배기 속 입자는 설명을 위해 크게 그렸습니다. 고도·기온은 출처마다 범위가 조금씩 다릅니다.",
  "tags": [
   "#밀리도트",
   "#비행운",
-  "#과학",
-  "#전투기",
-  "#하늘",
-  "#원리",
-  "#shorts"
+  "#contrail",
+  "#aviation",
+  "#pixelart"
  ],
  "post": {
   "yt_title": "비행기 뒤 하얀 줄, 1 연기 2 얼음? #shorts",
   "body": "비행기 뒤에 생기는 하얀 줄의 정체는 1 연기일까요, 2 얼음일까요? 영상 중간에 답을 바꿀 기회가 한 번 있습니다.\n\n이 줄은 주로 8~12km 높이에서 생깁니다. 제트 엔진 배기에는 수증기와 이산화탄소가 섞여 나오고 그 높이의 공기는 영하 40도 안팎입니다. 추운 날 입김이 하얗게 보이는 것이 단서입니다.\n\n같은 엔진이 지나가도 공기가 건조하면 줄은 몇 분 안에 사라집니다. 반대로 습하면 몇 시간씩 남아 넓게 퍼지고 권운처럼 번지기도 합니다.\n\n※ 제트기는 특정 기종이 아닌 개략 그림입니다.",
-  "insta": "비행기 뒤 하얀 줄, 뭘까요? ✈️\n\n1 연기\n2 얼음\n\n중간에 답을 바꿀 기회가 한 번 있어요. 정답은 영상에서!\n같은 비행기가 지나가도 어떤 날은 몇 분, 어떤 날은 몇 시간 남아요.\n\n이런 의외의 원리, 프로필에 더 모아 뒀어요 👉 @mili__dot",
+  "insta": "비행기 뒤 하얀 줄, 뭘까요? ✈️\n\n1 연기\n2 얼음\n\n중간에 답을 바꿀 기회가 한 번 있어요. 정답은 영상에서!\n같은 비행기가 지나가도 어떤 날은 몇 분, 어떤 날은 몇 시간 남아요.\n\n이런 의외의 원리, 프로필에 더 모아 뒀어요 👉 @mili__dot\n\n🌏 The white line behind a jet: 1 smoke or 2 ice? English subtitles included.",
   "question": "💬 지금 창밖 하늘에 하얀 줄, 1 있다 2 없다?"
+ },
+ "tr": {
+  "비행운": "Contrail",
+  "비행기 뒤 하얀 줄 정체는 몇 번?": "White line behind a jet: what is it?",
+  "연기": "Smoke",
+  "얼음": "Ice",
+  "주로 생기는 높이": "Usual height",
+  "엔진 배기 속 수증기": "Water vapor in the exhaust",
+  "물 분자": "Water molecule",
+  "타는 연료": "Burning fuel",
+  "그 높이의 공기": "Air up there",
+  "그을음에 맺혀 얼면 얼음 결정": "Ice crystals on soot",
+  "그을음 알갱이": "Soot particle",
+  "추운 날 하얀 입김": "White breath on a cold day",
+  "같은 원리": "Same idea",
+  "마른 하늘": "Dry sky",
+  "습한 하늘": "Humid sky",
+  "몇 분": "Minutes",
+  "몇 시간": "Hours",
+  "넓게 퍼지면 권운처럼": "Spreads like cirrus",
+  "지금 창밖 하늘에 하얀 줄, 몇 번?": "White line outside now?",
+  "있다": "Yes",
+  "없다": "No"
  }
 }

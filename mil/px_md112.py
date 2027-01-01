@@ -130,14 +130,14 @@ def ov_a(h, t):
     if t < 3.2: V.ask(h, t, -1, "비행기 뒤 하얀 줄", "정체는 몇 번?"); V.timer(h, t, 1.1, 3.1); vote(h, t, -1, ("연기", "얼음"), V.turn(t, .5, 2, .45))
     elif t < 5.5:
         t -= .6
-        k = pop(t, 2.6); title(h, 180, 112 + k, "주로 생기는 높이", CREAM[1], 1); v = seg(t, 2.6, 3.5); r = title(h, 158, 142 + k, f"{int(8 * min(1, v * 2))}~{int(round(12 * v))}", GOLD[1], 3, w=3); title(h, min(r[2] + 34, 314), r[3] - 34, "km", CREAM[2], 2)
+        k = pop(t, 2.6); title(h, 180, 112 + k, "주로 생기는 높이", CREAM[1], 1); v = seg(t, 2.6, 3.5); r = title(h, 158, 142 + k, f"{int(8 * min(1, v * 2))}~{int(round(12 * v))}", GOLD[1], 3, w=3); title(h, min(r[2] + 34, 314), r[3] - 34, "km", CREAM[2], 2); px.en_out(h, 180, r[3] + 6, "주로 생기는 높이")
 def ov_b(h, t):
     if t < 8:
         if t > 5.7: lines(h, t, 5.7, "엔진 배기 속", "수증기", CREAM[2])
         if 6.3 < t < 7.9: tag(h, ep.at(t, NZ[0] + pan(t) - 40, NZ[1] - 26), (30, 230), "물 분자")
-        if 6.9 < t < 7.9: tag(h, ep.at(t, BU[0] + pan(t), BU[1] + 42), (214, 426), "타는 연료")
+        if 6.9 < t < 7.9: tag(h, ep.at(t, BU[0] + pan(t), BU[1] + 42), (200, 426), "타는 연료")
     elif t < 10.2:
-        k = pop(t, 8); title(h, 180, 112 + k, "그 높이의 공기", CREAM[1], 1); v = int(round(-40 * out_cubic(seg(t, 8.1, 9.2)))); r = title(h, 160, 142 + k, str(v), Q[3], 4, w=3); title(h, min(r[2] + 26, 318), r[3] - 34, "℃", CREAM[2], 2)
+        k = pop(t, 8); title(h, 180, 112 + k, "그 높이의 공기", CREAM[1], 1); v = int(round(-40 * out_cubic(seg(t, 8.1, 9.2)))); r = title(h, 160, 142 + k, str(v), Q[3], 4, w=3); title(h, min(r[2] + 26, 318), r[3] - 34, "℃", CREAM[2], 2); px.en_out(h, 180, r[3] + 6, "그 높이의 공기")
         two(h, t, 8.5, V.turn(t, 8.8, 2, .35)); V.timer(h, t, 8.8, 10.2, 404, x0=26, x1=276)
 def ov_c(h, t):
     if t > ANS: lines(h, t, ANS, "그을음에 맺혀 얼면", "얼음 결정", CREAM[2])
@@ -148,8 +148,8 @@ def ov_d(h, t):
     if t > 13.8: lines(h, t, 13.8, "추운 날 하얀", "입김", CREAM[2]); 
     if 15 < t < 16.9: tag(h, ep.at(t, MO[0] + 34, MO[1] - 12), (214, 236), "같은 원리")
 def ov_e(h, t):
-    if t > 17.2: k = pop(t, 17.2); px.tag(h, (24, 116 + k), "마른 하늘"); title(h, 190, 142 + k, "몇 분", GOLD[1], 2)
-    if t > 20.8: k = pop(t, 20.8); px.tag(h, (24, YM + 12 + k), "습한 하늘"); title(h, 170, YM + 32 + k, "몇 시간", GOLD[1], 2)
+    if t > 17.2: k = pop(t, 17.2); px.tag(h, (24, 116 + k), "마른 하늘"); r = title(h, 190, 142 + k, "몇 분", GOLD[1], 2); px.en_out(h, 190, r[3] + 5, "몇 분")
+    if t > 20.8: k = pop(t, 20.8); px.tag(h, (24, YM + 12 + k), "습한 하늘"); r = title(h, 206, YM + 16 + k, "몇 시간", GOLD[1], 2); px.en_out(h, 206, r[3] + 5, "몇 시간")
 def ov_f(h, t):
     if t > 25.4: lines(h, t, 25.4, "넓게 퍼지면", "권운처럼", CREAM[2])
 def ov_g(h, t): V.ask(h, t, END + .2, "지금 창밖 하늘에", "하얀 줄, 몇 번?"); vote(h, t, END + .6, ("있다", "없다"), V.turn(t, END + 1.2, 2, .7), True)

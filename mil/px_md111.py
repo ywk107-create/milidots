@@ -124,36 +124,36 @@ def o_open(h, t):
     V.ask(h, t, -1, "이어도는 섬이다?", "O일까, X일까?"); V.timer(h, t, 1.1, 3.1); q = V.turn(t, .5, 2, .45)
     for i, (g, x) in enumerate((("O", 66), ("X", 262))): X, Y = ep.at(t, x, 462 + 6 * math.sin(t * 2.1 + i * 1.7)); V.badge(h, X, Y - 34, g, t, -1, 3, "hot" if q == i else "")
 def o_map(h, t):
-    n = int(round(149 * out_cubic(seg(t, 2.8, 4.2)))); title(h, 180, 112, "마라도에서", CREAM[1], 1); r = title(h, 160, 142, str(n), GOLD[1], 3, w=3); title(h, r[2] + 28, r[3] - 26, "km", CREAM[2], 1); v = M("ty")
+    n = int(round(149 * out_cubic(seg(t, 2.8, 4.2)))); title(h, 180, 112, "마라도에서", CREAM[1], 1); r = title(h, 160, 142, str(n), GOLD[1], 3, w=3); title(h, r[2] + 28, r[3] - 26, "km", CREAM[2], 1); px.en_out(h, 180, r[3] + 6, "마라도에서"); v = M("ty")
     K3.tag(h, ep.at(t, *v.px(*MARADO)), (222, 268), "마라도"); K3.tag(h, ep.at(t, *v.px(*IEODO)), (36, 440), "이어도 해양과학기지")
 def o_reef(h, t):
     e = A("reef"); p = ep.at(t, *e["peak"]); s = ep.at(t, 0, e["sea"][1])
     if t < 8:
         on = t >= ANS
         if on: lines(h, t, ANS, "섬이 아니라", "물속 암초", GOLD[1]); K3.tag(h, (p[0] + 14, p[1] + 26), (212, 268), "이어도")
-        else: lines(h, t, 4.5, "철탑 발밑을", "내려다보면?", CREAM[2]); V.timer(h, t, 5.0, ANS, 196)
+        else: lines(h, t, 4.5, "철탑 발밑을", "내려다보면?", CREAM[2]); V.timer(h, t, 5.0, ANS, 214)
         for i, (g, x) in enumerate((("O", 62), ("X", 238))): V.badge(h, x, s[1] + 74 + 5 * math.sin(t * 2.2 + i * 2) + (60 * in_cubic(seg(t, ANS + .5, 7.9)) if on and not i else 0), g, t, 4.5 + i * .12, 3, ("win" if i else "out") if on else "hot" if V.turn(t, 5.0, 2, .3) == i else "", ANS)
         if on: V.stamp(h, 238, s[1] + 138, "정답", t, ANS + .15)
     else:
-        title(h, 180, 112, "가장 얕은 곳도 수면 아래", CREAM[1], 1); r = title(h, 160, 142, f"{4.6 * out_cubic(seg(t, 8, 8.6)):.1f}", GOLD[1], 3, w=3); title(h, r[2] + 22, r[3] - 28, "m", CREAM[2], 1); d = ImageDraw.Draw(h); x = p[0] - 34; u = out_cubic(seg(t, 8.5, 9)); y1 = s[1] + (p[1] - s[1]) * u
+        title(h, 180, 112, "가장 얕은 곳도 수면 아래", CREAM[1], 1); r = title(h, 160, 142, f"{4.6 * out_cubic(seg(t, 8, 8.6)):.1f}", GOLD[1], 3, w=3); title(h, r[2] + 22, r[3] - 28, "m", CREAM[2], 1); px.en_out(h, 180, r[3] + 6, "가장 얕은 곳도 수면 아래"); d = ImageDraw.Draw(h); x = p[0] - 34; u = out_cubic(seg(t, 8.5, 9)); y1 = s[1] + (p[1] - s[1]) * u
         for w, c in ((5, INK), (1, GOLD[1])): d.line([x, s[1], x, y1], fill=c, width=w); d.line([x - 6, s[1], x + 6, s[1]], fill=c, width=w); d.line([x - 6, y1, x + 6, y1], fill=c, width=w)
 def o_all(h, t):
     e = A("all"); X = e["top"][0] - 104; a, b, c = (ep.at(t, X, e[k][1]) for k in ("top", "sea", "bed")); d = ImageDraw.Draw(h); n = int(round(40 * out_cubic(seg(t, 11.4, 12.3)) + 36 * out_cubic(seg(t, 12.6, 13.5))))
     def bar(p, q, u, col):
         y = p[1] + (q[1] - p[1]) * u
         for w, k in ((5, INK), (2, col)): d.line([p[0], p[1], p[0], y], fill=k, width=w); d.line([p[0] - 6, p[1], p[0] + 6, p[1]], fill=k, width=w); d.line([p[0] - 6, y, p[0] + 6, y], fill=k, width=w)
-    if t < 14.6: title(h, 72, 112, "전체 높이", CREAM[1], 1); r = title(h, 64, 142, str(n), GOLD[1], 3, w=3); title(h, r[2] + 20, r[3] - 28, "m", CREAM[2], 1)
-    else: title(h, 180, 112, "2003년 6월 설치", CREAM[1], 1); r = title(h, 168, 142, "3,400", GOLD[1], 2); title(h, r[2] + 18, r[3] - 24, "t", CREAM[2], 1)
+    if t < 14.6: title(h, 72, 112, "전체 높이", CREAM[1], 1); r = title(h, 64, 142, str(n), GOLD[1], 3, w=3); title(h, r[2] + 20, r[3] - 28, "m", CREAM[2], 1); px.en_out(h, 72, r[3] + 6, "전체 높이")
+    else: title(h, 180, 112, "2003년 6월 설치", CREAM[1], 1); r = title(h, 168, 142, "3,400", GOLD[1], 2); title(h, r[2] + 18, r[3] - 24, "t", CREAM[2], 1); px.en_out(h, 180, r[3] + 6, "2003년 6월 설치")
     if t >= 14.6: return
     if t >= 11.4: bar(c, b, out_cubic(seg(t, 11.4, 12.3)), CREAM[2]); px.tag(h, (int(c[0]) - 82, int((b[1] + c[1]) / 2)), "물 아래 40m")
     if t >= 12.6: bar(b, a, out_cubic(seg(t, 12.6, 13.5)), GOLD[1]); px.tag(h, (int(c[0]) - 70, int((a[1] + b[1]) / 2)), "물 위 36m", ramp=GOLD)
 def o_storm(h, t):
     if t < 20.1: lines(h, t, 17.1, "태풍이 지나는 길목", "사람 없이 관측", CREAM[2])
 def o_deck(h, t):
-    title(h, 116, 112, "관측 자료는", CREAM[1], 1); title(h, 116, 140, "위성으로", GOLD[1], 2)
-    if t >= 21.4: px.tag(h, (24, 440), "바람"); px.tag(h, (62, 440), "파도"); px.tag(h, (100, 440), "수온", ramp=GOLD)
+    title(h, 116, 112, "관측 자료는", CREAM[1], 1); r = title(h, 116, 140, "위성으로", GOLD[1], 2); px.en_out(h, 116, r[3] + 6, "관측 자료는")
+    if t >= 21.4: px.tag(h, (24, 440), "바람"); px.tag(h, (70, 440), "파도"); px.tag(h, (122, 440), "수온", ramp=GOLD)
 def o_ty(h, t):
-    title(h, 180, 112, "태풍이 육지에 닿기", CREAM[1], 1); r = title(h, 148, 142, "8~12", GOLD[1] if t >= 25.6 else CREAM[1], 3, w=3); title(h, r[2] + 40, r[3] - 26, "시간 전", CREAM[2], 1); v = M("ty"); K3.tag(h, ep.at(t, *v.px(*IEODO, .3)), (28, 262), "이어도 기지"); K3.tag(h, ep.at(t, *v.px(126.55, 33.38, .2)), (232, 262), "제주")
+    title(h, 180, 112, "태풍이 육지에 닿기", CREAM[1], 1); r = title(h, 148, 142, "8~12", GOLD[1] if t >= 25.6 else CREAM[1], 3, w=3); title(h, r[2] + 40, r[3] - 26, "시간 전", CREAM[2], 1); px.en_out(h, 180, r[3] + 6, "태풍이 육지에 닿기"); v = M("ty"); K3.tag(h, ep.at(t, *v.px(*IEODO, .3)), (28, 262), "이어도 기지"); K3.tag(h, ep.at(t, *v.px(126.55, 33.38, .2)), (232, 262), "제주")
     if t >= 26.8: px.tag(h, (28, 446), "먼저 만나 먼저 알린다", ramp=GOLD)
 def o_alone(h, t): lines(h, t, NIGHT_ + .1, "태풍 오는 밤, 여기", "혼자라면?", CREAM[2])
 def o_end(h, t):
