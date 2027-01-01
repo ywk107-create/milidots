@@ -2,99 +2,140 @@
  "id": "MD124",
  "series": "군대 공감 원리",
  "sub": "뽀글이",
- "title": "끓이지 않았는데 면이 왜 익을까?",
+ "title": "생활관 야식, 딱 하나만 고른다면? 안 끓여도 익는 뽀글이의 과학",
  "format": "픽셀 v3",
  "script": "mil/px_md124.py",
- "dur": 37.0,
+ "dur": 39.8,
  "thumb": {
   "lines": [
-   "안 끓였는데",
-   "왜 익지?"
+   "생활관 야식,",
+   "딱 하나만?"
   ],
-  "hl": "왜",
-  "t": 0.7
+  "hl": "하나만?",
+  "t": 0.8,
+  "en": "Pick one night snack"
  },
  "beats": [
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
     0,
-    3.8
+    3.4
    ],
-   "caption": "끓이지 않았는데 면이 왜 익을까?",
-   "hl": "끓이지 않았는데"
+   "caption": "야식 하나만, 1 뽀글이 2 컵라면 3 만두",
+   "hl": "하나만",
+   "en": "Pick 1: bag ramen, cup, dumplings",
+   "enhl": "Pick 1"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    3.8,
-    7.6
+    3.4,
+    6.4
    ],
-   "caption": "봉지에 뜨거운 물을 넣던 군대 간식 뽀글이",
-   "hl": "뽀글이"
+   "caption": "1번, 안 끓였는데 면이 왜 익을까?",
+   "hl": "왜 익을까?",
+   "en": "1: not boiled, yet cooked. Why?",
+   "enhl": "Why?"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    7.6,
-    11.5
+    6.4,
+    9.2
    ],
-   "caption": "사실 라면 면은 공장에서 이미 한 번 익혔다",
-   "hl": "이미 한 번 익혔다"
+   "caption": "봉지에 뜨거운 물을 넣던 군대 간식",
+   "hl": "봉지",
+   "en": "Army snack: hot water in a bag",
+   "enhl": "in a bag"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    11.5,
-    16.1
+    9.2,
+    12.9
    ],
-   "caption": "기름에 튀긴 면엔 작은 구멍이 많이 생긴다",
-   "hl": "작은 구멍"
+   "caption": "면은 공장에서 이미 한 번 익혔다",
+   "hl": "이미 한 번 익혔다",
+   "en": "Noodles come pre-cooked",
+   "enhl": "pre-cooked"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    16.1,
-    20.5
+    12.9,
+    17.1
    ],
-   "caption": "뜨거운 물이 스며들면 다시 익은 면이 된다",
-   "hl": "다시 익은 면"
+   "caption": "기름에 튀기면 작은 구멍이 많이 생긴다",
+   "hl": "작은 구멍",
+   "en": "Frying leaves lots of tiny holes",
+   "enhl": "tiny holes"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    20.5,
-    23.6
+    17.1,
+    20.7
    ],
-   "caption": "그럼 봉지에 바로 부어도 괜찮을까?",
-   "hl": "바로 부어도"
+   "caption": "뜨거운 물이 스며들면 다시 익은 면",
+   "hl": "다시 익은 면",
+   "en": "Hot water in, cooked again",
+   "enhl": "cooked again"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    23.6,
-    28.0
+    20.7,
+    23.4
    ],
-   "caption": "봉지가 변형될 수 있고, 손도 델 수 있다",
-   "hl": "손도 델 수 있다"
+   "caption": "그럼 봉지에 바로 부어도 될까? O, X",
+   "hl": "O, X",
+   "en": "So, pour into the bag? O or X",
+   "enhl": "O or X"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    28.0,
-    32.2
+    23.4,
+    27.4
    ],
-   "caption": "식약처는 끓이는 용도의 그릇을 쓰라고 한다",
-   "hl": "끓이는 용도의 그릇"
+   "caption": "X. 봉지가 변형되고 손도 델 수 있다",
+   "hl": "X",
+   "en": "X: bag warps, hands can burn",
+   "enhl": "X"
   },
   {
-   "scene": "px_v3",
+   "scene": "px_v2",
    "t": [
-    32.2,
-    37.0
+    27.4,
+    31.0
    ],
-   "caption": "같은 면, 그릇에 담으면 편하게 먹는다",
-   "hl": "그릇에 담으면"
+   "caption": "식약처 안내, 끓이는 용도의 그릇에",
+   "hl": "끓이는 용도의 그릇",
+   "en": "Officials say: use a cooking pot",
+   "enhl": "a cooking pot"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    31.0,
+    34.5
+   ],
+   "caption": "꼭 있었다, 한 젓가락만 하던 사람",
+   "hl": "한 젓가락만",
+   "en": "There was always \"just one bite\"",
+   "enhl": "\"just one bite\""
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    34.5,
+    39.8
+   ],
+   "caption": "누구 떠올랐어요? 댓글엔 숫자 두 개",
+   "hl": "누구",
+   "en": "Who came to mind? 2 numbers",
+   "enhl": "Who"
   }
  ],
  "sources": [
@@ -106,19 +147,55 @@
   "헤럴드경제 2025-03-31 https://biz.heraldcorp.com/article/10454472 (화상 주의)"
  ],
  "verified": "2026-12-25 planning/sources_24.md 22번 표의 '일치' 6줄과 planning/research_queue.md 307번의 확인된 사실 1~4·6·7만 사용. 봉지 안전성 논쟁, 온도·시간·물의 양, 만드는 순서, 상표, 처음 만든 부대는 뺌",
- "note": "기름에 튀긴 라면 기준이고 튀기지 않고 말린 면도 있다. 식약처 안내는 2024년 6월 카드뉴스 기준. 봉지·공장·면 단면은 원리 설명용 개략 그림이며 실제 제품이 아니다",
+ "note": "내 야식 1 뽀글이 2 컵라면 3 냉동만두 + 라면 물 1 적게 2 딱 맞게 3 많이. 숫자 두 개만 적어 주세요 (예: 13) · Your snack and water? Just 2 numbers\n물 조절로 꼭 다투던 사람이 있었다면 그 이야기도 궁금합니다. 기름에 튀긴 라면 기준이고 튀기지 않고 말린 면도 있습니다. 식약처 안내는 2024년 6월 카드뉴스 기준이며 봉지에 바로 조리하는 것은 권하지 않습니다. 그림은 실제 제품이 아닌 개략 그림입니다.",
  "tags": [
   "#밀리도트",
   "#뽀글이",
-  "#군대라면",
-  "#군대공감",
-  "#픽셀아트",
-  "#shorts"
+  "#군대",
+  "#ramen",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "끓이지 않았는데 면이 왜 익을까? 군대 뽀글이의 과학 #shorts",
-  "body": "뽀글이, 끓이지도 않았는데 면이 왜 익을까요?\n\n라면에 든 면은 공장에서 이미 한 번 익힌 면이에요. 그 면을 기름에 튀기면 물이 빠져나간 자리에 작은 구멍이 많이 생기고, 뜨거운 물이 그 구멍으로 스며들면서 다시 부드러워집니다.\n\n그렇다고 봉지에 바로 붓는 건 권하지 않아요. 봉지가 변형될 수 있고 손을 델 수도 있거든요. 식약처는 끓이는 용도의 그릇을 쓰라고 안내합니다.\n\n※ 기름에 튀긴 라면 기준이고, 그림은 원리 설명용 개략 그림이에요.\n\n이런 군대 원리가 궁금하다면 팔로우해 두세요.",
-  "insta": "안 끓였는데 왜 면이 익을까요? 공장에서 이미 한 번 익힌 면이거든요. 기름에 튀길 때 생긴 작은 구멍으로 뜨거운 물이 스며들면 다시 부드러워집니다. 추억은 봉지에, 라면은 그릇에! 뽀글이 같이 먹던 동기에게 보내 주세요. 이런 원리가 궁금하면 팔로우해 두세요.",
-  "question": "💬 뽀글이 하면 떠오르는 추억이 있나요?"
+  "yt_title": "생활관 야식 딱 하나만, 1 뽀글이 2 컵라면 3 냉동만두 #shorts",
+  "body": "생활관 야식, 딱 하나만 고른다면 몇 번인가요? 1 뽀글이, 2 컵라면, 3 냉동만두.\n\n1번을 골랐다면 이상한 점이 하나 있어요. 뽀글이는 끓이지도 않았는데 면이 왜 익을까요?\n\n라면에 든 면은 공장에서 이미 한 번 익힌 면이에요. 그 면을 기름에 튀기면 물이 빠져나간 자리에 작은 구멍이 많이 생기고, 뜨거운 물이 그 구멍으로 스며들면서 다시 부드러워집니다.\n\n그렇다고 봉지에 바로 붓는 건 권하지 않아요. 봉지가 변형될 수 있고 손을 델 수도 있거든요. 식약처는 끓이는 용도의 그릇을 쓰라고 안내합니다.\n\n※ 기름에 튀긴 라면 기준이고, 그림은 원리 설명용 개략 그림이에요.",
+  "insta": "생활관 야식, 딱 하나만 고른다면? 🍜\n\n1 뽀글이\n2 컵라면\n3 냉동만두\n\n1번은 끓이지도 않았는데 면이 왜 익었을까요? 답은 영상에 있어요.\n\n그리고 꼭 있었죠. 한 젓가락만 먹겠다더니 다 가져가던 사람. 지금 떠오른 그 사람, 잘 지내나요?\n\n\"그게 그래서 그랬구나\" 싶은 군대 이야기, 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Barracks night snack, pick one: bag ramen, cup noodles or dumplings? English subtitles included.",
+  "question": "💬 '한 젓가락만' 하던 그 사람, 누구였나요?"
+ },
+ "tr": {
+  "뽀글이": "Bag ramen",
+  "컵라면": "Cup",
+  "만두": "Dumplings",
+  "야식 하나만?": "Night snack?",
+  "라면 물은?": "Water?",
+  "적게": "Less",
+  "딱 맞게": "Exact",
+  "많이": "More",
+  "생활관 야식, 딱 하나 몇 번 고를래요?": "Barracks snack: pick one",
+  "뽀글이, 안 끓였는데 면이 왜 익지?": "Not boiled, yet cooked?",
+  "뜨거운 물": "Hot water",
+  "스르르 풀린 면": "Soft noodles",
+  "추억의 군대 간식 뽀글이": "Army classic: bag ramen",
+  "그럼 봉지에 바로 부어도 될까?": "But is the bag OK?",
+  "언제 익었나?": "Cooked when?",
+  "공장에서 나올 때 이미 익은 면": "Already cooked at the plant",
+  "뜨거운 김": "Hot steam",
+  "익은 면": "Cooked",
+  "그런데 왜 이렇게 딱딱할까?": "Then why so hard?",
+  "왜 딱딱하지?": "Why so hard?",
+  "물이 빠진 자리마다 작은 구멍": "Water leaves, holes stay",
+  "뜨거운 기름": "Hot oil",
+  "빠져나가는 물": "Water out",
+  "남은 구멍": "Holes left",
+  "뜨거운 물이 스며들면 다시 부드럽게": "Hot water in, soft again",
+  "구멍으로 스며드는 물": "Water soaks in",
+  "통통해진 면": "Plump noodle",
+  "그럼 봉지에 바로 부어도?": "Pour into the bag?",
+  "뜨거운 물을 부으면 변형 + 화상": "It warps, and burns",
+  "휘는 봉지": "Bag bends",
+  "쏟아진 뜨거운 물": "Hot spill",
+  "식약처 안내는 끓이는 그릇에": "Officials: use a cooking pot",
+  "끓이는 용도의 그릇": "Cooking pot",
+  "군대 원리는 프로필에 더 있다": "More on our profile",
+  "한 젓가락만, 하더니 다 가져간 그 사람": "\"One bite\" ...and it was gone"
  }
 }
