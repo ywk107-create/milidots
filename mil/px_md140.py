@@ -1,13 +1,14 @@
-"""MD140 K2 자동장전장치 (병기 해부, 픽셀 v3, 31.2초) → out/MD140/MD140.mp4 + contact.png
+"""MD140 K2 자동장전장치 (병기 해부, 픽셀 v3, 32.4초 참여형) → out/MD140/MD140.mp4 + contact.png
 사용: python mil/px_md140.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_loader.py → px3/MD140)
+참여형: 전차에 함께 탈 동료, 1 장전수 2 기계(투표, 정답 없음. 그림은 assets_px_crew.py의 x) → K2는 2번 → 가운데는 옛 31.2초판을 0.6초 뒤로 그대로 → 다시 고른다면?
 흐름: 노을 사격장에서 발사 → 포탑 지붕이 들리며 속이 보임 → 뒤쪽 포탄 칸으로 줌인 → ① 바코드 판독 → ② 2단 벨트가 돌아 가운데로 → ③ 밀대가 약실로 밀어 넣음 → 닫힘
 → 달리면서 장전 → 3명 → 전체 과정 한 번에 → 다시 발사(첫 장면으로 이어짐). 포탑 내부는 단순화한 그림, 발수·시간은 넣지 않는다."""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
-import px_tank_mat as TK
+import px_vote as V, px_tank_mat as TK
 px.SAFE = True; TK.setup()
-D = "px3/MD140"; ep = Ep("MD140", 31.2, D, colors=40); A = ep.anc
+D = "px3/MD140"; ep = Ep("MD140", 32.4, D, colors=40); A = ep.anc
 T1, T2, T3_, T4, T5, T6, T7, T8, END = 2.9, 7.8, 14.1, 19.1, 22.1, 24.7, 28.2, 28.2, 31.2
 F1, F2 = 1.0, 29.0
 @lru_cache(320)
@@ -64,13 +65,12 @@ def dive(a, b, cx, cy, z0, z1, d=.6): return lambda t: (180 + (cx - 180) * in_cu
 # ---------------- 글자(고정층) ----------------
 def num(h, x, y, s, t, t0):
     k = pop(t, t0, .3, 14); d = ImageDraw.Draw(h); d.ellipse([x - 9, y - 9 - k, x + 9, y + 9 - k], fill=GOLD[1], outline=INK); px.text(d, (x + 1, y - 6 - k), s, INK, FB11, "mt")
-def o1(h, t): d = px.sign(h, [40, 104, 320, 190], None); px.text(d, (186, 115), "포탄 넣는 사람이", INK, FB22, "mt"); b = px.big(h, (146, 165), "0", GOLD[1], scale=2); px.text(ImageDraw.Draw(h), (b[2] + 10, 154), "명이라고?", INK, FB22)
 def o2(h, t):
     if t < 5.4: lines(h, t, T1 + .1, "포탑 지붕을 열면", "속은 기계", GOLD[1])
     else: lines(h, t, 5.5, "포탄이 있는 곳", "맨 뒤 칸", GOLD[1])
     if t > 5.8 and t < T2 - .5: x, y = ep.at(t, *A("lift015")["mg"]); tag(h, (x, y), (30, 214), "포탄 칸")
 def steps(h, t, i, t0, large):
-    k = pop(t, t0); r = title(h, 180, 104 + k, f"{i} / 3", CREAM[1], 1); return title(h, 180, 132 + k, large, GOLD[1], 2)
+    k = pop(t, t0); r = title(h, 180, 104 + k, f"{i} / 3", CREAM[1], 1); r = title(h, 180, 132 + k, large, GOLD[1], 2); px.en_out(h, 180, r[3] + 5, large); return r
 def o3(h, t):
     n = bi(t)
     if t < 10.8: steps(h, t, 1, T2 + .1, "바코드 읽기"); t > 8.4 and tag(h, ep.at(t, *A(n)["scan"]), (214, 204), "바코드 판독기")
@@ -83,21 +83,51 @@ def o4(h, t):
     else: lines(h, t, 17.0, "포 뒤가 닫히면", "장전 끝", GOLD[1])
 def o5(h, t): lines(h, t, T4 + .1, "덜컹대며 달려도", "장전 계속", GOLD[1])
 def o6(h, t):
-    k = min(3, max(1, 1 + int((t - T5 - .3) / .35))); title(h, 160, 104, "K2 승무원 자리", CREAM[1], 1); r = title(h, 164, 130, str(k), GOLD[1], 3, w=3); title(h, r[2] + 20, 152, "명", CREAM[2], 2); a = A(f"trio{int((t - T5) * 12) % 24:03d}")
+    k = min(3, max(1, 1 + int((t - T5 - .3) / .35))); title(h, 160, 104, "K2 승무원 자리", CREAM[1], 1); r = title(h, 164, 130, str(k), GOLD[1], 3, w=3); title(h, r[2] + 20, 152, "명", CREAM[2], 2); px.en_out(h, 180, 204, "K2 승무원 자리"); t > T5 + 1.4 and px.tag(h, (22, 444), "장전수 자리는 없다"); a = A(f"trio{int((t - T5) * 12) % 24:03d}")
     for i in range(3):
         if t > T5 + .3 + .35 * i: x, y = ep.at(t, *a[f"p{i}"]); num(h, x, y - 8, str(i + 1), t, T5 + .3 + .35 * i)
 CY = ((T6 + .1, "찾기"), (T6 + 1.2, "옮기기"), (T6 + 2.1, "넣기"))
 def o7(h, t):
-    title(h, 180, 106, "모두 기계가", CREAM[1], 1); k = sum(t > q for q, _ in CY)
+    title(h, 180, 106, "모두 기계가", CREAM[1], 1); k = sum(t > q for q, _ in CY); px.en_out(h, 180, 196, "모두 기계가")
     for j, (a, w) in enumerate(CY):
-        if t > a: title(h, (80, 180, 280)[j], 144 + pop(t, a), w, GOLD[1] if j == k - 1 else CREAM[1], 1)
-    for j in range(1, k): title(h, (130, 230)[j - 1], 144, "→", CREAM[1], 1)
-def o8(h, t): d = px.sign(h, [40, 104, 320, 172], None); px.text(d, (186, 127), "다음 포탄은?", INK, FB22, "mt")
-ep.scenes = [(0, hook, lambda t: (190, 340, z(t, 0, T1, 1.14, 1.06)), o1), (T1, lift, dive(T1, T2, 105, 330, 1.02, 2.3), o2), (T2, belt, lambda t: (165, 330, z(t, T2, T3_, 1.4, 1.10)), o3), (T3_, ram, lambda t: (180, 300, z(t, T3_, T4, 1.3, 1.10)), o4),
-    (T4, move, lambda t: (180, 340, z(t, T4, T5, 1.25, 1.06)), o5), (T5, trio, lambda t: (180, 340, z(t, T5, T6, 1.25, 1.06)), o6), (T6, whole, lambda t: (180, 330, z(t, T6, T7, 1.25, 1.10)), o7), (T7, last, lambda t: (190, 340, 1.0 + .14 * in_out(seg(t, T7, END))), o8)]
+        if t > a: title(h, (80, 180, 262)[j], 144 + pop(t, a), w, GOLD[1] if j == k - 1 else CREAM[1], 1); px.en_out(h, (80, 180, 262)[j], 172, w)
+    for j in range(1, k): title(h, (130, 224)[j - 1], 144, "→", CREAM[1], 1)
+ep.scenes = [(0, hook, lambda t: (190, 340, z(t, 0, T1, 1.14, 1.06)), None), (T1, lift, dive(T1, T2, 105, 330, 1.02, 2.3), o2), (T2, belt, lambda t: (165, 330, z(t, T2, T3_, 1.4, 1.10)), o3), (T3_, ram, lambda t: (180, 300, z(t, T3_, T4, 1.3, 1.10)), o4),
+    (T4, move, lambda t: (180, 340, z(t, T4, T5, 1.25, 1.06)), o5), (T5, trio, lambda t: (180, 340, z(t, T5, T6, 1.25, 1.06)), o6), (T6, whole, lambda t: (180, 330, z(t, T6, T7, 1.25, 1.10)), o7), (T7, last, lambda t: (190, 340, 1.0 + .14 * in_out(seg(t, T7, END))), None)]
 CL = T3_ + 3.85; ep.shakes = [(F1, 3), (CL, 2), (F2, 3)]
 SFX = [(0, "launch_roar"), (.25, "clank"), (.6, "lock_beep"), (F1, "boom"), (F1 + .02, "hit_crunch"), (1.7, "clank"), (2.3, "whoosh_soft"), (T1, "whoosh_rise"), (3.2, "clank"), (4.0, "whoosh_soft"), (4.7, "clank"), (5.5, "pop_low"), (5.9, "blip"), (6.6, "clank"), (7.2, "whoosh_rise")] \
     + [(T2 + .75 * i + d, s) for i in range(4) for d, s in ((0.08, "zap"), (.42, "clank"))] + [(10.85, "coin_get"), (11.3, "clank"), (11.8, "tick"), (12.1, "clank"), (12.5, "tick"), (12.9, "clank"), (13.4, "pop_low"), (13.8, "whoosh_rise"), (14.2, "pop_low"), (14.6, "whoosh_soft"), (15.2, "blip"), (15.7, "clank"), (16.3, "clank"), (16.75, "hit_crunch"), (17.2, "whoosh_soft"), (CL, "hit_crunch"), (CL + .03, "clank"), (18.5, "lock_beep"),
        (T4, "launch_roar"), (19.4, "clank"), (20.2, "clank"), (20.9, "hit_crunch"), (21.5, "clank"), (T5, "whoosh_soft"), (22.4, "blip"), (22.75, "blip"), (23.1, "coin_get"), (24.0, "clank"), (T6 + .1, "zap"), (25.3, "clank"), (T6 + 1.2, "clank"), (26.4, "whoosh_soft"), (T6 + 2.1, "hit_crunch"), (27.4, "clank"), (28.2, "whoosh_soft"), (28.5, "lock_beep"), (F2, "boom"), (F2 + .02, "hit_crunch"), (29.8, "clank"), (30.3, "tick"), (30.6, "tick"), (30.9, "blip_soft")]
-frame = ep.frame
+# ---------------- 참여형: 첫 장면·K2의 선택·마지막 ----------------
+OFF = .6; N1, NZ, T = T1 + OFF, T7 + OFF, 32.4; PW, PH, PY = 124, 100, 372; PX = (20, 158)
+@lru_cache(None)
+def mini(j, i):
+    """보기 그림 124x100: 포탄을 안은 장전수 / 돌아가는 포탄 벨트"""
+    if j == 0: im = Image.new("RGB", (W, H), K[1]); q = lay(f"x{i:03d}"); im.paste(q, (0, 0), q); x, y = A("x000")["sh"]; c = (int(x) - 82, int(y) - 76)
+    else: im = view(f"cyc{i:03d}", 0).convert("RGB"); x, y = A("cyc000")["mid"]; c = (int(x) - 74, int(y) - 52)
+    return im.crop((*c, c[0] + PW, c[1] + PH))
+def picks(h, t, hot, t0=-1):
+    for j in range(2):
+        a = t0 + .18 * j
+        if t < a: continue
+        dy = int(30 * (1 - out_back(seg(t, a, a + .3)))); dy = max(0, min(dy, 480 - PY - PH)); x0, y0 = PX[j], PY + dy; d = ImageDraw.Draw(h); d.rectangle([x0 + 3, y0 + 3, x0 + PW + 4, y0 + PH + 4], fill=INK); d.rectangle([x0 - 2, y0 - 2, x0 + PW + 1, y0 + PH + 1], fill=GOLD[1] if hot == j else CREAM[2], outline=INK); h.paste(mini(j, int(t * 12) % 24 if j == 0 else int(t * 12) % 14), (x0, y0))
+        V.badge(h, x0 + 24, y0 + 28, str(j + 1), t, -1, 2, "hot" if hot == j else "")
+def raised(t, F):
+    """아래 보기 그림 자리를 비우려고 전차를 위로 올린다(맨 아래 땅은 이어 붙임)"""
+    a = np.asarray(shoot(t, F).convert("RGB")); k = 62; return Image.fromarray(np.concatenate([a[k:], a[-k:][::-1]]))
+def s0(t): return raised(t, .55)
+def o0(h, t): V.ask(h, t, -1, "전차에 함께 탈 동료", "한 명만 고르면?"); V.timer(h, t, .9, 3.4); picks(h, t, V.turn(t, .9, 2, .32))
+def oZ(h, t): V.ask(h, t, NZ + .05, "속을 다 봤으니", "다시 고른다면?"); picks(h, t, V.turn(t, NZ + 1.2, 2, .4), NZ + .35)
+def chose(o):
+    def f(h, t):
+        o(h, t)
+        if T1 + .3 < t < 5.3: V.badge(h, 74, 440, "2", t, T1 + .35, 2, "hot", label="기계")
+        if 17.0 < t < T4 - .1: V.stamp(h, 232, 430, "철컥!", t, CL); t > CL and px.en_out(h, 232, 450, "철컥!")
+    return f
+SC = ep.scenes; ep.scenes = [(0, s0, SC[0][2], o0)] + [V.late(ep, (*q[:3], chose(q[3])), OFF) for q in SC[1:-1]] + [(NZ, lambda t: raised(t, NZ + .9), lambda t: (190, 340, 1.06 + .08 * in_out(seg(t, NZ, T))), oZ)]
+ep.shakes = [(.55, 3), (CL + OFF, 3), (NZ + .9, 3)]
+OLD = SFX; SFX = [(0, "launch_roar"), (.1, "clank"), (.3, "lock_beep"), (.55, "boom"), (.57, "hit_crunch")] + V.think(.9, 3.4) + V.later(OLD, OFF, T1, T7) + [(T1 + .35 + OFF, "pop_8bit"), (CL + OFF, "boom")] + [(NZ, "whoosh_soft"), (NZ + .35, "pop_8bit"), (NZ + .53, "pop_8bit"), (NZ + .7, "lock_beep"), (NZ + .9, "boom"), (NZ + .92, "hit_crunch")] + [(NZ + 1.2 + .4 * j, "blip_soft") for j in range(6)] + [(NZ + 1.7, "clank"), (T - .4, "whoosh_rise")]; SFX.sort()
+def frame(t):
+    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .25, T)) if t > T - .25 else out
+frame = V.cover(frame, lambda h, t: picks(h, 1.0, -1))
 if __name__ == "__main__": ep.run(SFX, "march")

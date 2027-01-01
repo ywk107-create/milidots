@@ -2,117 +2,140 @@
  "id": "MD140",
  "series": "병기 해부",
  "sub": "자동장전장치",
- "title": "포탄 넣는 사람이 0명? K2 전차 자동장전장치",
+ "title": "전차에 함께 탈 동료, 1 장전수 2 기계?",
  "format": "픽셀 v3",
  "script": "mil/px_md140.py",
- "dur": 31.2,
+ "dur": 32.4,
  "thumb": {
   "lines": [
-   "포탄 넣는",
-   "사람이 0명?"
+   "전차 동료",
+   "사람? 기계?"
   ],
-  "hl": "0명?",
-  "t": 12.4
+  "hl": "사람? 기계?",
+  "t": 0.4,
+  "en": "Human or machine?"
  },
  "beats": [
   {
    "scene": "px_v3",
    "t": [
     0,
-    2.9
+    3.5
    ],
-   "caption": "120mm 포탄, 그런데 넣는 사람이 0명?",
-   "hl": "0명"
+   "caption": "같이 탈 동료는 1 장전수 2 기계?",
+   "hl": "1 장전수 2 기계",
+   "en": "Crewmate: 1 human 2 machine?",
+   "enhl": "1 human 2 machine"
   },
   {
    "scene": "px_v3",
    "t": [
-    2.9,
-    5.4
+    3.5,
+    6.0
    ],
-   "caption": "지붕을 열면 포탑 속에 기계가 있다",
-   "hl": "기계"
+   "caption": "K2는 2번, 지붕 속엔 기계가 있다",
+   "hl": "2번",
+   "en": "K2 picked 2: a machine inside",
+   "enhl": "2"
   },
   {
    "scene": "px_v3",
    "t": [
-    5.4,
-    7.8
+    6.0,
+    8.4
    ],
    "caption": "포탄은 포탑 맨 뒤 칸에 누워 있다",
-   "hl": "맨 뒤 칸"
+   "hl": "맨 뒤 칸",
+   "en": "Shells lie at the turret's back",
+   "enhl": "turret's back"
   },
   {
    "scene": "px_v3",
    "t": [
-    7.8,
-    10.8
+    8.4,
+    11.4
    ],
-   "caption": "① 레이저로 바코드를 읽어 종류를 가린다",
-   "hl": "바코드"
+   "caption": "레이저로 바코드를 읽어 종류를 가린다",
+   "hl": "바코드",
+   "en": "A laser reads each barcode",
+   "enhl": "barcode"
   },
   {
    "scene": "px_v3",
    "t": [
-    10.8,
-    14.1
+    11.4,
+    14.7
    ],
-   "caption": "② 벨트가 돌아 고른 포탄을 가운데로 보낸다",
-   "hl": "벨트"
+   "caption": "벨트가 고른 포탄을 가운데로 보낸다",
+   "hl": "벨트",
+   "en": "A belt brings the chosen shell",
+   "enhl": "belt"
   },
   {
    "scene": "px_v3",
    "t": [
-    14.1,
-    16.9
+    14.7,
+    17.5
    ],
-   "caption": "③ 그대로 포 뒤쪽에 밀어 넣는다",
-   "hl": "밀어 넣는다"
+   "caption": "그대로 포 뒤쪽에 밀어 넣는다",
+   "hl": "밀어 넣는다",
+   "en": "Then it is rammed into the gun",
+   "enhl": "rammed"
   },
   {
    "scene": "px_v3",
    "t": [
-    16.9,
-    19.1
+    17.5,
+    19.7
    ],
    "caption": "포 뒤가 닫히면 쏠 준비 끝",
-   "hl": "닫히면"
+   "hl": "닫히면",
+   "en": "Breech shuts: ready to fire",
+   "enhl": "shuts"
   },
   {
    "scene": "px_v3",
    "t": [
-    19.1,
-    22.1
+    19.7,
+    22.7
    ],
    "caption": "덜컹대며 달리는 중에도 장전한다",
-   "hl": "달리는 중"
+   "hl": "달리는 중",
+   "en": "It loads even on a bumpy ride",
+   "enhl": "on a bumpy ride"
   },
   {
    "scene": "px_v3",
    "t": [
-    22.1,
-    24.7
+    22.7,
+    25.3
    ],
    "caption": "그래서 K2에는 장전수 없이 3명이 탄다",
-   "hl": "3명"
+   "hl": "3명",
+   "en": "So the K2 has 3 crew, no loader",
+   "enhl": "3 crew"
   },
   {
    "scene": "px_v3",
    "t": [
-    24.7,
-    28.2
+    25.3,
+    28.8
    ],
    "caption": "찾고, 옮기고, 넣는 일은 모두 기계 몫",
-   "hl": "모두 기계"
+   "hl": "모두 기계",
+   "en": "Find, move, load: all machine",
+   "enhl": "all machine"
   },
   {
    "scene": "px_v3",
    "t": [
-    28.2,
-    31.2
+    28.8,
+    32.4
    ],
-   "caption": "쏘고 나면 기계는 또 다음 포탄을 찾는다",
-   "hl": "다음 포탄"
+   "caption": "1 장전수 2 기계, 다시 고른다면?",
+   "hl": "다시 고른다면",
+   "en": "1 human 2 machine: pick again?",
+   "enhl": "pick again?"
   }
  ],
  "sources": [
@@ -122,21 +145,44 @@
   "Army Technology 'K2 Black Panther Main Battle Tank' https://www.army-technology.com/projects/k2-black-panther-main-battle-tank/ — 울퉁불퉁한 땅을 달리는 중에도 장전",
   "Military Periscope 'K2 Black Panther' https://www.militaryperiscope.com/weapons/ground-combat-vehicles/tanks/k2-black-panther/overview — 완전 자동 버슬형 장전장치라 승무원 3명"
  ],
- "verified": "2026-12-25 web-fetch로 원문 직접 확인. 포탑 뒤(버슬)·바코드 식별은 사이언스타임즈와 위키백과 일치, 120mm·3명은 현대로템 공식과 일치, 달리는 중 장전은 Army Technology. 2단 벨트로 가운데 장전 위치까지 옮기는 순서는 사이언스타임즈 한 곳이 가장 자세해 그 범위까지만 씀. 뺀 것: 적재 발수, 장전 시간·분당 발사속도, 결함·정비 이력, 포를 특정 각도로 맞추는지 여부, 폭압 배출판(판본마다 설명이 다름), 르클레르 유래설",
- "note": "포탑 내부는 공개 자료의 설명을 바탕으로 단순화한 그림입니다. 화면 속 포탄 수와 크기, 간격, 밀대 모양, 움직이는 빠르기는 실제와 다릅니다.",
+ "verified": "2026-12-25 web-fetch로 원문 직접 확인. 포탑 뒤(버슬)·바코드 식별은 사이언스타임즈와 위키백과 일치, 120mm·3명은 현대로템 공식과 일치, 달리는 중 장전은 Army Technology. 2단 벨트로 가운데 장전 위치까지 옮기는 순서는 사이언스타임즈 한 곳이 가장 자세해 그 범위까지만 씀. 뺀 것: 적재 발수, 장전 시간·분당 발사속도, 결함·정비 이력, 포를 특정 각도로 맞추는지 여부, 폭압 배출판(판본마다 설명이 다름), 르클레르 유래설 / 2027-01-02 참여형: 첫·끝 장면은 정답 없는 투표, 새 사실·숫자 없음. 보기 그림 속 장전수와 전차 안은 상상으로 그린 개략",
+ "note": "전차에 함께 탈 동료는 1 장전수 2 기계? · Your crewmate: 1 human loader or 2 machine?\n정답이 없는 질문입니다. 포탑 내부는 공개 자료의 설명을 바탕으로 단순화한 그림입니다. 화면 속 포탄 수와 크기, 간격, 밀대 모양, 움직이는 빠르기는 실제와 다릅니다.",
  "tags": [
   "#밀리도트",
   "#K2전차",
-  "#자동장전장치",
-  "#병기해부",
   "#전차",
-  "#픽셀아트",
-  "#shorts"
+  "#tank",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "포탄 넣는 사람이 0명? K2 전차 자동장전장치 #shorts",
-  "body": "K2 전차에는 포탄을 넣는 장전수가 없습니다. 포탑 맨 뒤 칸에 있는 자동장전장치가 그 일을 맡거든요.\n\n먼저 레이저로 포탄 겉의 바코드를 읽어 종류를 가립니다. 벨트가 돌면서 고른 포탄을 가운데로 보내면, 그대로 포 뒤쪽에 밀어 넣습니다. 울퉁불퉁한 땅을 달리는 중에도 장전할 수 있어요.\n\n그래서 승무원은 전차장, 포수, 조종수 3명입니다.\n\n※ 포탑 내부는 공개 자료를 바탕으로 단순화한 그림이라 포탄 수와 크기, 속도는 실제와 다릅니다.",
-  "insta": "K2 전차에는 포탄 넣는 사람이 없어요. 포탑 뒤쪽 기계가 바코드로 포탄을 고르고, 벨트로 옮겨서 포 뒤에 밀어 넣습니다. 달리는 중에도요!\n\n다른 장비의 속도 궁금하다면 프로필에서 이어 보세요 👉 @mili__dot",
-  "question": "💬 찾기, 옮기기, 밀어 넣기 중 어떤 단계가 제일 신기했나요?"
+  "yt_title": "전차에 함께 탈 동료, 1 장전수 2 기계? K2 자동장전장치 #shorts",
+  "body": "전차에 동료를 한 명만 더 태운다면 누구를 고를까요? 1 포탄을 안아 넣는 장전수, 2 알아서 넣는 기계.\n\nK2 전차는 2번을 골랐습니다. 포탑 맨 뒤 칸에 있는 자동장전장치가 포탄을 넣어요.\n\n먼저 레이저로 포탄 겉의 바코드를 읽어 종류를 가립니다. 벨트가 돌면서 고른 포탄을 가운데로 보내면, 그대로 포 뒤쪽에 밀어 넣습니다. 울퉁불퉁한 땅을 달리는 중에도 장전할 수 있어요.\n\n그래서 승무원은 전차장, 포수, 조종수 3명입니다.\n\n※ 포탑 내부는 공개 자료를 바탕으로 단순화한 그림이라 포탄 수와 크기, 속도는 실제와 다릅니다.",
+  "insta": "전차에 같이 탈 동료를 고른다면?\n\n1 장전수\n2 기계\n\nK2 전차는 이미 하나를 골랐어요. 바코드로 포탄을 찾고, 벨트로 옮기고, 포 뒤에 밀어 넣는 일까지 누가 하는지 영상에서 보세요. 달리는 중에도 합니다!\n\n다른 장비 속도 궁금하다면 프로필에서 이어 보세요 👉 @mili__dot\n\n🌏 Your tank crewmate: 1 human loader or 2 machine? English subtitles included.",
+  "question": "💬 속까지 다 보고 나서도 같은 답인가요? 1 장전수 2 기계"
+ },
+ "tr": {
+  "자동장전장치": "Autoloader",
+  "전차에 함께 탈 동료 한 명만 고르면?": "Pick one tank crewmate",
+  "포탑 지붕을 열면 속은 기계": "Under the roof: a machine",
+  "기계": "Machine",
+  "포탄이 있는 곳 맨 뒤 칸": "Shells: in the back",
+  "포탄 칸": "Shell bay",
+  "바코드 읽기": "Read the barcode",
+  "바코드 판독기": "Barcode reader",
+  "벨트로 옮기기": "Move by belt",
+  "고른 포탄": "Chosen shell",
+  "밀어 넣기": "Ram it in",
+  "밀대": "Rammer",
+  "포 뒤쪽 속": "Gun breech",
+  "포 뒤가 닫히면 장전 끝": "Breech shut: loaded",
+  "철컥!": "CLUNK!",
+  "덜컹대며 달려도 장전 계속": "Bumpy ride, still loading",
+  "K2 승무원 자리": "K2 crew seats",
+  "장전수 자리는 없다": "No seat for a loader",
+  "모두 기계가": "All by machine",
+  "찾기": "Find",
+  "옮기기": "Move",
+  "넣기": "Load",
+  "속을 다 봤으니 다시 고른다면?": "Seen it all. Pick again?"
  }
 }
