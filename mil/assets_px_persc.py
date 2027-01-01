@@ -1,6 +1,6 @@
-"""MD161 잠망경과 카메라 기둥 3D(공개된 원리만 그린 개략 그림. 실제 배치·치수·장치 모양 아님, 국기·함명·글자 없음). 앞 = +X, 카메라 = -Y 쪽
+"""MD146 잠망경과 카메라 기둥 3D(공개된 원리만 그린 개략 그림. 실제 배치·치수·장치 모양 아님, 국기·함명·글자 없음). 앞 = +X, 카메라 = -Y 쪽
 샷: a(허공을 잡는 손 + 켜지는 화면 52장, 뒤 12장은 손을 뻗기 직전) p(옛 잠망경 윤곽 한 장) b(관 속 거울 두 장 68) c(잠수함 → 단면으로 60) d(관이 빠진다 68) e(물 위로 솟는 카메라 기둥 68) f(큰 화면을 함께 보는 두 사람 68) k(화면 속 배 한 장) g(선체는 그대로 60) h(지휘실이 한 층 아래로 52) i(게임기 조종기 34)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_persc.py 샷,샷 px3/MD161 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_persc.py 샷,샷 px3/MD146 [장번호]"""
 from assets_px_kslv import *
 import px_ps_mat
 S.M.update({k: c for k, (c, _) in px_ps_mat.NM.items()})

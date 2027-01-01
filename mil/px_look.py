@@ -192,7 +192,7 @@ def title(im, x, y, s, c=CREAM[2], scale=2, f=FB22, w=2):
         for dy in range(-w, w + 3): im.paste(INK, (x0 + dx, y0 + dy), m)
     im.paste(c, (x0, y0), m); return x0, y0, x0 + m.width, y0 + m.height
 
-# ======== 밤 장면(MD124에서 추가): 달빛 층(night)과 불빛 층(<샷>F)을 섞어 점화 순간 주변이 물든다 ========
+# ======== 밤 장면(MD158에서 추가): 달빛 층(night)과 불빛 층(<샷>F)을 섞어 점화 순간 주변이 물든다 ========
 NMAP = {E[0]: K[0], E[1]: K[1], E[2]: K[2], O[0]: K[0], O[1]: O[0], O[2]: O[1], S[1]: K[2], CREAM[1]: S[1], CREAM[2]: CREAM[1], K[1]: K[0], K[2]: K[1], K[3]: K[2], K[4]: K[3], K[5]: S[1]}
 def night(rgba):
     """노을 색 도트를 달밤 색으로 한 단계씩 내린다"""

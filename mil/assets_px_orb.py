@@ -1,6 +1,6 @@
-"""MD159 인공위성은 떨어지는 중: 지구(동아시아 = 실제 해안선 데이터, 데이터 밖 땅은 구름으로 덮음), 흔한 네모 위성, 우주정거장(태양전지판 8장), 선실, 저울, 뉴턴의 산.
+"""MD145 인공위성은 떨어지는 중: 지구(동아시아 = 실제 해안선 데이터, 데이터 밖 땅은 구름으로 덮음), 흔한 네모 위성, 우주정거장(태양전지판 8장), 선실, 저울, 뉴턴의 산.
 크기·높이·거리는 알아보기 쉽게 과장. 특정 위성의 모양·궤도를 나타내지 않는다.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_orb.py a,b px3/MD159 [장 번호,…]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_orb.py a,b px3/MD145 [장 번호,…]"""
 from assets_px_people import *
 import assets_px_map as MP, px_orb_mat
 S.M.update({k: c for k, (c, _) in px_orb_mat.NM.items()})

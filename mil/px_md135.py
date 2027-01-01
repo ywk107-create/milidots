@@ -1,154 +1,148 @@
-"""MD135 레이저 유도폭탄의 원리 (원리 과학, 픽셀 v3, 31.4초) → out/MD135/MD135.mp4 + contact.png
-사용: python mil/px_md135.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_lgb.py → px3/MD135)
-흐름: 노을 훈련장에 폭탄이 내려와 표적판 명중 → 레이저 지시기와 점 → 폭탄 부품 → 반사광 → 4칸 감지기 → 날개 조종 → 계속 비춤 → 연기에 가림 → 다시 첫 장면.
-특정 무기 아닌 개략 그림, 표적은 훈련장 표적판. 사람은 그리지 않는다."""
+"""MD135 영점사격 (군대 공감 원리, 픽셀 v3 밝은 톤, 33.8초) → out/MD135/MD135.mp4 + contact.png
+사용: python mil/px_md135.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_zero.py → px3/MD135)
+흐름: 맑은 사격장의 엎드려쏴 → 옆에서: 곧은 조준선과 휘는 탄도 → 조준구 확대 → 두 번 가로지름·영점 → 표적지 3발·탄착군
+→ 가늠쇠·가늠자 조정 → 다시 3발 → 첫 장면. 선과 휘어짐은 크게 과장한 개략 그림."""
 import math, os, sys
+import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
+import px
+import px_tone; px_tone.day()
 from px_kit3 import *
+import px_ppl as PP; PP.setup()
 px.SAFE = True
-D = "px3/MD135"; ep = Ep("MD135", 31.4, D, colors=40); A = ep.anc
-T1, T2, T3_, T4, T5, T6, T7, T8, T9, T10, END = 2.9, 5.6, 8.4, 11.2, 13.8, 16.6, 19.6, 22.4, 25.0, 28.4, 31.4
-HIT = 1.6
+D = "px3/MD135"; T = 33.8; ep = Ep("MD135", T, D, colors=22); A = ep.anc
+z = lambda t, a, b, z0, z1, d=.8: z0 - (z0 - 1) * out_cubic(seg(t, a, a + d)) + (z1 - 1) * in_out(seg(t, a + d, b))
+
 @lru_cache(None)
-def lay(n, hz=False):
-    return L.toon3(D, n, hz=(int(A(n)["hz"][1]) if hz else None))[0]
-@lru_cache(None)
-def bg(hz=330, dr=0): return L.ridge(L.ridge(L.sky(hz, 3, drift=dr), hz, 66, 5, (K[1], K[2], K[3])), hz, 32, 11, (K[0], K[1], K[2]), 40, 0)
-@lru_cache(None)
-def sky_only(dr=0): return L.sky(700, 3, drift=dr, sun=(330, 520))
-def view(n, t, dx=0): hz = int(A(n)["hz"][1]) + 4; im = bg(hz, int(t * 5)).copy(); s = lay(n, True); im.paste(s, (0, 0), s); return L.dust(im, t, 22, 5, 380, 600, -14, (E[2], K[4], CREAM[1]))
-@lru_cache(None)
-def crop(n):
-    q = lay(n); bb = q.getbbox(); a = A(n); return q.crop(bb), {k: (v[0] - bb[0], v[1] - bb[1]) for k, v in a.items()}
-def bomb(im, n, x, y, ang=None, s=1.0, at="c"):
-    """폭탄 그림의 at 자리를 (x, y)에 놓음. ang=화면에서 코끝이 향할 각(도, 0=오른쪽, +=아래). 반환: 화면 앵커"""
-    q, a = crop(n); own = math.degrees(math.atan2(a["nose"][1] - a["tail"][1], a["nose"][0] - a["tail"][0])); rot = 0 if ang is None else ang - own
-    if s != 1.0: q = q.resize((max(1, int(q.width * s)), max(1, int(q.height * s))), Image.NEAREST)
-    cx, cy = q.width / 2, q.height / 2; P = {k: (v[0] * s - cx, v[1] * s - cy) for k, v in a.items()}; c, sn = math.cos(math.radians(rot)), math.sin(math.radians(rot))
-    P = {k: (px_ * c - py * sn, px_ * sn + py * c) for k, (px_, py) in P.items()}
-    if rot: q = q.rotate(-rot, Image.NEAREST, expand=True)
-    ox, oy = x - P[at][0], y - P[at][1]; im.paste(q, (int(round(ox - q.width / 2)), int(round(oy - q.height / 2))), q); return {k: (px_ + ox, py + oy) for k, (px_, py) in P.items()}
-def beam(im, p, q, t, k=1.0, wid=3):
-    if math.hypot(q[0] - p[0], q[1] - p[1]) < 2: return im
-    d = ImageDraw.Draw(im); d.line([p, q], fill=INK, width=wid + 2); d.line([p, q], fill=L.RED, width=wid); L_ = math.hypot(q[0] - p[0], q[1] - p[1])
-    ux, uy = (q[0] - p[0]) / L_, (q[1] - p[1]) / L_
-    for i in range(int(L_ / 22) + 1):
-        u = (i * 22 + t * 90) % max(1, L_); d.line([p[0] + ux * u, p[1] + uy * u, p[0] + ux * min(L_, u + 7), p[1] + uy * min(L_, u + 7)], fill=K[5], width=wid - 1)
-    return im
-def dot(im, x, y, t, r=6):
-    r = r + 1.5 * math.sin(t * 9); d = ImageDraw.Draw(im); d.ellipse([x - r - 2, y - r - 2, x + r + 2, y + r + 2], outline=INK, width=2); d.ellipse([x - r, y - r, x + r, y + r], fill=L.RED); d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=CREAM[2])
-    for q in range(4): a = q * 1.5708 + t * 1.5; d.line([x + math.cos(a) * (r + 3), y + math.sin(a) * (r + 3), x + math.cos(a) * (r + 9), y + math.sin(a) * (r + 9)], fill=GOLD[1], width=2)
-    return im
-def impact(im, x, y, a, t):
-    if a < 0: return im
-    g = out_cubic(min(1, a / .4)); im = L.smoke(im, [(x - 6 * q * g + 8 * math.sin(q), y - 16 * q * min(1, a) - a * 6, (12 + 4 * q) * g) for q in range(8)], 8, (K[1], K[2], K[3], K[4]), max(0, 1 - a / 4), 13, t=t)
-    if a < .6: im = L.fire(im, [(x, y, 46 * g, 34 * g, 0), (x + 26 * g, y - 18 * g, 28 * g, 20 * g, -30), (x - 24 * g, y - 8, 26 * g, 18 * g, 20)], 3, 14, t=a * 9, heat=1 - a / .7)
-    if a < .08: px.star(ImageDraw.Draw(im), x, y, 60)
-    return L.debris(im, a, 30, x, y, 4, (40, 190), (-175, -5), 220, 1.4, (E[2], E[1], K[4]))
-P0, P1 = (14.0, 214.0), None
-def path(u):
-    tg = A("tgt")["tgt"]; x = P0[0] + (tg[0] - P0[0]) * u; y = P0[1] + (tg[1] - P0[1]) * u ** 1.6; u2 = u + .02; x2 = P0[0] + (tg[0] - P0[0]) * u2; y2 = P0[1] + (tg[1] - P0[1]) * max(0, u2) ** 1.6
-    return x, y, math.degrees(math.atan2(y2 - y, x2 - x))
-def fall(im, u, t, s=.62):
-    x, y, an = path(max(0.0, u)); y -= max(0, -u) * 60; x += min(0, u) * 160
-    im = L.smoke(im, [(x - math.cos(math.radians(an)) * (52 + i * 14), y - math.sin(math.radians(an)) * (52 + i * 14), 3 + i * .8) for i in range(9)], 6, (K[2], K[3], CREAM[1], CREAM[2]), .5, 9, t=t * 2)
-    bomb(im, f"air{2 + int(round(1.0 * math.sin(t * 7)))}", x, y, an, s); return im
-def hook(t):
-    im = view("tgt", t); tg = A("tgt")["tgt"]
-    if t < HIT:
-        u = .36 + .64 * (t / HIT) ** 1.3; dot(im, tg[0], tg[1], t); im = fall(im, u, t)
-    else: im = impact(im, tg[0], tg[1], t - HIT, t)
-    return im
-def find(t):
-    im = view("rng", t); a = A("rng"); u = out_cubic(seg(t, T1 + .2, T1 + 1.0)); l, tg = a["lens"], a["tgt"]; e = (l[0] + (tg[0] - l[0]) * u, l[1] + (tg[1] - l[1]) * u)
-    beam(im, tuple(l), e, t)
-    if u >= 1: dot(im, tg[0], tg[1], t)
-    return im
-def parts(t):
-    im = sky_only(int(t * 40) % 1000).copy(); im = L.dust(im, t * 4, 30, 9, 150, 500, -140, (K[3], K[4], CREAM[1])); y = 320 + 5 * math.sin(t * 2.2)
-    bomb(im, f"air{2 + int(round(2 * math.sin(t * 3)))}", 180, y, 24, 1.12); return im
-def parts_an(t):
-    y = 320 + 5 * math.sin(t * 2.2); im = Image.new("RGB", (W, H)); return bomb(im, f"air{2 + int(round(2 * math.sin(t * 3)))}", 180, y, 24, 1.12)
-def aim(t):
-    im = view("rng", t); a = A("rng"); l, tg = a["lens"], a["tgt"]
-    if t < T4: beam(im, tuple(l), tuple(tg), t); dot(im, tg[0], tg[1], t)
-    else:                                                                                      # 적외선: 눈에는 안 보임 → 점선만 흐리게
-        d = ImageDraw.Draw(im); n = 26
-        for i in range(n):
-            u = (i + (t * 2) % 1) / n; x, y = l[0] + (tg[0] - l[0]) * u, l[1] + (tg[1] - l[1]) * u
-            if i % 2 == 0: d.line([x, y, x + (tg[0] - l[0]) / n * .45, y + (tg[1] - l[1]) / n * .45], fill=K[4], width=1)
-        r = 7 + 2 * math.sin(t * 8); d.ellipse([tg[0] - r, tg[1] - r, tg[0] + r, tg[1] + r], outline=GOLD[1], width=1)
-    return im
-NOSE = (122, 262)
-def bounce(t):
-    im = view("tgt", t); tg = A("tgt")["tgt"]; d = ImageDraw.Draw(im); x = NOSE[0] + 4 * math.sin(t * 2); y = NOSE[1] + 4 * math.sin(t * 3)
-    for j, ang in enumerate((-160, -125, -90, -55, -20, 15)):                                     # 사방으로 튕기는 빛
-        r = 26 + ((t * 70 + j * 13) % 46); d.line([tg[0] + math.cos(math.radians(ang)) * r, tg[1] + math.sin(math.radians(ang)) * r, tg[0] + math.cos(math.radians(ang)) * (r + 14), tg[1] + math.sin(math.radians(ang)) * (r + 14)], fill=K[4], width=2)
-    u = seg(t, T5 + .25, T5 + 1.1); beam(im, tuple(tg), (tg[0] + (x - tg[0]) * u, tg[1] + (y - tg[1]) * u), t, wid=3); dot(im, tg[0], tg[1], t)
-    an = math.degrees(math.atan2(tg[1] - y, tg[0] - x)); bomb(im, "air2", x, y, an, .52, "nose"); return im
-def face_spot(im, ox, oy, t, dy=0):
-    """감지기 그림 + 빛점(치우침 ox, oy, -1~1). 칸마다 겹친 면적 → 밝기"""
-    a = A("face"); c = (a["c"][0], a["c"][1] + dy); R_ = (a["c"][1] - a["top"][1]); sx, sy = c[0] + ox * R_ * .55, c[1] + oy * R_ * .55; q = lay("face"); im.paste(q, (0, dy), q)
-    r = R_ * .42; spot = np.hypot(XS - sx, YS - sy) < r; disc = np.hypot(XS - c[0], YS - c[1]) < R_ * .93
-    gap = (np.abs(XS - c[0]) < 5) | (np.abs(YS - c[1]) < 5); frac = []
-    for qx, qy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        quad = disc & ((XS - c[0]) * qx > 0) & ((YS - c[1]) * qy > 0) & ~gap; f = (spot & quad).sum() / max(1, spot.sum()); frac.append(f)
-        im = put(im, L.RED, quad & (BT < f * 1.3)); im = put(im, K[5], quad & spot & (BT < .75))
-    d = ImageDraw.Draw(im); d.ellipse([sx - r, sy - r, sx + r, sy + r], outline=K[5], width=2); d.ellipse([sx - 5, sy - 5, sx + 5, sy + 5], fill=CREAM[2]); return im, frac
-OFF = lambda t: (.62 + .10 * math.sin(t * 5), -.55 + .08 * math.cos(t * 4.3))
-def eye(t):
-    im = sky_only(int(t * 10)).copy(); o = OFF(t); g = out_cubic(seg(t, T6, T6 + .6)); return face_spot(im, o[0] * g, o[1] * g, t, 40)[0]
-def steer_u(t): return in_out(seg(t, T7 + .35, T8 - .35))
-def steer(t):
-    u = steer_u(t); o = OFF(t); im = sky_only(int(t * 30) % 1000).copy(); im = L.dust(im, t * 4, 26, 9, 150, 500, -150, (K[3], K[4], CREAM[1]))
-    f, _ = face_spot(sky_only(int(t * 30) % 1000).copy(), o[0] * (1 - u), o[1] * (1 - u), t); c = A("face")["c"]; R_ = int((c[1] - A("face")["top"][1]) * 1.4); cr = f.crop((int(c[0]) - R_, int(c[1]) - R_, int(c[0]) + R_, int(c[1]) + R_)).resize((124, 124), Image.NEAREST)
-    d = ImageDraw.Draw(im); d.rectangle([154, 196, 282, 324], fill=INK, outline=GOLD[1], width=2); im.paste(cr, (156, 198))
-    k = int(round(4 - 2 * u)) if t < T8 - .35 else 2; bomb(im, f"head{max(0, min(4, k))}", 164 + 14 * u, 410 - 10 * u, None, .9); return im
-def keep(t):
-    im = view("rng", t); a = A("rng"); l, tg = a["lens"], a["tgt"]; beam(im, tuple(l), tuple(tg), t); dot(im, tg[0], tg[1], t); u = seg(t, T8, T9)
-    x = -30 + (tg[0] - 20 + 30) * u * .82; y = 208 + (tg[1] - 208) * (u * .82) ** 1.5; bomb(im, f"air{2 + int(round(1.5 * math.sin(t * 6)))}", x, y, 20 + 24 * u, .52 - .12 * u); return im
-def cloud(t):
-    im = view("rng", t); a = A("rng"); l, tg = a["lens"], a["tgt"]; g = out_cubic(seg(t, T9 + .2, T9 + 1.4)); mid = (l[0] + (tg[0] - l[0]) * .55, l[1] + (tg[1] - l[1]) * .55)
-    end = mid if g > .55 else tuple(tg); beam(im, tuple(l), end, t)
-    if g <= .55: dot(im, tg[0], tg[1], t)
-    drift = -150 * (1 - g) + 10 * (t - T9)
-    im = L.smoke(im, [(mid[0] + drift + 30 * math.cos(q * 2.4), mid[1] - 20 + 22 * math.sin(q * 1.9) - 3 * q, 24 + 6 * (q % 3)) for q in range(9)], 4, (K[1], K[2], K[3], K[4]), .98, 14, t=t * .6)
-    x, y = 70 + 16 * (t - T9), 214 + 22 * (t - T9) + 8 * math.sin(t * 2); bomb(im, "air2", x, y, 34 + 3 * math.sin(t * 3), .46); return im
-def again(t):
-    im = view("tgt", t); tg = A("tgt")["tgt"]; dot(im, tg[0], tg[1], t); return fall(im, .18 + .18 * seg(t, T10, END), t)
-z = lambda t, a, b, z0, z1, d=.7: z0 - (z0 - 1) * out_cubic(seg(t, a, a + d)) + (z1 - 1) * in_out(seg(t, a + d, b))
-# ---------------- 글자(고정층) ----------------
-def o1(h, t): d = px.sign(h, [40, 104, 320, 190], None); px.text(d, (186, 115), "엔진이 없는데 명중?", INK, FB22, "mt"); px.text(d, (128, 154), "엔진", INK, FB22, "mt"); b = px.big(h, (192, 165), "0", GOLD[1], scale=2); px.text(ImageDraw.Draw(h), (b[2] + 8, 154), "개", INK, FB22)
-def o2(h, t):
-    lines(h, t, T1 + .1, "길잡이는", "레이저 점", GOLD[1])
-    if t > T1 + 1.3: tag(h, ep.at(t, *A("rng")["lens"]), (52, 214), "레이저 지시기")
-def o3(h, t):
-    lines(h, t, T2 + .1, "폭탄에 붙인 것", "눈과 날개", GOLD[1]); a = parts_an(t)
-    for t0, k, q, s in ((6.0, "nose", (196, 436), "빛 감지기"), (6.6, "canard", (214, 208), "조종 날개"), (7.2, "wing", (36, 212), "뒷날개"), (7.6, "body", (44, 428), "폭탄 몸통")):
-        if t > t0: tag(h, ep.at(t, *a[k]), q, s)
-def o4(h, t):
-    if t < T4: lines(h, t, T3_ + .1, "땅이나 항공기에서", "표적을 비춘다", GOLD[1])
+def backdrop(hz, seed=5):
+    im = L.sky(hz, seed).copy(); im = L.ridge(im, hz, 48, 15, (K[1], K[2], K[3])); return L.ridge(im, hz, 22, 21, (K[0], K[1], K[2]), 40, 40)
+def base(n):
+    hz = max(100, min(470, int(A(n)["hz"][1]) + 1)); return ep.over(backdrop(hz).copy(), n, hz=hz)
+def breeze(im, t, y0=250, y1=600): return L.dust(im, t, 24, 5, y0, y1, -20, (K[5], CREAM[1], E[2]))
+def front(im, t, y): return L.meadow(im, t, y, 3, t * 5)
+
+# ---------------- A) 사로의 엎드려쏴 ----------------
+def hero(t):
+    im = base("hero"); return front(breeze(im, t), t, 596)
+
+# ---------------- B) 옆에서: 조준선과 탄도 ----------------
+SA = A("side"); SG, MZ, TG = SA["sight"], SA["muz"], SA["tg"]; H_ = 66
+def sl(u): return (SG[0] + (TG[0] - SG[0]) * u, SG[1] + (TG[1] - SG[1]) * u)
+def traj(u): return (MZ[0] + (TG[0] - MZ[0]) * u, MZ[1] + (TG[1] - MZ[1]) * u - 4 * H_ * u * (1 - u))
+def stroke(d, P, c, w=2):
+    if len(P) > 1: d.line(P, fill=INK, width=w + 4, joint="curve"); d.line(P, fill=c, width=w, joint="curve")
+def bullet(d, u):
+    x, y = traj(u); x2, y2 = traj(max(0, u - .03)); d.line([x2, y2, x, y], fill=INK, width=7); d.line([x2, y2, x, y], fill=GOLD[1], width=4); d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=CREAM[2], outline=INK)
+def side(t):
+    im = base("side"); d = ImageDraw.Draw(im); eye = out_cubic(seg(t, 2.9, 3.8))
+    if t < 5.8:                                                                                                  # 조준선
+        stroke(d, [sl(0), sl(eye)], L.RED, 3); px.dotted(d, [sl(eye * q / 40) for q in range(41)], 1, CREAM[2], 4, 6, t * 30)
+    elif t < 8.8:                                                                                                # 휘는 탄도
+        stroke(d, [sl(0), sl(1)], L.RED, 2); u = seg(t, 6.0, 7.8) * 1.14; stroke(d, [traj(u * q / 40) for q in range(41)], GOLD[1], 3); bullet(d, min(1.14, u) if t < 7.8 else (t * .9) % 1.14)
     else:
-        lines(h, t, T4 + .1, "눈에는 안 보이는", "적외선 레이저", GOLD[1])
-        if t > T4 + .8: tag(h, ep.at(t, *A("rng")["tgt"]), (206, 214), "표적판")
+        stroke(d, [sl(0), sl(1.12)], L.RED, 2); u = in_out(seg(t, 11.9, 13.8)) * 1.14 if t < 15 else 1.14
+        stroke(d, [traj(u * q / 50) for q in range(51)], GOLD[1], 3); bullet(d, u if t < 13.8 else (t * .8) % 1.14)
+        cross = next(q / 200 for q in range(1, 200) if traj(q / 200)[1] <= sl((traj(q / 200)[0] - SG[0]) / (TG[0] - SG[0]))[1])
+        for k, q in enumerate((cross, 1.0)):
+            if u >= q or t >= 15:
+                x, y = traj(q); r = 8 + int(2 * math.sin(t * 7 + k * 2)); d.ellipse([x - r, y - r, x + r, y + r], outline=INK, width=4); d.ellipse([x - r, y - r, x + r, y + r], outline=CREAM[2], width=2)
+    return front(breeze(im, t), t, 560)
+
+# ---------------- C) 조준구 가까이 ----------------
+RF = A("sight"); FR, RR, MU = RF["front"], RF["rear"], RF["muz"]
+def shop(t):
+    hz = 430; im = backdrop(hz, 11).copy(); g = np.clip(YS - hz, 3, None); im = put(im, L.steps(np.clip(L.fbm((XS - 180) / g * 9 + 40, 900 / g, 12) * 1.3 - .15, 0, 1), E, .6), YS >= hz); return L.meadow(im, t, 500, 9, t * 6)
+def sight(t, adjust=False):
+    im = shop(t); bob = int(round(2 * math.sin(t * 2.2))); im = ep.over(im, "sight", 0, bob); d = ImageDraw.Draw(im)
+    fx, fy, rx, ry = FR[0], FR[1] + bob - 3, RR[0], RR[1] + bob - 3; m = (fy - ry) / (fx - rx); u = 1 if adjust else out_cubic(seg(t, 8.9, 9.7))
+    x0 = max(18, rx - 40); x1 = x0 + (342 - x0) * u; stroke(d, [(x0, ry + (x0 - rx) * m), (x1, ry + (x1 - rx) * m)], L.RED, 2)
+    if not adjust and t > 9.7:
+        v = out_cubic(seg(t, 9.7, 10.4)); y = MU[1] + bob; stroke(d, [(MU[0] - 190, y), (MU[0] - 190 + 186 * v, y)], CREAM[2], 2)
+        if t > 10.5:
+            x = MU[0] - 30; yy = ry + (x - rx) * m
+            for a, b, s in ((yy + 4, y - 4, 1), (y - 4, yy + 4, -1)): d.line([x, a, x, b], fill=GOLD[1], width=2); d.polygon([(x - 4, b - 6 * s), (x + 4, b - 6 * s), (x, b)], fill=GOLD[1])
+    if adjust:
+        for k, (x, y) in enumerate(((fx, fy), (rx, ry))):
+            off = int(8 * math.sin(t * 5 + k * 1.6)); d.ellipse([x - 16, y - 14, x + 16, y + 18], outline=CREAM[2], width=2)
+            for s in (-1, 1): yy = y + s * 30 + off; d.polygon([(x - 9, yy), (x + 9, yy), (x, yy + 11 * s)], fill=GOLD[1], outline=INK)
+    return breeze(im, t, 200, 560)
+
+# ---------------- D) 표적지 ----------------
+TA = A("target"); C = TA["p0"]; UX = TA["p1"][0] - C[0]; UY = TA["p2"][1] - C[1]                      # UX·UY = 판의 0.24m
+def at_board(a, b): return (C[0] + a * UX, C[1] + b * UY)
+G1 = ((.62, .55), (1.02, .72), (.70, 1.04)); G2 = ((-.14, -.10), (.18, -.02), (-.02, .22))
+def hole(d, x, y, age):
+    if age < 0: return
+    r = 5 + int(6 * max(0, 1 - age * 5)); d.ellipse([x - r - 2, y - r - 2, x + r + 2, y + r + 2], fill=CREAM[2], outline=INK); d.ellipse([x - r + 1, y - r + 1, x + r - 1, y + r - 1], fill=INK)
+    if age < .15: px.star(d, x, y, 18)
+def tri(d, P, c, t):
+    for i in range(3): px.dotted(d, [(P[i][0] + (P[(i + 1) % 3][0] - P[i][0]) * q / 20, P[i][1] + (P[(i + 1) % 3][1] - P[i][1]) * q / 20) for q in range(21)], 1, c, 5, 3, t * 24)
+def board(t):
+    im = base("target"); d = ImageDraw.Draw(im)
+    if t < 27:
+        for i, p in enumerate(G1): hole(d, *at_board(*p), t - (18.5 + i * .7))
+        if t >= 21.2:
+            P = [at_board(*p) for p in G1]; tri(d, P, L.RED, t); cx, cy = sum(p[0] for p in P) / 3, sum(p[1] for p in P) / 3; r = 6; d.line([cx - r, cy, cx + r, cy], fill=L.RED, width=3); d.line([cx, cy - r, cx, cy + r], fill=L.RED, width=3)
+            if t >= 22.2: v = out_cubic(seg(t, 22.2, 23.0)); e = (cx + (C[0] - cx) * v, cy + (C[1] - cy) * v); stroke(d, [(cx, cy), e], GOLD[1], 3)
+    else:
+        for p in G1: x, y = at_board(*p); d.ellipse([x - 4, y - 4, x + 4, y + 4], outline=S[1])
+        for i, p in enumerate(G2): hole(d, *at_board(*p), t - (27.3 + i * .55))
+        if t >= 29.0: tri(d, [at_board(*p) for p in G2], GOLD[1], t); r = 30 + 8 * math.sin(t * 6); d.ellipse([C[0] - r, C[1] - r, C[0] + r, C[1] + r], outline=GOLD[1], width=3)
+    return front(breeze(im, t, 200, 600), t, 590)
+
+c_side = lambda a, b, z0=1.12: (lambda t: (180, 345, z(t, a, b, z0, 1.04)))
+ep.scenes = [(0, hero, lambda t: (196, 326, z(t, 0, 2.8, 1.16, 1.10))), (2.8, side, c_side(2.8, 8.8)), (8.8, sight, lambda t: (180, 320, z(t, 8.8, 11.8, 1.20, 1.02))),
+    (11.8, side, c_side(11.8, 18.0, 1.14)), (18.0, board, lambda t: (180, 318, z(t, 18, 21, 1.02, 1.08))), (21.0, board, lambda t: (184, 322, 1.08 + .16 * in_out(seg(t, 21, 23.6)))),
+    (24.0, lambda t: sight(t, True), lambda t: (180, 320, z(t, 24, 27, 1.16, 1.03))), (27.0, board, lambda t: (182, 320, z(t, 27, 30.4, 1.22, 1.08))),
+    (30.4, hero, lambda t: (196, 326, 1.08 + .08 * seg(t, 30.4, T)))]
+
+# ---------------- 글자(고정층) ----------------
+def card(h, t, t0, small, large, c=INK):
+    k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
+def mini(h, t, t0):
+    """빗나간 표적 작은 카드"""
+    d = ImageDraw.Draw(h); x, y = 214, 196; d.rectangle([x + 3, y + 3, x + 83, y + 83], fill=INK); d.rectangle([x, y, x + 80, y + 80], fill=CREAM[2], outline=INK)
+    for k in range(1, 4): d.line([x + k * 20, y + 4, x + k * 20, y + 76], fill=S[1]); d.line([x + 4, y + k * 20, x + 76, y + k * 20], fill=S[1])
+    d.rectangle([x + 32, y + 32, x + 48, y + 48], fill=INK)
+    for i, (a, b) in enumerate(((58, 56), (68, 60), (60, 68))):
+        if t >= t0 + i * .3: d.ellipse([x + a - 4, y + b - 4, x + a + 4, y + b + 4], fill=L.RED, outline=INK)
+def o1(h, t): card(h, t, -1, "똑바로 겨눠도 빗나간다?", "답은 25m · 3발", GOLD[0]); mini(h, t, -1 if t < 0 else .5)
+def o2(h, t):
+    if t < 5.8:
+        card(h, t, 2.9, "눈이 보는 길", "조준선 = 직선", L.RED)
+    else:
+        card(h, t, 5.9, "총알이 가는 길", "탄도 = 곡선", GOLD[0])
+        if t > 6.6: tag(h, ep.at(t, *traj(.5)), (150, 250), "총알")
+    if t > 3.8: tag(h, ep.at(t, *sl(.7)), (210, 438), "조준선")
+def o3(h, t):
+    card(h, t, 8.9, "눈의 선은", "총열보다 위", GOLD[0])
+    if t > 9.6: tag(h, ep.at(t, RR[0] + 46, RR[1] + (FR[1] - RR[1]) * .2 - 4), (96, 214), "조준선")
+    if t > 10.3: tag(h, ep.at(t, MU[0] - 120, MU[1]), (64, 452), "총열의 선")
+def o4(h, t):
+    if t < 15:
+        card(h, t, 11.9, "조준선을", "두 번 지난다", GOLD[0])
+    else:
+        card(h, t, 15.1, "정한 거리에서", "만나게 = 영점", L.RED)
+        if t > 15.8: tag(h, ep.at(t, *TG), (256, 252), "표적")
+    if t > 14.0: tag(h, ep.at(t, *traj(.5)), (150, 250), "탄도")
+    tag(h, ep.at(t, *sl(.62)), (188, 438), "조준선")
 def o5(h, t):
-    lines(h, t, T5 + .1, "표적에서 튕긴 빛", "눈이 본다", GOLD[1])
-    if t > T5 + 1.2: tag(h, ep.at(t, *A("tgt")["tgt"]), (40, 438), "반사된 빛")
+    card(h, t, 18.1, "25m 표적", "3발 사격", GOLD[0])
 def o6(h, t):
-    lines(h, t, T6 + .1, "감지기 앞모습", "4칸", GOLD[1])
-    if t > T6 + 1.0: tag(h, ep.at(t, 232, 315), (222, 448), "빛이 센 칸")
+    card(h, t, 21.1, "가운데보다", "모인 자리", L.RED)
+    if t > 21.6: tag(h, ep.at(t, *at_board(.8, 1.1)), (188, 456), "탄착군")
 def o7(h, t):
-    u = steer_u(t); lines(h, t, T7 + .1, "치우친 쪽으로", "날개를 꺾는다" if t < T8 - .5 else "가운데로", GOLD[1])
-    if t > T7 + .5: tag(h, ep.at(t, 219, 262), (40, 232), "빛점" if u < .9 else "정중앙")
-def o8(h, t): lines(h, t, T8 + .1, "맞을 때까지", "계속 비춤", GOLD[1])
+    card(h, t, 24.1, "가늠쇠·가늠자", "옮기기", GOLD[0])
+    if t > 24.6: tag(h, ep.at(t, FR[0], FR[1]), (236, 214), "가늠쇠")
+    if t > 25.2: tag(h, ep.at(t, RR[0], RR[1] + 14), (40, 452), "가늠자")
+def o8(h, t):
+    card(h, t, 27.1, "다시 3발" if t < 29 else "탄착군이 가운데로", "확인 사격" if t < 29 else "영점 완료", L.RED if t >= 29 else GOLD[0])
 def o9(h, t):
-    lines(h, t, T9 + .1, "구름·연기가 가리면", "점을 놓친다", L.RED)
-def o10(h, t): d = px.sign(h, [34, 104, 326, 172], None); px.text(d, (188, 127), "빛 점 하나를 따라", INK, FB22, "mt")
-ep.scenes = [(0, hook, lambda t: (190, 320, z(t, 0, T1, 1.18, 1.04)), o1), (T1, find, lambda t: (180, 320, z(t, T1, T2, 1.2, 1.04)), o2), (T2, parts, lambda t: (180, 320, z(t, T2, T3_, 1.22, 1.04)), o3),
-    (T3_, aim, lambda t: (150, 360, z(t, T3_, T4, 1.22, 1.08)), o4), (T4, aim, lambda t: (200, 320, z(t, T4, T5, 1.18, 1.04)), o4), (T5, bounce, lambda t: (180, 320, z(t, T5, T6, 1.2, 1.04)), o5),
-    (T6, eye, lambda t: (180, 320, z(t, T6, T7, 1.3, 1.06)), o6), (T7, steer, lambda t: (180, 320, 1.0 + .06 * in_out(seg(t, T7, T8))), o7), (T8, keep, lambda t: (180, 320, z(t, T8, T9, 1.14, 1.03)), o8),
-    (T9, cloud, lambda t: (180, 320, z(t, T9, T10, 1.16, 1.04)), o9), (T10, again, lambda t: (190, 320, 1.04 + .14 * in_out(seg(t, T10, END))), o10)]
-ep.shakes = [(HIT, 3)]
-SFX = [(0, "whoosh_rise"), (.9, "whoosh_soft"), (HIT, "boom"), (HIT + .02, "hit_crunch"), (2.4, "clank"), (T1, "lock_beep"), (3.6, "zap"), (4.3, "radar_ping"), (5.0, "blip"), (T2, "whoosh_soft"), (6.0, "pop_low"), (6.6, "pop_low"), (7.2, "pop_low"), (7.6, "pop_low"), (T3_, "whoosh_rise"), (9.2, "zap"), (10.0, "blip"), (10.7, "radar_ping"), (T4, "whoosh_soft"), (12.0, "blip_soft"), (12.9, "blip_soft"), (T5, "zap"), (14.9, "radar_ping"), (15.8, "coin_get"), (T6, "whoosh_rise"), (17.2, "lock_beep"), (18.0, "tick"), (18.5, "tick"), (19.0, "tick"), (T7, "clank"), (20.3, "clank"), (21.0, "tick"), (21.7, "coin_get"), (T8, "whoosh_soft"), (23.2, "zap"), (24.0, "radar_ping"), (T9, "whoosh_soft"), (26.0, "buzz_down"), (27.0, "blip"), (27.8, "buzz_down"), (T10, "whoosh_rise"), (29.4, "radar_ping"), (30.2, "lock_beep"), (30.9, "blip_soft")]
+    if t < 32.4: card(h, t, 30.5, "빗나갔다면", "영점부터!", L.RED)
+    else: card(h, t, 32.4, "똑바로 겨눠도 빗나간다?", "답은 25m · 3발", GOLD[0])
+    mini(h, t, 30.8)
+ep.scenes = [(*q, o) for q, o in zip(ep.scenes, (o1, o2, o3, o4, o5, o6, o7, o8, o9))]
+SFX = [(0, "whoosh_rise"), (.4, "pop_low"), (1.4, "blip"), (2.8, "whoosh_soft"), (2.9, "lock_beep"), (4.6, "blip_soft"), (5.8, "whoosh_soft"), (6.0, "zap"), (7.8, "blip"), (8.8, "whoosh_soft"), (8.9, "clank"), (9.7, "blip"), (10.5, "tick"), (11.8, "whoosh_rise"), (11.9, "zap"), (13.0, "blip"), (13.8, "coin_get"), (15.0, "pop_low"), (15.8, "lock_beep"), (17.0, "blip_soft"),
+       (18.0, "whoosh_soft"), (18.5, "hit_crunch"), (19.2, "hit_crunch"), (19.9, "hit_crunch"), (21.0, "whoosh_soft"), (21.2, "blip"), (22.2, "tick"), (23.0, "pop_low"), (24.0, "whoosh_soft"), (24.6, "clank"), (25.2, "clank"), (26.0, "tick"), (26.4, "tick"), (27.0, "whoosh_soft"), (27.3, "hit_crunch"), (27.85, "hit_crunch"), (28.4, "hit_crunch"), (29.0, "coin_get"), (30.4, "whoosh_rise"), (30.5, "pop_low"), (32.0, "blip"), (33.0, "lock_beep")]
 frame = ep.frame
-if __name__ == "__main__": ep.run(SFX, "horizon")
+if __name__ == "__main__": ep.run(SFX, "briefing")

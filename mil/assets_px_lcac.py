@@ -1,5 +1,5 @@
-"""MD160 공기부양정: 미국 LCAC 모양(제조사 안내서·미 국방부 사진을 보고 단순화) + 부푸는 고무 치마 + 부양 팬 단면 + 해안 모형 10칸 + 수송함 뒤 문. 국기·함번·글자 없음. 1칸 = 1m, 뱃머리 = +X, 왼쪽 = +Y
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_lcac.py a,b px3/MD160 [장 번호,…]"""
+"""MD138 공기부양정: 미국 LCAC 모양(제조사 안내서·미 국방부 사진을 보고 단순화) + 부푸는 고무 치마 + 부양 팬 단면 + 해안 모형 10칸 + 수송함 뒤 문. 국기·함번·글자 없음. 1칸 = 1m, 뱃머리 = +X, 왼쪽 = +Y
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_lcac.py a,b px3/MD138 [장 번호,…]"""
 from assets_px_people import *
 import assets_px_land as LD, px_ac_mat
 from assets_px_template import HZ, Grp

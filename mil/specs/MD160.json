@@ -1,127 +1,145 @@
 {
  "id": "MD160",
  "series": "원리 과학",
- "sub": "공기부양",
- "title": "배가 모래밭 위로 달려 올라온다?",
+ "sub": "레이저 유도폭탄",
+ "title": "엔진 없는 폭탄이 한 점을 찾아간다? 레이저 유도폭탄의 원리",
  "format": "픽셀 v3",
  "script": "mil/px_md160.py",
- "dur": 36.0,
+ "dur": 31.4,
  "thumb": {
   "lines": [
-   "배가",
-   "땅으로?"
+   "엔진 없는 폭탄이",
+   "한 점을?"
   ],
-  "hl": "땅으로?",
-  "t": 1.7
+  "hl": "한 점을?",
+  "t": 1.1
  },
  "beats": [
   {
    "scene": "px_v3",
    "t": [
     0,
-    3.5
+    2.9
    ],
-   "caption": "배가 바다에서 모래밭으로 올라온다?",
-   "hl": "모래밭"
+   "caption": "엔진 없는 폭탄이 한 점을 맞힌다?",
+   "hl": "엔진 없는"
   },
   {
    "scene": "px_v3",
    "t": [
-    3.5,
-    8
+    2.9,
+    5.6
    ],
-   "caption": "미 해군 LCAC, 공기부양 상륙정이다",
-   "hl": "공기부양"
+   "caption": "비밀은 표적에 찍는 레이저 점이다",
+   "hl": "레이저 점"
   },
   {
    "scene": "px_v3",
    "t": [
-    8,
-    12
+    5.6,
+    8.4
    ],
-   "caption": "바퀴도 없이 어떻게 땅 위로 갈까?",
-   "hl": "바퀴도 없이"
+   "caption": "폭탄 앞에는 눈, 옆에는 날개를 달았다",
+   "hl": "눈"
   },
   {
    "scene": "px_v3",
    "t": [
-    12,
-    16.5
+    8.4,
+    11.2
    ],
-   "caption": "엔진 4개 중 2개는 앞으로 미는 데 쓴다",
-   "hl": "2개는"
+   "caption": "땅이나 항공기에서 표적에 레이저를 비춘다",
+   "hl": "레이저"
   },
   {
    "scene": "px_v3",
    "t": [
-    16.5,
-    21
+    11.2,
+    13.8
    ],
-   "caption": "그럼 나머지 엔진 2개는 뭘 할까?",
-   "hl": "나머지 엔진 2개"
+   "caption": "그 빛은 대개 눈에 안 보이는 적외선",
+   "hl": "적외선"
   },
   {
    "scene": "px_v3",
    "t": [
-    21,
-    25.5
+    13.8,
+    16.6
    ],
-   "caption": "바람을 넣자 배의 키가 2m나 커졌다",
-   "hl": "2m나"
+   "caption": "표적에서 튕긴 빛을 폭탄의 눈이 본다",
+   "hl": "튕긴 빛"
   },
   {
    "scene": "px_v3",
    "t": [
-    25.5,
-    29.5
+    16.6,
+    19.6
    ],
-   "caption": "아래로 민 공기 위에 배가 뜬다",
-   "hl": "공기 위에"
+   "caption": "눈은 4칸, 칸마다 빛의 세기를 비교한다",
+   "hl": "4칸"
   },
   {
    "scene": "px_v3",
    "t": [
-    29.5,
-    33
+    19.6,
+    22.4
    ],
-   "caption": "그래서 세계 해안선 70% 넘게 닿는다",
-   "hl": "70% 넘게"
+   "caption": "치우친 쪽으로 날개를 꺾어 따라간다",
+   "hl": "날개"
   },
   {
    "scene": "px_v3",
    "t": [
-    33,
-    36
+    22.4,
+    25.0
    ],
-   "caption": "우리 해군 솔개도 공기부양 방식이다",
-   "hl": "솔개"
+   "caption": "그래서 맞을 때까지 계속 비춰 줘야 한다",
+   "hl": "계속"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    25.0,
+    28.4
+   ],
+   "caption": "구름이나 연기가 가리면 점을 놓친다",
+   "hl": "구름"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    28.4,
+    31.4
+   ],
+   "caption": "작은 빛 점 하나가 폭탄의 길잡이",
+   "hl": "빛 점"
   }
  ],
  "sources": [
-  "미 해군 LCAC 설명서(보관본, 2003-12-30 갱신) https://webharvest.gov/peth04/20041016160604/http:/www.chinfo.navy.mil/navpalib/factfile/ships/ship-lcac.html (세계 해안선 70% 넘게, 엔진 4개 = 추진 2·부양 2)",
-  "미 해군 LCAC 설명서(2021-10-14 갱신) https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2170004/landing-craft-air-cushion-lcac/ (60톤, 40노트 넘게. 대본 조사 때 저장본으로 확인)",
-  "Textron Systems LCAC 안내서 2015 https://www.textronsystems.com/sites/default/files/_documents/TS_ML_LCAC_Brochure_0.pdf (높이 19피트 2인치 → 25피트 10인치, 날개 4장 프로펠러 2개, 부양 팬 4개, 해안선 80% 넘게)",
-  "Military.com LCAC(2014-02-26) https://www.military.com/equipment/landing-craft-air-cushion (세계 해안선 70% 넘게)",
-  "Scientific American 공기부양정 원리 https://www.scientificamerican.com/article/bring-science-home-hovercraft (고무 치마가 공기를 가두고 마찰을 줄인다. 대본 조사 때 확인)",
-  "파이낸셜뉴스 2023-06-12 https://www.fnnews.com/news/202306111320229038 (솔개는 공기부양 방식, 대형수송함에 싣는다, 방위사업청 제공 사진)"
+  "위키백과 'Laser-guided bomb' https://en.wikipedia.org/wiki/Laser-guided_bomb — 활공 경로를 조정해 표적으로, 적외선 영역의 레이저, 지상·공격기·다른 항공기가 표적을 비춤",
+  "위키백과 'Paveway' https://en.wikipedia.org/wiki/Paveway — 감지기가 지시 레이저의 반사광을 봄, 앞 조종 날개와 뒤 날개",
+  "위키백과 'GBU-12 Paveway II' https://en.wikipedia.org/wiki/GBU-12_Paveway_II — 동력이 없는 레이저 유도폭탄, 기존 폭탄에 감지기와 날개를 더함",
+  "위키백과 'Laser guidance' https://en.wikipedia.org/wiki/Laser_guidance — 표적을 계속 비추고 감지기가 빛이 오는 방향을 판단",
+  "Laser Focus World, 하마마쓰 4분할 광다이오드 https://www.laserfocusworld.com/directory/detectors-and-imaging/detectors/press-release/55426210/hamamatsu-quadrant-photodiode-with-high-uv-sensitivity-and-resistance-two-axis-position-sensing-supports-laser-beam-alignment — 4칸의 신호를 비교해 빛점이 움직인 방향을 구분",
+  "MDPI Photonics 10(7) 704 https://mdpi.com/2304-6732/10/7/704 — 4칸에 들어오는 빛의 차이로 빛점 중심의 치우침을 계산",
+  "위키백과 'Laser designator' https://en.wikipedia.org/wiki/Laser_designator — 구름·비·연기는 지시를 어렵게 하거나 불가능하게 함",
+  "위키백과 'Precision-guided munition' https://en.wikipedia.org/wiki/Precision-guided_munition — 표적 조사가 안 보이는 나쁜 날씨에서는 쓰기 어려움"
  ],
- "verified": "2026-12-26 미 해군 설명서 보관본(2003년 갱신)·제조사 안내서 PDF·Military.com·파이낸셜뉴스를 직접 열어 확인. navy.mil 현재 화면은 자동 열람이 막혀(403) 보관본과 제조사 자료로 대신 확인. 해안선은 낮은 쪽인 미 해군 70%로 씀(제조사 80%). 엔진 2+2는 미 해군 설명서 분류. 높이 5.8m·7.9m는 제조사 수치이며 LCAC에만 표시. 솔개에는 숫자를 넣지 않음. 모양은 제조사 안내서 사진과 방위사업청 제공 솔개 사진(2023-06)과 비교. 보유 척수·부대·상륙작전 방법·솔개 속도와 탑승 인원은 뺌",
- "note": "높이·엔진·해안선 비율은 모두 미 해군 LCAC 기준이다(미 해군·제조사 자료). 해안 모형 10칸은 비율을 보여 주려고 상상으로 만든 것으로 실제 장소가 아니다. 배 속 팬과 바람길은 원리만 단순하게 그렸고, 국기와 함번은 그리지 않았다",
+ "verified": "2026-12-25 web-fetch로 원문 직접 확인. 무동력·반사광 추적·날개 조종은 Paveway·GBU-12 문서, 4칸 비교는 하마마쓰 자료와 MDPI 논문 두 곳, 날씨 한계는 두 문서 일치. 뺀 것: 특정 무기 이름, 펄스 부호, 조종 방식 세부, 사거리·정확도 수치, 작전 사례, 한국군 운용",
+ "note": "특정 무기가 아닌 개략 그림입니다. 감지기의 빛점 위치와 날개 각도는 설명을 위해 과장했고, 표적은 훈련장 표적판입니다.",
  "tags": [
   "#밀리도트",
-  "#공기부양정",
-  "#LCAC",
-  "#솔개",
-  "#호버크래프트",
-  "#해군",
-  "#과학원리",
+  "#레이저유도폭탄",
+  "#원리과학",
+  "#레이저",
+  "#과학",
   "#픽셀아트",
   "#shorts"
  ],
  "post": {
-  "yt_title": "배가 모래밭 위로 달려 올라온다? #shorts",
-  "body": "바퀴도 없는 배가 바다에서 모래밭으로 그대로 올라옵니다. 미 해군 공기부양 상륙정 LCAC이에요.\n\n비밀은 배 밑의 바람입니다. 엔진 4개 중 2개는 앞으로 밀고 나머지 2개는 팬을 돌려 바람을 아래로 보내요. 고무 치마가 그 바람을 가두면 높이가 5.8m에서 7.9m로 커지고 배는 공기 위에 뜹니다. 그래서 세계 해안선의 70% 넘는 곳에 닿을 수 있어요.\n\n우리 해군 고속상륙정 솔개도 같은 공기부양 방식입니다.\n\n※ 숫자는 모두 미 해군 LCAC 기준이에요(미 해군·제조사 자료). 해안 모형 10칸은 비율을 보여 주려고 상상으로 만들었습니다.\n\n바다 위 장비 원리는 채널에 더 있어요.",
-  "insta": "바퀴 없는 배가 모래밭을 달리는 비밀은 바람이에요. 미 해군 LCAC은 고무 치마 속에 공기를 가두고 그 위에 떠서 갑니다. 바람을 넣으면 높이가 5.8m에서 7.9m로 커져요. 60톤을 싣고도 40노트(시속 약 74km) 넘게 달립니다. 우리 해군 솔개도 같은 공기부양 방식이에요. (숫자는 LCAC 기준, 미 해군·제조사 자료)\n\n바다 위 장비 원리는 프로필에 더 있어요 👉 @mili__dot",
-  "question": "💬 배일까요, 비행기일까요, 자동차일까요?"
+  "yt_title": "엔진 없는 폭탄이 한 점을? 레이저 유도폭탄의 원리 #shorts",
+  "body": "레이저 유도폭탄에는 엔진이 없습니다. 떨어지면서 날개로 방향만 바꿔요.\n\n땅이나 항공기에서 표적에 레이저를 비추면, 튕겨 나온 빛을 폭탄 앞의 감지기가 봅니다. 감지기는 네 칸으로 나뉘어 있어서 칸마다 빛의 세기를 비교하면 어느 쪽으로 치우쳤는지 알 수 있습니다. 그쪽으로 날개를 꺾어 빛을 가운데로 맞추는 거죠.\n\n그래서 맞을 때까지 계속 비춰 줘야 하고, 구름이나 연기가 빛을 가리면 점을 놓칠 수 있습니다.\n\n※ 특정 무기가 아닌 개략 그림이며, 빛점과 날개 각도는 설명을 위해 과장했습니다.",
+  "insta": "엔진도 없는 폭탄이 어떻게 한 점을 찾아갈까요? 표적에 비춘 레이저가 튕겨 나오면, 네 칸짜리 눈이 어느 쪽이 더 밝은지 비교해서 날개를 꺾습니다.\n\n이런 의외의 원리, 프로필에 더 모아 뒀어요 👉 @mili__dot",
+  "question": "💬 오른쪽 위 칸이 가장 밝으면, 폭탄은 어느 쪽으로 꺾어야 할까요?"
  }
 }

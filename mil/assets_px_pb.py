@@ -1,6 +1,6 @@
-"""MD158 양구 해안분지(펀치볼 땅): 남북으로 길쭉하고 남쪽으로 좁아지는 분지, 둘레 산, 조각보 밭, 잘라 낸 땅덩이, 편마암·화강암 돌, 돋보기 든 조사원.
+"""MD157 양구 해안분지(펀치볼 땅): 남북으로 길쭉하고 남쪽으로 좁아지는 분지, 둘레 산, 조각보 밭, 잘라 낸 땅덩이, 편마암·화강암 돌, 돋보기 든 조사원.
 모양 근거: 분지 바닥 남북 약 7km·동서 약 3.5km, 바닥 해발 400~500m, 둘레 산 800~1,300m, 물은 동쪽으로 빠진다(한국민족문화대백과) + 공개 사진. 1칸 = 1km, 높이는 약 2배 과장, 능선 자리는 개략.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_pb.py a,b px3/MD158 [장 번호,…]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_pb.py a,b px3/MD157 [장 번호,…]"""
 from assets_px_people import *
 import assets_px_land as LD
 import px_pb_mat

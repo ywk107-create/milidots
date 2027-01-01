@@ -1,207 +1,134 @@
-"""MD131 폭발로 폭발을 막는다? 반응장갑 (원리 과학, 픽셀 v3 화풍 첫 편, 34초) → out/MD131/MD131.mp4 + contact.png
-사용: python mil/px_md131.py [--preview]   (3D 층은 mil/assets_px_scene.py → out/px3: open·open0·openhit·frz0·frzrk·cut00~10·end)
-흐름: 0초 노을 벌판, 로켓탄이 날아와 1.9초 명중·폭발 → 벽돌로 줌인 → 느리게 다가오는 로켓 100→0cm → 벽돌 속으로 줌인 = 단면(철판·폭약·철판)
-→ 분사 줄기가 닿자 폭약이 터지며 철판이 벌어지는 슬로 모션(3D 55단계, 멈춤·무음 없음) → 벽돌이 빠진 전차, 3겹 → 0겹, 파편 위험, 질문.
-글자는 모두 px.overlay 고정층."""
-import json, math, os, sys
-from functools import lru_cache
-sys.path.insert(0, os.path.dirname(__file__))
+"""MD131 전투화 (군대 공감 원리, 픽셀 v3 밝은 톤, 36.5초) → out/MD131/MD131.mp4 + contact.png
+사용: python mil/px_md131.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_boots.py → px3/MD131)
+흐름: 1816년 똑같은 두 짝 → 1차 대전 쇠 징·진흙 비탈 → 물 고인 참호 → 정글 군화의 구멍? → 물웅덩이·단면으로 물 빠짐 → 말뚝을 막는 강철판
+→ 판이 빠지고 천 → 우리 군 새 전투화 3종 → 접착식 → 두 짝이 1816년 군화로 바뀌며 첫 장면.
+지킬 것: '2017년 미군'의 '미군'을 지우지 않는다. 방수·불량 이야기, 구멍 크기, 고무 밑창 연도는 넣지 않는다. 참호족은 앉은 모습으로만."""
+import math, os, sys
 import numpy as np
-from PIL import Image, ImageDraw
-import px, px_look as L
-from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, brackets, chip, seg, in_out, out_cubic, in_cubic, out_back, step, clamp, overlay
-from px_look import K, E, O, S, XS, YS, BT, put, title
-FPS, T, OUT, D = 30, 31.4, "out/MD131", "out/px3"
-HIT, B0, TOUCH, B1, JET, C1 = 1.9, 6.2, 10.5, 11.2, 15.8, 22.4
-C0, BOOM, DT = B1, JET, 25.0 - C1                                                 # DT: 끝 장면은 25초 기준으로 적혀 있음
-anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
-
-# ---------------- 고정 층(한 번만 계산) ----------------
+sys.path.insert(0, os.path.dirname(__file__))
+import px
+import px_tone; px_tone.day()
+from px_kit3 import *
+import px_ppl as PP; PP.setup()
+px.SAFE = True
+D = "px3/MD131"; T = 36.5; ep = Ep("MD131", T, D, colors=56); A = ep.anc
+z = lambda t, a, b, z0, z1: z0 + (z1 - z0) * (.55 * out_cubic(seg(t, a, a + .9)) + .45 * seg(t, a, b))
+K0 = lambda n, i: f"{n}{i:03d}"
+WAT = ((58, 128, 176), (116, 184, 216), (226, 242, 240))
 @lru_cache(None)
-def back(hz, drift=0, sun=None, r=(62, 27)):
-    im = L.sky(hz, 3, drift=drift, sun=sun or (330, None)); im = L.ridge(im, hz, r[0], 5, (K[1], K[2], K[3])); return L.ridge(im, hz, r[1], 11, (K[0], K[1], K[2]), 40, 46)
-@lru_cache(None)
-def t3(n, hz=None, grime=.10): return L.toon3(D, n, hz=hz, grime=grime)
-@lru_cache(None)
-def split(n, hz, grime=.10):
-    """(배경+땅 그림, 장비 RGBA) — 충격 때 장비만 흔들기 위해 나눔"""
-    t, cls, _ = t3(n, hz, grime); a = np.array(t); im = back(hz).copy() if n != "end" else back(hz, 40).copy(); im.paste(t, (0, 0), t); a[cls == "soil", 3] = 0; a[YS > 432, 3] = 0; return im, Image.fromarray(a)
-@lru_cache(None)
-def cutout(n, want, hz=None):
-    t, cls, _ = t3(n, hz); a = np.array(t); a[~want(cls)] = 0; b = a[..., 3] > 0; sil = np.zeros_like(b)
-    for sh in ((1, 0), (-1, 0), (0, 1), (0, -1)): sil |= np.roll(b, sh, (0, 1))
-    sil &= ~b; a[sil, :3] = INK; a[sil, 3] = 255; return Image.fromarray(a)
-def over(im, spr, dx=0, dy=0): im.paste(spr, (int(round(dx)), int(round(dy))), spr); return im
-
-# ---------------- A) 벌판: 날아와 명중 (0~6.2초) ----------------
-HZ_A = anc("open")["hz"][1] + 1; RKA = anc("open")["rk"]; BRA = (150, 318)
-def rkt_a():
-    x, y = RKA; return cutout("open", lambda c: (YS <= y + 12) & (XS >= x - 6), HZ_A)
-RKA_T = lru_cache(None)(rkt_a)
-def scene_a(t):
-    ts = step(t, 15); a = ts - HIT; hit = a >= 0; base, veh = split("openhit" if hit else "open0", HZ_A); im = base.copy()
-    if 0 <= a < .5:                                                                                     # 전차가 왼쪽으로 밀렸다 돌아옴(현가 눌림)
-        k = (3, 4, 3, 1, -1, -1, 0, 0)[min(7, int(a * 15))]; over(im, veh, -k, max(0, k - 2))
-    im = L.dust(im, t, 26, 5, 380, 600)
-    if not hit:                                                                                         # 로켓: 포탑 옆 벽돌로 곧게
-        u = .34 + .66 * seg(t, 0, HIT) ** 1.7; sx, sy = 372, 178; x = sx + (BRA[0] - sx) * u; y = sy + (BRA[1] - sy) * u; dx, dy = x - RKA[0], y - RKA[1]; vx, vy = (sx - BRA[0]), (sy - BRA[1]); n = math.hypot(vx, vy); vx, vy = vx / n, vy / n
-        im = L.smoke(im, [(x + vx * (84 + i * 13), y + vy * (84 + i * 13) - i * .8, 5 + i * 1.15) for i in range(16)], 6, (K[1], K[2], K[3], K[4]), .92, 9, t=ts)
-        im = L.fire(im, [(x + vx * 86, y + vy * 86, 13 + 3 * math.sin(ts * 40), 5, math.degrees(math.atan2(vy, vx)))], 2, 6, t=ts); im = over(im, RKA_T(), dx, dy)
-    else:
-        x, y = BRA; g = out_cubic(seg(a, 0, .45)); fall = seg(a, .5, 1.6)
-        im = L.smoke(im, [(x + 4 - i * 9 * min(1, a) - i * i * .5, y - 8 - i * 17 * min(1.0, a / 1.2) - a * 3, (15 + i * 3.6) * g) for i in range(9)], 8, (K[0], K[1], K[2], K[3]), 1 - .18 * seg(a, 2, 4.3), 14, t=ts)
-        if a < 1.8:
-            q = 1 + .12 * math.sin(ts * 23); im = L.fire(im, [(x + 2, y - 4, 50 * g * q, 42 * g, -20), (x + 34 * g, y - 26 * g, 30 * g, 20 * g, -40), (x - 28 * g, y - 14 * g, 26 * g, 18 * g, 25)], 3, 15, t=ts, heat=1 - fall)
-            im = L.light_splash(im, YS > HZ_A + 16, x + 10, HZ_A + 58, 120, K[4], K[5], .55 * (1 - seg(a, 0, .9)))
-        im = L.debris(im, a, 34, x, y, 4, (50, 210)); im = L.debris(im, a, 16, x + 20, y + 74, 9, (30, 90), (-160, -20), life=.9, cols=(E[1], E[2], K[3]))
-        if a < .07: px.star(ImageDraw.Draw(im), x + 6, y, 58)
-        elif a < .14: px.star(ImageDraw.Draw(im), x + 6, y, 34)
-    pan = 10 * in_out(seg(t, 0, B0)); bob = (6, -4, 3, -1)[int(a * 15)] if 0 <= a < 4 / 15 else 0
-    return L.meadow(im, t, 552 + bob, 3, pan * 2)                                                                  # 전경은 더 빨리 흐름(깊이)
-
-# ---------------- B) 100cm → 10cm (6.2~12.2초) ----------------
-HZ_B = anc("freeze")["hz"][1]; TIP = anc("freeze")["tip"]; TAIL = anc("freeze")["tail"]; BRB = anc("freeze")["brick"]
-def cm(t): return 100 * (1 - seg(t, B0 + .1, TOUCH))
-RKB = lru_cache(None)(lambda: cutout("frzrk", lambda c: YS >= 0))
-def scene_b(t):
-    f = t; near = 1 - cm(t) / 100; base, _ = split("frz0", HZ_B, .05); im = base.copy(); off = (cm(t) - 10) / 100 * 167
-    vx, vy = TAIL[0] - TIP[0], TAIL[1] - TIP[1]; n = math.hypot(vx, vy); dx, dy = vx / n * off, vy / n * off; x, y = TIP[0] + dx, TIP[1] + dy
-    _, cls, _ = t3("frz0", HZ_B, .05); im = L.light_splash(im, (cls != "soil") & (cls != "white") & (YS > 240), TIP[0] - 2, TIP[1], 36, K[4], K[5], .66 * near)
-    im = L.streaks(im, x + 60, y - 6, -6, 9, 18, 40, 250, 4 + int(step(f, 15) * 15), (K[4], K[5], CREAM[1])); im = over(im, RKB(), dx, dy)
-    im = L.dust(im, f * 3, 40, 12, 250, 470, -30, (E[2], K[4], K[5], S[1]))
-    brackets(ImageDraw.Draw(im), [TIP[0] - 40, TIP[1] - 24, TIP[0] + 8, TIP[1] + 24], GOLD[1], 8, int(10 * (1 - near)))                    # 닿을 자리 조준 괄호(가까울수록 조여짐)
+def backdrop(hz, seed=5): im = L.sky(hz, seed).copy(); return L.ridge(im, hz, 40, 15, (K[1], K[2], K[3]))
+def lay(n, i=None):
+    q = n if i is None else K0(n, i); hz = max(60, min(560, int(A(q)["hz"][1]))) if "hz" in A(q) else None; im = backdrop(hz or 330).copy(); s = PP.seq(D, n, i, hz); im.paste(s, (0, 0), s); return im
+def air(im, t, y0=250, y1=600, n=26): return L.dust(im, t, n, 5, y0, y1, -20, (K[5], CREAM[1], E[2]))
+fr = lambda t, t0, n, fps=12: max(0, min(n - 1, int((t - t0) * fps)))
+def wet(im, t, cols=((40, 112, 164), (72, 150, 196), (170, 218, 226)), hz=330, sp=1.0):
+    """3D 물 면(단색)에 흐르는 물결 결: 멀수록 촘촘한 가로 줄 3단"""
+    a = np.array(im.convert("RGB")); r = L.RAMP["water"]; m = np.zeros((H, W), bool)
+    for c in r: m |= (a == np.array(c)).all(-1)
+    if not m.any(): return im
+    q = 5 + np.clip(YS - hz, 0, 300) * .05; v = L.fbm((XS + 9 * math.sin(t * .9)) / (q * 4.2) + t * .22 * sp, YS / q - t * .35 * sp, 8) * .75 + L.fbm(XS / (q * 2) - t * .5 * sp, YS / (q * .6) + t * .4, 3) * .35
+    a[m] = cols[1]; a[m & (v < .44)] = cols[0]; a[m & (v > .67)] = cols[2]; return Image.fromarray(a)
+def knit(im, x0, y0):
+    """양말 뜨개 결(크림색 면에만, 군화를 따라다님)"""
+    a = np.array(im.convert("RGB")); r = L.RAMP["cream"]; X, Y = (XS - int(x0)).astype(int), (YS - int(y0)).astype(int); v = (Y % 5 == 0) & ((X + (Y // 5 % 2) * 3) % 6 < 3) | ((Y % 5 == 1) & ((X + (Y // 5 % 2) * 3) % 6 == 1))
+    m1, m2 = ((a == np.array(c)).all(-1) for c in (r[1], r[2])); mid = lambda p, q: tuple(int((u * 2 + w) / 3) for u, w in zip(p, q))
+    a[m1 & v] = mid(r[1], r[0]); a[m2 & v] = r[1]; return Image.fromarray(a)
+def jet(im, t, x, y, y1, vx, life=1.0, w=4, seed=1):
+    """구멍에서 뿜어 나와 수면(y1)에 떨어지는 물줄기: 굵기 3단 물빛 + 방울"""
+    d = ImageDraw.Draw(im); P = []; dur = math.sqrt(max(4, y1 - y) / 260.0)
+    for k in range(15): u = k / 14 * dur * life; P.append((x + vx * u + 1.1 * math.sin(k * 1.3 - t * 22), y + 260 * u * u))
+    for c, ww in ((INK, w + 3), (WAT[0], w + 1), (WAT[1], w - 1)): d.line(P, fill=c, width=max(1, int(ww)))
+    for k in range(5): q = P[int((t * 26 + k * 3) % 15)]; d.line([q[0] - 1, q[1], q[0] - 1, q[1] + 3], fill=WAT[2])
+    rn = random.Random(int(t * 15) + seed); X, Y = P[-1]
+    for _ in range(9): a = rn.uniform(-2.6, -.5); r = rn.uniform(3, 15); q = (X + math.cos(a) * r, Y + math.sin(a) * r * .8); d.rectangle([q[0], q[1], q[0] + 1, q[1] + 1], fill=rn.choice(WAT))
+    return im
+def crown(im, t, x, y, n=34, s=1.0, seed=2):
+    """물 튐: 바깥으로 튀어 오르는 물방울"""
+    if not 0 <= t < 1.0: return im
+    d = ImageDraw.Draw(im); rn = random.Random(seed)
+    for _ in range(n):
+        a = rn.uniform(-2.75, -.4); v = rn.uniform(90, 230) * s; q = (x + math.cos(a) * v * t, y + math.sin(a) * v * t + 250 * t * t); r = rn.choice((1, 2, 2, 3))
+        if q[1] < y + 26: d.ellipse([q[0] - r - 1, q[1] - r - 1, q[0] + r + 1, q[1] + r + 1], fill=WAT[0]); d.ellipse([q[0] - r, q[1] - r, q[0] + r - 1, q[1] + r - 1], fill=rn.choice(WAT[1:]))
     return im
 
-# ---------------- C) 벽돌 단면 (12.2~25초) ----------------
-AC = anc("cut25"); EX = AC["ex"]; U = [round(k * .04, 2) for k in range(38)] + [round(1.6 + k * .12, 2) for k in range(17)]
-@lru_cache(None)
-def cut_back():
-    hz = 430; im = back(hz, 0, (330, 400), (58, 25)).copy(); gz = np.clip(YS - hz, 3, None); im = put(im, L.steps(np.clip(L.fbm((XS - 180) / gz * 9 + 40, 900 / gz, 12) * 1.1 - .05, 0, 1), E, .6), YS >= hz)
-    t, cls, _ = t3("cut25", None, .06); ob = np.asarray(t)[..., 3] > 0; wall = ob & np.isin(cls, ("sec", "secb", "t0", "brick")) & (XS < 260); left = np.where(wall.any(1), wall.argmax(1), 999); yy = np.arange(H); ok = left < 900
-    p = np.polyfit(yy[ok][20:-60], left[ok][20:-60], 1); inside = XS < np.polyval(p, yy)[:, None] + 1; room = Image.new("RGB", (W, H), K[0]); d = ImageDraw.Draw(room)
-    for y in range(0, H, 46):
-        for x in range(-20, 200, 58): px.panel(d, [x, y, x + 57, y + 45], (INK, K[0], K[1])); d.point((x + 5, y + 5), fill=K[2])
-    for x, q in ((14, 9), (30, 6), (44, 4)):
-        d.rectangle([x, 0, x + q, H], fill=K[1], outline=INK); d.line([x + q - 2, 0, x + q - 2, H], fill=K[3]); d.line([x + 1, 0, x + 1, H], fill=K[0])
-        for y in range(30 + x, H, 92): d.rectangle([x - 2, y, x + q + 2, y + 8], fill=K[2], outline=INK)
-    px.panel(d, [6, 330, 74, 400], (K[0], K[1], K[2]), bevel=2); d.ellipse([14, 340, 38, 364], fill=O[0], outline=INK); d.arc([17, 343, 35, 361], 200, 330, fill=O[2]); d.line([26, 352, 33, 346], fill=CREAM[2])
-    for i in range(3): d.rectangle([46, 342 + i * 16, 64, 350 + i * 16], fill=(GOLD[1], O[1], L.RED)[i], outline=INK)
-    return put(im, np.asarray(room), inside)
-@lru_cache(None)
-def cut_layer(i):
-    """단계 i의 단면 + 금속 결 → (RGBA, 단면 마스크들)"""
-    t, cls, _ = t3(f"cut{i:02d}", None, .06); a = np.array(t); ob = a[..., 3] > 0; im = Image.fromarray(a[..., :3]); im = L.hatch(im, ob & (cls == "sec"), S[1], 1, 6); im = L.hatch(im, ob & (cls == "secb"), E[1], -1, 5, 6)
-    im = L.hatch(im, ob & (cls == "expl"), K[3], 1, 4, 9); a[..., :3] = np.asarray(im); return Image.fromarray(a), ob, cls
-def bar(d, p, q, wd):
-    for k, col in ((wd + 2, INK), (wd, K[4]), (wd - 3, K[5]), (wd - 5, CREAM[2])):
-        if k > 0: d.line([*p, *q], fill=col, width=k)
-def scene_c(t):
-    f = t; ts = step(f, 12); a = ts - BOOM                                                               # 슬로 모션: 빠르게 벌어지다 느려지고, 끝에 날아감(끊김 없음)
-    u = 0 if t < BOOM else float(np.interp(max(a, 0) + .08, (0, .5, 2.6, 4.6, 6.6), (.05, .38, .95, 1.5, 3.4))); i = 0 if t < BOOM else max(1, int(np.argmin([abs(u - q) for q in U])))
-    lay, ob, cls = cut_layer(i); A = anc(f"cut{i:02d}"); im = cut_back().copy(); fade = seg(f, 19.6, 22.0)
-    if t >= BOOM:
-        g = min(1, .25 + u); im = L.smoke(im, [(EX[0] + 60 * g + q * 17 * g, EX[1] - 70 * g - q * 26 * g - 8 * max(0, u - 1), 26 * g + q * 6 * g + 5 * max(0, u - 1)) for q in range(5)] + [(EX[0] + 90 * g, EX[1] + 70 * g, 34 * g), (330, 400, 40 * g)], 5, (K[0], K[1], K[2], K[3]), .95, t=f)
-        k = 1 + .10 * math.sin(ts * 21); im = L.fire(im, [(EX[0] + 6, EX[1], 34 * g, 92 * g, -14), (EX[0] + 26 * g, EX[1] - 8, 46 * g * k, 60 * g, -14), (EX[0] + 62 * g, EX[1] - 62 * g, 40 * g, 24 * g, -40), (EX[0] + 70 * g, EX[1] + 34 * g, 44 * g, 22 * g, 30)], 3, 17, t=f, heat=1 - fade)
-    im.paste(lay, (0, 0), lay)
-    if t >= BOOM:
-        hot = 1 - fade; m = ob & (cls != "burnt"); im = L.light_splash(im, m & (XS < EX[0] - 4), EX[0] - 6, EX[1], 74, K[4], K[5], .7 * hot); im = L.light_splash(im, m & (XS >= EX[0] - 4), EX[0] + 16, EX[1], 92, K[4], K[5], .6 * hot)
-        im = L.fire(im, [(EX[0] - 2, EX[1], 15, 70 * min(1, .4 + u), -14)], 9, 11, t=f, heat=1 - fade)
-    d = ImageDraw.Draw(im); jet = seg(f, JET - .4, JET)
-    if jet > 0 and fade < .8:                                                                            # 분사 줄기: 오른쪽에서 곧게 → 벌어진 철판을 지나며 물결치고 토막남
-        x0, y0 = W + 4, AC["hit"][1] - 34; x1, y1 = (A["hit"] if t >= BOOM else AC["face"]); x1 = min(x1, W + 4); y1 = y1 if x1 < W else y0; ex, ey = x0 + (x1 - x0) * jet, y0 + (y1 - y0) * jet; th = int(round(9 * (1 - seg(fade, .1, .8)))) 
-        if x1 < W and th > 2: bar(d, (x0, y0), (ex, ey), th)
-        if t >= BOOM:
-            br = min(1, u); X1, Y1 = min(x1, 262), AC["hit"][1] if x1 > 262 else y1; ux, uy = AC["jet1"][0] - X1, AC["jet1"][1] - Y1
-            for q in range(7):
-                s_ = (q + .5) / 7; X = X1 + ux * s_ + max(0, u - 1) * 10 * math.sin(q * 2.7); Y = Y1 + uy * s_ + math.sin(q * 2.1 + (ts * 5 if u > 1 else 0)) * (3 + q * 2.6) * br * max(1, u * .9); r = (5 - q * .45) * (1 - fade); an = math.atan2(uy, ux) + math.sin(q * 1.7) * .7 * br
-                for g_, col in ((r + 2, INK), (r + 1, K[4]), (r - 1, CREAM[2])):
-                    if r > 1: d.line([X - math.cos(an) * g_ * 1.6, Y - math.sin(an) * g_ * 1.6, X + math.cos(an) * g_ * 1.6, Y + math.sin(an) * g_ * 1.6], fill=col, width=max(1, int(g_)))
-        elif jet >= 1: im = L.streaks(im, *AC["face"], -10, 70, 26, 4, 30, 3); px.star(ImageDraw.Draw(im), AC["face"][0] + 3, AC["face"][1], 15)
-    if t >= BOOM:
-        im = L.streaks(im, EX[0], EX[1], -10, 75, int(34 * (1 - fade)), 40 + 26 * u, 90 + 60 * u, 7)
-        if 0 <= t - BOOM < .07: px.star(ImageDraw.Draw(im), EX[0] + 10, EX[1], 72)
-        elif t - BOOM < .14: px.star(ImageDraw.Draw(im), EX[0] + 10, EX[1], 44)
-    return L.dust(im, f * 2, 22, 21, 180, 470, -20, (K[4], K[5], S[1]))
+def s1(t): return air(lay("a", int(t * 12) % 44), t)
+def s2h(t):
+    i = fr(t, 4, 36, 15); im = lay("h", i); h = A(K0("h", i))["hit"]; f = (i / 3.4) % 1
+    if f > .5: im = L.streaks(im, h[0], h[1], -150 + 90 * (int(i / 3.4) % 2), 70, 9, 12, 20, i)
+    return air(im, t)
+def s2u(t):
+    i = fr(t, 6.3, 30, 16); im = lay("u", i); a = A(K0("u", i)); 
+    for j, u0 in enumerate((6.75, 7.3)): im = L.debris(im, t - u0, 12, a[f"f{j}"][0], a[f"f{j}"][1], 5 + j, (30, 90), (-160, -40), 190, .8, (E[0], E[1], E[2]))
+    return air(im, t)
+def s3(t): return L.dust(wet(lay("tr", fr(t, 8, 48)), t, ((64, 88, 92), (98, 122, 112), (178, 190, 160)), 300, .6), t, 16, 9, 230, 420, -10, (K[5], CREAM[1], K[4]))
+def s4(t):
+    im = lay("j"); a = A("j"); d = ImageDraw.Draw(im); k = in_out(seg(t, 13.2, 14.0))
+    if k > 0:
+        m = np.zeros((H, W), bool); g = np.zeros((H, W))
+        for n in ("d0", "d1"):
+            x, y = a[n]; dx, dy = XS - x, YS - y; r = np.hypot(dx, dy) + 1; an = np.degrees(np.arctan2(dy, dx)); L_ = 150 * k * (1 + .05 * math.sin(t * 5))
+            for c, w in ((112, 11), (80, 7), (146, 7)): g = np.maximum(g, (np.abs(an - c - 2 * math.sin(t * 1.7 + c)) < w) * np.clip(1.05 - r / L_, 0, 1) * (r > 6))
+        im = L.put(im, K[5], g * .75 > BT); d = ImageDraw.Draw(im)
+        for n in ("d0", "d1"): x, y = a[n]; r = 3 * k; d.ellipse([x - r, y - r, x + r, y + r], fill=CREAM[2])
+    return air(im, t)
+def s5(t):
+    i = fr(t, 16, 40, 13.4); im = wet(lay("w", i), t); a = A(K0("w", i)); im = crown(im, t - 16.42, a["hit"][0], a["hit"][1] + 4)
+    if i > 11: q = min(1, (i - 11) / 5); [jet(im, t, *a[n], a["wl"][1] + 4, (-34 if n == "d0" else 26), q, 5 if i < 32 else 4, j) for j, n in enumerate(("d0", "d1")) if a[n][1] < a["wl"][1] - 6]
+    return air(im, t)
+def s5c(t):
+    i = fr(t, 19, 26, 18); im = wet(lay("wc", i), t, hz=200); a = A(K0("wc", i)); d = ImageDraw.Draw(im); rn = random.Random(4)
+    for k in range(26):                                                                                  # 물방울이 구멍으로 빨려 간다
+        g = a["g0" if k % 2 else "g1"]; an = rn.uniform(-3.0, -.1); u = (t * 1.6 + rn.random()) % 1; r = (1 - u) * rn.uniform(24, 70) + 5; x, y = g[0] + math.cos(an) * r, g[1] + math.sin(an) * r * .8
+        if y > a["lv"][1] + 3: d.line([x, y, x + math.cos(an) * 5, y + math.sin(an) * 4], fill=WAT[2], width=2)
+    for n in ("g0", "g1"): x, y = a[n]; d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=INK); d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=(168, 176, 180)); d.arc([x - 6, y - 6, x + 6, y + 6], 200, 20, fill=(236, 238, 230)); d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=INK); d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=WAT[1])
+    return air(im, t)
+def s6(t):
+    i = fr(t, 20.5, 30, 11); im = lay("p", i); c = A(K0("p", i))["tip"]; im = knit(im, *A(K0("p", i))["pl"])
+    if t > 21.32: im = L.streaks(im, c[0], c[1], -90, 85, 14, 10 + 40 * min(1, (t - 21.32) * 3), 20 + 60 * min(1, (t - 21.32) * 3), 3, (K[5], CREAM[2])) if t < 21.7 else im; im = L.debris(im, t - 21.32, 16, c[0], c[1], 4, (50, 130), (-170, -10), 220, .9, (K[5], S[2], E[2]))
+    return air(im, t)
+def s7(t): return air(knit(lay("fx", fr(t, 24.5, 30, 13)), *A("fx000")["pl"]), t)
+def s7n(t): return air(lay("nw"), t)
+def s8(t): return air(lay("kr", fr(t, 28.5, 34, 16)), t)
+def s8k(t): return air(lay("kt", int((t - 30.7) * 12) % 22), t)
+def s9(t): return air(lay("gl", fr(t, 32.5, 34, 13)), t)
+def s9e(t):
+    v = seg(t, 35.5, 36.1); a = lay("ek"); 
+    if v <= 0: return air(a, t)
+    b = lay("eo"); e = -40 + (W + 80) * in_out(v); aa, bb = np.asarray(a.convert("RGB")), np.asarray(b.convert("RGB")); X = XS + BT * 30; o = np.where((X < e)[..., None], bb, aa); df = (aa != bb).any(-1); o[df & (np.abs(X - e) < 5)] = CREAM[2]; return air(Image.fromarray(o.astype(np.uint8)), t)
 
-# ---------------- D) 비어 버린 자리 (25~34초) ----------------
-HZ_D = anc("end")["hz"][1] + 1; HOLE = anc("end")["hole"]
-@lru_cache(None)
-def end_base():
-    x, y = HOLE; im, _ = split("end", HZ_D); t, cls, _ = t3("end", HZ_D); tank = (np.asarray(t)[..., 3] > 0) & (cls != "soil"); q = 1.15 - np.hypot((XS - x) / 1.4, YS - y - 2) / (30 * (.6 + L.fbm(XS / 9, YS / 9, 3) * .8))
-    im = put(im, INK, tank & (q * .9 > BT)); return put(im, K[1], tank & (cls != "burnt") & (q > .55) & (L.fbm(XS / 4, YS / 4, 8) > .55))
-RING = (150, 398, 142, 58)
-def scene_d(t):
-    t += DT
-    x, y = HOLE; ts = step(t, 15); im = end_base().copy()
-    if 29.6 <= t < 31.6:                                                                                # 파편 위험 구역: 땅 위 빨간 점선 타원(전차 앞쪽 반)
-        r = out_back(seg(t, 29.6, 30.1)); d = ImageDraw.Draw(im); cx, cy, rx, ry = RING
-        for k in range(0, 60):
-            an = math.radians(k * 6 + int(ts * 15) % 6); X, Y = cx + math.cos(an) * rx * r, cy + math.sin(an) * ry * r
-            if (k // 2) % 2 == 0 and Y > 402: d.rectangle([X - 4, Y - 2, X + 4, Y + 2], fill=INK); d.rectangle([X - 3, Y - 1, X + 3, Y + 1], fill=L.RED)
-        im = L.debris(im, (ts - 29.7) % 1.0, 14, x + 10, y, 30 + int(ts - 29.7), (40, 150), life=1.0)
-    im = L.smoke(im, [(x + 1 - q * 5 - q * q * .55 + 3 * math.sin(ts * .9 + q * .7), y - 4 - q * 15, 9 + q * 3.4) for q in range(10)], 8, (K[0], K[1], K[2], K[3]), .95 - .25 * seg(t, 25, 34), 13, t=ts)
-    d = ImageDraw.Draw(im)
-    for q in range(6):                                                                                   # 잔불·불티
-        if int(ts * 15 + q * 3) % 5 < 3: d.point((x + (-6, 7, 3, -10, 1, 10)[q], y + (8, 3, 14, -3, 5, 10)[q]), fill=(K[4], GOLD[1])[q % 2])
-        p = (ts * .5 + q / 6) % 1; d.point((x - 10 + q * 4 - p * 26, y - p * 90), fill=(K[4], K[5])[q % 2])
-    if t >= 31.9:                                                                                       # 같은 자리로 또 한 발 → 첫 장면으로 이어짐(반복 재생)
-        u = seg(t, 31.9, 34.6) ** .8; vx, vy = .85, -.527; X, Y = x + vx * (300 - 215 * u), y + vy * (300 - 215 * u)
-        im = L.smoke(im, [(X + vx * (84 + i * 13), Y + vy * (84 + i * 13), 5 + i * 1.15) for i in range(14)], 6, (K[1], K[2], K[3], K[4]), .92, 9, t=ts); im = L.fire(im, [(X + vx * 86, Y + vy * 86, 13, 5, -32)], 2, 6, t=ts); im = over(im, RKA_T(), X - RKA[0], Y - RKA[1])
-    return L.dust(im, t, 26, 5, 380, 600)
-
-# ---------------- 카메라 ----------------
-def scene_at(t):
-    if t < B0: u = in_cubic(seg(t, 5.3, B0)); return scene_a, 180 + (BRA[0] - 180) * u, 320 + (BRA[1] - 320) * u, 1.0 + .05 * in_out(seg(t, 0, 5.3)) + 2.6 * u, ov_a
-    if t < B1: u = in_cubic(seg(t, 10.3, B1)); z = 1.35 - .35 * out_cubic(seg(t, B0, B0 + .7)) + .12 * seg(t, B0 + .7, 10.6); return scene_b, 180 + (BRB[0] + 14 - 180) * u, 320 + (BRB[1] - 320) * u, z + 3.6 * u, ov_b
-    if t < C1: z = 1.6 - .6 * out_cubic(seg(t, C0, C0 + .8)) + .10 * seg(t, C0 + .8, C1); return scene_c, 190, 330, z, ov_c
-    return scene_d, 165, 320, 1.12 - .12 * out_cubic(seg(t, C1, C1 + 1.2)) + .09 * seg(t, C1 + 1.2, T), ov_d
-def scr(cx, cy, z, x, y):
-    """장면 좌표 → 화면 좌표(지시선용)"""
-    x0, y0 = clamp(cx - W / z / 2, 0, W - W / z), clamp(cy - H / z / 2, 0, H - H / z); return (x - x0) * z, (y - y0) * z
-def at(t, p): _, cx, cy, z, _ = scene_at(t); return scr(cx, cy, max(1, z), *p)
+ep.scenes = [(0, s1, lambda t: (182, 335, z(t, 0, 4, 1.10, 1.02))), (4, s2h, lambda t: (180, 270, z(t, 4, 6.3, 1.06, 1.13))), (6.3, s2u, lambda t: (176, 335, z(t, 6.3, 8, 1.0, 1.05))), (8, s3, lambda t: (182, 316, z(t, 8, 12, 1.0, 1.05))),
+    (12, s4, lambda t: (lambda q: (182 + (A("j")["d0"][0] - 182) * q * .8, 335 + (A("j")["d0"][1] - 335) * q * .5, 1.0 + .03 * seg(t, 12, 13) + .55 * q + .04 * seg(t, 14, 16)))(in_out(seg(t, 13.0, 14.0)))), (16, s5, lambda t: (182, 345 - 42 * in_out(seg(t, 16.8, 17.6)), z(t, 16, 19, 1.12, 1.07))), (19, s5c, lambda t: (182, 335, z(t, 19, 20.5, 1.0, 1.07))),
+    (20.5, s6, lambda t: (182, 350, z(t, 20.5, 24.5, 1.02, 1.10) + .10 * in_out(seg(t, 21.9, 22.8)))), (24.5, s7, lambda t: (182, 340, z(t, 24.5, 26.9, 1.08, 1.02))), (26.9, s7n, lambda t: (182, 335, z(t, 26.9, 28.5, 1.07, 1.0))), (28.5, s8, lambda t: (180, 335, z(t, 28.5, 30.7, 1.08, 1.01))), (30.7, s8k, lambda t: (182, 340, z(t, 30.7, 32.5, 1.0, 1.07))),
+    (32.5, s9, lambda t: (182, 340, z(t, 32.5, 35.1, 1.10, 1.02))), (35.1, s9e, lambda t: (182, 335, 1.0 + .04 * seg(t, 35.1, T)))]
+ep.shakes = [(16.4, 3), (21.3, 3), (34.2, 3)] + [(4 + (k + .56) * 3.4 / 15, 1) for k in range(9)]
 
 # ---------------- 글자(고정층) ----------------
-def pop(t, t0, d=.35, h=26): return int(round(-h * (1 - out_back(seg(t, t0, t0 + d)))))
-def ov_a(h, t):
-    if t < 4.6:
-        y = min(0, int(-2 * seg(t, HIT, HIT + .05) * (1 - seg(t, HIT + .05, HIT + .2)))) + 2; d = sign(h, [34, 104 + y, 326, 202 + y], None); text(d, (190, 116 + y), "폭발로 폭발을 막는다?", INK, FB22, "mt")
-        b = big(h, (128, 170 + y), str(min(3, 1 + int(t / .22))), GOLD[1], scale=2); text(ImageDraw.Draw(h), (b[2] + 10, 160 + y), "겹짜리 벽돌", INK, FB22)
-def ov_b(h, t):
-    if t >= 10.7: return
-    title(h, 180, 130, "벽돌까지 남은 거리", CREAM[1], 1); v = int(round(cm(t))); r = title(h, 160, 160, str(v), GOLD[1], 4, w=3); title(h, min(r[2] + 34, 318), r[3] - 34, "cm", CREAM[2], 2)
-    if 7.4 <= t < 10.4:
-        bx, by = at(t, (BRB[0] - 30, BRB[1] + 6)); leader(ImageDraw.Draw(h), [bx, by, bx - 14, by - 58], GOLD[1]); tag(h, (max(18, int(bx) - 40), int(by) - 76), "반응장갑")
-LAY = ((12.0, "b1", "철판", 198), (12.8, "b2", "폭약", 217), (13.6, "b3", "철판", 236))
-def ov_c(h, t):
-    n = sum(t >= q for q, *_ in LAY)
-    if n and t < 19.6:
-        s = max(q for q, *_ in LAY if t >= q); y = pop(t, s, .25, 8) if t < s + .25 else 0; r = title(h, 266, 128 + y, str(n), GOLD[1], 3, w=3); title(h, r[2] + 28, 159, "겹", CREAM[2], 2)
-        for k, (q, a, s_, yy) in enumerate(LAY):
-            if t >= q: p = at(t, (AC[a][0], AC[a][1] + 4 - k * 3)); leader(ImageDraw.Draw(h), [*p, 222, yy + 8, 252, yy + 8], GOLD[1]); tag(h, (252, yy), s_)
-    if JET - .2 <= t < JET + 1.2: leader(ImageDraw.Draw(h), [250, 382, 282, 314], GOLD[1]); tag(h, (222, 376), "분사 줄기")
-    if 19.8 <= t < C1 - .3: p = at(t, (AC["main"][0] - 4, AC["main"][1])); leader(ImageDraw.Draw(h), [*p, 206, 452, 226, 452], GOLD[1]); tag(h, (226, 444), "주장갑")
-def ov_d(h, t):
-    t += DT; y = pop(t, 25.2) if t < 25.6 else 0; y = max(y, -18) + 2
-    if t < 25.2: return
-    d = sign(h, [40, 104 + max(y, 0), 320, 202 + max(y, 0)], "벽돌이 터진 자리"); y = max(y, 0); b = big(h, (112, 166 + y), "3", E[2], scale=2); d = ImageDraw.Draw(h); text(d, (b[2] + 7, 168 + y), "겹", INK, FB22)
-    if t >= 25.9: k = int(20 * out_cubic(seg(t, 25.9, 26.2))); d.rectangle([168, 164 + y, 168 + k, 168 + y], fill=INK); d.polygon([(168 + k, 158 + y), (178 + k, 166 + y), (168 + k, 174 + y)], fill=INK)
-    if t >= 26.2: b = big(h, (232, 166 + y), str(max(0, 3 - int((t - 26.2) / .18))), GOLD[1], scale=2); text(d, (b[2] + 7, 168 + y), "겹", INK, FB22)
-    if 27.0 <= t < 29.6: p = at(t - DT, (HOLE[0] + 8, HOLE[1] + 4)); leader(d, [*p, 214, 244], GOLD[1]); tag(h, (214, 236), "비어 버린 자리")
-    if 30.0 <= t < 31.6: tag(h, (186, 462), "파편 위험")
-
-# ---------------- 타임라인 ----------------
-CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD131.json", encoding="utf-8"))["beats"]]
-SHAKES = [(HIT, 3), (BOOM, 3)]
-SFX = [(0.0, "whoosh_rise"), (HIT, "boom"), (HIT + .02, "hit_crunch"), (2.5, "clank"), (4.6, "radar_ping"), (5.3, "whoosh_rise"), (B0, "whoosh_soft")] + [(6.5 + i * .4, "tick") for i in range(10)] + \
-      [(TOUCH, "pop_low"), (10.6, "whoosh_rise"), (B1, "clank")] + [(q, "clank") for q, *_ in LAY] + [(14.4, "blip"), (JET - .4, "zap"), (BOOM, "boom"), (BOOM + .02, "hit_crunch"), (16.5, "clank"),
-      (18.4, "whoosh_soft"), (19.8, "blip"), (20.6, "buzz_down")] + [(a - DT, n) for a, n in ((25.0, "whoosh_soft"), (25.3, "pop_low"), (26.2, "tick"), (26.38, "tick"), (26.56, "tick"), (26.74, "buzz_down"), (27.0, "blip"), (29.7, "hit_crunch"), (30.7, "clank"), (31.6, "lock_beep"), (31.9, "whoosh_rise"))]
-BOUNDS = [(6.05, B0), (11.05, B1), (22.1, C1)]
+def card(h, t, no, t0, small, large, c=INK):
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
+AK = lambda t, n, k: ep.at(t, *A(n)[k])
+def o1(h, t): card(h, t, 1, -1, "1816년 미군 군화", "왼쪽=오른쪽?", L.RED)
+def o2(h, t): card(h, t, 2, 4.1, "1차 대전 군화", "쇠 징", GOLD[0])
+def o3(h, t): card(h, t, 3, 8.1, "젖은 발이 병으로", "참호족", L.RED); t > 9.6 and tag(h, ep.at(t, *A(K0("tr", fr(t, 8, 48)))["wl"]), (238, 352), "고인 물")
+def o4(h, t): card(h, t, 4, 12.1, "정글 군화에", "일부러 구멍?", L.RED)
+def o5(h, t): card(h, t, 5, 16.1, "막기보다", "물 빼기", GOLD[0])
+def o5c(h, t): card(h, t, 5, 15, "막기보다", "물 빼기", GOLD[0]); tag(h, AK(t, K0("wc", 25), "g0"), (30, 214), "물 빠지는 구멍")
+def o6(h, t):
+    card(h, t, 6, 20.6, "베트남전", "강철판", GOLD[0])
+    if t > 21.6: a = A(K0("p", 29)); tag(h, ep.at(t, *a["pl"]), (22, 340), "강철판"); tag(h, ep.at(t, a["tip"][0], a["tip"][1] + 30), (238, 440), "말뚝")
+def o7(h, t):
+    card(h, t, 7, 24.6, "2017년 미군", "강철판 → 천", GOLD[0]); 
+    if t < 26.9: tag(h, ep.at(t, *A(K0("fx", 29))["pl"]), (22, 340), "강철판" if t < 25.3 else "천 층") if t < 25.1 or t > 26.1 else None
+def o8(h, t): card(h, t, 8, 28.6, "2009년 10월 우리 군", "새 전투화 3종", GOLD[0])
+def o9(h, t):
+    card(h, t, 9, 32.6, "꿰매지 않고", "접착식", GOLD[0]); 33.3 < t < 34.9 and tag(h, ep.at(t, *A("gl012")["gl"]), (206, 376), "접착제")
+ep.scenes = [(*q, o) for q, o in zip(ep.scenes, (o1, o2, o2, o3, o4, o5, o5c, o6, o7, o7, o8, o8, o9, o9))]
+SFX = [(0, "whoosh_rise"), (.3, "pop_low"), (1.0, "whoosh_soft"), (2.3, "whoosh_soft"), (3.0, "blip_soft"), (4.0, "whoosh_soft")] + [(round(4 + (k + .55) * 3.4 / 15, 2), "clank") for k in range(10)] + [(6.3, "whoosh_soft"), (6.8, "hit_crunch"), (7.3, "tick"), (7.8, "clank"), (8.0, "whoosh_soft"), (8.3, "pop_low"), (9.6, "blip_soft"), (10.4, "buzz_down"), (11.3, "tick"),
+       (12.0, "whoosh_soft"), (12.4, "pop_low"), (13.1, "whoosh_rise"), (13.9, "zap"), (15.0, "blip_soft"), (16.0, "whoosh_soft"), (16.4, "hit_crunch"), (17.0, "whoosh_rise"), (17.6, "coin_get"), (18.4, "whoosh_soft"), (19.0, "whoosh_soft"), (19.5, "blip"), (20.0, "blip_soft"), (20.5, "whoosh_soft"), (21.3, "clank"), (21.34, "hit_crunch"), (21.9, "whoosh_rise"), (23.0, "coin_get"), (23.8, "tick"),
+       (24.5, "whoosh_soft"), (24.8, "clank"), (25.5, "whoosh_rise"), (26.3, "pop_low"), (26.9, "whoosh_soft"), (27.4, "coin_get"), (28.5, "whoosh_soft"), (28.7, "pop_low"), (29.0, "pop_low"), (29.3, "pop_low"), (29.8, "coin_get"), (30.7, "whoosh_soft"), (31.2, "tick"), (31.9, "tick"), (32.5, "whoosh_soft"), (32.9, "whoosh_rise"), (33.6, "blip"), (34.2, "hit_crunch"), (35.1, "coin_get"), (35.5, "whoosh_rise"), (36.1, "blip")]
 def frame(t):
-    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 18), cx, cy, z)
-    for a, b in BOUNDS:
-        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 18), ncx, ncy, nz), seg(t, a, b))
-    out = px.shake(out, t, SHAKES); out = overlay(out, t, ov); return px.hud(out, t, CAPS)
-
+    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .3, T)) if t > T - .3 else out
 if __name__ == "__main__":
-    if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD131", SFX, (), only=[float(x) for x in sys.argv[sys.argv.index("--preview") + 1:]] or [.3, 1.5, 2.0, 2.4, 3.8, 7.0, 9.6, 11.9, 14.8, 17.6, 18.6, 21.0, 23.4, 26.0, 28.4, 30.6])
-    else: px.render_video(frame, T, OUT, "MD131", SFX, (), bgm="hangar"); print("done")
+    a = sys.argv
+    if "--still" in a: ep.run(SFX, "hangar")
+    elif "--preview" in a: px.render_video(frame, T, "out/MD131", "MD131", SFX, (), bgm="hangar", only=[float(x) for x in a[a.index("--preview") + 1:]])
+    else: px.render_video(frame, T, "out/MD131", "MD131", SFX, (), bgm="hangar"); print("done MD131")

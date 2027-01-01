@@ -1,4 +1,4 @@
-"""밤 도시·밤 마을 3D 부품과 샷(MD128 EMP의 섬마을, MD120·MD113의 큰 도시가 돌려씀). 실제 장소·시설이 아닌 가상의 거리.
+"""밤 도시·밤 마을 3D 부품과 샷(MD151 EMP의 섬마을, MD120·MD113의 큰 도시가 돌려씀). 실제 장소·시설이 아닌 가상의 거리.
 불 켜진 층은 render(lights=…)가 <샷><층>_lit로 따로 뽑아, 편에서 L.firelight로 켰다 껐다 한다.
 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_city.py <샷,…> <출력폴더>"""
 from assets_px_lib import *
@@ -63,7 +63,7 @@ def car(i, x, y, rot, c="teal"):
     box(f"ws{i}", (.78, 0, 1.14), (.06, 1.0, .34), m("burnt"), r, rot=(0, R(-24), 0), bevel=0); box(f"wr{i}", (-.98, 0, 1.12), (.06, 1.0, .32), m("burnt"), r, rot=(0, R(24), 0), bevel=0); box(f"bf{i}", (1.80, 0, .45), (.1, 1.5, .12), m("sec"), r); box(f"bb{i}", (-1.80, 0, .45), (.1, 1.5, .12), m("sec"), r)
     r.location = (x, y, 0); r.rotation_euler[2] = rot; upd()
 
-# ---------------- MD128 섬마을 ----------------
+# ---------------- MD151 섬마을 ----------------
 def strip(name, xs, y0, y1, z, c):
     return prism(name, [(xs[0], y0, z - .3), (xs[1], y0, z - .3), (xs[1], y1, z - .3), (xs[0], y1, z - .3)], (0, 0, .3), c)
 def s_street(cam=((-.6, -10.5, 2.55), (1.1, 12, 3.7), 25)):

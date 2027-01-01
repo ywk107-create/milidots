@@ -1,184 +1,203 @@
-"""MD152 세운 항공모함 vs N서울타워(비교·랭킹, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_stand.py → px3/MD152. 배·탑·산을 같은 눈금(1단위 10m)으로 만든 개략, 함명·번호·깃발 없음.
-흐름: 배가 벌떡 일어섬 → 예인선이 줄자로 333m → 헬기가 줄자로 236.7m → 꼭대기가 구름에 가린 채 나란히 → 구름이 걷히며 +96m → 타워 발밑으로 내려가니 물속에 산 → 남산이 솟아 해발 479.7m → 갑판에 잔디·축구장 2.5개 → 배가 산 위로 펄쩍 → 바다로 철썩, 다시 첫 장면
-사용은 mil/px_template.py와 같다"""
-import math, os, random, sys
+"""MD152 고체 vs 액체 로켓(원리 과학, 픽셀 v3, 36.5초, 맑은 낮: 무기가 아닌 우주 로켓). 3D = mil/assets_px_kslv.py → px3/MD152. 색 약속: 산화제 파랑 / 연료 노랑. 사용법은 mil/V3_GUIDE.md
+흐름: 누리호 점화 → 벽을 뚫고 영하 183도의 파란 액체 → 정체는 액체산소 + '나로호도 같을까?'를 먼저 연다 → 탱크 2개 / 섞어 굳힌 한 덩어리 → '불을 끌 수 있는 쪽은?' → 껐다 켜기 / 끝까지 타기 → 나로호는? → 둘 다! 직후 팔로우 칩 → 다음 발사대(첫 장면)"""
+import math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 import px_tone; px_tone.day()
 from px_kit3 import *
-import px_ppl as PP, px_stand_mat as SMT; SMT.setup()
+import px_ppl as PP, px_sci_mat as SMT; SMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "ocean"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.5; BGM = "march"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
-T2, T3, T4, T5, T6, T7, T8, T9 = 3.5, 7.5, 11.5, 15.5, 19.5, 23.5, 28.0, 32.0; TJ = T9 + 2.2; F = 15
+T1B, T2, T3, T4, T4B, T5, T6, T7, T8, T9 = 2.3, 4.0, 8.0, 12.0, 13.75, 16.0, 20.5, 24.5, 28.0, 32.5
+WHT = ((168, 200, 222), (214, 230, 236), (250, 250, 242)); SPC = ((14, 22, 58), (22, 44, 104), (38, 84, 158), (84, 150, 206), (170, 214, 234), (240, 246, 238)); px_tone.KEEP.update(SPC)
 @lru_cache(None)
 def have(n, i):
     if "--look" not in sys.argv or os.path.exists(f"{D}/{n}{i:03d}_anchors.json"): return i
     r = [int(f[len(n):len(n) + 3]) for f in os.listdir(D) if f.startswith(n) and f.endswith("_anchors.json") and f[len(n):len(n) + 3].isdigit()]; return min(r, key=lambda k: abs(k - i)) if r else i
 K0 = lambda n, i: f"{n}{have(n, i):03d}"
 z = lambda t, a, b, z0, z1: z0 + (z1 - z0) * (.55 * out_cubic(seg(t, a, a + .9)) + .45 * seg(t, a, b))
-fr = lambda t, t0, n, fps=F: max(0, min(n - 1, int((t - t0) * fps + 1e-6)))
-ease_ = lambda q: q * q * (3 - 2 * q)
-# 맑은 낮 바다색(가장 어두운 물 → 물마루 → 흰 거품)
-SE = ((22, 70, 118), (34, 104, 156), (62, 146, 186), (146, 206, 214)); FO = ((110, 184, 206), (190, 226, 230), (236, 246, 240), (255, 255, 250)); DEEP = ((14, 40, 78), (20, 58, 104), (30, 82, 132), (52, 118, 164))
-px_tone.KEEP.update(SE + FO + DEEP); L.Q = SE
-WR = L.RAMP["water"]; CL = px_tone.CLOUD; FOAM = (FO[0], FO[1], FO[2], FO[3])
-def FM(im, pts, t, seed=5, dens=1.0, cols=FOAM): return L.foam(im, pts, t, seed, 7, dens, cols)
-@lru_cache(16)
-def base(hz, dr): im = px_tone.sky(max(60, hz + 4), 5, drift=dr); return L.ridge(im, hz, 26, 15, (K[1], K[2], K[3])).copy() if hz > 24 else im
-def isw(a): return sum((a[..., :3] == c).all(-1).astype(np.uint8) * (k + 1) for k, c in enumerate(WR)) * (a[..., 3] > 0)
-def topsea(t, sh):
-    """위에서 내려다본 바다: 고른 잔물결 + 그림자 + 물비늘"""
-    n = .5 * L._sea_at(XS * .55 + t * 5, YS * 1.0 + t * 3, 70) + .5 * L._sea_at(XS * .30 - t * 3 + 60, YS * .52 + t * 2, 79); e = L._sea_at(XS * 1.6 + t * 8, YS * 2.8 - t * 5, 75); v = (n - .5) * 1.5 + (e - .5) * .45 + .36 - .34 * sh
-    a = L.steps(np.clip(v, 0, 1), (SE[0], SE[1], SE[1], SE[2]), .5); g = (n + .5 * e > .985) & (sh == 0); a[g] = SE[3]; return a
-def ground(n, i, t, wind=6):
-    """하늘·먼 산 + 살아 있는 바다(그림자 포함) + 3D 한 장"""
-    q = K0(n, i); a = A(q); hz = int(a["hz"][1]) if "hz" in a else 330; h2 = max(-9, min(620, hz)); lay_ = PP.seq(D, q, None, max(h2, 0)); s = np.asarray(lay_); w = isw(s); sh = (w == 1).astype(np.float32)
-    if h2 < 60: c = np.array(base(max(h2, 24), int(t * wind))); m = (YS > h2); c[m] = topsea(t, sh)[m]; im = Image.fromarray(c)
-    else: im = L.ocean(base(h2, int(t * wind)).copy(), h2, t, 0, 70, -900, 1.0, w > 0, sh > 0)
-    b = np.array(im); m = (s[..., 3] > 0) & (w == 0); b[m] = s[..., :3][m]; return Image.fromarray(b), a
-def air(im, t, n=12, wind=-14): return L.dust(im, t, n, 5, 200, 600, wind, (CREAM[2], FO[2], FO[1]))
-def gulls(im, t, P_):
-    """갈매기: 날개 두 줄이 퍼덕인다. P_=[(x, y, 크기, 빠르기)]"""
-    d = ImageDraw.Draw(im)
-    for k, (x, y, r, v) in enumerate(P_):
-        x = (x + v * t) % 420 - 30; y += 5 * math.sin(t * 1.7 + k); f = math.sin(t * 9 + k * 2) * r * .55
-        for c, w in ((INK, 4), (FO[3], 2)): d.line([x - r, y - f, x - r * .35, y - r * .25 - f * .2, x, y, x + r * .35, y - r * .25 - f * .2, x + r, y - f], fill=c, width=w)
-        d.point((x + 1, y + 1), fill=GOLD[1])
-    return im
-G1 = ((40, 236, 9, 16), (300, 268, 7, 13), (330, 226, 6, 15))
-def drips(im, P_, t, k, seed=3, h=120):
-    """배에서 쏟아지는 물: 점마다 물방울 줄기. k=0~1 세기"""
-    if k <= .02: return im
-    d = ImageDraw.Draw(im); rn = random.Random(seed)
-    for x, y in P_:
-        for _ in range(int(15 * k)):
-            u = (rn.random() + t * rn.uniform(1.1, 1.7)) % 1; xx = x + rn.uniform(-9, 9) + rn.uniform(-5, 5) * u; yy = y + h * u * u + 8 * u; l = 3 + 11 * u; c = FO[rn.randrange(1, 4)]; d.line([xx, yy, xx, yy + l], fill=c, width=rn.choice((1, 2, 2)))
-    return im
-def ring(im, x, y, w, t, r=7, n=9, seed=5): return FM(im, [(x + w * math.cos(6.283 * k / n), y + w * .20 * math.sin(6.283 * k / n) + 2, r * (.8 + .35 * math.sin(k * 2 + t * 5))) for k in range(n)], t, seed, 1.0, FOAM)
-def splash(im, x, y, u, t, k=1.0, w=60):
-    for s_, q in ((-1, 1.0), (1, .85)): im = L.spray(im, x + s_ * w, y + 2, 22 * k, 118 * k * q, u * 1.55, t, 6 + s_, .20 * s_, (FO[0], FO[0], FO[1], FO[2], FO[3]))
-    return im
-@lru_cache(None)
-def band(h, r0, r1, seed, k):
-    """꼭대기를 가리는 구름 띠 RGBA(위아래 모두 뭉게뭉게), k배 확대"""
-    a = L.cloud_strip(seed, h, r0, r1, (CL[0], CL[1], CL[2], CL[2]), 46, 720, 96, .10); b = L.cloud_strip(seed + 3, h, r0, r1, (CL[0], CL[0], CL[1], CL[2]), 46, 720, 30, -.12)[::-1]; o = np.concatenate([a, b], 0); return o.repeat(k, 0).repeat(k, 1)
-def paste(im, s, x, y):
-    x, y = int(x), int(y); q = Image.fromarray(s); im.paste(q, (x, y), q); return im
+fr = lambda t, t0, n, fps=12: max(0, min(n - 1, int((t - t0) * fps + 1e-6)))
+@lru_cache(8)
+def backdrop(hz):
+    im = L.sky(max(60, min(1500, hz)), 5).copy(); return L.ridge(im, hz, 40, 15, (K[1], K[2], K[3])) if 0 < hz < 640 else im
+GR = L.RAMP["rice2"]; TEX = {"lox": ((26, 84, 150), (44, 118, 184), (62, 150, 214), (116, 192, 232), (186, 234, 248)), "ker": ((156, 92, 22), (200, 130, 30), (232, 164, 40), (246, 198, 84), (255, 228, 128)), "prop": ((62, 50, 60), (92, 76, 82), (118, 98, 100), (150, 128, 122), (184, 160, 146))}
+def level(a, name):
+    m = np.zeros(a.shape[:2], bool); lv = np.zeros(a.shape[:2], np.float32)
+    for k, c in enumerate(L.RAMP[name]): q = (a[..., :3] == c).all(-1) & (a[..., 3] > 0); m |= q; lv[q] = (.16, .52, .90)[k]
+    return m, lv
+def texture(a, hz, t):
+    """단색으로 보이기 쉬운 면에 결을 얹는다: 풀밭(원근 얼룩) · 액체(흘러가는 물결 빛) · 굳은 추진제(알갱이)"""
+    a = a.copy(); m, lv = level(a, "rice2")
+    if m.any() and hz is not None: zz = np.clip(YS - hz, 6, None); X = (XS - 180) / zz; v = L.fbm(X * 9 + 40, 900 / zz, 12, 4) * .55 + L.fbm(X * 60 + 7, YS / 3.2, 5, 3) * .45; a[m, :3] = L.steps(np.clip(lv * .62 + (v - .5) * 1.5 + .20, 0, 1), (GR[0], (70, 90, 46), GR[1], (134, 146, 74), GR[2]), .5)[m]
+    for nm in ("lox", "ker"):
+        m, lv = level(a, nm)
+        if m.sum() > 60: w = 1 - np.abs(2 * L.fbm((XS + 9 * math.sin(t * 1.7)) / 30, (YS + t * 16) / 13, 21, 3) - 1); a[m, :3] = L.steps(np.clip(lv * .80 + .08 + (w - .78) * .95, 0, 1), TEX[nm], .4)[m]
+    m, lv = level(a, "prop")
+    if m.sum() > 60: v = L.fbm(XS / 5, YS / 5, 8, 3); a[m, :3] = L.steps(np.clip(lv * .72 + .12 + (v - .5) * 1.0, 0, 1), TEX["prop"], .5)[m]
+    return a
+def lay(n, i, t, bg=None):
+    q = K0(n, i); hz = int(A(q)["hz"][1]) if "hz" in A(q) else None; im = (bg if bg is not None else backdrop(330 if hz is None else hz)).copy(); s = PP.seq(D, q, None, None if hz is None else max(-600, min(560, hz))); s = Image.fromarray(texture(np.array(s), hz, t)); im.paste(s, (0, 0), s); return im, A(q), np.asarray(s)[..., 3] > 0
+def air(im, t, n=22): return L.dust(im, t, n, 5, 200, 600, -18, (K[5], CREAM[1], WHT[2]))
+def plume(im, p, w, ln, t, ang=90.0, heat=1.0, seed=1, flare=.25, clip=None, floor=None):
+    """노즐에서 뿜는 불기둥: p에서 ang 방향(90=아래)으로 ln만큼, 폭 w. 결이 끝쪽으로 흐른다"""
+    if ln < 4 or heat <= 0: return im
+    c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang)); n = max(3, int(ln / (w * .55))); B = []
+    for k in range(n + 1): u = k / n; r = w * (.50 + flare * u) * (1 - .55 * u ** 3) * (1 + .06 * math.sin(t * 40 + k * 2)); B.append((p[0] + c * (ln * u + w * .85), p[1] + s * (ln * u + w * .85), max(r, w) * 1.55, r, ang))
+    o = L.fire(im, B, seed, 13, t=-t * 4.5 * (1 if s > 0 else -1), heat=heat, rag=.55)
+    if ang == 90: q = np.array(o); y = max(0, int(p[1] if clip is None else clip)); q[:y] = np.asarray(im)[:y]; o = Image.fromarray(q)       # 노즐 위로는 불이 번지지 않는다
+    if floor is not None and floor < H: q = np.array(o); y = max(0, int(floor)); q[y:] = np.asarray(im)[y:]; o = Image.fromarray(q)       # 불 끝은 늘 바닥 불 높이에서 끝난다
+    return o
+def puffs(im, P, t, dens=1.0, cols=WHT, seed=2): return L.smoke(im, P, seed, cols, dens, 15, t)
+def vapor(im, a, t, k=1.0):
+    """차가운 탱크에서 흘러내리는 하얀 김"""
+    if k <= 0: return im
+    P = []; xl, xr = a["wl"][0], a["wr"][0]; y0 = a["n0"][1]
+    for j in range(22): u = (j / 22 + t * .30) % 1; s = (-1, 1)[j % 2]; x = (xl if s < 0 else xr) + s * (6 + 34 * u) + 7 * math.sin(j * 2.1 + t); P.append((x, y0 - 330 + 330 * u + 10 * math.sin(j), (15 + 20 * u) * min(1, 5 * u, 5 * (1 - u))))
+    for j in range(5): u = (j / 5 + t * .36) % 1; P.append((a["nc"][0] - 52 + 30 * j + 10 * math.sin(t + j), y0 - 190 + 170 * u, (8 + 10 * u) * min(1, 5 * u, 4 * (1 - u))))
+    return puffs(im, P, t, .72 * k)
 
 # ---------------- 장면 그림 ----------------
-def rising(im, a, t, th_up, v):
-    """배가 일어설 때 물: 쏟아지는 물줄기 + 꼬리 물기둥 + 거품"""
-    im = drips(im, [a[f"w{k}"] for k in range(1, 9)], t, th_up); x, y = a["st"]; im = ring(im, x, y + 4, 50, t, 8 + 7 * th_up); return splash(im, x, y + 6, v, t, 1.15) if 0 < v < 1.29 else im
 def s1(t):
-    im, a = ground("a", fr(t, 0, 53), t); im = gulls(im, t, G1); im = rising(im, a, t, 1 - .75 * seg(t, .9, 3.2), t - 1.0); im = FM(im, [(a["tg"][0] + 10 * k - 10, a["tg"][1] + 4, 5) for k in range(5)], t, 7, .9, FOAM); return air(im, t)
+    if t >= T1B: i = fr(t, T1B, 22); im, a, _ = lay("b", i, t, hallbg()); return cold(im, a, t)
+    i = fr(t, 0, 30); im, a, mk = lay("a", i, t); y0 = a["n0"][1]; g = a["gnd"][1]; u = out_cubic(seg(t, -.10, .30)); u2 = seg(t, 0, 1.5)
+    P = []                                                                                        # 화염 구덩이에서 양옆으로 밀려나는 흰 연기
+    for j in range(22): s = (-1, 1)[j % 2]; q = ((j * 7) % 22) / 22; x = 180 + s * (24 + (60 + 170 * q) * out_cubic(seg(t, -.15, 1.3))); r = (16 + 40 * out_cubic(seg(t, -.1, 1.5 + q * .4))) * (.7 + .5 * q); P.append((x, g + 8 - r * .35 - 36 * q * u2 + 8 * math.sin(j + t * 3), r))
+    im = puffs(im, P[:12], t * 2.2, 1.0, seed=4)
+    for k, n in enumerate(("n2", "n3", "n0", "n1")): im = plume(im, a[n], 34, (g + 22 - y0) * u + 10, t, 90, 1, k + 1, .35, floor=g + 6)
+    w = 40 + 120 * out_cubic(seg(t, -.05, .9)); im = L.fire(im, [(180, g + 4, w, 34, 0), (180 - w * .55, g + 10, w * .7, 27, 0), (180 + w * .55, g + 10, w * .7, 27, 0)], 7, 15, t=t * 2.4)
+    im = puffs(im, [(x, y + 26, r) for x, y, r in P[12:]] + [(180 + (j - 4) * (9 + 15 * u2) + 5 * math.sin(j * 2 + t * 4), g + 40 + 4 * math.sin(j * 1.7 + t * 5), 13 + 9 * u2 + 3 * (j % 3)) for j in range(9)], t * 2.2, 1.0, seed=5); im = L.light_splash(im, mk, 180, y0 - 6, 74, k=.55)
+    im = vapor(im, a, t + 7, 1 - .8 * seg(t, .5, 1.6))
+    if t < .5: im = L.streaks(im, 180, y0 + 24, 90, 300, 26, 40 + 170 * t, 90 + 320 * t, 6, (CREAM[2], K[5]))
+    return L.debris(im, t + .06, 34, 180, g, 5, (110, 330), (-172, -8), 230, 1.5, (K[4], K[5], CREAM[2], WHT[1]))
+@lru_cache(1)
+def hallbg(): return Image.fromarray(L.steps(np.clip(.20 + .5 * L.fbm(XS / 40, YS / 60, 3), 0, 1), L.RAMP["hall"], .5))
+def cold(im, a, t):
+    y = a["top"][1]; P = [((j * 57 + t * (16 + j % 5 * 7)) % 420 - 30, y - 16 - 12 * (j % 3) + 5 * math.sin(t * 2 + j), 17 + 5 * (j % 4)) for j in range(11)]; return air(puffs(im, P, t, .62), t)      # 물낯 위로 기는 찬 김
 def s2(t):
-    im, a = ground("b", fr(t, T2, 60), t); im = FM(im, [(x, y + 2, 5) for x, y in (a[f"w{k}"] for k in range(8))], t, 5, .9, FOAM); x, y = a["tug"]; im = FM(im, [(x - 11 * k - 6, y + 4 + 4.2 * k, 6.5 - k * .5) for k in range(7)], t, 8, 1.1, FOAM); x, y = a["bo"]; im = ring(im, x, y, 30, t, 6); return gulls(im, t, ((250, 236, 10, -14), (90, 250, 8, -11)))
-def s3(t):
-    im, a = ground("c", fr(t, T3, 60), t); x, y = a["base"]; im = ring(im, x, y, 66, t, 5, 12); x, y = a["tug"]; im = FM(im, [(x + 9 * k - 18, y + 3, 5.5 - .3 * k) for k in range(8)], t, 8, 1.0, FOAM); x, y = a["heli"]; u = t - T3
-    if u < .8: im = FM(im, [(x + 12 * k - 30, 494, 6 * (1 - u)) for k in range(6)], t, 9, 1.0, FOAM)
-    return air(gulls(im, t, ((330, 300, 8, -17), (20, 330, 7, 12))), t)
+    i = fr(t, T2, 48); im, a, mk = lay("c", i, t); u = t - T2; f = seg(u, 1.45, 1.75)
+    if f > 0:
+        x, y = a["mix"]; k = out_back(f); ye = a["ex"][1]; N = 9; im = L.fire(im, [(x, y - 10 + (ye - y + 10) * j / N, k * float(np.interp(j / N, (0, .3, .45, .7, 1), (34, 27, 19, 32, 46))), 40 * k, 0) for j in range(N + 1)], 4, 12, t=-t * 3, rag=.45); im = plume(im, (a["ex"][0], ye - 6), 86 * k, (640 - a["ex"][1] + 60) * out_cubic(f), t, 90, 1, 2, .30)
+        if f < 1 or u < 2.0: im = L.streaks(im, *a["ex"], 90, 200, 20, 40 + 90 * (u - 1.45), 90 + 170 * (u - 1.45), 4, (CREAM[2], K[5]))
+        im = L.debris(im, u - 1.45, 26, *a["ex"], 8, (120, 320), (30, 150), 200, 1.0, (K[4], K[5], CREAM[2]))
+    return air(im, t)
+def s3(t): i = fr(t, T3, 48); im, a, _ = lay("d", i, t, hallbg()); return air(im, t)
 def s4(t):
-    u = t - T4; im, a = ground("d", fr(t, T4, 60), t); x, y = a["sb"]; im = ring(im, x, y, 34, t, 6); x, y = a["tb"]; im = ring(im, x, y, 36, t, 5); k = 1 - seg(u, .7, 1.3)
-    if k > 0: im = FM(im, [(x + 40 + 13 * j, y + 2, (9 - j * .7) * k) for j in range(9)], t, 8, 1.1, FOAM)
-    v = u - .95
-    if 0 < v < 1.0: im = L.spray(im, x - 38, y + 4, 14, 60, v * 1.8, t, 6, -.25, (FO[0], FO[0], FO[1], FO[2], FO[3]))
-    b = band(46, 9, 22, 21, 1); im = paste(im, b, -40 - 16 * u, 134 + 2 * math.sin(t * 2)); im = paste(im, band(26, 7, 16, 25, 1), -260 + 10 * u, 214); return air(gulls(im, t, ((180, 380, 9, 18), (60, 420, 7, 15))), t)
+    if t < T4B: i = fr(t, T4, 22); im, a, _ = lay("e", i, t, hallbg()); return L.dust(im, t, 34, 3, 230, 460, -14, (L.RAMP["lox"][2], L.RAMP["ker"][2], WHT[2]))
+    i = fr(t, T4B, 30); im, a, _ = lay("f", i, t, hallbg()); u = t - T4B
+    if 1.45 < u < 1.85: im = L.streaks(im, *a["hole"], -90, 360, 24, 120 + 110 * (u - 1.45), 150 + 200 * (u - 1.45), 5, (CREAM[2], K[5]))
+    return air(im, t)
+VT = ((1.35, 1.75), (2.75, 3.15)); ez = lambda q: q * q * (3 - 2 * q); valve = lambda u: 1 - ez(seg(u, *VT[0])) + ez(seg(u, *VT[1]))
 def s5(t):
-    u = t - T5; im, a = ground("e", fr(t, T5, 60), t); im = gulls(im, t, ((250, 250, 11, -20), (300, 450, 9, 14))); k = in_cubic(seg(u, .08, .80)); b = band(56, 11, 26, 33, 2)
-    if k < 1: im = paste(im, b[:, 260:730], -290 - 440 * k, 96 + 10 * k); im = paste(im, b[:, 700:1200], 128 + 430 * k, 110 - 8 * k); b2 = band(40, 9, 20, 37, 2); im = paste(im, b2[:, 300:760], -300 - 520 * k, 270); im = paste(im, b2[:, 760:1260], 120 + 520 * k, 292)
-    im = L.cloud_row(im, 556, 30 + t * 22, 44, 40, 10, 24, (CL[0], CL[1], CL[2], CL[2]), 46, 720, 130, .08); return air(im, t)
-FISH = ((120, 500, -26), (300, 430, 22), (60, 560, -20), (330, 590, 24), (200, 610, 18))
+    i = fr(t, T5, 54); im, a, mk = lay("g", i, t); u = t - T5; o = valve(u); x, y = a["ex"]; g = 640; off = seg(u, 1.60, 1.9) * (1 - seg(u, 3.0, 3.6))
+    sm = [(180 + (-1, 1)[j % 2] * (20 + 150 * ((j * 5 % 14) / 14 + t * .5) % 190), 640 - 14 * (j % 3), 30 + 9 * (j % 4)) for j in range(14)]; im = puffs(im, sm, t * 2, .95 * max(o, .35))
+    if o > .03: im = plume(im, (x, y - 4), 104 * (.35 + .65 * o), (g - y + 50) * o ** 1.3, t, 90, .45 + .55 * o, 3, .18); im = L.light_splash(im, mk, x, y + 10, 70 * o, k=.5)
+    if off > 0: im = puffs(im, [(x + 16 * math.sin(j * 2.2 + t), y + 16 - 0 * j + ((t * 60 + j * 22) % 120), (12 + 5 * (j % 3)) * off) for j in range(7)], t, .7 * off)
+    for c in (VT[0][1], VT[1][1]):
+        if 0 <= u - c < .35:
+            for n in ("vl", "vr"): im = L.streaks(im, *a[n], -90, 360, 14, 38 + 70 * (u - c), 54 + 120 * (u - c), 5, (CREAM[2], K[5]))
+    if 0 <= u - 3.0 < .4: im = L.streaks(im, x, y + 20, 90, 200, 22, 50 + 150 * (u - 3.0), 100 + 240 * (u - 3.0), 7, (CREAM[2], K[5]))
+    return L.debris(air(im, t), u - 3.0, 26, x, y + 20, 8, (120, 300), (20, 160), 200, 1.0, (K[4], K[5], CREAM[2])) if u > 3 else air(im, t)
 def s6(t):
-    u = t - T6; i = fr(t, T6, 60); q = K0("f", i); a = A(q); s = np.asarray(PP.seq(D, q, None, 0)); hy = a["wl"][1] + 3; hz = int(max(-9, min(600, a['far'][1]))); im = base(max(hz, 24), int(t * 6)).copy(); im = L.ocean(im, hz, t, 0, 70, -900, 1.0) if 24 < hz < hy else im; hy2 = min(hy, 700)
-    if hy2 < 640: im = L.under(im, hy2, t)
-    b = np.array(im); al = s[..., 3] > 0; wv = hy + 2.4 * np.sin(XS / 17 + t * 1.6) + 1.6 * np.sin(XS / 7.3 - t * 2.3); up = al & (YS < wv); dn = al & (YS >= wv); b[up] = s[..., :3][up]; g = s[..., :3].astype(np.float32) @ np.array((.3, .59, .11), np.float32) / 255; dp = np.clip((YS - wv) / 420, 0, 1); ray = np.clip(np.sin((XS + (YS - wv) * .55) / 23 + math.sin(t * .3)) - .2, 0, 1) * (1 - dp)
-    c = L.steps(np.clip(g * 1.35 + .02 - .22 * dp + .14 * ray, 0, 1), DEEP + (SE[2],), .45); keep = dn & (BT > .22 + .75 * dp); c[keep] = (s[..., :3] * .72 + np.array((20, 70, 90)) * .28).astype(np.uint8)[keep] // 16 * 16; b[dn] = c[dn]; ln = np.abs(YS - wv) < 1.6; b[ln] = FO[3]; ln = (YS - wv > 1.6) & (YS - wv < 4) & (BT < .6); b[ln] = FO[1]; im = Image.fromarray(b); d = ImageDraw.Draw(im)
-    for k, (x, y, v) in enumerate(FISH):                                                               # 물고기 떼
-        if y > hy + 26:
-            for j in range(5): xx = (x + v * u + j * 13 * (1 if v > 0 else -1)) % 400 - 20; yy = y + (j % 3) * 8 + 3 * math.sin(t * 5 + j); s_ = 1 if v > 0 else -1; d.polygon([(xx - 5 * s_, yy), (xx - 9 * s_, yy - 3), (xx - 9 * s_, yy + 3)], fill=GOLD[1], outline=INK); d.ellipse([xx - 5, yy - 3, xx + 5, yy + 3], fill=GOLD[1], outline=INK); d.point((xx + 3 * s_, yy - 1), fill=INK)
-    k = seg(u, 2.5, 3.6)
-    if k > 0 and hy < 560: [L.bubbles(im, t, x, hy + 6, 620, int(8 + 22 * k), 40, 4 + j, 70 + 60 * k, (FO[2], FO[1], SE[2])) for j, x in enumerate((60, 180, 300))]
-    return im
+    i = fr(t, T6, 50); im, a, mk = lay("h", i, t); u = t - T6; q = seg(u, .25, 3.25); on = seg(u, .12, .35); hot = on * (1 - seg(u, 3.05, 3.5)); w = abs(a["edge"][0] - a["core"][0]); x, y = a["core"]; y0, y1 = a["top"][1], a["bot"][1]
+    sm = [(180 + (-1, 1)[j % 2] * (20 + 160 * ((j * 5 % 14) / 14 + t * .5) % 190), 638 - 12 * (j % 3), 30 + 9 * (j % 4)) for j in range(14)]; im = puffs(im, sm, t * 2, .95 * max(hot, .4))
+    if hot > 0:
+        w2 = w; ye = a["ex"][1]; yt = y1 + (ye - y1) * .27; o = L.fire(im, [(x, y0 + (y1 - y0) * k / 5, w2 * 1.05, 70, 0) for k in range(6)] + [(x, y1 + (ye + 10 - y1) * k / 6, max(24, w2 * (1 - .9 * k / 2)), 40, 0) for k in range(7)], 4, 14, t=-t * 2.6, heat=hot); lim = np.where(YS < y1 - 6, w2 + 3, np.where(YS < yt, w2 - 2 + (20 - w2 + 2) * np.clip((YS - y1 + 6) / (yt - y1 + 6), 0, 1), 20 + 24 * np.clip((YS - yt) / (ye - yt), 0, 1)))       # 통 안의 불이 목을 지나 노즐까지 하나로 이어진다
+        q = np.array(o); keep = (np.abs(XS - x) > lim) | (YS < y0 - 16) | (YS > ye); q[keep] = np.asarray(im)[keep]; im = Image.fromarray(q); im = plume(im, (a["ex"][0], a["ex"][1] - 5), 92 * (.4 + .6 * hot), (690 - a["ex"][1]) * hot, t, 90, .4 + .6 * hot, 3, .22)
+    if u > 3.1: k = seg(u, 3.1, 3.5); im = puffs(im, [(x + 40 * math.sin(j * 2.3 + t * .8), y1 - ((t * 46 + j * 31) % 190), (13 + 6 * (j % 3)) * k) for j in range(8)] + [(a["ex"][0] + 10 * math.sin(j + t), a["ex"][1] + 8 + ((t * 40 + j * 20) % 90), 12 * k) for j in range(5)], t, .6, (S[1], WHT[0], WHT[1]))
+    if u < .5: im = L.streaks(im, *a["ex"], 90, 220, 20, 40 + 150 * u, 90 + 260 * u, 6, (CREAM[2], K[5]))
+    return air(im, t)
 def s7(t):
-    u = t - T7; im, a = ground("g", fr(t, T7, 68), t); k = 1 - .55 * seg(u, 1.6, 2.6); r_ = seg(u, 0, .4); im = FM(im, [(x, y + 2, (7 + 7 * k * abs(math.sin(j * 1.7 + t * 6)) * (u < 1.9)) * r_) for j, (x, y) in enumerate(a[f"f{j}"] for j in range(8)) if a["tb"][1] < y + 30], t, 5, 1.0, FOAM)
-    for j in range(5):
-        t0 = .10 + .28 * j; v = (u - t0) / .95; x, y = a[f"f{(j * 3 + 1) % 7}"]
-        if 0 < v < 1.29: im = L.spray(im, x, y + 4, 16, 74 - 6 * j, v * 1.55, t, 6 + j, (-.2, .15)[j % 2], (FO[0], FO[0], FO[1], FO[2], FO[3]))
-    x, y = a["sb"]; im = ring(im, x, y, 26, t, 6); return air(gulls(im, t, ((60, 232, 9, 20), (120, 250, 7, 22))), t)
+    i = fr(t, T7, 42); im, a, _ = lay("i", i, t); u = t - T7; x, y = a["s1b"]
+    P = [((j * 73 + t * (22 + 6 * (j % 3))) % 470 - 50, 214 + (j * 131) % 380, 20 + 7 * (j % 3)) for j in range(5)]; im = puffs(im, [p for p in P if abs(p[0] - 180) > 90], t, .55)
+    if u > .55: k = (u - .55) % .48; p = a["s1"] if int((u - .55) / .48) % 2 == 0 else a["s2"]; im = L.streaks(im, *p, -90, 360, 12, 44 + 60 * k, 62 + 110 * k, 5, (CREAM[2], K[5])) if k < .26 else im
+    return air(im, t)
+@lru_cache(4)
+def space(k):
+    v = np.clip(YS / 640 * .95 + .10 - .10 * k, 0, 1) ** 1.5; a = L.steps(v, SPC, .5); rn = np.random.default_rng(4)
+    for x, y in rn.integers((4, 4), (356, 330), (60, 2)): a[y, x] = CREAM[2] if (x + y) % 3 else SPC[4]
+    return Image.fromarray(a)
+def clouds(im, t, y0, sp, seed, n=9, r=30, dens=1.0): return puffs(im, [((j * 83 + seed * 40) % 440 - 40 + 6 * math.sin(j), y0 + 22 * math.sin(j * 1.9 + seed) + sp * t, r * (.7 + .5 * ((j * 3) % 5) / 5)) for j in range(n)], t * .4 + seed, dens)
 def s8(t):
-    u = t - T8; im, a = ground("h", fr(t, T8, 60), t); im = FM(im, [(x + 3, y + 2, 5 + 7 * max(0, 1 - abs(u - 1.0) * 1.4)) for x, y in (a[f"w{k}"] for k in range(9))], t, 5, 1.0 * seg(u, .5, .8), FOAM) if u > .5 else im; v = u - .74
-    if 0 < v < .9: x, y = a["w4"]; im = L.debris(im, v, 46, x + 10, y, 4, spd=(80, 260), ang=(-120, 40), cols=(FO[1], FO[2], FO[3])); im = L.streaks(im, x + 10, y, -30, 170, 22, 50 + 200 * v, 90 + 330 * v, 5, (FO[2], FO[3])) if v < .28 else im
-    for k in range(3):
-        v = u - (1.75 + .32 * k + .38); x, y = a[f"p{k}"]
-        if 0 < v < .6: im = L.debris(im, v, 24, x + 22, y + 10, 7 + k, spd=(70, 190), ang=(-90, 60), cols=(FO[1], FO[2], FO[3]))
-    return gulls(im, t, ((60, 236, 11, 16), (20, 420, 9, 13)))
+    u = t - T8; im = space(0).copy(); sw = 70 * ease_(seg(u, .62, 1.30)); im = clouds(im, u, 480 + sw, 22, 1, 12, 40, .9); im = clouds(im, u, 530 + sw, 40, 2, 12, 46)
+    q = K0("j", fr(t, T8, 54)); a = A(q); f1 = 1 - seg(u, 1.0, 1.25)
+    if 1.1 < u < 2.1: v = u - 1.1; x, y = a["sep"]; im = puffs(im, [(x + (40 * v + 10) * math.cos(j * 1.26), y + 14 + (30 * v + 6) * math.sin(j * 1.26), (12 + 20 * v) * (1 - seg(v, .4, 1))) for j in range(9)], t, .8)
+    im, a, mk = lay("j", fr(t, T8, 54), t, im); d = lambda p, q: math.degrees(math.atan2(q[1] - p[1], q[0] - p[0])); s1 = a["e1"]
+    if f1 > 0 and s1[1] < 760: im = plume(im, s1, 46, 330 * f1, t, d(a["e1u"], s1), f1, 3, .3)
+    if 1.10 < u < 1.5: im = L.streaks(im, *a["sep"], -74, 360, 22, 30 + 110 * (u - 1.1), 60 + 190 * (u - 1.1), 5, (CREAM[2], K[5])); 
+    f = seg(u, 2.6, 2.85)
+    if f > 0:
+        an = d(a["exu"], a["ex"]); w = math.dist(a["exl"], a["exr"]); x, y = a["core"]; x, y = x - (a["ex"][0] - x) * .42, y - (a["ex"][1] - y) * .42; im = L.fire(im, [(x + (a["ex"][0] - x) * k / 8, y + (a["ex"][1] - y) * k / 8, w * (.24 if k < 6 else .20), w * .42, 0) for k in range(8)], 4, 11, t=-t * 3); im = plume(im, a["ex"], w * .95, 260 * out_cubic(f), t, an, 1, 2, .55)
+        if u < 3.1: im = L.streaks(im, *a["ex"], an, 200, 24, 30 + 200 * (u - 2.6), 70 + 330 * (u - 2.6), 7, (CREAM[2], K[5]))
+        im = L.debris(im, u - 2.6, 30, *a["ex"], 8, (120, 320), (40, 170), 40, 1.6, (K[4], K[5], CREAM[2]))
+    return L.dust(im, t * 3.2, 26, 5, 120, 640, -24, (WHT[1], CREAM[2], SPC[4]))
 def s9(t):
-    u = t - T9
-    if t < TJ:
-        im, a = ground("i", fr(t, T9, 33), t); im = FM(im, [(x, y + 2, 6) for x, y in (a[f"f{j}"] for j in range(8))], t, 5, 1.0, FOAM); v = u - .75; x, y = a["ft"]
-        if 0 < v < .9: im = L.debris(im, v, 30, x, y, 4, spd=(50, 170), cols=(SMT.NM["sol"][1][1], SMT.NM["tre"][1][1], CREAM[1])); im = L.smoke(im, [(x + s_ * (22 + 60 * out_cubic(min(1, v * 1.5)) + 9 * j), y - 2, (10 - 2.2 * j) * (1 - v / .9)) for s_ in (-1, 1) for j in range(3)], 7, CL, .9, 12, t) if v < .75 else im
-        if u < .5: x, y = a["st"]; im = drips(im, [(x, y)], t, .8, 4, 90)
-        return air(gulls(im, t, ((320, 260, 9, -20), (40, 380, 7, 14))), t)
-    v = t - TJ; im, a = ground("j", fr(t, TJ, 27), t); im = gulls(im, t - T, G1); k = seg(v, 1.2, 1.8); im = drips(im, [a[f"w{j}"] for j in range(1, 9)], t - T, k); x, y = a["st"]; im = ring(im, x, y + 4, 50, t - T, 8 + 7 * k); w = v - .48
-    if 0 < w < 1.0:
-        for j in (1, 3, 5, 7): x, y = a[f"w{j}"]; im = L.spray(im, x + 6, y + 6, 20, 96 - 8 * j, w * 1.7, t, 5 + j, .15, (FO[0], FO[0], FO[1], FO[2], FO[3]))
-    return air(im, t - T)
+    u = t - T9; i = fr(t, T9, 48); im, a, mk = lay("k", i, t); q = 1 - seg(u, .5, 1.3)
+    if q > 0:                                                                                     # 우주로 멀어지는 작은 불꽃과 꼬리구름
+        x, y = 248 + 26 * u, 292 - 44 * u + 560 * ease_(seg(u, .35, 1.6)); r = 9 * q + 1; im = puffs(im, [(x - 5 * j, y + 13 * j + 8, 5 + 1.6 * j) for j in range(9)], t, .8); im = L.fire(im, [(x, y, r, r * 1.6, 0)], 3, 7, t=-t * 3)
+    im = vapor(im, a, t - T + 7, seg(u, 1.3, 2.2))
+    return air(im, t)
+ease_ = lambda q: q * q * (3 - 2 * q)
 
 # ---------------- 글자(고정층) ----------------
-def card(h, t, no, t0, small, large, c=INK, t1=None, hold="?"):
-    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); on = t1 is None or t >= t1; k2 = pop(t, t1) if t1 is not None and on else 0; px.text(d, (180, 150 + k + k2), large if on else hold, c if on else L.RED, FB22, "mt")
+def card(h, t, no, t0, small, large, c=INK):
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k])
-def chip(h, t, t0, s, x=22, y=462): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
-def big(h, x, y, s, c, sc=2): L.title(h, int(x), int(y), s, c, sc)
-def o1(h, t): card(h, t, 1, -1, "항공모함을 세우면", "남산타워보다 높다?", L.RED)
+def chip(h, t, t0, s, x=22, y=460): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
+BL, YE = L.RAMP["xbl"][1], (190, 120, 20)
+def o1(h, t):
+    card(h, t, 1, -1, "누리호가 싣고 나는", "영하 183도?", L.RED)
+    if t > T1B + .45: tag(h, at("b", fr(t, T1B, 22), t, "mid"), (150, 452), "이 파란 액체는?")
 def o2(h, t):
-    u = t - T2; i = fr(t, T2, 60); L_ = 332.85 * ease_(seg(u, .25, 2.75)); card(h, t, 2, T2 + .1, "미 해군 니미츠급", "길이 약 333m", L.RED, T2 + 2.75, f"{int(L_)}m")
-    if .3 < u: x, y = at("b", i, t, "end"); big(h, clamp(x - 34, 84, 250), clamp(y - 100, 200, 330), f"{int(round(L_))}m" if u > 2.75 else f"{int(L_)}m", GOLD[1])
-    if u > 2.95: chip(h, t, T2 + 2.95, "남산타워는 몇 m일까?")
+    i = fr(t, T2, 48); u = t - T2; card(h, t, 2, T2 + .1, "정체는 둘의 만남", "액체산소+등유", GOLD[0])
+    if .45 < u < 2.35: tag(h, at("c", i, t, "lx"), (24, 300), "액체산소"); tag(h, at("c", i, t, "kr"), (232, 300), "등유")
+    if u > 2.35: chip(h, t, T2 + 2.35, "나로호도 같은 로켓일까?")
 def o3(h, t):
-    u = t - T3; i = fr(t, T3, 60); v = 236.7 * ease_(seg(u, .2, 2.7)); card(h, t, 3, T3 + .1, "N서울타워 탑 높이", "236.7m", L.RED, T3 + 2.7, f"{v:.1f}m")
-    if u > 2.8: tag(h, at("c", i, t, "top"), (206, 206), "안테나 끝까지")
-    if .7 < u: tag(h, at("c", i, t, "foot"), (20, 452), "탑 바닥부터")
+    i = fr(t, T3, 48); u = t - T3; card(h, t, 3, T3 + .1, "액체 로켓은 따로", "탱크 2개", GOLD[0])
+    if u > 1.0: tag(h, at("d", i, t, "ox"), (24, 214), "산화제")
+    if u > 1.4: tag(h, at("d", i, t, "fu"), (244, 334), "연료")
+    if u > 2.1: tag(h, at("d", i, t, "vl2"), (24, 430), "여닫는 밸브")
 def o4(h, t):
-    u = t - T4; card(h, t, 4, T4 + .1, "바다에 나란히", "누가 높을까?", L.RED)
-    if u > 1.1: big(h, 180, 330 + 5 * math.sin(t * 6), "?", GOLD[1], 4 if u < 1.22 else 3)
-    i = fr(t, T4, 60)
-    if u > 1.7: x, y = at("d", i, t, "sb"); tag(h, (x, y - 50), (20, 462), "배 333m")
-    if u > 2.1: x, y = at("d", i, t, "tb"); tag(h, (x, y - 40), (196, 462), "탑 236.7m")
+    if t < T4B:
+        card(h, t, 4, T4 + .1, "고체 로켓은 섞어서", "한 덩어리", GOLD[0]); i = fr(t, T4, 22)
+        if t > T4 + .3: tag(h, at("e", i, t, "a"), (24, 392), "산화제 가루"); tag(h, at("e", i, t, "b"), (216, 392), "연료 가루")
+    else:
+        card(h, t, 4, T4 + .1, "고체 로켓은 섞어서", "한 덩어리", GOLD[0]); i = fr(t, T4B, 30); u = t - T4B
+        if u < .75 and u > .2: tag(h, at("f", i, t, "mid"), (190, 430), "부어서 굳힌다")
+        if u > .8: chip(h, t, T4B + .8, "불을 끌 수 있는 쪽은?")
 def o5(h, t):
-    u = t - T5; i = fr(t, T5, 60); v = ease_(seg(u, 1.0, 2.0)); card(h, t, 5, T5 + .1, "배가 더 높다", "약 96m 차이", L.RED, T5 + 2.0, "얼마나?")
-    if u > 1.0: x, y = at("e", i, t, "lo"); x2, y2 = at("e", i, t, "hi"); big(h, 224, (y + y2) / 2 - 20, f"+{int(round(96.15 * v))}m", GOLD[1])
-    if u > 2.6: chip(h, t, T5 + 2.6, "그런데 타워 밑엔 뭐가 있지?")
+    i = fr(t, T5, 54); u = t - T5; o = valve(u); card(h, t, 5, T5 + .1, "액체는 밸브로", "껐다 · 켰다", GOLD[0]); s = "밸브 열림" if u < 1.35 else ("밸브 닫힘 = 불 꺼짐" if u < 2.8 else "다시 열림 = 다시 점화")
+    k = 0 if u < 1.35 else 1.35 if u < 2.8 else 2.8
+    if u > .35: tag(h, at("g", i, t, "vl"), (24, 430 + int(6 * (1 - out_cubic(seg(u, k, k + .2))))), s)
 def o6(h, t):
-    u = t - T6; i = fr(t, T6, 60); card(h, t, 6, T6 + .1, "그런데 타워는", "어디에 서 있지?", L.RED)
-    if 2.5 < u: tag(h, at("f", i, t, "mtn"), (22, 452), "물 밑에 산?")
+    i = fr(t, T6, 50); u = t - T6; q = seg(u, .25, 3.25); card(h, t, 6, T6 + .1, "고체는 보통", "끝까지", L.RED); d = ImageDraw.Draw(h); y = 206; d.rectangle([92, y, 268, y + 14], fill=px.NIGHT[1], outline=INK); w = int(172 * (1 - q)); d.rectangle([94, y + 2, 94 + w, y + 12], fill=L.RAMP["prop"][1] if q < .7 else L.RED) if w > 0 else None
+    [d.line([(94 + k * 17, y + 2), (94 + k * 17, y + 12)], fill=INK) for k in range(1, 10)]; px.tag(h, (24, y), "남은 양")
+    if u > 3.3: tag(h, at("h", i, t, "bot"), (24, 430), "다 타야 꺼진다")
+    elif u > .7: tag(h, at("h", i, t, "face"), (196, 430), "줄어드는 덩어리")
 def o7(h, t):
-    u = t - T7; i = fr(t, T7, 68); a = A(K0("g", i)); R_ = max(0, min(1, (a["sb"][1] - a["tb"][1]) / max(1, a["sb"][1] - a["tt"][1]))); v = 236.7 + 243 * ease_(seg(u, .15, 1.9)); card(h, t, 7, T7 + .1, "남산까지 더하면", "해발 479.7m", L.RED, T7 + 1.95, f"{v:.1f}m")
-    if u > 2.1: tag(h, at("g", i, t, "lv"), (20, 204), "타워 끝 479.7m")
-    if u > 2.4: x, y = at("g", i, t, "bow"); tag(h, (x, y + 4), (20, 246), "배 333m")
-    if u > 2.8: chip(h, t, T7 + 2.8, "크기 비교 더 보기는 프로필에")
+    i = fr(t, T7, 42); u = t - T7; card(h, t, 7, T7 + .1, "둘 중 어느 쪽?", "나로호?", L.RED)
+    if u > .55:
+        k = int((u - .55) / .48) % 2
+        if k == 0: tag(h, at("i", i, t, "s1"), (226, 400), "1단은?")
+        else: tag(h, at("i", i, t, "s2"), (226, 240), "2단은?")
 def o8(h, t):
-    u = t - T8; i = fr(t, T8, 60); card(h, t, 8, T8 + .1, "갑판을 쫙 펴면", "축구장 약 2.5개", L.RED, T8 + 2.75, "축구장 몇 개?")
-    for k, (t0, s) in enumerate(((2.13, "1"), (2.45, "2"), (2.77, "2.5"))):
-        if u > t0 and (k == 2 or u < (2.45, 2.77)[k]): x, y = at("h", i, t, f"p{k}"); big(h, clamp(x + 2, 40, 232 if u < t0 + .12 else 250), clamp(y - 22, 200, 400), s, GOLD[1], 3 if u < t0 + .12 else 2)
+    i = fr(t, T8, 54); u = t - T8; card(h, t, 8, T8 + .1, "둘 다 썼다", "1단 액체·2단 고체", GOLD[0])
+    if u < 1.9 and u > .25: tag(h, at("j", i, t, "e1u" if u < .85 else "s1"), (24, 300), "1단 = 액체")
+    if 2.35 < u < 3.0: tag(h, at("j", i, t, "blk"), (24, 430), "2단 = 고체 덩어리")
+    if u > 3.0: chip(h, t, T8 + 3.0, "더 신기한 원리는 프로필에")
 def o9(h, t):
-    if t < TJ:
-        card(h, t, 9, T9 + .1, "배를 남산에 세우면", "해발 몇 m?", L.RED)
-        if t > T9 + 1.0: big(h, 66, 236 + 4 * math.sin(t * 6), "?", GOLD[1], 3)
-    else: card(h, t, 9, T9 + .1, "배를 남산에 세우면", "해발 몇 m?", L.RED)
-P1 = lambda t, ts, k=.05: sum(k * math.exp(-(t - a) * 9) for a in ts if t >= a)
-ep.scenes = [(0, s1, lambda t: (185, 350, 1.0 + P1(t, (1.05,), .07) + .03 * seg(t, 1.2, T2)), o1), (T2, s2, lambda t: (180, 380, z(t, T2, T3, 1.0, 1.05)), o2), (T3, s3, lambda t: (180, 370, 1.0 + .03 * seg(t, T3, T4) + P1(t, (T3 + 2.7,), .03)), o3),
-             (T4, s4, lambda t: (180, 370, z(t, T4, T5, 1.06, 1.0) + P1(t, (T4 + 1.0,), .04)), o4), (T5, s5, lambda t: (178, 330, 1.0 + P1(t, (T5 + 2.0,), .05) + .03 * seg(t, T5 + 2, T6)), o5), (T6, s6, lambda t: (180, 360, 1.0 + .04 * seg(t, T6 + 2.4, T7)), o6),
-             (T7, s7, lambda t: (180, 370, 1.0 + P1(t, (T7 + 1.75,), .06) + .03 * seg(t, T7 + 2, T8)), o7), (T8, s8, lambda t: (180, 350, z(t, T8, T9, 1.05, 1.0) + P1(t, (T8 + .75,), .05)), o8), (T9, s9, lambda t: (180, 360, 1.0 + (P1(t, (T9 + .75,), .06) if t < TJ else P1(t, (TJ + .5,), .05))), o9)]
-ep.shakes = [(1.05, 3), (T4 + 1.0, 2), (T5 + 2.0, 1), (T6 + 2.8, 1), (T6 + 3.2, 2), (T6 + 3.6, 2), (T7 + .3, 2), (T7 + .7, 2), (T7 + 1.1, 2), (T7 + 1.75, 3), (T8 + .75, 3), (T8 + 2.13, 1), (T8 + 2.45, 1), (T8 + 2.77, 2), (T9 + .75, 3), (TJ + .5, 3)]
-SFX = [(0, "launch_roar"), (.05, "whoosh_rise"), (1.05, "boom"), (1.12, "hit_crunch"), (1.7, "whoosh_soft"), (2.3, "blip"), (2.9, "clank"), (T2, "whoosh_soft"), (T2 + .25, "whoosh_rise")] + [(T2 + .55 + .28 * k, "tick") for k in range(8)] + [(T2 + 2.75, "coin_get"), (T2 + 3.0, "blip_soft"), (T3, "whoosh_soft"), (T3 + .2, "launch_roar")] + [(T3 + .5 + .28 * k, "tick") for k in range(8)] + [(T3 + 2.7, "coin_get"), (T3 + 3.3, "blip_soft")]
-SFX += [(T4, "whoosh_rise"), (T4 + 1.0, "boom"), (T4 + 1.15, "pop_8bit"), (T4 + 1.7, "pop_low"), (T4 + 2.1, "pop_low"), (T4 + 2.9, "tick"), (T4 + 3.4, "tick"), (T5 + .1, "whoosh_rise"), (T5 + .6, "zap"), (T5 + 1.05, "tick"), (T5 + 1.3, "tick"), (T5 + 1.55, "tick"), (T5 + 1.8, "tick"), (T5 + 2.0, "jingle_up"), (T5 + 2.65, "blip_soft"), (T5 + 3.3, "blip"), (T6, "whoosh_soft"), (T6 + .5, "buzz_down"), (T6 + 1.4, "blip_soft"), (T6 + 2.0, "radar_ping"), (T6 + 2.55, "pop_low"), (T6 + 2.8, "launch_roar"), (T6 + 3.3, "whoosh_rise")]
-SFX += [(T7, "launch_roar"), (T7 + .3, "hit_crunch"), (T7 + .7, "hit_crunch"), (T7 + 1.1, "hit_crunch"), (T7 + 1.75, "boom"), (T7 + 1.95, "fanfare_short"), (T7 + 2.8, "coin_get"), (T7 + 3.4, "blip"), (T7 + 4.0, "blip_soft"), (T8, "whoosh_rise"), (T8 + .75, "boom"), (T8 + .95, "whoosh_soft"), (T8 + 1.5, "tick"), (T8 + 2.13, "pop_low"), (T8 + 2.45, "pop_low"), (T8 + 2.77, "coin_get"), (T8 + 3.35, "pop_8bit"), (T8 + 3.7, "tick"), (T9, "whoosh_rise"), (T9 + .75, "boom"), (T9 + 1.1, "pop_8bit"), (T9 + 1.7, "blip"), (TJ, "whoosh_soft"), (TJ + .5, "boom"), (TJ + 1.2, "whoosh_rise")]
-SFX.sort()
+    i = fr(t, T9, 48); u = t - T9; card(h, t, 9, T9 + .1, "누리호는 액체 로켓", "영하 183도", L.RED)
+    if u > 2.5: tag(h, at("k", i, t, "wr"), (212, 214), "하얀 김")
+ep.scenes = [(0, s1, lambda t: (180, 330, 1.10 - .08 * out_cubic(seg(t, 0, .6)) + 1.3 * in_cubic(seg(t, 1.85, T1B))) if t < T1B else (180, 340, 1.30 - .28 * out_cubic(seg(t, T1B, T1B + .5)) + .04 * seg(t, T1B + .5, T2)), o1),
+             (T2, s2, lambda t: (180, 330, 1.0 + .05 * seg(t, T2, T2 + 1.4) + .04 * out_cubic(seg(t, T2 + 1.45, T2 + 1.7))), o2), (T3, s3, lambda t: (180, 330, z(t, T3, T4, 1.0, 1.05)), o3), (T4, s4, lambda t: (180, 320, z(t, T4, T4B, 1.0, 1.05)) if t < T4B else (180, 330, z(t, T4B, T5, 1.0, 1.06)), o4),
+             (T5, s5, lambda t: (180, 340, z(t, T5, T6, 1.0, 1.05)), o5), (T6, s6, lambda t: (180, 340, z(t, T6, T7, 1.0, 1.06)), o6), (T7, s7, lambda t: (180, 230, z(t, T7, T8, 1.0, 1.06)), o7), (T8, s8, lambda t: (180, 340, 1.0 + .05 * seg(t, T8 + 2.6, T9)), o8), (T9, s9, lambda t: (180, 330, 1.0 + .10 * in_out(seg(t, T9 + 2.4, T))), o9)]
+ep.shakes = [(.04, 3), (.4, 2), (.9, 2), (T2 + 1.45, 3), (T3 + 1.0, 2), (T4B + 1.45, 3), (T5 + 1.7, 2), (T5 + 3.0, 3), (T6 + .15, 3), (T8 + 1.12, 3), (T8 + 2.62, 3)]
+SFX = [(0, "launch_roar"), (.05, "boom"), (1.9, "whoosh_rise"), (T1B + .1, "pop_low"), (T1B + .5, "blip"), (T1B + 1.1, "blip_soft"), (T2, "whoosh_soft"), (T2 + .5, "blip"), (T2 + 1.0, "tick"), (T2 + 1.45, "boom"), (T2 + 2.35, "blip"), (T2 + 3.2, "tick"), (T3, "whoosh_soft"), (T3 + .2, "whoosh_rise"), (T3 + 1.0, "clank"), (T3 + 1.4, "blip"), (T3 + 2.1, "blip"), (T3 + 3.0, "blip_soft"),
+       (T4, "whoosh_soft"), (T4 + .35, "blip"), (T4 + 1.0, "tick"), (T4B, "whoosh_soft"), (T4B + .8, "blip"), (T4B + 1.45, "hit_crunch"), (T5, "whoosh_soft"), (T5 + .1, "launch_roar"), (T5 + 1.7, "clank"), (T5 + 2.3, "tick"), (T5 + 3.0, "boom"), (T5 + 3.8, "blip_soft"), (T6, "whoosh_soft"), (T6 + .15, "boom"), (T6 + 1.0, "tick"), (T6 + 1.8, "tick"), (T6 + 2.5, "tick"), (T6 + 3.3, "buzz_down"),
+       (T7, "whoosh_soft"), *[(T7 + .55 + .48 * k, "blip" if k % 2 else "pop_low") for k in range(6)], (T8, "whoosh_soft"), (T8 + .1, "launch_roar"), (T8 + 1.12, "clank"), (T8 + 1.8, "whoosh_rise"), (T8 + 2.6, "boom"), (T8 + 3.05, "coin_get"), (T9, "whoosh_soft"), (T9 + 1.0, "tick"), (T9 + 1.9, "pop_low"), (T9 + 2.5, "blip"), (T9 + 3.4, "whoosh_rise")]
 def frame(t):
-    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .10, T)) if t > T - .10 else out
+    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .3, T)) if t > T - .3 else out
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):
