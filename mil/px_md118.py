@@ -1,5 +1,6 @@
-"""MD118 낙하산은 어떻게 속도를 줄일까 (원리 과학, 픽셀 v3, 34초) → out/MD118/MD118.mp4 + contact.png
+"""MD118 낙하산은 어떻게 속도를 줄일까 (원리 과학, 픽셀 v3, 35초) → out/MD118/MD118.mp4 + contact.png
 사용: python mil/px_md118.py [--preview 초 초 …]   (3D 층은 mil/assets_px_chute.py → px3/MD118)
+참여형(2027-01-01): 시속 200km로 떨어지는 중, 1 지금 편다 2 더 버틴다(정답 없음) → 더 버텨도 200 그대로 → 1번 고른 사람 지금! → 실제로 1 뛴다 2 못 뛴다. 속도 계기판이 처음부터 끝까지.
 흐름: 노을 구름바다 위 엎드려 떨어지는 강하병 → 몸 옆에서 본 공기 흐름(빠를수록 배 밑이 눌려 밝아짐, 무게 = 저항이면 종단속도)
 → 천이 풀려 뻗고 꼭대기부터 부푸는 낙하산(68장 슬로 모션) → 하늘 가득 군 강하 낙하산, 더 넓은 덮개 → 다시 떨어지는 사람 + 속도 대비(첫 장면으로 이어짐)
 사실·출처는 mil/specs/MD118.json. 사람·낙하산은 특정 장비가 아닌 개략 그림. 글자는 모두 px.overlay 고정층."""
@@ -8,11 +9,11 @@ from functools import lru_cache
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 from PIL import Image, ImageDraw
-import px, px_ppl as PP
+import px, px_ppl as PP, px_vote as V
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, step, clamp, overlay
 L = PP.setup(); K, E, O, S, XS, YS, BT, title = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT, L.title
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD118", "px3/MD118"
+FPS, T, OUT, D = 30, 35.0, "out/MD118", "px3/MD118"
 B0, C0, D0, D1, E0 = 5.2, 16.4, 22.0, 25.0, 31.0
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 def over(im, s, dx=0, dy=0): im.paste(s, (int(round(dx)), int(round(dy))), s); return im
@@ -118,38 +119,45 @@ def pop(t, t0, h=26): return max(0, int(round(h * (1 - out_back(seg(t, t0, t0 + 
 def unit(h, b, s="km/h", pre="약"): d = ImageDraw.Draw(h); text(d, (b[2] + 7, b[3] - 27), pre, INK, FB11); text(d, (b[2] + 7, b[3] - 14), s, INK, FB11)
 def ov_a(h, t):
     if t > 4.7: return
-    sign(h, [62, 104, 298, 196], "떨어지는 몸의 속도"); n = int(200 * out_cubic(seg(t, 0, 1.1))) if t > 1 / 15 else 200; unit(h, big(h, (166, 162), str(max(n, 40)), GOLD[1], scale=2))
-    if t >= 2.6: chip(h, (180 - 58, 206 + pop(t, 2.6, 10)), "펴면 시속 20km대")
+    V.ask(h, t, -1, "시속 200km로 낙하 중", "낙하산, 지금 편다?"); V.timer(h, t, 1.0, 4.2); V.gauge(h, 276, 236, "지금 속도", 200 if t > .7 or t < .05 else int(40 + 160 * out_cubic(t / .7)), "km/h", .96 if t > .7 or t < .05 else .2 + .76 * out_cubic(t / .7), t, -1)
+    for i, s in enumerate(("지금 편다", "더 버틴다")): V.badge(h, (102, 206)[i], (404, 455)[i], str(i + 1), t, -1, 2, "hot" if V.turn(t, .5, 2, .42) == i else "", 0, s)
 def ov_b(h, t):
-    d = None
-    if t < 8.0: y = pop(t, B0); d = sign(h, [50, 104 + y, 310, 180 + y], "몸 밑으로 몰리는 공기"); text(d, (180, 138 + y), "빠를수록 세게 민다", INK, FB22, "mt")
+    V.gauge(h, 84, 226, "빠르기", "약 200" if t > 12.6 else None, "km/h", vfun(t) * .96, t, B0 + .1, 128)
+    if t < 6.25: V.step(h, t, B0 + .05, 1, "계속 빨라지나?", 1.0)
+    elif t < 8.0: y = pop(t, 6.25); d = sign(h, [50, 104 + y, 310, 180 + y], "몸 밑으로 몰리는 공기"); text(d, (180, 138 + y), "빠를수록 세게 민다", INK, FB22, "mt")
     elif t < 10.8:
         y = pop(t, 8.0); d = sign(h, [50, 104 + y, 310, 190 + y], "속도가 2배면 공기 저항은"); big(h, (104, 156 + y), "×2", INK, scale=2); d = ImageDraw.Draw(h); d.line([146, 158 + y, 186, 158 + y], fill=INK, width=3); d.polygon([(194, 158 + y), (184, 151 + y), (184, 165 + y)], fill=INK); big(h, (244, 156 + y), "×4" if t >= 9.0 else "?", GOLD[1], scale=2)
     elif t < 13.6: y = pop(t, 10.8); d = sign(h, [50, 104 + y, 310, 180 + y], "저항 = 무게가 되면"); text(d, (180, 138 + y), "더 빨라지지 않는다", INK, FB22, "mt")
-    elif t < C0 - .1: y = pop(t, 13.6); sign(h, [62, 104 + y, 298, 190 + y], "종단속도(엎드린 자세)"); unit(h, big(h, (166, 156 + y), "200", GOLD[1], scale=2))
+    elif t < C0 - .1: y = pop(t, 13.6); d = sign(h, [50, 104 + y, 310, 196 + y], "종단속도(엎드린 자세)"); text(d, (180, 133 + y), "2번, 더 버텨도", INK, FB22, "mt"); text(d, (180, 162 + y), "약 200 그대로", L.RED, FB22, "mt")
     if t >= 6.0: tag(h, (at(t, (104, 0))[0] - 16, 446), "무게")
     if t >= 6.4: tag(h, (at(t, (220, 0))[0] - 26, 446), "공기 저항")
 def ov_c(h, t):
+    if t < C0 + 1.05: V.step(h, t, C0 + .05, 2, "왜 느려지나?", 1.0); V.gauge(h, 276, 222, "지금 속도", 200, "km/h", .96, t, 0); return
+    V.gauge(h, 180, 204, "1번 고른 사람, 지금!", None, "", speed(t) / 208, t, C0 + 1.05, 160, 20)
     r = title(h, 156, 108, str(speed(t)), GOLD[1] if t > 20.7 else CREAM[2], 3, w=3); title(h, r[2] + 34, r[3] - 22, "km/h", CREAM[1], 1)
     if 20.4 <= t < D0 - .2: a = anc(f"open{fi(t):03d}"); p, q = at(t, (a["skl"][0], a["skl"][1] + 32)), at(t, (a["sk"][0], a["sk"][1] + 32)); y = 300; d = ImageDraw.Draw(h); x0, x1 = max(20, p[0]), min(294, q[0]); d.line([x0, y, x1, y], fill=INK, width=4); d.line([x0, y, x1, y], fill=GOLD[1], width=2); [d.line([x, y - 6, x, y + 6], fill=GOLD[1], width=2) for x in (x0, x1)]; tag(h, (118, 308), "넓어진 면적")
 def ov_d(h, t):
-    if t < D1: y = pop(t, D0); sign(h, [70, 104 + y, 290, 176 + y], None); d = ImageDraw.Draw(h); text(d, (102, 112 + y), "군 강하용, 1초에", INK, FB11); b = big(h, (176, 148 + y), "6~7", GOLD[1], scale=2); text(d, (b[2] + 6, b[3] - 24), "m", INK, FB22); text(d, (b[0] - 5, b[3] - 14), "약", INK, FB11, "ra")
+    V.gauge(h, 264, 214, "지금 속도", "20~25", "km/h", .11, t, D0 + .1 if t < D1 else 0, 138)
+    if t < D0 + 1.05: V.step(h, t, D0 + .05, 3, "땅에 닿을 땐?", 1.0)
+    elif t < D1: y = pop(t, D0 + 1.05); sign(h, [70, 104 + y, 290, 176 + y], None); d = ImageDraw.Draw(h); text(d, (102, 112 + y), "군 강하용, 1초에", INK, FB11); b = big(h, (176, 148 + y), "6~7", GOLD[1], scale=2); text(d, (b[2] + 6, b[3] - 24), "m", INK, FB22); text(d, (b[0] - 5, b[3] - 14), "약", INK, FB11, "ra")
     else:
         y = pop(t, D1); sign(h, [62, 104 + y, 298, 176 + y], None); d = ImageDraw.Draw(h); text(d, (94, 112 + y), "새 낙하산(미 육군 T-11)", INK, FB11); text(d, (80, 138 + y), "면적", INK, FB22); big(h, (206, 148 + y), "+28%", GOLD[1], scale=2)
         if t >= 28.2: chip(h, (30, 446), "덜 흔들리게 설계")
 def ov_e(h, t):
-    y = pop(t, E0); sign(h, [24, 104 + y, 336, 244 + y], "같은 사람, 떨어지는 속도"); d = ImageDraw.Draw(h); big(h, (150, 163 + y), "약 200", INK, scale=2, shadow=CREAM[0]); text(d, (246, 151 + y), "km/h", INK, FB11); text(d, (246, 166 + y), "자유낙하", INK, FB11); big(h, (150, 215 + y), "20~25", GOLD[1], scale=2); text(d, (246, 203 + y), "km/h", INK, FB11); text(d, (246, 218 + y), "낙하산", INK, FB11)
+    V.ask(h, t, E0, "이 하늘에서", "진짜 뛸 수 있나요?"); V.gauge(h, 276, 226, "지금 속도", 200, "km/h", .96, t, E0 + .2)
+    for i, s in enumerate(("뛴다", "못 뛴다")): V.badge(h, (76, 212)[i], 452, str(i + 1), t, E0 + .5 + .2 * i, 2, "hot" if V.turn(t, E0 + 1.2, 2, .42) == i else "", 0, s)
 
 # ---------------- 타임라인 ----------------
 CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD118.json", encoding="utf-8"))["beats"]]
-SFX = [(0.0, "whoosh_rise"), (0.05, "pop_low")] + [(0.1 + i * 0.1, "tick") for i in range(10)] + [(1.1, "clank"), (2.6, "blip"), (4.3, "whoosh_rise"), (5.2, "pop_low"), (5.6, "whoosh_soft"), (6.0, "pop_8bit"), (6.4, "pop_8bit"), (8.0, "pop_low"), (9.0, "coin_get"), (10.8, "pop_low"), (12.6, "lock_beep"), (13.6, "pop_low"), (14.0, "clank"),
-       (16.4, "whoosh_rise"), (17.6, "whoosh_soft"), (19.6, "hit_crunch"), (19.62, "whoosh_soft")] + [(18.4 + i * 0.12, "tick") for i in range(18)] + [(20.7, "clank"), (22.0, "whoosh_soft"), (22.3, "pop_low"), (25.0, "pop_low"), (25.5, "pop_8bit"), (28.2, "blip"), (31.0, "clank"), (31.4, "jingle_up")]
+SFX = [(0.0, "whoosh_rise"), (0.05, "pop_low")] + [(0.05 + i * 0.07, "tick") for i in range(10)] + V.think(1.0, 4.2) + [(4.3, "whoosh_rise"), (5.25, "clank"), (5.6, "whoosh_soft"), (6.05, "pop_8bit"), (6.25, "pop_low"), (6.4, "pop_8bit"), (8.0, "pop_low"), (9.0, "coin_get"), (10.8, "pop_low"), (12.6, "lock_beep"), (13.6, "pop_low"), (14.0, "clank"),
+       (16.4, "whoosh_rise"), (16.45, "clank"), (17.45, "pop_low"), (17.6, "whoosh_soft"), (19.6, "hit_crunch"), (19.62, "whoosh_soft")] + [(18.4 + i * 0.12, "tick") for i in range(18)] + [(20.7, "clank"), (22.0, "whoosh_soft"), (22.05, "clank"), (23.05, "pop_low"), (25.0, "pop_low"), (25.5, "pop_8bit"), (28.2, "blip"), (31.0, "pop_low"), (31.5, "clank"), (31.7, "clank"), (31.9, "jingle_up")] + [(32.6 + .42 * k, "blip_soft") for k in range(6)]
 BOUNDS = [(C0 - .3, C0), (D0 - .3, D0), (D1 - .25, D1), (E0 - .3, E0)]
 def frame(t):
     fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 20), cx, cy, z)
     for a, b in BOUNDS:
         if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 20), ncx, ncy, nz), seg(t, a, b))
     out = px.shake(out, t, [(19.6, 3)]); out = overlay(out, t, ov); return px.hud(out, t, CAPS)
+frame = V.cover(frame, lambda h, t: [V.badge(h, (102, 206)[i], (380, 445)[i], str(i + 1), k=2, label=s) for i, s in enumerate(("지금 편다", "더 버틴다"))])
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD118", SFX, (), only=[float(x) for x in sys.argv[sys.argv.index("--preview") + 1:]] or [.5, 4.9, 7, 9.6, 13, 17, 18.6, 19.6, 21.5, 23.5, 26.5, 30, 33])
