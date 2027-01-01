@@ -8,8 +8,11 @@
   V.timer(h, t, a, b)                                        a~b초 고르는 시간 칸이 줄어든다(카드 바로 아래)
   V.turn(t, a, n, per)                                       고르는 동안 차례로 눈길이 갈 번호(0~n-1). state="hot"에 쓴다
   V.stamp(h, x, y, "정답", t, t0)                            빨강 도장이 쿵. V.link(h, p, q, t, t0) 두 표를 사슬로 잇기
+  V.gauge(h, x, y, "속도", 72, "km/h", u=.9, t=t, t0=0)       계기판: 작은 이름 + 값 + 눈금줄(u=0~1). 값이 확인되지 않은 구간은 val=None으로 눈금만. x, y=가운데
+  V.step(h, t, t0, 1, "뭐가 미나?")                          번호 붙은 짧은 질문(7자 안팎). d초 동안만 카드 자리에 크게. 그 뒤에 원래 카드를 띄운다
+  V.combo(h, t, t0, [("어디가", ["종아리", "허벅지", "어깨"]), …])  번호 조합 카드: 줄이 차례로 켜지고 오른쪽 위 숫자 자물쇠가 돈다. 댓글이 '23'처럼 끝난다. SFX += V.combofx(t0, 줄 수, 끝)
   SFX += V.think(a, b) + V.win(t0) + V.out(t0)               틱틱·정답·탈락 소리. 정답 때 ep.shakes에 (t0, 2)도 넣으면 좋다
-기존 장면을 그대로 두고 시각만 뒤로: V.late(ep, 장면줄, 밀 초[, 새 시작초]), 소리는 V.later(SFX, 밀 초, a, b)
+기존 장면을 그대로 두고 시각만 뒤로: V.late(ep, 장면줄, 밀 초[, 새 시작초]), 소리는 V.later(SFX, 밀 초, a, b). 길이까지 바꾸면 V.pace·V.pacefx
 표지에도 표가 보이게: frame = ep.frame = V.cover(ep.frame, lambda h, t: V.badge(h, …, k=3))
 점검: python -X utf8 mil/px_vote.py MD109 0.5 2 5.6 …   → out/MD109/look.png / 초 대신 --labels [a b]면 (a~b초) 글자 자리 검사. 구간을 둘로 나눠 동시에 돌리면 빠르다"""
 import math, os, sys
@@ -89,6 +92,35 @@ def link(h, p, q, t, t0):
         f = i / n
         if f > u and f < 1 - u: continue
         x, y = p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f; a, b = (6, 3) if i % 2 else (4, 4); c = GOLD[2] if i == hot and u >= .5 else GOLD[1]; d.ellipse([x - a - 1, y - b - 1, x + a + 1, y + b + 1], fill=INK); d.ellipse([x - a, y - b, x + a, y + b], outline=c, width=2)
+def gauge(h, x, y, label, val=None, unit="", u=0.0, t=9e9, t0=-9, w=104, n=14, red=.75):
+    """계기판: 어두운 판에 이름·값·눈금줄. red 넘는 눈금은 빨강"""
+    if t < t0: return
+    hh = 57 if val is not None else 27; dy = -int(20 * (1 - out_back(seg(t, t0, t0 + .28)))); x0, y0 = fit(x - w / 2, y - hh / 2 + dy, w, hh); d = ImageDraw.Draw(h); x1, y1 = x0 + w, y0 + hh
+    d.rectangle([x0 + 3, y0 + 3, x1 + 3, y1 + 3], fill=INK); px.panel(d, [x0, y0, x1, y1], NIGHT, bevel=1); px.brackets(d, [x0 + 3, y0 + 3, x1 - 3, y1 - 3], GOLD[0], 4, 0); px.text(d, (x0 + 8, y0 + 4), label, GOLD[2], FB11)
+    if val is not None:
+        uw = int(FB11.getlength(unit)); px.text(d, (x1 - 8, y1 - 24), unit, CREAM[1], FB11, "ra"); px.text(d, (x1 - 12 - uw, y1 - 35), str(val), CREAM[2], FB22, "ra")
+    p = (w - 14) / n; on = int(round(clamp01(u) * n))
+    for i in range(n): a = int(x0 + 7 + i * p); d.rectangle([a, y1 - 9, int(a + p - 2), y1 - 5], fill=(RED[2] if (i + 1) / n > red else GOLD[1]) if i < on else NIGHT[2])
+    return x0, y0, x1, y1
+def clamp01(v): return max(0.0, min(1.0, v))
+def step(h, t, t0, n, s, d=.95, y=112):
+    """번호 붙은 짧은 질문: 왼쪽에서 탁 들어와 d초 머문다"""
+    if not t0 <= t < t0 + d: return
+    k = 2 if FB22.getlength(s) * 2 < 244 else 1; w = int(FB22.getlength(s)) * k + 62; hh = 58 if k == 2 else 44; u = out_back(seg(t, t0, t0 + .22)); v = in_cubic(seg(t, t0 + d - .12, t0 + d)); xc = 180 - 60 * (1 - u) + 30 * v; x0 = int(max(20, min(338 - w, xc - w / 2))); dr = ImageDraw.Draw(h); x1, y1 = x0 + w, y + hh
+    dr.rectangle([x0 + 3, y + 3, x1 + 3, y1 + 3], fill=INK); px.panel(dr, [x0, y, x1, y1], NIGHT, bevel=1); px.panel(dr, [x0, y, x0 + 44, y1], RED, bevel=1); px.big(h, (x0 + 23, y + hh // 2), str(n), CREAM[2], 2, shadow=RED[0]); px.big(h, (x0 + 52 + (w - 62) // 2, y + hh // 2), s, GOLD[2], k)
+def combo(h, t, t0, rows, head="댓글엔 숫자만", y=104, dt=.75, per=.42):
+    """번호 조합 카드. 줄마다 (이름, [고를 것 2~3개]). 정답 없음"""
+    if t < t0: return
+    R = 47; hh = 27 + R * len(rows); dy = max(0, int(26 * (1 - out_back(seg(t, t0, t0 + .3))))); y += dy; d = px.sign(h, [22, y, 338, y + hh], None); d.rectangle([26, y + 4, 44, y + 18], fill=RED[1], outline=INK); px.text(d, (35, y + 6), "Q", CREAM[2], FB11, "mt"); px.text(d, (52, y + 7), head, INK, FB11)
+    for r, (nm, ops) in enumerate(rows):
+        a = t0 + .25 + r * dt; yy = y + 25 + r * R; on = t >= a; d = ImageDraw.Draw(h); d.line([30, yy - 1, 330, yy - 1], fill=CREAM[0]); px.text(d, (32, yy + 3), nm, RED[1] if on else CREAM[0], FB11)
+        ws = [int(FB22.getlength(o)) + 23 for o in ops]; gap = (300 - sum(ws)) / (len(ops) + (len(ops) < 3)); gap = min(26, gap); xx = 180 - (sum(ws) + gap * (len(ops) - 1)) / 2; hot = int((t - a) / per + r) % len(ops) if on else -1
+        for i, o in enumerate(ops):
+            j = 2 if i == hot else 0; c = GOLD if i == hot else CREAM; x0, y0 = int(xx), yy + 18 - j
+            d.rectangle([x0 + 2, y0 + 2, x0 + 20, y0 + 25], fill=INK); px.panel(d, [x0, y0, x0 + 18, y0 + 23], c, bevel=1); px.text(d, (x0 + 10, y0 + 12), str(i + 1), INK if on else CREAM[0], FB22, "mm"); px.text(d, (x0 + 23, y0 + 12), o, (RED[1] if i == hot else INK) if on else CREAM[0], FB22, "lm"); xx += ws[i] + gap
+    for r, (nm, ops) in enumerate(rows):                                                                # 숫자 자물쇠
+        x0 = 330 - 21 * (len(rows) - r); on = t >= t0 + .25 + r * dt; s = str(int((t - t0) * 6 + r * 2) % len(ops) + 1) if on else "?"; px.panel(d, [x0, y + 3, x0 + 18, y + 20], NIGHT, bevel=1); px.text(d, (x0 + 10, y + 12), s, GOLD[2], FB11, "mm")
+def combofx(t0, n, end, dt=.75): return [(t0, "pop_low")] + [(t0 + .25 + r * dt, "clank") for r in range(n)] + [(t0 + .25 + n * dt + i * .42, "blip_soft") for i in range(max(0, int((end - t0 - .5 - n * dt) / .42)))]
 def think(a, b):
     """점점 빨라지는 틱틱"""
     o, t, g = [], a, .34
@@ -106,6 +138,16 @@ def late(ep, row, off, start=None):
         try: o(h, t - off)
         finally: ep._off = 0.0
     return (a + off if start is None else start, lambda t: fn(t - off), lambda t: cam(t - off), ov)
+def pace(ep, row, n0, n1, o0, o1):
+    """기존 장면줄의 옛 시각 o0~o1을 새 시각 n0~n1에 맞춰 조금 빠르거나 느리게. 소리는 pacefx"""
+    if not hasattr(ep, "_off"): ep._off = 0.0; at = ep.at; ep.at = lambda t, x, y: at(t + ep._off, x, y)
+    _, fn, cam, o = row; old = lambda t: o0 + (t - n0) * (o1 - o0) / (n1 - n0)
+    def ov(h, t):
+        q = old(t); ep._off = t - q
+        try: o(h, q)
+        finally: ep._off = 0.0
+    return (n0, lambda t: fn(old(t)), lambda t: cam(old(t)), ov)
+def pacefx(sfx, n0, n1, o0, o1): return [(n0 + (t - o0) * (n1 - n0) / (o1 - o0), n) for t, n in sfx if o0 <= t < o1]
 def later(sfx, off, a, b): return [(t + off, n) for t, n in sfx if a <= t < b]
 def cover(fr, fn):
     """px_thumb이 그리는 대표 그림에만 fn(h, t)의 표를 얹는다(영상에는 영향 없음)"""
