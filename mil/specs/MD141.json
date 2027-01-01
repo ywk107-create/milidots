@@ -2,99 +2,151 @@
  "id": "MD141",
  "series": "최전방 지도",
  "sub": "접경지역 네 고장",
- "title": "38선 북쪽인데 우리 고장이라고?",
+ "title": "철원·화천·양구·인제, 가 본 곳은 몇 번?",
  "format": "픽셀 v3",
  "script": "mil/px_md141.py",
- "dur": 32.55,
+ "dur": 34.3,
  "thumb": {
   "lines": [
-   "38선 북쪽인데",
-   "우리 고장?"
+   "네 고장 중",
+   "가 본 곳은?"
   ],
-  "hl": "우리 고장?",
-  "t": 3.3
+  "hl": "가 본 곳은?",
+  "t": 3.0,
+  "en": "Which have you been to?"
  },
  "beats": [
   {
    "scene": "px_v3",
    "t": [
     0,
-    3.8
+    3.4
+   ],
+   "caption": "군 생활이나 면회로 가 본 곳은 몇 번?",
+   "hl": "몇 번",
+   "en": "Served or visited? Pick 1 to 4",
+   "enhl": "Pick 1 to 4"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.4,
+    5.1
    ],
    "caption": "38선 북쪽인데 우리 고장이라고?",
-   "hl": "38선 북쪽"
+   "hl": "38선 북쪽",
+   "en": "North of the 38th, yet ours?",
+   "enhl": "North of the 38th"
   },
   {
    "scene": "px_v3",
    "t": [
-    3.8,
-    7.6
+    5.1,
+    8.4
    ],
-   "caption": "1954년, 수복지구에 우리 행정이 시작됐다",
-   "hl": "1954년"
+   "caption": "1954년, 이곳에 우리 행정이 시작됐다",
+   "hl": "1954년",
+   "en": "1954: our administration began",
+   "enhl": "1954"
   },
   {
    "scene": "px_v3",
    "t": [
-    7.6,
-    11.1
+    8.4,
+    11.3
    ],
-   "caption": "69만 그루, 이 하얀 숲은 누가 심었을까?",
-   "hl": "69만 그루"
+   "caption": "69만 그루, 하얀 숲은 누가 심었을까?",
+   "hl": "69만 그루",
+   "en": "690,000 trees: who planted?",
+   "enhl": "690,000 trees"
   },
   {
    "scene": "px_v3",
    "t": [
-    11.1,
-    15.1
+    11.3,
+    14.8
    ],
    "caption": "철원은 용암이 만든 넓은 땅과 협곡",
-   "hl": "용암"
+   "hl": "용암",
+   "en": "Cheorwon: plains made by lava",
+   "enhl": "lava"
   },
   {
    "scene": "px_v3",
    "t": [
-    15.1,
-    18.55
+    14.8,
+    17.7
    ],
    "caption": "양구 해안면은 그릇 모양이라 펀치볼",
-   "hl": "펀치볼"
+   "hl": "펀치볼",
+   "en": "Yanggu: a bowl, the Punchbowl",
+   "enhl": "the Punchbowl"
   },
   {
    "scene": "px_v3",
    "t": [
-    18.55,
-    22.0
+    17.7,
+    20.8
    ],
    "caption": "해안면의 '해'는 돼지 해 자라고 한다",
-   "hl": "돼지 해"
+   "hl": "돼지 해",
+   "en": "They say 'hae' here means pig",
+   "enhl": "pig"
   },
   {
    "scene": "px_v3",
    "t": [
-    22.0,
-    25.5
+    20.8,
+    23.9
    ],
-   "caption": "화천은 2003년부터 언 강에서 축제를 연다",
-   "hl": "언 강"
+   "caption": "화천은 2003년부터 언 강에서 축제",
+   "hl": "언 강",
+   "en": "Hwacheon: ice fest since 2003",
+   "enhl": "ice fest"
   },
   {
    "scene": "px_v3",
    "t": [
-    25.5,
-    29.4
+    23.9,
+    26.887
    ],
    "caption": "숲의 답, 인제에서 사람이 심은 자작나무",
-   "hl": "인제"
+   "hl": "인제",
+   "en": "Inje! People planted them all",
+   "enhl": "Inje"
   },
   {
    "scene": "px_v3",
    "t": [
-    29.4,
-    32.55
+    26.887,
+    29.3
    ],
    "caption": "69만 그루가 모두 사람 손을 거쳤다",
-   "hl": "69만 그루"
+   "hl": "69만 그루",
+   "en": "All 690,000 planted by hand",
+   "enhl": "690,000"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    29.3,
+    31.0
+   ],
+   "caption": "콧물까지 얼던 그 겨울, 기억나나?",
+   "hl": "기억나나",
+   "en": "Nose-freezing cold. Remember?",
+   "enhl": "Remember?"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    31.0,
+    34.3
+   ],
+   "caption": "제일 추웠던 곳은 1, 2, 3, 4 중 몇 번?",
+   "hl": "몇 번",
+   "en": "Coldest of all: 1, 2, 3 or 4?",
+   "enhl": "1, 2, 3 or 4?"
   }
  ],
  "sources": [
@@ -107,21 +159,53 @@
   "문화체육관광부 대학생기자단 2012-01-27 https://www.mcst.go.kr/site/s_policy/comm/studentNews/studentNewsView.jsp?pSeq=1855 (화천 산천어축제 2003년부터)",
   "휴전선 좌표 https://github.com/georgique/world-geojson (남한 경계 자료), 해안선은 mil/data/korea_land_wide.json"
  ],
- "verified": "2026-12-26 planning/sources_24.md 18번의 '일치' 줄 사용, 해안면 이름 유래는 백과사전과 언론 2곳 원문을 따로 확인. 행정이 시작된 날짜는 자료마다 달라 해까지만 씀. 심은 해·넓이·인구·방문객·용암이 흐른 때·출입 절차는 뺌",
- "note": "지도에서 밝힌 곳은 네 고장 전체가 아니라 38선과 휴전선 사이이고, 핀은 고장의 대략 위치다. 해안면 이름은 전해지는 유래담이다. 풍경은 모두 개략 그림이다",
+ "verified": "2026-12-26 planning/sources_24.md 18번의 '일치' 줄 사용, 해안면 이름 유래는 백과사전과 언론 2곳 원문을 따로 확인. 행정이 시작된 날짜는 자료마다 달라 해까지만 씀. 심은 해·넓이·인구·방문객·용암이 흐른 때·출입 절차는 뺌 / 2027-01-02 참여형: 첫·끝 질문은 정답 없는 추억 질문, 새 사실·숫자 없음. 부대 이름은 묻지 않음",
+ "note": "가 본 곳은 1 철원 2 화천 3 양구 4 인제? 제일 추웠던 곳은? 숫자만 적어 주세요 · Been there? 1 Cheorwon 2 Hwacheon 3 Yanggu 4 Inje\n부대 이름은 적지 말아 주세요. 지도에서 밝힌 곳은 네 고장 전체가 아니라 38선과 휴전선 사이이고, 핀은 고장의 대략 위치다. 해안면 이름은 전해지는 유래담이다. 풍경은 모두 개략 그림이다.",
  "tags": [
   "#밀리도트",
-  "#접경지역",
-  "#펀치볼",
-  "#자작나무숲",
-  "#지도",
-  "#픽셀아트",
-  "#shorts"
+  "#군대추억",
+  "#강원도",
+  "#koreamap",
+  "#pixelart"
  ],
  "post": {
-  "yt_title": "38선 북쪽인데 우리 고장이라고? 접경지역 네 고장 #shorts",
-  "body": "38선 북쪽에도 우리 고장이 있습니다. 철원·화천·양구·인제는 38선과 휴전선 사이의 '수복지구'를 품은 고장이고 이곳에서는 1954년에 우리 행정이 시작됐어요.\n\n철원에는 용암이 만든 넓은 땅과 협곡, 양구에는 화채 그릇을 닮은 펀치볼이 있습니다. 펀치볼이 있는 해안면은 바다가 아니라 돼지 해 자를 쓴다고 전해져요. 화천은 2003년부터 언 강에서 산천어축제를 열고 있습니다.\n\n인제의 하얀 숲은 병든 소나무를 베어 낸 자리에 사람이 자작나무 69만 그루를 심어 만들었습니다.\n\n※ 지도에서 밝힌 곳은 네 고장 전체가 아니라 38선과 휴전선 사이입니다. 풍경은 개략 그림입니다.\n\n더 신기한 지도 이야기는 채널에서 볼 수 있어요.",
-  "insta": "38선 북쪽인데 우리 고장인 곳, 알고 계셨나요? 철원은 용암 땅, 양구는 펀치볼, 화천은 언 강. 인제의 하얀 숲은 사람이 자작나무 69만 그루를 심어 만들었습니다. 같이 갈 친구에게 보내 주세요.\n\n더 신기한 지도 이야기는 프로필에 있어요 👉 @mili__dot",
-  "question": "💬 철원·화천·양구·인제 중에 가 본 곳은 어디인가요?"
+  "yt_title": "철원·화천·양구·인제, 가 본 곳은 몇 번? 38선 북쪽 네 고장 #shorts",
+  "body": "1 철원, 2 화천, 3 양구, 4 인제. 군 생활이나 면회로 가 본 곳이 있나요?\n\n네 곳은 모두 38선과 휴전선 사이의 '수복지구'를 품은 고장이고 이곳에서는 1954년에 우리 행정이 시작됐어요.\n\n철원에는 용암이 만든 넓은 땅과 협곡, 양구에는 화채 그릇을 닮은 펀치볼이 있습니다. 펀치볼이 있는 해안면은 바다가 아니라 돼지 해 자를 쓴다고 전해져요. 화천은 2003년부터 언 강에서 산천어축제를 열고 있습니다.\n\n인제의 하얀 숲은 병든 소나무를 베어 낸 자리에 사람이 자작나무 69만 그루를 심어 만들었습니다.\n\n※ 지도에서 밝힌 곳은 네 고장 전체가 아니라 38선과 휴전선 사이입니다. 풍경은 개략 그림입니다.\n\n더 신기한 지도 이야기는 채널에서 볼 수 있어요.",
+  "insta": "군 생활이나 면회로 가 본 곳, 몇 번인가요? ❄️\n\n1 철원\n2 화천\n3 양구\n4 인제\n\n모두 38선 북쪽 땅을 품은 고장이에요. 용암 땅, 그릇 모양 마을, 언 강, 그리고 사람이 69만 그루를 심은 하얀 숲까지. 하얀 숲이 네 곳 중 어디인지는 영상에서 찾아보세요. (부대 이름은 적지 말아 주세요)\n\n더 신기한 지도 이야기는 프로필에 있어요 👉 @mili__dot\n\n🌏 Four towns north of the 38th parallel. Been to 1 Cheorwon, 2 Hwacheon, 3 Yanggu or 4 Inje?",
+  "question": "💬 그중 제일 추웠던 곳은 몇 번이었나요?"
+ },
+ "tr": {
+  "접경지역 네 고장": "4 border towns",
+  "철원": "Cheorwon",
+  "화천": "Hwacheon",
+  "양구": "Yanggu",
+  "인제": "Inje",
+  "군 생활로, 면회로 가 본 곳은?": "Served or visited there?",
+  "38선 북쪽인데 우리 고장?": "North of the 38th, yet ours?",
+  "38선": "38th parallel",
+  "휴전선": "Armistice line",
+  "1954년 우리 행정 시작": "1954: our offices opened",
+  "이 하얀 숲에 69만 그루": "690,000 white trees",
+  "하얀 숲은 네 곳 중 어디?": "Which town has it?",
+  "철원 용암이 만든 땅": "Cheorwon: land from lava",
+  "용암": "Lava",
+  "식으면 검은 바위": "Cools to black rock",
+  "협곡": "Gorge",
+  "양구 해안면 펀치볼": "Yanggu: the Punchbowl",
+  "시래기 말리는 곳": "Drying radish greens",
+  "화채 그릇을 닮았다": "Like a punch bowl",
+  "산속인데 이름이 해안면?": "In the hills, called Haean?",
+  "바다가 아니라 돼지 해": "Not sea: 'hae' as in pig",
+  "바다는 어디?": "Where is the sea?",
+  "뱀을 쫓은 돼지 이야기": "Tale: pigs chased snakes",
+  "화천 언 강 축제": "Hwacheon: ice festival",
+  "얼음 구멍": "Ice hole",
+  "그럼 하얀 숲은?": "And the white forest?",
+  "하얀 숲의 답 인제": "The white forest: Inje",
+  "모두 사람 손으로 69만 그루": "690,000, all by hand",
+  "병든 소나무": "Sick pines",
+  "어린 자작나무": "Young birches",
+  "더 신기한 지도는 프로필에": "More maps on our profile",
+  "콧물까지 얼던 겨울 제일 추웠던 곳은?": "Which was the coldest?"
  }
 }

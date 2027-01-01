@@ -1,14 +1,15 @@
-"""MD141 접경지역 네 고장(최전방 지도, 픽셀 v3, 32.55초, 맑은 낮 톤). 3D = mil/assets_px_four.py(지도 14단계 mz* 포함) → px3/MD141. 부대·시설 표시 없음, 지도는 실제 해안선 + 휴전선 좌표(georgique/world-geojson), 38선은 위도 38.0.
-흐름: 지도에 38선·휴전선 → 접경으로 빨려듦 → 네 고장이 켜짐 → 하얀 숲은 누가? → 철원 용암 → 양구 그릇 → 해안면 이름은 돼지 해 → 화천 언 강 → 답: 인제, 사람이 심은 자작나무 → 나무 위로 솟아올라 다시 지도"""
+"""MD141 접경지역 네 고장(최전방 지도, 픽셀 v3, 34.3초 참여형, 맑은 낮 톤). 3D = mil/assets_px_four.py(지도 14단계 mz* 포함) → px3/MD141. 부대·시설 표시 없음, 지도는 실제 해안선 + 휴전선 좌표(georgique/world-geojson), 38선은 위도 38.0.
+참여형: 지도에 핀 넷, 1 철원 2 화천 3 양구 4 인제 가 본 곳은? → 넷 다 38선 북쪽 땅을 품은 고장 → 가운데는 옛 시각 그대로 V.pace → 눈밭에서 떠는 병사(assets_px_cold.py), 제일 추웠던 곳은 몇 번? 부대 이름은 묻지 않는다
+옛 흐름: 지도에 38선·휴전선 → 접경으로 빨려듦 → 네 고장이 켜짐 → 하얀 숲은 누가? → 철원 용암 → 양구 그릇 → 해안면 이름은 돼지 해 → 화천 언 강 → 답: 인제, 사람이 심은 자작나무 → 나무 위로 솟아올라 다시 지도"""
 import math, os, random, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px
 import px_tone; px_tone.day()
 from px_kit3 import *
-import px_ppl as PP, px_gen_mat as GMT, assets_px_map as MP; GMT.setup()
+import px_vote as V, px_ppl as PP, px_gen_mat as GMT, assets_px_map as MP; GMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 32.55; BGM = "horizon"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 34.3; TO = 32.55; BGM = "horizon"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 3.8, 7.6, 11.1, 15.1, 18.55, 22.0, 25.5, 29.4; F = 15
 @lru_cache(None)
@@ -100,15 +101,18 @@ def s8(t):
 
 # ---------------- 글자(고정층) ----------------
 def card(h, t, no, t0, small, large, c=INK, t1=None):
-    px._NUM["34,326"] = no; k = pop(t, t0) if t1 is None else -int(4 * math.sin(math.pi * seg(t, t1, t1 + .2))); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
+    px._NUM["34,326"] = no; k = pop(t, t0) if t1 is None else -int(4 * math.sin(math.pi * seg(t, t1, t1 + .2))); d = px.sign(h, [34, 104 + k, 326, 192 + k], None); px.text(d, (190, 113 + k), small, INK, FB22, "mt"); px.text(d, (180, 140 + k), large, c, FB22, "mt"); V.sub(h, 180, 168 + k, f"{small} {large}")
+YMIN = 0
+_tag = tag
+def tag(h, p, q, s): _tag(h, p, (q[0], min(max(q[1], YMIN), 446)), s)
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k])
-def chip(h, t, t0, s, x=22, y=460): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
+def chip(h, t, t0, s, x=22, y=444): px.tag(h, (x, y + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), s)
 ORD = ("철원", "양구", "화천", "인제")
 def strip(h, t, now, t0):
     """네 고장 진행 줄: 지금 어디인지, 몇 곳 남았는지"""
     d = ImageDraw.Draw(h); w = 46
     for k, s in enumerate(ORD):
-        x = 81 + k * 50; on = k + 1 < now or (k + 1 == now and t > t0); j = -int(3 * math.sin(math.pi * seg(t, t0, t0 + .25))) if k + 1 == now else 0; d.rectangle([x, 194 + j, x + w - 1, 210 + j], fill=GOLD[1] if on else px.NIGHT[1], outline=INK); d.line([x + 1, 195 + j, x + w - 2, 195 + j], fill=GOLD[2] if on else px.NIGHT[2]); px.text(d, (x + w // 2, 197 + j), s, INK if on else CREAM[1], FB11, "mt")
+        x = 81 + k * 50; on = k + 1 < now or (k + 1 == now and t > t0); j = -int(3 * math.sin(math.pi * seg(t, t0, t0 + .25))) if k + 1 == now else 0; d.rectangle([x, 199 + j, x + w - 1, 215 + j], fill=GOLD[1] if on else px.NIGHT[1], outline=INK); d.line([x + 1, 200 + j, x + w - 2, 200 + j], fill=GOLD[2] if on else px.NIGHT[2]); px.text(d, (x + w // 2, 202 + j), s, INK if on else CREAM[1], FB11, "mt")
 def o1(h, t):
     card(h, t, 1, -1, "38선 북쪽인데", "우리 고장?", L.RED); v = view(mk(t))
     if .30 < t < 1.7: tag(h, ep.at(t, *v.px(126.9, 38.0)), (24, 372), "38선")
@@ -133,7 +137,7 @@ def o6(h, t):
     if u < k: card(h, t, 6, T6 + .1, "산속인데 이름이", "해안면?", L.RED)
     else: card(h, t, 6, 0, "바다가 아니라", "돼지 해", L.RED, T6 + k)
     strip(h, t, 2, 0); i = fr(t, T6, 52)
-    if .3 < u < 1.3: tag(h, at("pg", i, t, "ring"), (24, 222), "바다는 어디?")
+    if .3 < u < 1.3: tag(h, at("pg", i, t, "ring"), (24, 226), "바다는 어디?")
     if u > 1.75: chip(h, t, T6 + 1.75, "뱀을 쫓은 돼지 이야기")
 def o7(h, t):
     u = t - T7; card(h, t, 7, T7 + .1, "화천", "언 강 축제", GOLD[0]); strip(h, t, 3, T7 + .25); i = fr(t, T7, 52)
@@ -143,16 +147,42 @@ def o8(h, t):
     u = t - T8; i = fr(t, T8, 106); strip(h, t, 4, T8 + .25)
     if t < T9: card(h, t, 8, T8 + .1, "하얀 숲의 답", "인제", L.RED)
     else: card(h, t, 9, T9 + .05, "모두 사람 손으로", "69만 그루", GOLD[0])
-    if .15 < u < .75: tag(h, at("ij", i, t, "old"), (24, 222), "병든 소나무")
-    if 1.75 < u < 2.5: tag(h, at("ij", i, t, "sap"), (24, 222), "어린 자작나무")
+    if .15 < u < .75: tag(h, at("ij", i, t, "old"), (24, 226), "병든 소나무")
+    if 1.75 < u < 2.5: tag(h, at("ij", i, t, "sap"), (24, 226), "어린 자작나무")
     if 2.1 < u < 3.85: chip(h, t, T8 + 2.1, "더 신기한 지도는 프로필에")
 ep.scenes = [(0, s1, lambda t: (176, 320, 1.0 + .02 * seg(t, 0, 1.7) * (1 - seg(t, 1.75, 2.9))), o1), (T2, s2, lambda t: (176, 330, z(t, T2, T3, 1.0, 1.05)), o2), (T3, s3, lambda t: (180, 330, 1.0), o3), (T4, s4, lambda t: (176, 330, 1.0), o4), (T5, s5, lambda t: (180, 330, 1.0), o5), (T6, s6, lambda t: (190, 340, z(t, T6, T7, 1.0, 1.06)), o6), (T7, s7, lambda t: (150, 330, z(t, T7, T8, 1.0, 1.10)), o7), (T8, s8, lambda t: (180, 330, 1.0), o8)]
 ep.shakes = [(.24, 3), (.80, 2), (1.1, 2), (2.95, 2)] + [(T2 + .45 + .62 * i, 1) for i in range(4)] + [(T4 + 1.95, 3), (T6 + 1.55, 2), (T7 + 1.75, 2), (T8 + .75, 2)]
 SFX = [(0, "whoosh_rise"), (.24, "clank"), (.32, "whoosh_soft")] + [(.74 + .11 * i, "tick") for i in range(4)] + [(1.05, "blip_soft"), (1.75, "whoosh_rise"), (2.95, "pop_low"), (3.35, "blip"), (T2, "whoosh_soft")] + [(T2 + .45 + .62 * i, "coin_get") for i in range(4)] + \
       [(T2 + 3.1, "tick"), (T3, "whoosh_rise"), (T3 + .7, "whoosh_soft"), (T3 + 1.35, "whoosh_soft"), (T3 + 1.95, "whoosh_rise"), (T3 + 2.7, "blip_soft"), (T4, "launch_roar"), (T4 + 1.25, "buzz_down"), (T4 + 1.95, "boom"), (T4 + 2.6, "blip"), (T4 + 2.9, "whoosh_soft"), (T4 + 3.5, "tick"), (T5, "whoosh_soft"), (T5 + .35, "blip"), (T5 + .8, "whoosh_rise"), (T5 + 1.8, "coin_get"), (T5 + 2.4, "whoosh_soft"), (T5 + 3.0, "tick"), (T6, "whoosh_soft"), (T6 + .4, "alarm_2tone"), (T6 + 1.55, "hit_crunch"), (T6 + 1.95, "blip_soft"), (T6 + 2.6, "whoosh_soft"), (T6 + 3.1, "tick"),
        (T7, "whoosh_rise"), (T7 + .75, "clank"), (T7 + 1.2, "pop_low"), (T7 + 1.75, "coin_get"), (T7 + 2.0, "blip_soft"), (T7 + 2.5, "whoosh_soft"), (T7 + 3.1, "tick"), (T8, "whoosh_soft"), (T8 + .3, "whoosh_soft"), (T8 + .75, "hit_crunch"), (T8 + 1.3, "blip"), (T8 + 1.6, "pop_low"), (T8 + 1.9, "pop_low"), (T8 + 2.5, "whoosh_rise"), (T8 + 3.35, "coin_get"), (T9 + .1, "blip"), (T9 + .5, "whoosh_rise"), (T9 + 1.4, "whoosh_soft"), (T9 + 2.2, "blip_soft"), (T9 + 2.75, "whoosh_rise")]
+# ---------------- 참여형: 첫 장면·시각 맞추기·마지막 ----------------
+N1, NB = 3.4, 5.1; O_ = [T2, T3, T4, T5, T6, T7, T8, TO]; N = [NB]
+for q_ in (3.3, 2.9, 3.5, 2.9, 3.1, 3.1, 5.4): N.append(round(N[-1] + q_, 3))
+NZ = N[-1]; NEW = lambda q: float(np.interp(q, O_, N)); BX = ((84, 384), (226, 384), (84, 444), (226, 444)); q0 = lambda t: t * T2 / N1
+def four(h, t, hot, t0=-1, d=.0):
+    for j, (nm, *_) in enumerate(TOWN): V.badge(h, *BX[j], str(j + 1), t, t0 + d * j, 2, "hot" if hot == j else "", label=nm)
+def pinno(h, t, k, hot=-1):
+    """핀 머리 위 작은 번호: 아래 번호표와 짝"""
+    v = view(k); d = ImageDraw.Draw(h)
+    for j, (nm, lo, la) in enumerate(TOWN): x, y = v.px(lo, la); x, y = ep.at(t, x, y - 5 - 24 - k * .7 - 17); x, y = int(x), int(y) - (3 if hot == j else 0); d.rectangle([x - 6, y - 7, x + 6, y + 7], fill=GOLD[1] if hot == j else CREAM[2], outline=INK); px.text(d, (x + 1, y + 1), str(j + 1), INK, FB11, "mm")
+def o0(h, t): hot = V.turn(t, .9, 4, .28); V.ask(h, t, -1, "군 생활로, 면회로", "가 본 곳은?"); V.timer(h, t, .9, 3.3); pinno(h, t, mk(q0(t)), hot); four(h, t, hot)
+def oB(h, t):
+    card(h, t, 1, N1 + .05, "38선 북쪽인데", "우리 고장?", L.RED); v = view(13); tag(h, ep.at(t, *v.px(127.0, 38.0)), (24, 440), "38선"); tag(h, ep.at(t, *v.px(127.55, 38.32)), (60, 206), "휴전선")
+def sZ(t):
+    u = t - NZ; i = int(u * 12) % 24; q = K0("sv", i); hz = int(A(q)["hz"][1]); im = back(max(60, hz), int(t * 5)).copy(); s = PP.seq(D, q, None, hz); im.paste(s, (0, 0), s); x, y = A(q)["head"]; d = ImageDraw.Draw(im)
+    for k in range(3):                                                                                   # 하얀 입김
+        v = (u * .75 + k / 3) % 1; im = L.smoke(im, [(x - 14 - 46 * v + 5 * m, y + 20 - 20 * v - 4 * m, (4 + 11 * v) * (1 - .25 * m)) for m in range(3)], 4 + k, PUFF, .9 * (1 - v), 9, t)
+    im = L.dust(im, t, 90, 12, 40, 620, -46, ((250, 252, 246), CREAM[2], (250, 252, 246))); rn = random.Random(5); d = ImageDraw.Draw(im)
+    for k in range(46): v = (rn.random() + t * rn.uniform(.22, .40)) % 1; a, b = (rn.uniform(0, 420) - 60 * v) % 380 - 10, -10 + 660 * v; r = rn.choice((1, 2, 2, 3)); d.ellipse([a - r, b - r, a + r, b + r], fill=(252, 252, 248))
+    return im
+def oZ(h, t): V.ask(h, t, NZ + .05, "콧물까지 얼던 겨울", "제일 추웠던 곳은?"); four(h, t, V.turn(t, NZ + 2.0, 4, .32), NZ + 1.1, .12)
+SC = ep.scenes[1:]; ep.scenes = [(0, lambda t: s1(q0(t)), lambda t: (176, 320, 1.0 + .03 * seg(t, 0, 1.5) * (1 - seg(t, 1.56, 2.6))), o0), (N1, lambda t: s1(3.3 + t - N1), lambda t: (176, 326, 1.0 + .04 * seg(t, N1, NB)), oB)] + [V.pace(ep, q, N[k], N[k + 1], O_[k], O_[k + 1]) for k, q in enumerate(SC)] + [(NZ, sZ, lambda t: (182, 330, 1.0 + .08 * seg(t, NZ, T)), oZ)]
+ep.shakes = [(.21, 3), (.72, 2), (.98, 2), (2.64, 2)] + [(NEW(q), k) for q, k in ep.shakes if q >= T2]
+OLD = sorted(SFX); SFX = V.pacefx(OLD, 0, N1, 0, T2) + V.think(.9, 3.3) + [(N1, "whoosh_soft"), (N1 + .1, "pop_low"), (N1 + .6, "blip"), (N1 + 1.2, "blip_soft")] + sum([V.pacefx(OLD, N[k], N[k + 1], O_[k], O_[k + 1]) for k in range(7)], [])
+SFX += [(NZ, "whoosh_soft"), (NZ + .1, "pop_low")] + [(NZ + .3 + .25 * k, "tick") for k in range(3)] + [(NZ + 1.1 + .12 * k, "pop_8bit") for k in range(4)] + [(NZ + 2.0 + .32 * k, "blip_soft") for k in range(9)] + [(T - .4, "whoosh_rise")]; SFX.sort()
 def frame(t):
-    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .15, T)) if t > T - .15 else out
+    out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .25, T)) if t > T - .25 else out
+frame = V.cover(frame, lambda h, t: (pinno(h, t, mk(q0(t))), four(h, 9, -1)))
 
 # ---------------- 점검 도구(그대로 둔다) ----------------
 def _look(t):
