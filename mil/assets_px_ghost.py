@@ -221,8 +221,8 @@ def s_i(n=44):
         out = dict(moon=MOON_); ex = ss(i, 2, 8) * (1 - ss(i, 9, 14)); fz = ss(i, 24, 28); gy = -1.9 + 1.96 * ss(i, 12, 34) ; lk = max(-.034, min(.034, (gy) * .03)); sh = math.sin(i * 2.5) * (i > 30)
         q = sol("s", pose(head=(6 * ex - 4, -3, (-30 * (1 - ss(i, 9, 14))) * (i < 24)), chest=(4 * ex, 0, 0), hl=mix((.14, .24, 1.06), (.10, .42, 1.16), fz), hr=mix((.10, -.30, .92), (.34, -.34, 1.12), 1 - fz), el=(0, 1, -.3), er=(0, -1, -.3)), T3(.05, .42, .004 * sh) @ E(.7 * sh, 0, -5))
         face(q, nm="f", **({**FACES["smug"], "eL": None, "eR": None, "mouth": "o"} if i < 10 else {**FACES["smug"], "look": (-.02, 0)} if i < 20 else {**mixf("sad", "shock", ss(i, 24, 28)), "look": (-.034, .006)}))
-        g = gorani(T3(-.10, -.44, 0) @ E(.7 * sh, 0, 8) @ SC_(1.0), (2 - 5 * ex, -4, 24 * (1 - ss(i, 9, 14)) * (i < 24)), 7 * ex, ss(i, 24, 28), (.016 * ss(i, 20, 24), .0), 1 if i < 9 else 0, 0 - 12 * fz, 1.35); out["ghx"] = ghost(T3(-2.0, gy, .66 + .06 * math.sin(i * .5)) @ E(5 * math.sin(i * .4), 0, -2), i, 1.15); out["head"], out["gor"] = q["head"], g["head"]
-        return dict(a=out, cam=mixc(CI, ((4.95, .10, 1.42), (0, .12, 1.33), 62), ss(i, 20, 40)))
+        g = gorani(T3(-.10, -.44, 0) @ E(.7 * sh, 0, 8) @ SC_(1.0), (2 - 5 * ex, -4, 24 * (1 - ss(i, 9, 14)) * (i < 24)), 7 * ex, ss(i, 24, 28), (.016 * ss(i, 20, 24), .0), 1 if i < 9 else 0, 0 - 12 * fz, 1.35); out["ghx"] = ghost(T3(-2.0, gy, .86 + .035 * math.sin(i * .5)) @ E(5 * math.sin(i * .4), 0, -2), i, 1.05); out["head"], out["gor"] = q["head"], g["head"]
+        return dict(a=out, cam=mixc(CI, ((5.05, .10, 1.42), (0, .12, 1.58), 62), ss(i, 13, 22)))
     return loop(n, build, CI, **NIGHT_)
 
 # j) 둘 사이에 낀 나
