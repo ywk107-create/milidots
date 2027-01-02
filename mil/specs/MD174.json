@@ -1,0 +1,200 @@
+{
+ "id": "MD174",
+ "series": "군대 공감 원리",
+ "sub": "초소 귀신",
+ "title": "초소에서 귀신을 봤다고?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md174.py",
+ "dur": 36.9,
+ "thumb": {
+  "lines": [
+   "초소에서",
+   "귀신을 봤다고?"
+  ],
+  "hl": "귀신",
+  "t": 3.0,
+  "en": "Ghost on night duty?!"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.3
+   ],
+   "caption": "초소에서 귀신을 봤다고?",
+   "hl": "귀신",
+   "en": "A ghost at the guard post?!",
+   "enhl": "ghost"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.3,
+    6.8
+   ],
+   "caption": "저 두 눈, 1 진짜 귀신? 2 고라니?",
+   "hl": "1 진짜 귀신? 2 고라니?",
+   "en": "Those eyes: 1 ghost? 2 deer?",
+   "enhl": "1 ghost? 2 deer?"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.8,
+    10.6
+   ],
+   "caption": "똑바로 보면 사라지고, 비껴 보면 보인다",
+   "hl": "사라지고",
+   "en": "Stare: gone. Look aside: back!",
+   "enhl": "gone"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    10.6,
+    14.7
+   ],
+   "caption": "눈 한가운데엔 밤눈 담당 세포가 없다",
+   "hl": "없다",
+   "en": "Eye center: no night cells",
+   "enhl": "no night cells"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    14.7,
+    18.5
+   ],
+   "caption": "그럼 이 벽에서 얼굴이 보이나?",
+   "hl": "얼굴이 보이나?",
+   "en": "Now, see a face in this wall?",
+   "enhl": "see a face"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    18.5,
+    20.4
+   ],
+   "caption": "그린 얼굴은 없다. 마구 섞은 점뿐",
+   "hl": "없다",
+   "en": "No face. Just random dots",
+   "enhl": "No face"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    20.4,
+    22.9
+   ],
+   "caption": "그런데 실험에선 34%나 '얼굴'을 봤다",
+   "hl": "34%",
+   "en": "Yet 34% of the time: \"Face!\"",
+   "enhl": "34%"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    22.9,
+    25.3
+   ],
+   "caption": "그때, 숲에서 사람 비명이!",
+   "hl": "사람 비명",
+   "en": "Then a human scream!",
+   "enhl": "human scream"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    25.3,
+    27.2
+   ],
+   "caption": "범인은 고라니. 울음이 꼭 비명 같다",
+   "hl": "고라니",
+   "en": "A water deer! It cries like this",
+   "enhl": "water deer"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    27.2,
+    29.1
+   ],
+   "caption": "비명 신고에 간 경찰도 고라니로 추정",
+   "hl": "경찰도",
+   "en": "Police on a scream call: deer?",
+   "enhl": "Police"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    29.1,
+    32.7
+   ],
+   "caption": "휴, 고라니였네. 그럼 뒤에 저건?",
+   "hl": "뒤에 저건?",
+   "en": "Just a deer. Then what's THAT?",
+   "enhl": "what's THAT?"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.7,
+    36.9
+   ],
+   "caption": "그날 본 건 1 진짜 귀신 2 고라니?",
+   "hl": "그날 본 건",
+   "en": "What did you see that night?",
+   "enhl": "that night"
+  }
+ ],
+ "sources": [
+  "Liu J 외(2014), Seeing Jesus in toast: Neural and behavioral correlates of face pareidolia, Cortex 53:60-77 https://doi.org/10.1016/j.cortex.2014.01.013 (PubMed 24583223 초록) — 무작위 점 그림만 보여 주면서 절반에 얼굴이 있다고 믿게 하자 34%에서 얼굴을 봤다고 답함",
+  "Curcio CA 외(1990), Human photoreceptor topography, J Comp Neurol 292:497-523 (PubMed 2324310 초록) — 눈 한가운데(중심와)에 막대세포가 없는 구역이 있고, 막대세포는 가운데에서 떨어진 고리에 가장 빽빽함",
+  "미국 연방항공청 Pilot Vision https://www.faa.gov/pilots/safety/pilotsafetybrochures/media/pilot_vision.pdf — 어두울 때 물체를 몇 초 넘게 똑바로 보면 흐려져 사라질 수 있고, 살짝 비껴 봐야 희미한 것이 보임",
+  "비껴 보기 연구(2021), Eur J Neurosci 54:5357 (PubMed 34160864 초록) — 희미한 별은 약 8° 비껴 볼 때 잘 보이며, 막대세포 분포만으로는 다 설명되지 않음",
+  "세종경찰서 경위 기고(2015) http://www.sjsori.com/news/articleView.html?idxno=14932 , http://www.ipnews.kr/news/articleView.html?idxno=35510 — 여자 비명 신고로 수색했으나 사람을 찾지 못했고 고라니 울음으로 추정",
+  "영국사슴협회 Chinese Water Deer https://bds.org.uk/information-advice/about-deer/deer-species/chinese-water-deer/ — 쫓길 때 비명 같은 소리. 국립생태원 연구원 글(프레시안 167181) — 수컷의 큰 송곳니, 주로 밤에 활동"
+ ],
+ "verified": "2027-01-02 원문 직접 확인. 34%=2014년 논문 초록(절반에 얼굴이 있다고 믿게 한 조건의 응답 비율이라 화면에도 '절반엔 얼굴이 있다고 들은 실험'이라고 적음. 그림은 34%를 100장으로 옮긴 것). 눈 한가운데에 밤눈 담당(막대세포)이 없음=1990년 논문 초록. 똑바로 보면 사라짐=미국 연방항공청 책자. 고라니 비명과 경찰 추정=경찰관 기고 두 곳과 영국사슴협회. 지명은 뺌. 세포 분포만이 이유라고 단정하지 않음. 실험 참가자 수, 특정 부대 괴담, 근무 절차는 넣지 않음. 귀신이 있다 없다는 판정하지 않음.",
+ "note": "100장 중 34장은 응답 비율 34%를 그림으로 옮긴 것이에요. 참가자들은 절반에 얼굴이 숨어 있다는 말을 먼저 들었습니다. 초소와 숲은 지어낸 그림입니다. 경찰 이야기는 확인된 정체가 아니라 추정이에요.",
+ "tags": [
+  "#밀리도트",
+  "#초소근무",
+  "#군대공감",
+  "#ghoststory",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "초소에서 귀신을 봤다고? 그날 본 건 1 진짜 귀신 2 고라니 #shorts",
+  "body": "그날 밤 초소에서 본 건 뭐였을까요? 1 진짜 귀신, 2 고라니.\n\n깜깜한 곳에서 뭔가를 똑바로 쳐다보면 스르르 사라집니다. 눈 한가운데에는 어두운 빛을 맡는 세포가 없거든요. 살짝 비껴 보면 다시 보여요. 그래서 더 무섭습니다.\n\n얼굴이 보이는 것도 이상한 일이 아닙니다. 무작위 점만 찍힌 그림을 보여 주면서 \"절반에 얼굴이 있다\"고 했더니, 사람들은 34%에서 얼굴을 봤다고 답했어요. 실제로 그려 넣은 얼굴은 하나도 없었습니다.\n\n거기에 고라니가 웁니다. 사람 비명이랑 정말 비슷해요. 비명 신고를 받고 나간 경찰이 사람을 못 찾고 고라니 울음으로 추정한 일도 있습니다.\n\n그런데 이걸로 다 설명이 될까요? 그건 그날 거기 있었던 사람만 알겠죠.\n\n※ 100장 그림은 34%를 옮긴 것이고, 초소와 숲은 지어낸 그림입니다.\n\n밤에 보면 더 재밌는 원리는 채널에 더 있어요.",
+  "insta": "초소에서 귀신을 봤다고? 👻\n\n그날 본 건?\n1 진짜 귀신\n2 고라니\n\n번호 하나와 그날 있었던 일 한 줄만 남겨 주세요. 부대 이름은 빼고요.\n\n소름 돋는 원리는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Saw a ghost on night duty? 1 a real ghost or 2 just a deer? English subtitles included.",
+  "question": "💬 그날 밤 본 건 1 진짜 귀신 2 고라니, 몇 번인가요? 아직도 설명이 안 되는 일이 있었다면 그것도 궁금해요."
+ },
+ "tr": {
+  "초소 귀신": "Night duty",
+  "초소에서 귀신을 봤다고?": "A ghost on night duty?!",
+  "부스럭… 저 두 눈 정체가 뭘까?": "Two eyes... what is it?",
+  "진짜 귀신": "Ghost",
+  "고라니": "Deer",
+  "똑바로 보면 사라진다?!": "Stare at it: it's gone?!",
+  "비껴 보면 다시 나타난다!": "Look aside: it's back!",
+  "눈 한가운데는 낮 담당만 있다": "Center: day cells only",
+  "옆으로 비키면 밤눈 세포가 번쩍": "Off to the side: lit up!",
+  "낮 담당 세포": "Day cells",
+  "밤눈 담당 세포": "Night cells",
+  "여기 얼굴이 보이나?": "See a face in here?",
+  "정답은 아무것도 없다": "Answer: nothing at all",
+  "얼굴이 있다고 들으면 100장 중 34장꼴": "Told to expect: 34 in 100",
+  "절반엔 얼굴이 있다고 들은 실험": "Told half had faces",
+  "끼아아악!": "AAAARGH!",
+  "그때 숲에서 사람 비명?!": "A human scream?!",
+  "비명의 범인은 고라니였다!": "The screamer: a deer!",
+  "비명 신고에 출동한 경찰의 추정도": "Police guessed it too",
+  "소름 돋는 원리는 프로필에": "More eerie science on profile",
+  "휴… 고라니였네": "Phew... just a deer",
+  "그런데 잠깐 뒤에 저건 누구?": "Wait. Who's behind us?",
+  "그날 밤 내가 본 건?": "What I saw that night?"
+ }
+}

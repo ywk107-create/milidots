@@ -1,0 +1,176 @@
+{
+ "id": "MD175",
+ "series": "황당한 실화",
+ "sub": "곰 보이텍",
+ "title": "곰이랑 한 텐트를 쓴다고?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md175.py",
+ "dur": 35.6,
+ "thumb": {
+  "lines": [
+   "곰이랑",
+   "한 텐트를 쓴다고?"
+  ],
+  "hl": "곰",
+  "t": 2.3,
+  "en": "Tent-mate: a BEAR?!"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.3
+   ],
+   "caption": "곰이랑 한 텐트를 쓴다고?",
+   "hl": "곰",
+   "en": "Sharing a tent with a BEAR?!",
+   "enhl": "BEAR"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.3,
+    6.9
+   ],
+   "caption": "1942년 이란, 고아 새끼 곰을 만났다",
+   "hl": "1942년",
+   "en": "Iran, 1942: an orphaned cub",
+   "enhl": "1942"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.9,
+    10.5
+   ],
+   "caption": "무럭무럭 자라 몸무게가 약 250kg!",
+   "hl": "약 250kg",
+   "en": "It grew to about 250 kg!",
+   "enhl": "250 kg"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    10.5,
+    14.6
+   ],
+   "caption": "밤이면 텐트로 들어와 침대 옆에서 잤다",
+   "hl": "텐트",
+   "en": "At night it slept by their beds",
+   "enhl": "slept by their beds"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    14.6,
+    17.3
+   ],
+   "caption": "샤워를 너무 좋아한 곰",
+   "hl": "샤워",
+   "en": "It loved showers too much",
+   "enhl": "loved showers"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    17.3,
+    18.8
+   ],
+   "caption": "물이 모자라 샤워장 출입 금지!",
+   "hl": "출입 금지",
+   "en": "Water ran short: banned!",
+   "enhl": "banned"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    18.8,
+    22.5
+   ],
+   "caption": "취미는 레슬링, 사람은 안 다치게 살살",
+   "hl": "레슬링",
+   "en": "Hobby: wrestling, very gently",
+   "enhl": "wrestling"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    22.5,
+    26.6
+   ],
+   "caption": "포탄 상자를 날랐다? 증언은 엇갈린다",
+   "hl": "포탄 상자",
+   "en": "Carried shell crates? Unclear",
+   "enhl": "shell crates"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    26.6,
+    31.1
+   ],
+   "caption": "1947년 동물원, 폴란드 말에 반색했다",
+   "hl": "1947년",
+   "en": "1947 zoo: glad to hear Polish",
+   "enhl": "1947"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    31.1,
+    35.6
+   ],
+   "caption": "곰이 옆자리에? 1 같이 잔다 2 못 잔다",
+   "hl": "곰이 옆자리에?",
+   "en": "Bear next to you: stay or run?",
+   "enhl": "stay or run?"
+  }
+ ],
+ "sources": [
+  "영국 국립도서관 블로그 'Wojtek, the Soldier Bear from the Polish Army'(Magda Szkuta, 2015-11-25) https://www.bl.uk/stories/blogs/posts/wojtek-the-soldier-bear-from-the-polish-army",
+  "스코틀랜드 역사환경청 블로그 'Wojtek: the bear that went to war'(2018-05) https://blog.historicenvironment.scot/2018/05/wojtek-the-bear-that-went-to-war",
+  "TIME(2017) https://time.com/4731787/wojtek-the-bear-history/",
+  "HistoryNet https://historynet.com/private-wojtek-reporting-for-duty/"
+ ],
+ "verified": "2027-01-02 네 곳 원문을 직접 열어 대조. 1942년 이란에서 만난 고아 새끼 곰·연유 먹임·밤에 텐트에서 잠·샤워 좋아함·레슬링·1947년 에든버러 동물원은 2곳 이상 일치. 침대 옆 잠자리·물 부족으로 샤워 금지는 영국 국립도서관, 샤워로 물이 모자란 이야기는 TIME도 같음. 약 250kg은 영국 국립도서관(250kg)·TIME(500~600파운드)·HistoryNet(500파운드 이상) 기준이며 다른 숫자를 적은 자료도 있어 '약'을 붙임. 포탄 상자 운반은 목격담(국립도서관·역사환경청)과 빈 상자였다·없던 일이라는 증언(TIME·HistoryNet)이 엇갈려 화면에서도 '증언은 엇갈린다'로 표시. 계급·군번·사망 시점·만난 경위 세부는 자료마다 달라 뺌.",
+ "note": "술·담배 일화, 전투 장면, 계급 이야기는 넣지 않음. 곰·병사·텐트·동물원은 개략 그림. 야생 곰은 위험하다는 표시를 레슬링 장면과 글에 넣음. MD162(에뮤)·MD163(펭귄 계급)과 설명이 겹치지 않음. 이 편의 중심은 '곰 룸메이트'.",
+ "tags": [
+  "#밀리도트",
+  "#보이텍",
+  "#군대이야기",
+  "#wojtek",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "곰이랑 한 텐트를 쓴다고? 1 같이 잔다 2 절대 못 잔다 #shorts",
+  "body": "내 옆자리에 곰이 온다면? 1 같이 잔다, 2 절대 못 잔다.\n\n진짜로 곰과 한 텐트를 쓴 군인들이 있었습니다. 1942년 이란에서 폴란드 군인들이 고아가 된 새끼 곰을 만났고, 보이텍이라는 이름을 붙여 연유를 먹이며 키웠어요.\n\n이 녀석이 약 250kg까지 자랍니다. 그래도 밤이면 텐트로 들어와 침대 옆에서 잤대요. 샤워는 또 얼마나 좋아했는지, 물이 모자라서 결국 샤워장 출입 금지를 당했습니다.\n\n포탄 상자를 날랐다는 이야기도 유명해요. 봤다는 사람이 있는가 하면, 빈 상자였다는 사람도 있습니다. 지금도 말이 엇갈려요.\n\n1947년에는 에든버러 동물원으로 갔습니다. 폴란드 말이 들리면 반가워했다고 해요.\n\n그래서, 몇 번인가요?\n\n※ 사람 손에 자란 아주 드문 경우입니다. 야생 곰은 정말 위험하니 가까이 가지 마세요. 몸무게는 자료마다 조금씩 달라서 '약'이라고 적었어요.\n\n황당한 실화는 채널에 더 있어요.",
+  "insta": "내 옆자리에 곰이 온다면? 🐻\n\n1 같이 잔다\n2 절대 못 잔다\n\n번호 하나만 남겨 주세요. 코골이가 낫다는 답도 받습니다.\n\n뭉클한 이야기는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 A bear moves in next to your bunk. 1 stay or 2 no way? Based on the true story of Wojtek. English subtitles included.\n\n(야생 곰은 위험해요. 가까이 가지 마세요)",
+  "question": "💬 옆자리에 곰이 온다면 1 같이 잔다 2 절대 못 잔다, 몇 번인가요? 곰보다 힘들었던 옆자리가 있었는지도 궁금해요."
+ },
+ "tr": {
+  "곰 보이텍": "Wojtek",
+  "곰이랑 한 텐트를 쓴다고?": "Sharing a tent with a BEAR?!",
+  "엄마 잃은 새끼 곰이었다": "It was an orphaned cub",
+  "우유 꿀꺽꿀꺽 군인들이 키웠다": "Glug glug! Soldiers raised it",
+  "쑥쑥 자라더니 이만큼?!": "It grew... THIS big?!",
+  "밤마다 텐트로 낑낑…": "Every night: squeeze in",
+  "침대 옆은 내 자리!": "The spot by the bed: mine!",
+  "샤워가 너무 좋아 안 나간다": "Loves the shower. Won't leave",
+  "물이 모자라 출입 금지!": "No water left: BANNED!",
+  "곰의 취미는 레슬링": "The bear's hobby: wrestling",
+  "안 다치게 살살 들기": "Gentle lift, nobody hurt",
+  "실제 야생 곰은 위험!": "Real wild bears: dangerous!",
+  "소문난 이야기 포탄 상자를 날랐다?": "The legend: carried shells?",
+  "그런데 증언은 엇갈린다": "But witnesses disagree",
+  "날랐다": "It did",
+  "빈 상자였다": "Empty boxes",
+  "1947년 에든버러 동물원으로": "1947: to Edinburgh Zoo",
+  "폴란드 말이 들리면 벌떡!": "Hears Polish: up it gets!",
+  "뭉클한 이야기는 프로필에": "More warm stories on profile",
+  "내 옆자리에 곰이 온다면?": "A bear next to my bed?",
+  "잔다": "I stay",
+  "못 잔다": "No way",
+  "약": "about"
+ }
+}
