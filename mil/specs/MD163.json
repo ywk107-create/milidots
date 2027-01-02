@@ -1,0 +1,208 @@
+{
+ "id": "MD163",
+ "series": "비교·랭킹",
+ "sub": "장군 펭귄",
+ "title": "펭귄이 나보다 계급이 높다?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md163.py",
+ "dur": 35.9,
+ "thumb": {
+  "lines": [
+   "펭귄이 나보다",
+   "계급이 높다?"
+  ],
+  "hl": "계급이 높다?",
+  "t": 1.6,
+  "en": "A penguin outranks me?"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.4
+   ],
+   "caption": "마주치면 경례 1 한다 2 안 한다?",
+   "hl": "1 한다 2 안 한다",
+   "en": "Salute it? 1 yes or 2 no?",
+   "enhl": "1 yes or 2 no"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.4,
+    6.7
+   ],
+   "caption": "1972년, 노르웨이 근위대의 마스코트로",
+   "hl": "1972년",
+   "en": "1972: a Norwegian Guard mascot",
+   "enhl": "1972"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.7,
+    9.9
+   ],
+   "caption": "1982년 상병부터 한 칸씩 승진했다",
+   "hl": "상병부터",
+   "en": "Up step by step, from 1982",
+   "enhl": "step by step"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    9.9,
+    12.7
+   ],
+   "caption": "기사 작위까지 받고 계속 올라갔다",
+   "hl": "기사 작위",
+   "en": "Knighted, and still climbing",
+   "enhl": "Knighted"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    12.7,
+    15.9
+   ],
+   "caption": "2023년, 펭귄은 마침내 소장이 됐다",
+   "hl": "소장",
+   "en": "2023: now a Major General",
+   "enhl": "Major General"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    15.9,
+    19.9
+   ],
+   "caption": "근위대가 오면 줄을 세우고 사열한다",
+   "hl": "사열한다",
+   "en": "The Guard lines up. It inspects",
+   "enhl": "It inspects"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    19.9,
+    22.1
+   ],
+   "caption": "그런데 잠깐, 펭귄이 그렇게 오래 사나?",
+   "hl": "그렇게 오래",
+   "en": "But do penguins live that long?",
+   "enhl": "that long"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    22.1,
+    24.3
+   ],
+   "caption": "이름과 계급을 물려받은 세 번째 펭귄",
+   "hl": "세 번째 펭귄",
+   "en": "Penguin no. 3 inherited the rank",
+   "enhl": "Penguin no. 3"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    24.3,
+    27.6
+   ],
+   "caption": "계급은 소장, 하는 일은 마스코트",
+   "hl": "마스코트",
+   "en": "Rank: general. Job: mascot",
+   "enhl": "Job: mascot"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    27.6,
+    30.9
+   ],
+   "caption": "그래도 진짜로 경례하는 군인이 있다",
+   "hl": "진짜로 경례",
+   "en": "Yet some soldiers do salute it",
+   "enhl": "do salute"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    30.9,
+    32.7
+   ],
+   "caption": "소장이니까? 펭귄이니까?",
+   "hl": "소장이니까?",
+   "en": "It's a general? It's a penguin?",
+   "enhl": "a general?"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.7,
+    35.9
+   ],
+   "caption": "이 펭귄에게 경례 1 한다 2 안 한다?",
+   "hl": "1 한다 2 안 한다",
+   "en": "Salute this penguin? 1 yes 2 no?",
+   "enhl": "1 yes 2 no"
+  }
+ ],
+ "sources": [
+  "에든버러 동물원 공식(2026-08-25 게시) https://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands — 현재 소장, 1972년 입양, 1982 상병·1987·1993·2001·2005·2008 기사 작위·2016 준장·2023 소장, 노르웨이 육군에서 세 번째로 높은 계급, 2023년 8월이 마지막 방문",
+  "에든버러 동물원 공식(2023 승진식) https://www.edinburghzoo.org.uk/news/sir-nils-olav-promoted-edinburgh-zoo — 국왕 근위대 군악·의장대 앞을 지나며 사열, 승진 연표",
+  "노르웨이 군 매체 Forsvarets forum(2023-08-22) https://forsvaretsforum.no/hm-kongens-garde-haeren-nyheter/brigader-sir-nils-olav-utnevnt-til-generalmajor/340868 — 근위대장이 서명한 문서로 소장(generalmajor) 임명, 도열한 의장대 사열",
+  "노르웨이 군 매체 Forsvarets forum(2023-08-23) https://forsvaretsforum.no/dyr-hm-kongens-garde-haeren/generalmajor-nils-olav-iii-ikke-oppkalt-etter-kong-olav/340905 — 2005년 명예 대령(æresoberst), 이름과 계급을 물려받음, 첫 펭귄은 1987년 승진 뒤 죽음",
+  "기네스 세계기록 https://www.guinnessworldrecords.com/world-records/103607-highest-ranking-penguin — 2023-08-21 소장, 가장 계급이 높은 펭귄, 이름을 이은 세 번째 펭귄",
+  "노르웨이 백과 SNL https://snl.no/milit%C3%A6re_grader — 육군 계급 순서: 대장·중장·소장(세 번째)",
+  "Forces News(2017) https://www.forcesnews.com/news/meet-brigadier-sir-nils-olav-iii-worlds-highest-ranking-penguin — 명예 준장, 1972년 이후 세 번째 펭귄, 사육사: 군인들이 실제로 경례하며 장난일 때가 많다",
+  "Forces News(2023-08-21) https://www.forcesnews.com/animals/major-general-nils-olav-becomes-worlds-highest-ranking-penguin-latest-promotion — 소장 승진, 근위대 마스코트",
+  "AP·NBC(2008-08-15) https://www.nbcnews.com/news/amp/wbna26219632 — 기사 작위 수여식, 줄지어 선 군인 앞을 걸어 사열"
+ ],
+ "verified": "2027-01-02 원문 직접 확인(에든버러 동물원 2건·노르웨이 군 매체 2건·기네스·SNL·Forces News 2건·NBC). 현재 소장=동물원(2026년 8월 게시 글)+노르웨이 군 매체+기네스, 2024~2026년 추가 승진·사망 소식 없음(2027-01-02 검색). 1972 입양·1982 상병·2005 명예 대령·2008 기사·2016 준장·2023 소장=동물원+기네스+Forces, 육군에서 세 번째=동물원+기네스+SNL 계급표, 사열=노르웨이 군 매체+NBC+동물원, 세 번째 펭귄·계급을 물려받음=기네스+Forces+노르웨이 군 매체, 마스코트=동물원+Forces+기네스, 명예 계급=Forces(명예 준장)+노르웨이 군 매체(명예 대령), 경례하는 군인=Forces 사육사 말+Inverse. 뺀 것: 이름의 유래(올라브 국왕 설과 시게루드 설이 갈림), 승진식 인원(160명과 120명으로 갈림), 작위를 직접 준 사람(국왕과 대리 장군으로 표현이 갈림), 2대와 3대가 바뀐 해. 상병은 corporal을 옮긴 말",
+ "note": "이 펭귄에게 경례? 1 한다 2 안 한다 · Salute this penguin? 1 yes 2 no\n에든버러 동물원의 임금펭귄 '닐스 올라프 경'입니다. 계급은 2027년 1월 기준 소장이고, 노르웨이 국왕 근위대 마스코트로 받은 명예 계급이에요. 제복·별·금색 표는 실제 모양이 아닌 개략 그림입니다.",
+ "tags": [
+  "#밀리도트",
+  "#펭귄",
+  "#황당한실화",
+  "#penguin",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "펭귄이 나보다 계급이 높다? 소장이 된 펭귄 #shorts",
+  "body": "펭귄이 나보다 계급이 높다? 영국 에든버러 동물원에는 계급이 소장인 임금펭귄이 삽니다.\n\n이름은 닐스 올라프 경. 1972년 노르웨이 국왕 근위대가 마스코트로 입양했고 1982년 상병을 시작으로 근위대가 찾아올 때마다 계급이 올랐어요. 2008년에는 기사 작위를 받았고 2016년 준장을 거쳐 2023년 소장이 됐습니다. 노르웨이 육군에서 세 번째로 높은 계급이에요.\n\n그런데 1972년의 그 펭귄은 아닙니다. 이름과 계급을 물려받은 세 번째 펭귄이죠. 부대를 지휘하는 것도 아니고 마스코트로 받은 명예 계급입니다. 그래도 사육사 말로는 이 펭귄에게 경례하는 군인들이 있다고 해요. 장난일 때가 많지만요.\n\n이 펭귄과 마주친다면 경례하시겠어요?\n\n※ 2027년 1월 기준입니다. 제복·별·금색 표는 실제 모양이 아닌 개략 그림이에요.\n\n이런 황당한 실화는 채널에 더 있어요.",
+  "insta": "펭귄이 나보다 계급이 높다? 🐧\n\n눈앞에 이 펭귄이 온다면 경례\n1 한다: 소장인 데다 기사 작위까지 있다\n2 안 한다: 명예 계급이고 펭귄이다\n\n영상 중간에 반전도 하나 있어요. 여러분은 몇 번인가요?\n\n이런 황당한 실화는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 This penguin is a Major General. Would you salute: 1 yes or 2 no? English subtitles included.",
+  "question": "💬 이 펭귄에게 경례 1 한다 2 안 한다, 여러분은 몇 번인가요?"
+ },
+ "tr": {
+  "장군 펭귄": "General Penguin",
+  "펭귄이 나보다 계급이 높다?": "Does a penguin outrank me?",
+  "한다": "Salute",
+  "안 한다": "No way",
+  "영국의 한 동물원 군대가 펭귄 입양": "UK zoo: an army adopts one",
+  "노르웨이 근위병": "Norwegian guard",
+  "임금펭귄": "King penguin",
+  "상병": "Corporal",
+  "명예 대령": "Hon. Colonel",
+  "기사 작위": "Knighthood",
+  "준장": "Brigadier",
+  "소장": "Maj. General",
+  "지금 계급은 소장 육군에서 세 번째": "Third-highest army rank",
+  "이런 황당한 실화는 프로필에": "More wild true stories: profile",
+  "군인들 앞을 지나며 직접 사열한다": "It inspects the troops itself",
+  "꿀꺽": "GULP",
+  "1982년 그 펭귄이 아직도 살아 있다?": "Still the same penguin?",
+  "지금은 3대째 계급도 물려받는다": "Third one. Rank is inherited",
+  "1대": "1st",
+  "2대": "2nd",
+  "3대": "3rd",
+  "그럼 부대도 지휘? 맡은 일은 마스코트": "In command? No, a mascot",
+  "명예로 받은 계급": "An honorary rank",
+  "그래도 만나면 경례하는 군인들": "Still, some soldiers salute",
+  "장난 반으로 할 때가 많다": "Often half in jest",
+  "소장님이잖아!": "He's a general!",
+  "펭귄이잖아!": "He's a penguin!",
+  "이 펭귄에게 경례 여러분이라면?": "Would you salute it?"
+ }
+}
