@@ -1,0 +1,208 @@
+{
+ "id": "MD168",
+ "series": "군대 공감",
+ "sub": "군대 버거",
+ "title": "햄버거에 딸기잼을 바른다고? 1 바른다 2 안 바른다",
+ "format": "픽셀 v3",
+ "script": "mil/px_md168.py",
+ "dur": 34.2,
+ "thumb": {
+  "lines": [
+   "햄버거에",
+   "딸기잼을?"
+  ],
+  "hl": "딸기잼을?",
+  "t": -1,
+  "en": "Jam on a burger?"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.4
+   ],
+   "caption": "군대 빵식에 딸려 나오던 딸기잼",
+   "hl": "딸기잼",
+   "en": "The jam from army bun day",
+   "enhl": "jam"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.4,
+    6.0
+   ],
+   "caption": "뚜껑 덮기 전, 잼부터 쓱쓱",
+   "hl": "잼부터",
+   "en": "Jam first, then the bun",
+   "enhl": "Jam first"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.0,
+    8.6
+   ],
+   "caption": "달고 짠맛이 한입에 온다",
+   "hl": "달고 짠맛",
+   "en": "Sweet and salty in one bite",
+   "enhl": "Sweet and salty"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    8.6,
+    11.2
+   ],
+   "caption": "쭉 늘어나는 치즈, 잼은 필요 없다",
+   "hl": "잼은 필요 없다",
+   "en": "Melty cheese. No jam needed",
+   "enhl": "No jam needed"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    11.2,
+    13.8
+   ],
+   "caption": "딸기잼은 그냥 빵에 바르면 된다",
+   "hl": "그냥 빵에",
+   "en": "Save the jam for plain bread",
+   "enhl": "plain bread"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    13.8,
+    15.9
+   ],
+   "caption": "스웨덴은 미트볼에 링곤베리잼",
+   "hl": "링곤베리잼",
+   "en": "Sweden: meatballs + lingonberry",
+   "enhl": "lingonberry"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    15.9,
+    17.8
+   ],
+   "caption": "라즈베리잼을 곁들이는 집도 있다",
+   "hl": "라즈베리잼",
+   "en": "Some add raspberry jam",
+   "enhl": "raspberry jam"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    17.8,
+    20.7
+   ],
+   "caption": "설탕과 소금을 물에 풀어 봤다",
+   "hl": "설탕과 소금",
+   "en": "Sugar and salt, mixed in water",
+   "enhl": "Sugar and salt"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    20.7,
+    23.0
+   ],
+   "caption": "단맛은 뚜렷이 줄지 않았다",
+   "hl": "단맛은",
+   "en": "Sweetness held its ground",
+   "enhl": "Sweetness"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    23.0,
+    25.2
+   ],
+   "caption": "버거에서는 어떨까? 여기서 갈린다",
+   "hl": "여기서 갈린다",
+   "en": "What about burgers? We split",
+   "enhl": "We split"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    25.2,
+    28.0
+   ],
+   "caption": "잼이 짠맛을 잡아 준다는 쪽",
+   "hl": "잡아 준다",
+   "en": "Team jam: it tames the salt",
+   "enhl": "tames the salt"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    28.0,
+    30.8
+   ],
+   "caption": "고기 맛을 가리지 말라는 쪽",
+   "hl": "가리지 말라",
+   "en": "Team no jam: let the meat shine",
+   "enhl": "let the meat shine"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    30.8,
+    34.2
+   ],
+   "caption": "딸기잼 버거, 1번? 2번?",
+   "hl": "1번? 2번?",
+   "en": "Jam on a burger: 1 or 2?",
+   "enhl": "1 or 2?"
+  }
+ ],
+ "sources": [
+  "Green 외(2010) Physiology & Behavior https://pmc.ncbi.nlm.nih.gov/articles/PMC2975745 — 세기를 비슷하게 맞춘 설탕물과 소금물을 섞으면 설탕이 짠맛 평가를 82.6% 줄임, 단맛은 두 가지 맛 섞음에서 뚜렷하게 줄지 않음, 다른 농도·음식으로 일반화하기 어렵다고 저자가 밝힘",
+  "Hamajima(1969) 일본가정학회지 https://www.jstage.jst.go.jp/article/jhej1951/20/1/20_1_19/_article/-char/en — 설탕을 더하면 소금의 짠맛이 줄어듦",
+  "Visit Sweden https://visitsweden.com/what-to-do/food-drink/recipes/traditional-swedish-meatballs-recipe · Saveur — 스웨덴 미트볼에는 링곤베리잼을 곁들임",
+  "Taste of Home https://www.tasteofhome.com/recipes/monte-cristo-sandwiches/ · Cook's Country — 튀기듯 부친 햄 치즈 샌드위치(몬테크리스토)에 라즈베리잼",
+  "위키트리 1159941 · 인사이트 170481 · 이투데이 1947097 — 군 빵식에 딸기잼이 함께 나오고 빵에 발라 먹음"
+ ],
+ "verified": "2027-01-02 원문 직접 확인. 짠맛 감소 82.6%('약 83%')·단맛은 뚜렷이 줄지 않음=Green 2010 본문, 짠맛이 줄어드는 방향=Hamajima 1969와 일치. 실험은 세기를 맞춘 물맛 실험이라 화면과 글에서 버거의 답이 아니라고 밝힘. 스웨덴 미트볼+링곤베리잼=Visit Sweden·Saveur, 몬테크리스토+라즈베리잼=Taste of Home·Cook's Country, 군 빵식 딸기잼=언론 3곳. 뺀 것: 군대 햄버거 도입 연도(1982년과 1980년대 중후반으로 엇갈림), 소금이 단맛을 키운다는 말(조건에 따라 다름), 급식 평가·식단표·상표. 어느 쪽이 맛있는지는 정하지 않음",
+ "note": "실험은 설탕물과 소금물을 섞은 결과로 햄버거 맛을 잰 것이 아닙니다. 식당과 버거는 개략 그림이고 특정 부대·상품과 관계없습니다.",
+ "tags": [
+  "#밀리도트",
+  "#군대버거",
+  "#군대공감",
+  "#burger",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "햄버거에 딸기잼을 바른다고? 군대 버거 논쟁 #shorts",
+  "body": "햄버거에 딸기잼을 바른다고요? 군대 빵식을 먹어 본 사람끼리도 여기서 갈립니다.\n\n바르는 쪽은 짭짤한 고기에 달콤한 잼이 더해지는 단짠을 꼽아요. 안 바르는 쪽은 고기랑 치즈면 충분하니 잼은 빵에나 바르라고 하고요.\n\n고기에 잼을 곁들이는 음식은 나라 밖에도 있습니다. 스웨덴은 미트볼에 링곤베리잼을, 미국은 튀기듯 부친 햄 치즈 샌드위치에 라즈베리잼을 내기도 해요.\n\n맛을 잰 실험도 있어요. 세기를 비슷하게 맞춘 설탕물과 소금물을 섞었더니 짠맛 느낌이 약 83% 줄었고 단맛은 뚜렷하게 줄지 않았습니다. 물로 한 실험이라 버거의 답은 아니에요.\n\n짠맛이 순해져서 좋다는 사람도, 그 맛있는 짠맛을 왜 숨기냐는 사람도 있겠죠. 여러분은 1 바른다, 2 안 바른다 중 어느 쪽인가요?\n\n※ 식당과 버거는 개략 그림이고 특정 부대나 상품과 관계없습니다.\n\n군대 궁금증은 채널에 더 있어요.",
+  "insta": "햄버거에 딸기잼을 바른다고? 🍔🍓\n\n1 바른다: 짭짤한 고기에 달콤한 잼, 단짠이지\n2 안 바른다: 고기랑 치즈면 충분하지\n\n스웨덴은 미트볼에도 잼을 곁들인대요.\n여러분은 몇 번인가요?\n\n군대 궁금증은 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Strawberry jam on an army burger? 1 yes or 2 no. English subtitles included.",
+  "question": "💬 군대 햄버거에 딸기잼, 1 바른다 2 안 바른다 중 몇 번이었나요?"
+ },
+ "tr": {
+  "군대 버거": "Army burger",
+  "햄버거에": "On a burger",
+  "햄버거에 딸기잼을 바른다고?": "Strawberry jam on a burger?",
+  "바른다": "Jam",
+  "안 바른다": "No jam",
+  "1 바른다: 빵 안쪽에 딸기잼을 듬뿍": "1 Jam: loads of it inside",
+  "짭짤한 고기에 달콤한 잼 한입!": "Salty meat meets sweet jam!",
+  "단짠": "Sweet + salty",
+  "2 안 바른다: 고기와 치즈면 충분하다": "2 No jam: meat and cheese",
+  "짭짤한 고기 맛 그대로가 좋다": "Savory meat, just as it is",
+  "고기에 잼이라니 군대에만 있을까?": "Jam with meat: only in the army?",
+  "스웨덴: 미트볼 + 잼": "Sweden: meatballs + jam",
+  "미국엔 튀긴 햄 치즈 샌드위치에 잼": "US: fried ham & cheese + jam",
+  "몬테크리스토 샌드위치": "Monte Cristo sandwich",
+  "단맛과 짠맛을 섞으면 누가 이길까?": "Sweet vs salty: who wins?",
+  "짠맛 느낌이 약 83% 줄어들었다": "Saltiness fell by about 83%",
+  "물에 섞은 실험이라 버거의 답은 아니다": "Water test, not a burger test",
+  "군대 궁금증은 프로필에 더 있다": "More army questions on profile",
+  "1 짠맛이 순해지니 그래서 잼이다!": "1 Milder salt? That's why jam!",
+  "2 그 맛있는 짠맛을 왜 숨기나?": "2 Why hide that tasty salt?",
+  "햄버거에 딸기잼 여러분 판정은?": "Jam on a burger? You decide"
+ }
+}
