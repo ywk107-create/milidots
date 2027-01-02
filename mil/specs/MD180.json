@@ -1,0 +1,171 @@
+{
+ "id": "MD180",
+ "series": "군대 실수담",
+ "sub": "아는 얼굴",
+ "title": "대대장을 부대 앞에서 막아 세웠다고?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md180.py",
+ "dur": 36.8,
+ "thumb": {
+  "lines": [
+   "대대장을",
+   "막아 세웠다고?"
+  ],
+  "hl": "막아 세웠다고?",
+  "t": 1.3,
+  "en": "I stopped my commander?!"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.2
+   ],
+   "caption": "대대장을 부대 앞에서 막아 세웠다고?",
+   "hl": "막아 세웠다고?",
+   "en": "I stopped my own commander?!",
+   "enhl": "stopped"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.2,
+    6.2
+   ],
+   "caption": "안개 낀 새벽, 누가 이쪽으로 뛰어온다",
+   "hl": "누가",
+   "en": "Foggy dawn. Someone runs up",
+   "enhl": "Someone"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.2,
+    9.1
+   ],
+   "caption": "어? 매일 보던 그 얼굴인데?",
+   "hl": "그 얼굴",
+   "en": "Wait... I know that face!",
+   "enhl": "that face"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    9.1,
+    13.3
+   ],
+   "caption": "1 규칙대로 세운다 2 얼굴 아니까 통과",
+   "hl": "1 규칙대로 세운다",
+   "en": "1 Stop by the rules 2 Let pass",
+   "enhl": "1 Stop by the rules"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    13.3,
+    17.3
+   ],
+   "caption": "1 얼굴만 믿었는데 닮은 사람이면?",
+   "hl": "닮은 사람",
+   "en": "1 What if it's a lookalike?",
+   "enhl": "a lookalike"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    17.3,
+    21.3
+   ],
+   "caption": "2 매일 아침 인사하는데 또 확인해?",
+   "hl": "또 확인해?",
+   "en": "2 We say hi daily. Check again?",
+   "enhl": "Check again?"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    21.3,
+    24.4
+   ],
+   "caption": "그런데 운동복이라 보여 줄 게 없다",
+   "hl": "보여 줄 게 없다",
+   "en": "Tracksuit on, nothing to show",
+   "enhl": "nothing to show"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    24.4,
+    27.7
+   ],
+   "caption": "고민하는 사이 뒤에 줄까지 생겼다",
+   "hl": "줄까지",
+   "en": "While I froze, a line formed",
+   "enhl": "a line"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    27.7,
+    31.3
+   ],
+   "caption": "칭찬일까 꾸중일까, 표정을 못 읽겠다",
+   "hl": "표정을 못 읽겠다",
+   "en": "Praise or trouble? I can't tell",
+   "enhl": "I can't tell"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    31.3,
+    36.8
+   ],
+   "caption": "나라면? 1 세운다 2 통과",
+   "hl": "1 세운다 2 통과",
+   "en": "Your call? 1 Stop 2 Let pass",
+   "enhl": "1 Stop 2 Let pass"
+  }
+ ],
+ "sources": [
+  "에펨코리아 게시글 5885224069번 (상황만 참고해 새로 각색)",
+  "굿개그 게시글 93868번 (상황만 참고해 새로 각색)"
+ ],
+ "verified": "2027-01-03 두 글을 열어 상황과 댓글 의견이 갈리는 것을 확인(글의 진위는 확인 불가). 커뮤니티 경험담에서 '아는 얼굴을 규칙대로 막아 세운다'는 상황만 가져와 새로 각색. 사실 확인이 불가능한 이야기라 실제 사건처럼 단정하지 않고 화면 칩·고정댓글·설명에 각색이라고 밝힘. 운동복·빈 주머니·뒤에 생긴 줄·닮은 사람은 모두 지어낸 장면. 숫자·제도 설명 없음. 확인 절차·암구호·근무 인원·초소·무기·계급 표지는 넣지 않음. 대대장의 반응과 승자는 정하지 않음",
+ "note": "나라면? 1 규칙대로 세운다 2 얼굴 아니까 통과 · Your call: 1 stop by the rules 2 let pass\n번호와 함께, 아는 얼굴인데 모른 척 확인해야 했던 민망한 순간도 한 줄 남겨 주세요. 부대 이름과 실명은 빼 주세요. 이 영상은 경험담을 바탕으로 각색한 이야기예요.",
+ "tags": [
+  "#밀리도트",
+  "#군대썰",
+  "#군대공감",
+  "#armylife",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "대대장을 부대 앞에서 막아 세웠다고? 나라면 1 세운다 2 통과 #shorts",
+  "body": "나라면 어떻게 할까요? 1 규칙대로 세운다, 2 얼굴 아니까 통과.\n\n안개 낀 새벽, 누가 이쪽으로 뛰어옵니다. 가까이서 보니 매일 보던 그 얼굴. 운동복 차림의 대대장님이에요.\n\n1번 생각은 이렇습니다. 얼굴만 믿었는데 닮은 사람이면?\n2번 생각도 만만치 않아요. 매일 아침 인사하는 얼굴을 또 확인해?\n\n그런데 운동복 주머니는 텅 비어 있고, 고민하는 사이 뒤에는 줄까지 생겼습니다. 대대장님 표정은 칭찬인지 꾸중인지 도무지 모르겠고요.\n\n정답은 정하지 않았습니다. 여러분 판정을 댓글로 남겨 주세요.\n\n※ 경험담을 바탕으로 각색한 이야기입니다. 실제 부대나 인물, 근무 방법과는 관계가 없어요.\n\n진땀 나는 군대 이야기는 채널에 더 있어요.",
+  "insta": "나라면 대대장을 막아 세운다? 🖐️\n\n1 규칙대로 세운다\n2 얼굴 아니까 통과\n\n번호와 함께 여러분이 겪은 가장 민망한 '아는 얼굴' 순간도 남겨 주세요. 부대 이름은 빼고요.\n\n경험담을 바탕으로 각색했어요. 진땀 나는 군대 이야기는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 You know his face. He's your commander. 1 stop him by the rules or 2 let him pass? English subtitles included.",
+  "question": "💬 나라면? 1 규칙대로 세운다 2 얼굴 아니까 통과. 아는 얼굴 앞에서 가장 민망했던 순간은 언제였나요?"
+ },
+ "tr": {
+  "아는 얼굴": "Awkward duty",
+  "부대 앞에서 대대장을 막았다고?": "I stopped my commander?!",
+  "안개 낀 새벽 누가 뛰어온다": "Foggy dawn: someone's coming",
+  "경험담을 바탕으로 각색": "Adapted from real-life stories",
+  "잠깐, 저 얼굴 대대장님이다!": "Hold on. It's the commander!",
+  "가까이 오는데 어디서 봤더라?": "Closer... where have I seen him?",
+  "내 머릿속에서 둘이 싸운다": "Two of me are arguing",
+  "세운다": "Stop",
+  "통과": "Let pass",
+  "1번 · 세운다 얼굴만 믿어도 돼?": "1 Stop: is a face enough?",
+  "1번 · 세운다 닮은 사람이면?": "1 Stop: what if he's a double?",
+  "2번 · 통과 매일 보는 얼굴인데?": "2 Pass: I see him every day",
+  "2번 · 통과 눈이 와도 그 얼굴": "2 Pass: snow or shine, same face",
+  "그럼 보여 줄 게 있긴 할까?": "Does he have anything to show?",
+  "그런데 운동복 주머니가 텅 비었다": "Tracksuit. Empty pockets.",
+  "고민하는 사이 뒤에 줄이 생겼다": "Meanwhile, a line formed",
+  "진땀 나는 군대 이야기는 프로필에": "More sweaty army tales: profile",
+  "어색한 몇 초 표정을 못 읽겠다": "Awkward. I can't read his face",
+  "칭찬일까 꾸중일까?": "Praise? Or trouble?",
+  "나라면 그때 여러분 판정은?": "What's your call?"
+ }
+}
