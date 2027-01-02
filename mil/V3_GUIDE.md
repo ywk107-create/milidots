@@ -25,6 +25,9 @@
 - [ ] **후킹(최우선)**: 첫 1초 그림만 보고도 "어? 왜?"가 생기나. 정지 그림을 순서대로 놓고 장면마다 "여기서 넘길 이유가 있나?". 답이 다 나온 뒤 설명만 남는 구간이 없나
 - [ ] 주인공이 한눈에 무엇인지 보인다. 뭉툭하거나 다른 물건으로 오해되지 않는다. 화면 너비 70~90%
 - [ ] 얼굴·눈·핵심이 간판(y 104~188)·자막(y 486~512)·화면 끝에 잘리지 않는다
+- [ ] 표정이 보이는 확대 장면이 2번 이상이고 표정이 서로 다르다. 자막을 가려도 기분이 읽힌다
+- [ ] 이어진 장면끼리 거리·눈높이가 다르다. 정면 중간 거리가 절반 이하다
+- [ ] 빛이 시간·장소와 맞는다(밤이 낮처럼 밝지 않다). 장면마다 분위기가 다르다
 - [ ] 빛 번짐이 네모나게 잘리지 않는다
 - [ ] 화면 끝에 빈틈이 없다(카메라가 가장 많이 움직인 순간도)
 - [ ] 간판 글자가 카드 안에 있다. 라벨끼리, 라벨과 얼굴이 겹치지 않는다
@@ -97,6 +100,8 @@
 - 옷: `top bot boot hand hat hatc`에 색 이름. `hat`: cap helm bucket beanie bun hair jump. 추가 키 `size` `headk` `nape`(뒷모습 -.19) `face="none"`(그날의 기록) `cargo=False`
 - 장구: belt vest pack daypack harness goggle scarf chute reserve
 - 반환값: `hl hr head top chest pel kneL ankL elbL …`(점), `Mc Mh`(몸통·머리 행렬), `U`(크기). 손에 든 물건은 `hl hr`에, 모자는 `Mh`에, 옷 장식은 `Mc`에 붙인다. 절대 좌표로 놓으면 손과 어긋난다
+- **표정**: `from assets_px_face import face` → 사람을 `face="none"`으로 만들고 `face(q, "sleep|sleepy|shock|glare|tired|sad|smug")`. 눈동자는 `look=(좌우, 위아래)`, 눈꺼풀·눈썹·입은 파일 맨 위 설명. 창살 그림자는 같은 파일의 `gobo(빛 방향, 자리)`
+- **밤**: `import px_night as N` → `N.scene(D, "a012", moon=(x, y, 반지름), soft=True)`, 빛줄기 `N.beam`. 밤 장면은 `px.limit`의 낮 톤을 거치면 밝아지니 `px_tone.day()`와 함께 쓰지 않는다
 - 정해진 점을 잡게: `assets_px_doll.reach(pose(…), M, hl=점, hr=점)`. 소총: `assets_px_doll.arm(q,"aim"|"up"|"back")`
 - 편 손·긴 팔·경례: `assets_px_salute`의 `palm` `arm`(기본 손은 `HID`로 숨기고 `cut=("hand0","hand1")`), 옷 위 덧옷은 `wear`
 
