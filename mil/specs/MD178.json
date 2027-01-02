@@ -1,0 +1,182 @@
+{
+ "id": "MD178",
+ "series": "군대 실수담",
+ "sub": "주머니 속 열쇠",
+ "title": "휴가 나왔는데 주머니에 무기고 열쇠가 있다고?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md178.py",
+ "dur": 34.8,
+ "thumb": {
+  "lines": [
+   "휴가 나왔는데",
+   "무기고 열쇠가?"
+  ],
+  "hl": "무기고 열쇠가?",
+  "t": 1.2,
+  "en": "Wait, why do I have this?"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.1
+   ],
+   "caption": "휴가 나왔는데 이 열쇠가 왜 나와?",
+   "hl": "이 열쇠가 왜",
+   "en": "On leave. Why is this key here?",
+   "enhl": "Why is this key here?"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.1,
+    6.1
+   ],
+   "caption": "같은 시각, 부대 전체가 이것만 찾는 중",
+   "hl": "이것만 찾는 중",
+   "en": "Meanwhile, all are hunting it",
+   "enhl": "all are hunting it"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.1,
+    9.4
+   ],
+   "caption": "나라면? 1 바로 전화 2 말없이 바로 복귀",
+   "hl": "1 바로 전화 2 말없이 바로 복귀",
+   "en": "You? 1 call now 2 just run back",
+   "enhl": "1 call now 2 just run back"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    9.4,
+    12.4
+   ],
+   "caption": "전화는 우는데 들은 사람이 없다",
+   "hl": "들은 사람이 없다",
+   "en": "It rings, but nobody hears it",
+   "enhl": "nobody hears it"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    12.4,
+    15.2
+   ],
+   "caption": "집 대신 부대로, 남은 건 전력 질주",
+   "hl": "전력 질주",
+   "en": "Back to base at full sprint",
+   "enhl": "full sprint"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    15.2,
+    18.4
+   ],
+   "caption": "열쇠를 들고 온 사람이 바로 범인이었다",
+   "hl": "바로 범인",
+   "en": "The one who found it... had it",
+   "enhl": "had it"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    18.4,
+    22.4
+   ],
+   "caption": "그런데 땀 닦으려고 수건을 꺼냈더니",
+   "hl": "수건을 꺼냈더니",
+   "en": "Then he pulled out his towel",
+   "enhl": "pulled out his towel"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    22.4,
+    25.4
+   ],
+   "caption": "찾던 사람도, 찾으러 온 사람도 같은 처지",
+   "hl": "같은 처지",
+   "en": "Both of them, in the same boat",
+   "enhl": "same boat"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    25.4,
+    29.5
+   ],
+   "caption": "그날 다들 자기 주머니부터 뒤집었다",
+   "hl": "자기 주머니부터",
+   "en": "So they all emptied pockets",
+   "enhl": "emptied pockets"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    29.5,
+    32.3
+   ],
+   "caption": "다시 떠난 휴가, 주머니가 또 묵직하다",
+   "hl": "또 묵직하다",
+   "en": "On leave again. Pocket's heavy",
+   "enhl": "Pocket's heavy"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.3,
+    34.8
+   ],
+   "caption": "여러분의 주머니 속 실수담은?",
+   "hl": "실수담",
+   "en": "What's your pocket blunder?",
+   "enhl": "pocket blunder"
+  }
+ ],
+ "sources": [
+  "클리앙 게시글 10119337번 (상황만 참고해 새로 각색)",
+  "루리웹 게시글 58145686번 (상황만 참고해 새로 각색)"
+ ],
+ "verified": "2027-01-03 커뮤니티 경험담에서 '물건을 주머니에 넣은 채 휴가를 나갔다'는 상황만 가져와 새로 각색. 실제 사건이라고 단정하지 않고 화면 칩과 고정댓글에 각색이라고 밝힘. 숫자·날짜·부대·인물 정보 없음. 열쇠 보관 자리·관리 절차·무기고·무기는 그리거나 적지 않음. 전화기·수건·리모컨 장면은 지어낸 이야기",
+ "note": "주머니에 열쇠가 있다면? 1 바로 전화 2 말없이 바로 복귀 · Key in your pocket? 1 call now 2 just run back\n여러분 주머니에서 나온 가장 황당한 물건도 적어 주세요. 경험담을 바탕으로 각색한 이야기입니다 · Adapted from real-life stories",
+ "tags": [
+  "#밀리도트",
+  "#군대썰",
+  "#휴가",
+  "#pixelart",
+  "#armylife"
+ ],
+ "post": {
+  "yt_title": "휴가 나왔는데 주머니에 무기고 열쇠가 있다고? #shorts",
+  "body": "휴가 버스에서 주머니에 손을 넣었는데 낯선 열쇠가 잡힙니다. 같은 시각 부대에서는 다들 그 열쇠를 찾고 있어요.\n\n전화를 걸어도 받는 사람이 없어서 결국 왔던 길을 그대로 뛰어 돌아갑니다. 그런데 제일 열심히 찾던 사람의 주머니에서도 열쇠가 하나 더 나옵니다.\n\n여러분이라면 1 바로 전화, 2 말없이 바로 복귀 중 어느 쪽인가요?\n\n※ 경험담을 바탕으로 각색한 이야기입니다. 실제 부대나 인물과는 관계없어요.",
+  "insta": "휴가 나왔는데 주머니에서 무기고 열쇠가 나오면?\n\n1 바로 전화\n2 말없이 바로 복귀\n\n열쇠보다 더 황당한 물건도 나옵니다. 끝까지 보면 남의 일 같지 않을 거예요.\n\n경험담을 바탕으로 각색했습니다. 웃픈 군대 이야기는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 You're on leave, and the armory key is in your pocket. 1 call now or 2 just run back? English subtitles included.",
+  "question": "💬 여러분 주머니에서 나온 가장 황당한 물건은 뭐였나요?"
+ },
+ "tr": {
+  "주머니 속 열쇠": "Pocket key",
+  "휴가 나왔는데 무기고 열쇠가?": "On leave with the armory key?",
+  "경험담을 바탕으로 각색": "Adapted from real stories",
+  "같은 시각 부대는 발칵 뒤집혔다": "Back at base: total chaos",
+  "여러분이라면 1? 2?": "What would you do?",
+  "전화": "Call",
+  "복귀": "Go back",
+  "1번 전화! 그런데 안 받는다": "1 Call! No one answers",
+  "열쇠 찾느라 전화기를 묻었다": "They buried the phone",
+  "그럼 2번! 휴가를 거꾸로": "Then 2! Leave in reverse",
+  "헉헉… 잠깐만요!": "Huff... wait!",
+  "찾았습니다! 제 주머니에서…": "Found it! In my pocket...",
+  "제일 열심히 같이 찾던 사람": "The one who searched hardest",
+  "어? 열쇠가 또 있다": "Huh? Another key",
+  "둘 다 주머니에 둘 다 몰랐다": "Both had one. Neither knew",
+  "설마 나도? 주머니 총조사": "Me too? Pocket check!",
+  "두 달 전 사라진 리모컨도 나왔다": "Even the long-lost remote",
+  "웃픈 군대 이야기는 프로필에": "More army blunders: profile",
+  "다시 휴가! 이번엔 완벽…": "On leave again! Perfect...",
+  "내 주머니에서 나온 황당한 물건은?": "Weirdest thing in your pocket?"
+ }
+}
