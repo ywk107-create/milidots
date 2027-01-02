@@ -1,0 +1,189 @@
+{
+ "id": "MD177",
+ "series": "황당한 실화",
+ "sub": "전쟁터로 간 택시",
+ "title": "택시 타고 전쟁터에 갔다고?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md177.py",
+ "dur": 36.6,
+ "thumb": {
+  "lines": [
+   "택시 타고",
+   "전쟁터에?!"
+  ],
+  "hl": "전쟁터",
+  "t": 0.5,
+  "en": "A taxi ride to WAR?!"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.2
+   ],
+   "caption": "택시를 타고 전쟁터로 간 병사들?",
+   "hl": "택시",
+   "en": "Soldiers took a taxi to war?!",
+   "enhl": "taxi"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.2,
+    6.1
+   ],
+   "caption": "미터기가 돈다. 이 요금은 누가 내지?",
+   "hl": "요금",
+   "en": "The meter runs. Who pays?",
+   "enhl": "Who pays?"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.1,
+    9.3
+   ],
+   "caption": "1914년 파리, 길 위의 택시를 세웠다",
+   "hl": "택시를 세웠다",
+   "en": "Paris, 1914: police stop taxis",
+   "enhl": "stop taxis"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    9.3,
+    12.5
+   ],
+   "caption": "그날 밤 모인 택시가 약 630대",
+   "hl": "약 630대",
+   "en": "About 630 taxis that night",
+   "enhl": "About 630"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    12.5,
+    15.9
+   ],
+   "caption": "한 대에 병사 4~5명이 끼어 탔다",
+   "hl": "4~5명",
+   "en": "4 or 5 soldiers in each cab",
+   "enhl": "4 or 5"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    15.9,
+    18.8
+   ],
+   "caption": "밤길을 덜컹덜컹, 전선 근처까지 갔다",
+   "hl": "밤길",
+   "en": "By night, nearly to the front",
+   "enhl": "By night"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    18.8,
+    20.3
+   ],
+   "caption": "그럼 택시가 전투를 뒤집었을까?",
+   "hl": "전투를 뒤집었을까?",
+   "en": "So did taxis win the battle?",
+   "enhl": "win the battle?"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    20.3,
+    22.6
+   ],
+   "caption": "아니다. 병사 대부분은 기차로 갔다",
+   "hl": "기차",
+   "en": "No. Most soldiers went by train",
+   "enhl": "by train"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    22.6,
+    26.2
+   ],
+   "caption": "그래도 요금은 나왔다. 약 7만 프랑",
+   "hl": "약 7만 프랑",
+   "en": "The fare? About 70,000 francs",
+   "enhl": "70,000 francs"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    26.2,
+    30.5
+   ],
+   "caption": "그런데 기사 몫은 평균 27%였다",
+   "hl": "27%",
+   "en": "Drivers got about 27% of it",
+   "enhl": "27%"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    30.5,
+    36.6
+   ],
+   "caption": "전쟁터 가는 손님, 요금은 몇 번?",
+   "hl": "몇 번",
+   "en": "Would you charge the soldiers?",
+   "enhl": "charge"
+  }
+ ],
+ "sources": [
+  "프랑스 군사박물관, Marne taxi https://www.musee-armee.fr/en/collections/museum-treasures/marne-taxi.html — 1914년 9월 6일 경찰과 공화국 근위대가 거리의 택시를 징발, 밤 10시 앵발리드 광장에 모임. 모두 630대가 파리를 가로질러 병사를 태우러 감. 차의 높이·너비·길이, 크랭크 시동, 3단에서 시속 35km, 랜턴 2개, 빨간 차체",
+  "프랑스 군사박물관 교육 자료(PDF 2건, MA_fiche-objet-taxi-marne·FicheObjet_TaxiVF) — 한 대에 4~5명, 낭퇴유르오두앵 쪽에서 내림. 택시의 역할은 매우 부차적이었고 병력 대부분은 철도로 이동",
+  "Google Arts & Culture(프랑스 군사박물관), The Marne Taxi https://artsandculture.google.com/story/the-marne-taxi-musee-de-l-armee/igWxURTsctPeog?hl=en — 약 630대, 군이 70,012프랑 지급, 대부분은 기차로 이동",
+  "Motorpasión https://www.motorpasion.com/clasicos/increible-historia-taxis-marne-600-taxistas-franceses-que-movieron-al-ejercito-primera-guerra-mundial-crearon-uber-saberlo — 미터기를 켠 일반 운행처럼 계산해 약 7만 프랑, 기사 몫은 평균 27%(역사학자 장이브 르 나우르)",
+  "Sortiraparis, 마른의 택시 — 전쟁부가 택시 회사들에 70,102프랑 지급, 630대, 9월 6~7일 밤, 전투를 결정짓지는 않음",
+  "프랑스어 위키백과, Taxis de la Marne — 기사 몫 27%, 병력은 거의 전부 기차로 이동(대조용)"
+ ],
+ "verified": "2027-01-02 원문 직접 확인. 630대·4~5명·시속 35km는 박물관 자료, 금액은 70,012와 70,102로 갈려 '약 7만 프랑'으로 씀. 27%는 역사학자 설명(두 곳)이라 화면에 밝힘. 병사 총수는 자료마다 달라 빼고, 뒷불만 켰다는 이야기는 한 곳뿐이라 뺌. 기관차·거리·광장·마을은 개략 그림이고 국기·번호판·차 회사 표지는 그리지 않음. 영수증과 미터기 숫자, 기사와 병사의 표정은 지어낸 연출.",
+ "note": "내가 전쟁터로 가는 택시 기사라면, 요금은 1 받는다 2 안 받는다, 몇 번인가요? · Driving soldiers to war: 1 charge 2 free ride?\n금액은 자료에 따라 70,012프랑과 70,102프랑으로 갈려서 '약 7만 프랑'으로 적었어요. 27%는 역사학자가 설명한 평균값입니다. 택시가 나른 병사는 전체의 작은 일부였고, 영수증과 표정은 지어낸 그림이에요.",
+ "tags": [
+  "#밀리도트",
+  "#황당한실화",
+  "#세계사",
+  "#history",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "택시 타고 전쟁터에 갔다고? 내가 기사라면 요금은? #shorts",
+  "body": "전쟁터로 가는 병사가 택시에 탔습니다. 내가 기사라면 요금은 어떻게 할까요? 1 받는다, 2 안 받는다.\n\n1914년 9월 6일 파리. 경찰이 길에서 택시를 세우기 시작했습니다. 병사를 전선 가까이 보낼 차가 급했거든요. 그렇게 모인 택시가 약 630대였습니다.\n\n한 대에 병사 네다섯 명이 끼어 탔고, 3단까지 넣어도 시속 35km쯤 나오는 차로 밤길을 달렸습니다.\n\n그럼 이 택시들이 전투를 뒤집었을까요? 그건 아닙니다. 병사 대부분은 기차로 갔고, 택시가 맡은 몫은 아주 작았어요.\n\n더 뜻밖인 건 요금입니다. 정말로 계산해서 줬어요. 모두 합쳐 약 7만 프랑. 그런데 역사학자의 설명으로는 기사 손에 들어간 몫이 평균 27%였다고 합니다.\n\n여러분이라면 그날 밤 미터기를 켰을까요?\n\n※ 금액은 자료마다 70,012프랑과 70,102프랑으로 조금 다릅니다. 영수증과 표정은 지어낸 그림입니다.\n\n엥 싶은 진짜 이야기는 채널에 더 있어요.",
+  "insta": "택시 타고 전쟁터에 갔다고? 🚕\n\n내가 택시 기사라면 요금은?\n1 받는다\n2 안 받는다\n\n번호와 이유를 한 줄로 남겨 주세요.\n\n엥 싶은 실화는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Soldiers took taxis to war in 1914. You're the driver: 1 charge them or 2 free ride? English subtitles included.",
+  "question": "💬 전쟁터로 가는 병사가 탔다면 요금은 1 받는다 2 안 받는다, 몇 번인가요? 이유도 궁금해요."
+ },
+ "tr": {
+  "황당한 실화": "True story",
+  "전쟁터로 간 택시": "Taxi to war",
+  "택시를 타고 전쟁터에 갔다고?": "A taxi ride... to WAR?!",
+  "그럼 이 요금은 누가 냈을까?": "So who paid the fare?",
+  "1914년 9월 6일 택시를 몽땅 세웠다": "6 Sept 1914: taxis, halt!",
+  "전선으로 보낼 차가 급했다": "The front needed cars, fast",
+  "밤 10시, 파리 택시 약 630대": "10 p.m., Paris: ~630 taxis",
+  "그림은 그중 일부": "Only some are shown",
+  "한 대에 병사 4~5명이 꾸역꾸역": "4-5 soldiers squeezed in",
+  "3단까지 넣어도 시속 35km쯤": "Top gear: about 35 km/h",
+  "이 택시들이 전투를 뒤집었다?": "Did these taxis win it?",
+  "사실 대부분은 기차로 갔다!": "Most went by train!",
+  "택시의 몫은 아주 작았다": "Taxis played a tiny part",
+  "그런데 요금은 진짜 냈다!": "But they really paid!",
+  "영수증이 무려 약 7만 프랑": "The bill: ~70,000 francs",
+  "군이 낸 돈": "Paid by the army",
+  "그중 기사 몫은 평균 27%": "Driver's share: 27% avg.",
+  "역사학자의 설명": "Says a historian",
+  "100개 중에 내 건 27개…?": "27 coins out of 100...?",
+  "엥 싶은 실화는 프로필에": "More odd history on profile",
+  "내가 택시 기사라면 요금을 받는다?": "You're the driver. Charge?",
+  "받는다": "Charge",
+  "공짜": "Free"
+ }
+}
