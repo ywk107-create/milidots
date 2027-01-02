@@ -1,0 +1,184 @@
+{
+ "id": "MD170",
+ "series": "군대 공감 원리",
+ "sub": "재입대 꿈",
+ "title": "전역했는데 또 입대하라고?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md170.py",
+ "dur": 34.2,
+ "thumb": {
+  "lines": [
+   "전역했는데",
+   "또 입대하라고?"
+  ],
+  "hl": "또 입대",
+  "t": 1.5,
+  "en": "Drafted again?!"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.3
+   ],
+   "caption": "전역했는데 또 입대하라고?",
+   "hl": "또 입대",
+   "en": "I got out. Drafted again?!",
+   "enhl": "Drafted again?!"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.3,
+    6.7
+   ],
+   "caption": "다녀왔다고 해도 보급품이 또 쌓인다",
+   "hl": "또 쌓인다",
+   "en": "I already served! Gear piles up",
+   "enhl": "Gear piles up"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.7,
+    9.4
+   ],
+   "caption": "휴, 꿈이었다. 그런데 다시 눈을 감으면",
+   "hl": "꿈이었다",
+   "en": "Just a dream! Then I doze off",
+   "enhl": "Just a dream!"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    9.4,
+    13.8
+   ],
+   "caption": "이번엔 뜯어도 뜯어도 전역 하루 전",
+   "hl": "전역 하루 전",
+   "en": "Now it's always one day to go",
+   "enhl": "always one day to go"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    13.8,
+    16.3
+   ],
+   "caption": "군 복무를 마친 290명에게 물었다",
+   "hl": "290명",
+   "en": "Survey of 290 ex-conscripts",
+   "enhl": "290 ex-conscripts"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    16.3,
+    18.4
+   ],
+   "caption": "군대 꿈 꾼 이 59.7%가 또 불려 갔다",
+   "hl": "59.7%",
+   "en": "Army dreamers: 59.7% recalled",
+   "enhl": "59.7% recalled"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    18.4,
+    21.8
+   ],
+   "caption": "이미 붙은 시험을 또 치는 꿈과 닮았다",
+   "hl": "또 치는 꿈",
+   "en": "Like retaking a test you passed",
+   "enhl": "a test you passed"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    21.8,
+    24.2
+   ],
+   "caption": "프로이트는 시험 꿈을 위로라고 풀었다",
+   "hl": "위로",
+   "en": "Freud: exam dreams are comfort",
+   "enhl": "comfort"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    24.2,
+    26.2
+   ],
+   "caption": "하나의 해석일 뿐, 정답은 아직 없다",
+   "hl": "정답은 아직 없다",
+   "en": "Just a theory. No final answer",
+   "enhl": "No final answer"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    26.2,
+    30.2
+   ],
+   "caption": "하나는 처음부터 다시, 하나는 끝이 없다",
+   "hl": "끝이 없다",
+   "en": "One restarts, one never ends",
+   "enhl": "never ends"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    30.2,
+    34.2
+   ],
+   "caption": "더 무서운 꿈은 몇 번?",
+   "hl": "더 무서운 꿈은",
+   "en": "Which dream is scarier, 1 or 2?",
+   "enhl": "scarier"
+  }
+ ],
+ "sources": [
+  "Danışman M, Demirci SC, Aydın S 외(2026), Re-drafting into military service in dreams, International Journal of Dream Research 19(1):165-172 https://doi.org/10.11588/ijodr.2026.1.115117 (초록은 OpenAlex 등록본으로 확인) — 튀르키예에서 의무 복무를 마친 성인 290명 온라인 설문. 60.7%가 군대 관련 꿈, 그중 59.7%가 다시 불려 가는 꿈. 꿈속에서는 불안·무력감, 깬 뒤에는 안도. 복무를 힘들었다고 느낄수록 더 꾸었고 복무 기간은 유의한 예측 요인이 아님",
+  "Danışman M(2025), Being Recalled Years Later, Psikiyatride Güncel Yaklaşımlar 17(Suppl 1):1-3 https://dergipark.org.tr/tr/download/article-file/4902961 — 이미 마친 복무에 다시 불려 가는 꿈의 이야기 모음(빠진 서류, 남은 복무 일수, 깨고 나서 큰 안도감). 이미 합격한 시험을 다시 치는 꿈과 짜임이 닮았다고 설명",
+  "Freud S, The Interpretation of Dreams(Brill 영역본) https://www.gutenberg.org/ebooks/66048 — 시험 꿈은 이미 합격한 시험이 나오며 '내일을 두려워 말라, 시험 전에도 두려워했지만 아무 일 없었다'는 위로라는 해석"
+ ],
+ "verified": "2027-01-02 원문 직접 확인. 290명·60.7%·59.7%=2026년 논문 초록(OpenAlex 등록본)과 학술지 2026년 4월호 목차, 시험 꿈과 닮음·남은 복무 일수 이야기=2025년 글 전문(PDF), 위로라는 해석=프로이트 영역본 본문(구텐베르크)과 2025년 글의 인용. 59.7%는 전체가 아니라 군대 꿈을 꾼 사람 가운데의 비율이라 화면에 그렇게 적음. 튀르키예 온라인 설문이라 한국 전역자의 비율로 쓰지 않음. 스무 명 그림은 12명·7명으로 반올림한 그림이라고 표시. 장면 속 두 꿈은 공감용으로 꾸민 장면. 뺀 것: 한국 전역자의 재입대 꿈 비율(믿을 통계 없음), 병·외상과 연결하는 말, 부모가 나오는 꿈과의 관계, 시험 꿈에 대한 프로이트의 다른 해석(자기 책망)",
+ "note": "290명 조사는 튀르키예에서 의무 복무를 마친 성인을 온라인으로 물은 2026년 논문이에요. 한국 전역자를 조사한 숫자는 아닙니다. 59.7%는 군대 꿈을 꾼 사람 가운데의 비율입니다. 거울과 달력은 재미로 그린 꿈 장면이에요.",
+ "tags": [
+  "#밀리도트",
+  "#재입대꿈",
+  "#군대공감",
+  "#armydream",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "전역했는데 또 입대하라고? 더 무서운 꿈은 1번 2번? #shorts",
+  "body": "둘 중 더 무서운 꿈은 몇 번인가요? 1 다시 입대하는 꿈, 2 전역 날이 안 오는 꿈.\n\n1번은 분명히 다녀왔는데 처음부터 다시 시작합니다. 아무리 말해도 보급품이 쌓여요. 2번은 달력을 뜯어도 뜯어도 전역 하루 전입니다.\n\n이 꿈을 진짜로 조사한 연구가 있어요. 튀르키예에서 의무 복무를 마친 290명에게 물었더니 60.7%가 군대 꿈을 꿨고, 그중 59.7%는 다시 불려 가는 꿈이었습니다. 복무 기간이 길었다고 더 꾸지는 않았어요. 힘들었다고 느낀 사람이 더 자주 꿨습니다.\n\n연구자는 이미 붙은 시험을 또 치는 꿈과 닮았다고 봤어요. 프로이트는 그런 시험 꿈을 '그때도 해냈잖아' 하는 위로로 풀었는데, 어디까지나 해석 하나일 뿐입니다. 왜 꾸는지 정답은 아직 없어요.\n\n다시 고른다면 몇 번이 더 무섭나요?\n\n※ 한국 전역자를 조사한 숫자는 아닙니다. 거울과 달력은 재미로 그린 꿈이에요.\n\n군대 공감은 채널에 더 있어요.",
+  "insta": "더 무서운 꿈은 몇 번인가요? 😱\n\n1 다녀왔는데 또 입대하는 꿈\n2 뜯어도 뜯어도 전역 하루 전인 꿈\n\n둘 다 꿔 봤다면 더 식은땀 났던 쪽으로 번호 하나만 남겨 주세요.\n\n웃픈 군대 이야기는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 The scarier army dream: 1 getting drafted again or 2 a discharge day that never comes? English subtitles included.",
+  "question": "💬 더 무서운 꿈은 1 다시 입대하는 꿈 2 전역 날이 안 오는 꿈, 몇 번인가요? 꿈에서 뭐라고 우겼는지도 궁금해요."
+ },
+ "tr": {
+  "재입대 꿈": "Army again",
+  "전역했는데 또 입대하라고?": "Discharged, drafted again?",
+  "1번 꿈: 다녀왔는데 전부 처음부터": "Dream 1: start all over",
+  "휴… 꿈이었다 진짜 전역했다": "Phew... I'm really out",
+  "스르르… 다시 잠들면?": "Dozing off again...",
+  "2번 꿈: 뜯고 또 뜯어도 내일이 안 온다": "Dream 2: no tomorrow",
+  "장째": "pages",
+  "군대 꿈을 꿔 봤다 290명 중 60.7%": "Had army dreams: 60.7%",
+  "그중 또 불려 갔다 59.7%": "Of those, recalled: 59.7%",
+  "튀르키예 논문": "Turkish study",
+  "20명으로 그림": "Shown as 20",
+  "이미 붙은 시험을 꿈에서 또 친다?": "Passed it. Taking it again?",
+  "흐물…": "DROOP",
+  "프로이트의 해석은 그때도 해냈잖아!": "Freud: you made it then!",
+  "그런데 이건 해석일 뿐 정답은 아직 없다": "One reading, not the answer",
+  "웃픈 군대 이야기는 프로필에": "More army tales on profile",
+  "1 또 입대하는 꿈 전부 처음부터": "1 Drafted again: start over",
+  "2 전역이 안 오는 꿈 끝이 안 보인다": "2 Never out: no end in sight",
+  "또 입대": "Redraft",
+  "안 끝남": "Never out",
+  "둘 중에 하나라면 더 무서운 꿈은?": "Which one scares you more?"
+ }
+}
