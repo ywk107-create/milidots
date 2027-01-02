@@ -1,6 +1,7 @@
 """웅장한 곡 3개 + 북 시각표(2027-01-02). '자랑스러운 실화'용. 화면을 북소리에 맞출 때는 mil/px_beat.py가 시각표를 읽는다
 python audio/epic.py → audio/bgm/{glory,surge,rise}.wav 와 같은 이름 .json(박자·북 치는 시각·세기·구간)
 glory = 금관·큰북 행진(산업·수출·비행) / surge = 대북·징, 우리 가락 다섯 음(명량·신기전) / rise = 벅차게 차오르는 느린 곡(구조·모금)
+첫 박부터 터지는 곡(사용자 요청 2027-01-02): blast = 빠르고 날카로운 돌격(140박) / charge = 대북 난타, 우리 가락(120박) / triumph = 밝은 승리 행진(100박). 중간에 숨을 고르고 한 번 더 터진다
 모두 칩튠 파형(사각파·삼각파·노이즈)만 쓴다. 휴대폰 스피커는 낮은 소리를 못 내므로 북마다 중간 높이 소리와 가죽 때리는 소리를 겹친다"""
 import json, os
 import numpy as np
@@ -30,7 +31,7 @@ def hall(x, wet=.2, sec=1.5):
     """넓은 공간 울림. 끝이 처음으로 이어지게 둥글게 더한다(되풀이해도 이음매가 없다)"""
     n = int(sec * SR); ir = soft(np.random.default_rng(5).normal(0, 1, n), 4) * dec(n, 7); ir /= np.sqrt((ir ** 2).sum()); return x + np.fft.irfft(np.fft.rfft(x) * np.fft.rfft(ir, len(x)), len(x)) * wet
 
-def epic(bpm, bars, root, prog, theme, top, plan, kit, major=False, korea=False):
+def epic(bpm, bars, root, prog, theme, top, plan, kit, major=False, korea=False, mix=(.30, .20, .20, .62), bright=False):
     """plan = 마디별 구간: o 첫 쾅 / q 조용한 시작 / b 쌓기 / r 숨 고르기(차오름) / d 터짐 / f 끝. prog = 마디별 (근음 차이, 3음 차이), theme·top = 마디별 [(음, 16분음표 길이)]"""
     st = 60 / bpm / 4; spb = int(round(st * 16 * SR)); N = spb * bars; at = lambda b, k=0: int(round((b * 16 + k) * st * SR)); ln = lambda k: int(k * st * SR)
     M, P, Q, D = (np.zeros(N) for _ in range(4)); hits = []; nb = nd = 0
@@ -71,8 +72,12 @@ def epic(bpm, bars, root, prog, theme, top, plan, kit, major=False, korea=False)
             for n_, l in L:
                 m = ln(l * .97); place(M, brass(n_, m) * .95, at(b, k)); pc = [c % 12 for c in (ch if not korea else [r, r + 7, r + 5])]; lo = next(j for j in range(n_ - 3, n_ - 13, -1) if j % 12 in pc); place(M, brass(lo, m) * .6, at(b, k)); nd > 4 and place(M, soft(pulse(midi(n_ + 12), m, .125), 3) * env(m, a=.02, d=.2, s=.4, r=.06) * .22, at(b, k)); k += l
             for k in (0, 6, 8): m = ln(2); place(P, sum(brass(c - 12 if c - 12 > 40 else c, m, .5) for c in ch[::2]) * .5, at(b, k))
-    x = hall(M, .30) * .30 + hall(P, .25) * .20 + Q * .20 + hall(D, .16, 1.1) * .62
+    x = hall(M, .30) * mix[0] + hall(P, .25) * mix[1] + Q * mix[2] + hall(D, .16, 1.1) * mix[3]   # 가락·화음·낮은 줄·북
+    if bright:                                                                                          # 휴대폰 스피커용 균형: 아주 낮은 소리는 줄이고 금관·가죽 소리를 앞으로
+        F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); u = lambda a, b: np.clip(np.log(np.maximum(f, 1) / a) / np.log(b / a), 0, 1); F *= (.78 + .22 * u(60, 220)) * (1 + .3 * u(250, 700)) * (1 - .6 * u(5000, 12000)) * (f > 25); y = np.fft.irfft(F, len(x)); x = y * .30 / np.sqrt((y ** 2).mean())
     sec = {n: round(plan.index(c) * 16 * st, 4) for n, c in (("build", "b"), ("rise", "r"), ("drop", "d"), ("final", "f")) if c in plan}
+    runs = [b for b in range(bars) if plan[b] == "d" and (b == 0 or plan[b - 1] != "d")]; t_ = lambda b: round(b * 16 * st, 4); sec["drops"] = [t_(b) for b in runs]      # 터지는 순간 모두
+    sec["loud"] = [[t_(b), t_(next((e for e in range(b, bars) if plan[e] not in "df"), bars))] for b in runs]                                                          # 크게 몰아치는 구간
     return x, dict(bpm=bpm, beat=round(st * 4, 5), bar=round(st * 16, 5), dur=round(N / SR, 3), **sec, hits=sorted(hits))
 
 m_, M_ = 3, 4
@@ -89,7 +94,25 @@ SONGS = {
     "rise": dict(bpm=80, bars=12, root=53, major=True, plan="oqqbbr" + "ddddd" + "f", kit=(4, 6, 12, 14), prog=[(0, M_), (0, M_), (-5, M_), (-3, m_), (-7, M_), (-5, M_), (0, M_), (-5, M_), (-3, m_), (-7, M_), (-5, M_), (0, M_)],
         theme=[[(65, 8), (72, 8)], [(67, 6), (69, 2), (64, 8)], [(69, 8), (74, 8)], [(74, 6), (72, 2), (70, 8)]],
         top=[[(72, 4), (77, 4), (81, 8)], [(79, 6), (77, 2), (76, 8)], [(77, 4), (81, 4), (86, 8)], [(84, 6), (82, 2), (81, 4), (77, 4)], [(79, 4), (81, 4), (84, 8)], [(89, 16)]]),
+    # ---- 첫 박부터 터지는 곡. 모두 36.0초 ----
+    # 21마디. 마 단조. 두 번째 터짐 18.86초
+    "blast": dict(mix=(.34, .22, .15, .60), bright=True, bpm=140, bars=21, root=52, plan="dddddddd" + "qb" + "r" + "ddddddddd" + "f", kit=(2, 3, 4, 7, 10, 11, 12, 13), prog=[(0, m_), (-4, M_), (3, M_), (-2, M_), (0, m_), (-4, M_), (5, m_), (-5, M_), (0, m_), (-4, M_), (-5, M_), (0, m_), (-4, M_), (3, M_), (-2, M_), (0, m_), (-4, M_), (5, m_), (-2, M_), (-5, M_), (0, M_)],
+        theme=[[(72, 4), (76, 4), (79, 8)], [(71, 8), (76, 8)]],
+        top=[[(76, 3), (76, 1), (79, 4), (83, 8)], [(84, 6), (83, 2), (79, 8)], [(83, 3), (81, 3), (79, 2), (86, 8)], [(81, 4), (78, 4), (81, 8)], [(76, 3), (76, 1), (79, 4), (83, 8)], [(84, 4), (86, 4), (88, 8)], [(84, 6), (83, 2), (81, 8)], [(83, 8), (78, 4), (83, 4)],
+             [(88, 6), (86, 2), (83, 8)], [(84, 4), (83, 4), (79, 8)], [(86, 6), (83, 2), (79, 8)], [(81, 3), (83, 3), (86, 2), (86, 8)], [(88, 3), (88, 1), (91, 4), (88, 8)], [(91, 4), (88, 4), (84, 8)], [(88, 6), (86, 2), (84, 8)], [(86, 4), (81, 4), (86, 8)], [(83, 4), (87, 4), (90, 8)], [(88, 16)]]),
+    # 18마디. 레 계면조 느낌(레·파·솔·라·도). 두 번째 터짐 18.0초
+    "charge": dict(mix=(.34, .22, .15, .60), bright=True, bpm=120, bars=18, root=50, korea=True, plan="dddddd" + "bb" + "r" + "dddddddd" + "f", kit=(2, 3, 5, 6, 10, 11, 12, 13, 14), prog=[(0, m_), (0, m_), (-2, M_), (5, m_), (0, m_), (-2, M_), (0, m_), (-2, M_), (-5, m_), (0, m_), (-2, M_), (0, m_), (5, m_), (0, m_), (5, m_), (0, m_), (-5, m_), (0, m_)],
+        theme=[[(74, 4), (79, 4), (81, 8)], [(74, 6), (72, 2), (69, 8)]],
+        top=[[(86, 2), (86, 2), (84, 2), (81, 2), (86, 8)], [(84, 3), (81, 3), (79, 2), (81, 8)], [(79, 3), (81, 3), (84, 2), (86, 8)], [(89, 4), (86, 2), (84, 2), (81, 8)], [(86, 2), (86, 2), (89, 4), (86, 8)], [(84, 6), (81, 2), (79, 8)],
+             [(91, 6), (89, 2), (86, 8)], [(89, 3), (86, 3), (84, 2), (86, 8)], [(84, 2), (84, 2), (86, 4), (89, 8)], [(91, 4), (89, 4), (86, 8)], [(86, 3), (86, 1), (89, 4), (91, 8)], [(93, 6), (91, 2), (89, 8)], [(86, 3), (89, 3), (91, 2), (93, 8)], [(91, 4), (89, 4), (84, 8)], [(86, 16)]]),
+    # 15마디. 사 장조. 두 번째 터짐 16.8초
+    "triumph": dict(mix=(.34, .22, .15, .60), bright=True, bpm=100, bars=15, root=55, major=True, plan="dddd" + "qb" + "r" + "ddddddd" + "f", kit=(3, 4, 6, 7, 10, 12, 14, 15), prog=[(0, M_), (-5, M_), (-3, m_), (-7, M_), (0, M_), (-7, M_), (-5, M_), (0, M_), (-5, M_), (-3, m_), (-7, M_), (0, M_), (-7, M_), (-5, M_), (0, M_)],
+        theme=[[(76, 4), (79, 4), (84, 8)], [(74, 6), (71, 2), (79, 8)]],
+        top=[[(79, 3), (79, 1), (83, 4), (86, 8)], [(84, 3), (83, 3), (81, 2), (86, 8)], [(88, 6), (86, 2), (83, 8)], [(84, 4), (86, 4), (88, 8)],
+             [(91, 6), (90, 2), (86, 8)], [(90, 4), (88, 4), (86, 8)], [(88, 3), (86, 3), (83, 2), (88, 8)], [(84, 4), (86, 4), (88, 8)], [(91, 4), (86, 4), (83, 8)], [(88, 6), (86, 2), (84, 8)], [(86, 4), (88, 4), (90, 8)], [(91, 16)]]),
 }
 if __name__ == "__main__":
+    import sys
     for k, a in SONGS.items():
-        x, m = epic(**a); save(x * 1.1, f"{OUT}/bgm/{k}.wav"); json.dump(m, open(f"{OUT}/bgm/{k}.json", "w")); print(k, m["dur"], "초, 터짐", m["drop"], "초, 북", len(m["hits"]))
+        if sys.argv[1:] and k not in sys.argv[1:]: continue
+        x, m = epic(**a); save(x * 1.1, f"{OUT}/bgm/{k}.wav"); json.dump(m, open(f"{OUT}/bgm/{k}.json", "w")); print(k, m["dur"], "초, 터짐", m["drops"], "초, 북", len(m["hits"]))

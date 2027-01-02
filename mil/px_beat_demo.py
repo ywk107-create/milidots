@@ -12,7 +12,7 @@ TK, FA = _mod(140), _mod(130)
 import px_beat
 px.SAFE = True
 FULL = px_beat.Beat("glory"); BARS = [5, 6, 7, 8, 9, 10, 14]; bar = FULL.m["bar"]; T = round(len(BARS) * bar, 3)      # 쌓기 2 → 숨 고르기 → 터짐 3 → 끝
-B = px_beat.Beat("glory", {**FULL.m, "dur": T, "drop": 3 * bar, "final": 6 * bar, "hits": [(round(h - b * bar + k * bar, 4), v) for k, b in enumerate(BARS) for h, v in FULL.m["hits"] if b * bar - .001 <= h < (b + 1) * bar - .001]})
+B = px_beat.Beat("glory", {**FULL.m, "dur": T, "drop": 3 * bar, "drops": [3 * bar], "loud": [[3 * bar, T]], "final": 6 * bar, "hits": [(round(h - b * bar + k * bar, 4), v) for k, b in enumerate(BARS) for h, v in FULL.m["hits"] if b * bar - .001 <= h < (b + 1) * bar - .001]})
 def audio(path, T, sfx, silent=(), bgm="glory", vol=.78):
     sr = 44100; w = px._load(f"{px.ROOT}/audio/bgm/glory.wav"); n = int(round(bar * sr)); f = 400; o = np.zeros(n * len(BARS) + f)
     for k, b in enumerate(BARS): q = np.take(w, np.arange(b * n, (b + 1) * n + f), mode="wrap") * 1.0; q[:f] *= np.linspace(0, 1, f) if k else 1; q[-f:] *= np.linspace(1, 0, f); o[k * n:k * n + n + f] += q
