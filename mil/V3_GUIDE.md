@@ -101,7 +101,7 @@
 - 장구: belt vest pack daypack harness goggle scarf chute reserve
 - 반환값: `hl hr head top chest pel kneL ankL elbL …`(점), `Mc Mh`(몸통·머리 행렬), `U`(크기). 손에 든 물건은 `hl hr`에, 모자는 `Mh`에, 옷 장식은 `Mc`에 붙인다. 절대 좌표로 놓으면 손과 어긋난다
 - **표정**: `from assets_px_face import face` → 사람을 `face="none"`으로 만들고 `face(q, "sleep|sleepy|shock|glare|tired|sad|smug")`. 눈동자는 `look=(좌우, 위아래)`, 눈꺼풀·눈썹·입은 파일 맨 위 설명. 창살 그림자는 같은 파일의 `gobo(빛 방향, 자리)`
-- **밤**: `import px_night as N` → `N.scene(D, "a012", moon=(x, y, 반지름), soft=True)`, 빛줄기 `N.beam`. 밤 장면은 `px.limit`의 낮 톤을 거치면 밝아지니 `px_tone.day()`와 함께 쓰지 않는다
+- **밤**: `import px_night as N` → `N.scene(D, "a012", moon=(x, y, 반지름), soft=True)`, 빛줄기 `N.beam`. 밤 장면은 `px.limit`의 낮 톤을 거치면 밝아지니 `px_tone.day()`와 함께 쓰지 않는다. 대신 `px_tone.plate()`를 불러 밝은 장면에서도 로고가 읽히게 한다
 - 정해진 점을 잡게: `assets_px_doll.reach(pose(…), M, hl=점, hr=점)`. 소총: `assets_px_doll.arm(q,"aim"|"up"|"back")`
 - 편 손·긴 팔·경례: `assets_px_salute`의 `palm` `arm`(기본 손은 `HID`로 숨기고 `cut=("hand0","hand1")`), 옷 위 덧옷은 `wear`
 

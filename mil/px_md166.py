@@ -11,6 +11,7 @@ from px_kit3 import *
 import px_ppl as PP; PP.setup()
 import px_vote as V
 px.SAFE = True
+import px_tone; px_tone.plate()                         # 아침 장면에서도 로고가 읽히게
 ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 33.8; BGM = "briefing"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 @lru_cache(None)
@@ -62,7 +63,7 @@ def s1(t): return room("a", ia(t), t)
 def s2(t):
     """손전등 빛줄기: 앞에 자는 사람 얼굴로. 점무늬는 화면 확대와 겹쳐 바둑판이 되므로 고르게 물들인다"""
     i = ib(t); im = room("b", i, t); a = A(K0("b", i)); (x0, y0), (x1, y1) = a["tor"][:2], a["tgt"][:2]
-    m = Image.new("L", (W, H)); dx, dy = x1 + 14 - x0, y1 - 6 - y0; l = max(1, math.hypot(dx, dy)); u, v = -dy / l, dx / l; ImageDraw.Draw(m).polygon([(x0 + u * 7, y0 + v * 7), (x0 + dx * 1.55 + u * 72, y0 + dy * 1.55 + v * 72), (x0 + dx * 1.55 - u * 72, y0 + dy * 1.55 - v * 72), (x0 - u * 7, y0 - v * 7)], fill=255); m = np.asarray(m) > 0; q = np.asarray(im).astype(float); q[m] = q[m] * (.94, .88, .66) + np.array((34, 27, 6)); return Image.fromarray(q.clip(0, 255).astype(np.uint8))
+    m = Image.new("L", (W, H)); dx, dy = x1 + 14 - x0, y1 - 6 - y0; l = max(1, math.hypot(dx, dy)); u, v = -dy / l, dx / l; ImageDraw.Draw(m).polygon([(x0 + u * 7, y0 + v * 7), (x0 + dx * 1.55 + u * 72, y0 + dy * 1.55 + v * 72), (x0 + dx * 1.55 - u * 72, y0 + dy * 1.55 - v * 72), (x0 - u * 7, y0 - v * 7)], fill=255); m = np.asarray(m) > 0; q = np.asarray(im).astype(float); q[m] = q[m] * (1.0, .93, .82) + np.array((24, 12, -4)); return Image.fromarray(q.clip(0, 255).astype(np.uint8))
 def s3(t): return room("c", ic(t), t)
 def s4(t): return room("d", id_(t), t, "n" if id_(t) < 15 else "d")
 def s5(t): return room("e", ie(t), t)

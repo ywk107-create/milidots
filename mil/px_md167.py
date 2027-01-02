@@ -10,7 +10,7 @@ import px_tone as PT                                  # 바다 장면만 밝은 
 from px_kit3 import *
 import px_ppl as PP; PP.setup()
 import px_vote as V
-px.SAFE = True
+px.SAFE = True; PT.plate()
 ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 33.6; BGM = "march"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 @lru_cache(None)

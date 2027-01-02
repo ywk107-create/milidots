@@ -27,10 +27,19 @@ def sky(hz, seed=3, sun=(330, None), drift=0.0):
     n = f(0, 0); m = (n > .565) & (v < .96); a[m] = L.steps(np.clip(.55 + (n - f(5, -7)) * 5, 0, 1), CLOUD, .4)[m]; a[L.YS >= hz] = NEAR[0]
     return Image.fromarray(a)
 
+def plate():
+    """흰 구름·아침 벽 위에서도 읽히게 로고 뒤에 어두운 판. day()가 자동으로 부르고, day() 없이 밝은 장면이 섞인 편은 직접 부른다"""
+    if getattr(px, "_PLATE", False): return
+    px._PLATE = True; bar = px.brand_bar
+    def brand(h):
+        w = int(px.FB11.getlength("밀리도트")); s = px.safe_on(); x = (px.SAFE_R if s else px.W - 5) - w; y = px.SAFE_T if s else 0
+        ImageDraw.Draw(h).rectangle([x - 15, y, x + w - 1, y + 13], fill=px.NIGHT[1], outline=px.INK); bar(h)
+    px.brand_bar = brand
+
 def day():
     if getattr(L, "TONE", "") == "day": return
     if px.memorial(): raise SystemExit("그날의 기록에는 밝은 톤을 쓰지 않는다")
-    L.TONE = "day"; ridge, limit, grade, bar = L.ridge, px.limit, PP.grade, px.brand_bar
+    L.TONE = "day"; ridge, limit, grade = L.ridge, px.limit, PP.grade
     L.sky = sky
     L.ridge = lambda im, hz, h, seed, cols, scale=70, trees=0: ridge(im, hz, h, seed, NEAR if tuple(cols[0]) == L.K[0] else FAR if tuple(cols[0]) == L.K[1] else cols, scale, trees)
     PP.grade = lambda im, table: im if table is PP.DAWN or table is PP.SUNRISE else grade(im, table)
@@ -39,7 +48,4 @@ def day():
         lut = np.array([bright((int(c) >> 16, int(c) >> 8 & 255, int(c) & 255)) for c in u], np.uint8)
         return limit(Image.fromarray(lut[inv.reshape(-1)].reshape(a.shape)), max(n, 56))   # 28색이면 남는 색이 장마다 달라져 모자·얼굴 색이 깜빡인다
     px.limit = lim
-    def brand(h):                                                                                    # 흰 구름 위에서도 읽히게 로고 뒤에 어두운 판
-        w = int(px.FB11.getlength("밀리도트")); s = px.safe_on(); x = (px.SAFE_R if s else px.W - 5) - w; y = px.SAFE_T if s else 0
-        ImageDraw.Draw(h).rectangle([x - 15, y, x + w - 1, y + 13], fill=px.NIGHT[1], outline=px.INK); bar(h)
-    px.brand_bar = brand
+    plate()
