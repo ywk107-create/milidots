@@ -1,0 +1,223 @@
+{
+ "id": "MD164",
+ "series": "군대 공감 원리",
+ "sub": "군번 대결",
+ "title": "더 힘든 쪽은? 여름 군번 vs 겨울 군번",
+ "format": "픽셀 v3",
+ "script": "mil/px_md164.py",
+ "dur": 35.4,
+ "thumb": {
+  "lines": [
+   "더 힘든 쪽은?",
+   "여름 vs 겨울"
+  ],
+  "hl": "여름 vs 겨울",
+  "t": 0.6,
+  "en": "Summer or winter?"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.4
+   ],
+   "caption": "1 여름 군번 2 겨울 군번, 더 힘든 쪽은?",
+   "hl": "1 여름 군번 2 겨울 군번",
+   "en": "Enlist in 1 summer or 2 winter?",
+   "enhl": "1 summer or 2 winter"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.4,
+    6.1
+   ],
+   "caption": "여름 군번의 첫 기억은 땀",
+   "hl": "땀",
+   "en": "Summer start: sweat, all day",
+   "enhl": "sweat"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.1,
+    8.8
+   ],
+   "caption": "겨울 군번의 첫 기억은 언 손",
+   "hl": "언 손",
+   "en": "Winter start: frozen fingers",
+   "enhl": "frozen fingers"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    8.8,
+    11.8
+   ],
+   "caption": "여름밤, 잠들 만하면 들리는 그 소리",
+   "hl": "그 소리",
+   "en": "Almost asleep, then that whine",
+   "enhl": "that whine"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    11.8,
+    14.8
+   ],
+   "caption": "겨울 새벽, 쓸고 돌아보면 또 쌓여 있다",
+   "hl": "또 쌓여",
+   "en": "Swept the snow? Back again",
+   "enhl": "Back again"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    14.8,
+    18.0
+   ],
+   "caption": "8월 한낮과 1월 새벽, 약 41도 차이",
+   "hl": "약 41도",
+   "en": "August vs January: 41°C apart",
+   "enhl": "41°C"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    18.0,
+    20.6
+   ],
+   "caption": "7월 입대와 1월 입대, 같이 출발!",
+   "hl": "같이 출발",
+   "en": "July and January: same start",
+   "enhl": "same start"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    20.6,
+    24.6
+   ],
+   "caption": "한 칸에 한 달, 누가 더 많이 만날까?",
+   "hl": "누가 더 많이",
+   "en": "1 step, 1 month. Your guess?",
+   "enhl": "Your guess"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    24.6,
+    26.2
+   ],
+   "caption": "둘 다 여름 2번, 겨울 2번",
+   "hl": "여름 2번, 겨울 2번",
+   "en": "Both: 2 summers and 2 winters",
+   "enhl": "2 summers and 2 winters"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    26.2,
+    29.3
+   ],
+   "caption": "하나는 겨울에, 하나는 여름에 나간다",
+   "hl": "겨울에",
+   "en": "Out in winter vs out in summer",
+   "enhl": "in winter"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    29.3,
+    32.2
+   ],
+   "caption": "만나는 계절은 같고, 순서만 다르다",
+   "hl": "순서만",
+   "en": "Same seasons, different order",
+   "enhl": "different order"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.2,
+    35.4
+   ],
+   "caption": "더 힘든 쪽은 1 여름 군번 2 겨울 군번?",
+   "hl": "1 여름 군번 2 겨울 군번",
+   "en": "Your pick: 1 summer or 2 winter?",
+   "enhl": "1 summer or 2 winter"
+  }
+ ],
+ "sources": [
+  "기상청 지역별 기후 통계 https://www.weather.go.kr/w/climate/statistics/region.do?area=2 — 철원 1991~2020 평년: 8월 평균 최고기온 28.9도, 1월 평균 최저기온 -11.8도",
+  "영어 위키백과 Cheorwon County https://en.wikipedia.org/wiki/Cheorwon_County — 같은 평년값(기상청 자료 인용)",
+  "세계일보(2026-12-21) https://www.segye.com/newsView/20261221507042 — 육군 현역 복무 18개월",
+  "경향신문(2026-12-21) https://www.khan.co.kr/article/202612212115005 — 육군 현역 복무 18개월",
+  "위키백과 대한민국의 병역 제도 https://ko.wikipedia.org/wiki/대한민국의_병역_제도 — 육군 18개월"
+ ],
+ "verified": "2027-01-02 원문 직접 확인. 28.9도·-11.8도=기상청 철원 평년값(1991~2020), 두 값의 차이 40.7도를 '약 41도'로 적음. 18개월=세계일보·경향신문·위키백과. 여름 2번·겨울 2번은 직접 센 값: 7월 입대는 7~8월·12~2월·6~8월·12월, 1월 입대는 1~2월·6~8월·12~2월·6월(여름 6~8월, 겨울 12~2월, 일부만 걸쳐도 한 번). 추억 장면(땀·언 손·모기·눈)은 통계가 아니라 공감 장면으로만 씀. 뺀 것: 어느 쪽이 더 많다·더 힘들다는 설문이나 통계(믿을 출처 없음), 온열질환·동상 수치",
+ "note": "더 힘든 쪽은? 1 여름 군번 2 겨울 군번 · Tougher start: 1 summer or 2 winter?\n육군 18개월 기준(2026년 12월 현재)으로 7월 초 입대와 1월 초 입대를 비교했습니다. 여름은 6~8월, 겨울은 12~2월로 세고 일부만 걸친 계절도 한 번으로 셌어요. 기온은 기상청 철원 평년값(1991~2020)입니다. 계급장·부대 표지가 없는 개략 그림이에요.",
+ "tags": [
+  "#밀리도트",
+  "#군대공감",
+  "#여름군번",
+  "#koreanarmy",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "더 힘든 쪽은? 여름 군번 vs 겨울 군번 #shorts",
+  "body": "더 힘든 쪽은 여름 군번일까요, 겨울 군번일까요?\n\n여름 군번은 가만히 서 있어도 땀이 흐르고 밤에는 모기와 싸웁니다. 겨울 군번은 손이 얼어 단추 하나 잠그기도 힘든데 애써 쓸어 둔 길은 돌아보면 또 하얗죠. 철원만 봐도 8월 평균 최고기온이 28.9도이고 1월 평균 최저기온은 영하 11.8도라서 같은 동네의 여름과 겨울이 약 41도나 벌어집니다.\n\n그런데 육군 18개월을 달력에 깔아 보면 조금 다르게 보입니다. 7월에 입대하든 1월에 입대하든 여름 2번, 겨울 2번을 만나요. 대신 나가는 계절은 반대입니다.\n\n만나는 계절은 같고 순서만 다르다면, 여러분이 보기에 더 힘든 쪽은 몇 번인가요?\n\n※ 여름 6~8월, 겨울 12~2월 기준이고 일부만 걸쳐도 한 번으로 셌습니다. 기온은 기상청 평년값(1991~2020)이에요.\n\n군대 공감 영상은 채널에 더 있어요.",
+  "insta": "더 힘든 쪽은? 여름 군번 vs 겨울 군번 ☀️❄️\n\n1 여름 군번: 땀에 젖은 첫날, 잠들 만하면 들리는 모기 소리\n2 겨울 군번: 얼어서 안 움직이는 손, 쓸어도 또 쌓이는 눈\n\n영상 중간에 18개월을 달력에 깔아 봤더니 뜻밖의 결과가 나왔어요. 보고 나서도 번호가 그대로인가요?\n\n군대 공감 이야기는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Which start is tougher in the Korean Army: 1 summer or 2 winter? English subtitles included.",
+  "question": "💬 더 힘든 쪽은 1 여름 군번 2 겨울 군번, 몇 번인가요? 몇 월 군번인지도 궁금해요."
+ },
+ "tr": {
+  "군번 대결": "Face-off",
+  "더 힘든 쪽은? 여름 vs 겨울": "Tougher: summer or winter?",
+  "여름 군번": "Summer",
+  "겨울 군번": "Winter",
+  "여름: 가만히 서도 땀이 줄줄": "Summer: sweat, just standing",
+  "이게 다 땀": "All sweat",
+  "겨울: 손이 얼어서 단추가 안 잠긴다": "Winter: can't do up a button",
+  "감각이 없다": "Can't feel it",
+  "여름밤: 잠들 만하면 귓가에 그 소리": "Summer night: that whine again",
+  "에엥": "EEEE",
+  "겨울 새벽: 쓸고 돌아보면 또 하얗다": "Winter dawn: white all over again",
+  "방금 쓴 길": "Just swept",
+  "같은 철원인데 약 41도 차이": "Same town, 41°C apart",
+  "8월 평균 최고 28.9도": "Aug avg high 28.9°C",
+  "1월 평균 최저 -11.8도": "Jan avg low -11.8°C",
+  "육군 18개월을 길로 깔아 보면?": "Lay out all 18 Army months",
+  "7월 입대": "July start",
+  "1월 입대": "Jan start",
+  "여름": "Summer",
+  "겨울": "Winter",
+  "둘 다 똑같이 2번씩!": "Exactly 2 each!",
+  "그런데 나가는 날은 서로 반대 계절": "Out in opposite seasons",
+  "7월 입대는 겨울에": "July start: out in winter",
+  "1월 입대는 여름에": "Jan start: out in summer",
+  "군대 공감은 프로필에 더 있다": "More army stories: profile",
+  "그럼 남는 차이는 처음 만난 계절?": "So the first season decides?",
+  "땀과 모기": "Sweat, mosquitoes",
+  "언 손과 눈": "Snow, numb hands",
+  "더 힘든 쪽은? 여러분 판정은?": "Which is tougher? Your call",
+  "1개월째": "Month 1",
+  "2개월째": "Month 2",
+  "3개월째": "Month 3",
+  "4개월째": "Month 4",
+  "5개월째": "Month 5",
+  "6개월째": "Month 6",
+  "7개월째": "Month 7",
+  "8개월째": "Month 8",
+  "9개월째": "Month 9",
+  "10개월째": "Month 10",
+  "11개월째": "Month 11",
+  "12개월째": "Month 12",
+  "13개월째": "Month 13",
+  "14개월째": "Month 14",
+  "15개월째": "Month 15",
+  "16개월째": "Month 16",
+  "17개월째": "Month 17",
+  "18개월째": "Month 18"
+ }
+}

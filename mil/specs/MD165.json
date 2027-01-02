@@ -1,0 +1,222 @@
+{
+ "id": "MD165",
+ "series": "비교·랭킹",
+ "sub": "얼음 항공모함",
+ "title": "얼음으로 항공모함을 만든다고?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md165.py",
+ "dur": 35.6,
+ "thumb": {
+  "lines": [
+   "얼음으로 만든",
+   "항공모함?"
+  ],
+  "hl": "항공모함?",
+  "t": 0.4,
+  "en": "A carrier of ice?"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.4
+   ],
+   "caption": "진짜 있던 계획, 1 천재 2 돈 낭비?",
+   "hl": "1 천재 2 돈 낭비",
+   "en": "A real plan: 1 genius or 2 waste?",
+   "enhl": "1 genius or 2 waste"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.4,
+    6.6
+   ],
+   "caption": "비행기가 돌아가면 화물선만 남았다",
+   "hl": "화물선만",
+   "en": "Planes turned back. Ships stay",
+   "enhl": "turned back"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.6,
+    9.4
+   ],
+   "caption": "그래서 나온 생각, 철 대신 얼음!",
+   "hl": "철 대신 얼음",
+   "en": "The idea: ice instead of steel",
+   "enhl": "ice instead of steel"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    9.4,
+    11.5
+   ],
+   "caption": "문제는 잘 깨진다는 것",
+   "hl": "잘 깨진다",
+   "en": "The problem: ice shatters",
+   "enhl": "ice shatters"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    11.5,
+    13.8
+   ],
+   "caption": "해결책은 뜻밖에도 나무 펄프",
+   "hl": "나무 펄프",
+   "en": "The surprising fix: wood pulp",
+   "enhl": "wood pulp"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    13.8,
+    16.2
+   ],
+   "caption": "섬유가 얼음을 꽉 붙잡아 준다",
+   "hl": "꽉 붙잡아",
+   "en": "Fibers hold the ice together",
+   "enhl": "hold the ice together"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    16.2,
+    18.8
+   ],
+   "caption": "1943년, 정말로 호수에 지어 봤다",
+   "hl": "정말로",
+   "en": "1943: they really built a model",
+   "enhl": "really built"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    18.8,
+    22.1
+   ],
+   "caption": "한여름에도 모형은 얼어 있었다",
+   "hl": "한여름에도",
+   "en": "Even in summer, still frozen",
+   "enhl": "Even in summer"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    22.1,
+    24.0
+   ],
+   "caption": "그런데 진짜 크기로 키우려니",
+   "hl": "진짜 크기",
+   "en": "But at full size...",
+   "enhl": "full size"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    24.0,
+    25.9
+   ],
+   "caption": "얼음을 지킬 철이 너무 많이 든다",
+   "hl": "철이 너무 많이",
+   "en": "Keeping it cold took steel",
+   "enhl": "took steel"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    25.9,
+    28.9
+   ],
+   "caption": "비행기가 바다를 건너자 계획은 멈췄다",
+   "hl": "계획은 멈췄다",
+   "en": "Planes flew farther. Plan over",
+   "enhl": "Plan over"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    28.9,
+    32.4
+   ],
+   "caption": "근거는 많은데 완성한 배는 없다",
+   "hl": "배는 없다",
+   "en": "Good reasons, but no ship",
+   "enhl": "no ship"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.4,
+    35.6
+   ],
+   "caption": "이 계획은 1 천재 2 돈 낭비?",
+   "hl": "1 천재 2 돈 낭비",
+   "en": "This plan: 1 genius or 2 waste?",
+   "enhl": "1 genius or 2 waste"
+  }
+ ],
+ "sources": [
+  "M. F. Perutz(1948), A Description of the Iceberg Aircraft Carrier, Journal of Glaciology 1(3), 95–104 https://www.cambridge.org/core/product/BE12BCCE68FE5D9C307299A2F1F2DFC6/core-reader — 1942년 제안, 얼음은 강철의 1% 에너지, 망치에 부서지지 않음, 배관·냉동 장비만으로도 산업에 큰 부담, 1944년 초 중단, 항속거리가 늘어난 육상기가 대서양 대부분을 덮음",
+  "MRS Bulletin(2000년 8월) https://link.springer.com/content/pdf/10.1557/mrs2000.156.pdf — 펄프를 넣은 얼음의 강도, 캐나다 패트리샤호 시험 모형, 여름 내내 측정, 1944년 1월 중단",
+  "Perutz 강연 정리 https://www.goodeveca.net/CFGoodeve/bergship.html — 펄프 14% 얼음의 압축 강도는 얼음의 약 2배, 망치로 쳐도 깨지지 않음",
+  "C. F. Goodeve(1951) https://www.goodeveca.net/CFGoodeve/habakkuk.html — 배관·냉동 설비에 드는 철이 일반 항공모함보다 많다는 평가",
+  "99% Invisible(2017) https://99percentinvisible.org/article/project-habakkuk-canadas-secret-wwii-ice-ship-prototype/ — 1,000톤 모형, 1마력 냉동기, 잔해는 호수 바닥",
+  "영어 위키백과 Project Habakkuk https://en.wikipedia.org/wiki/Project_Habakkuk — 1943년 호수 모형, 1마력, 철 보강"
+ ],
+ "verified": "2027-01-02 원문 직접 확인. 1942년 제안·1% 에너지·망치 시험·철과 냉동 설비 부담·1944년 초 중단·육상기 항속거리=Perutz 1948 논문, 펄프 14%·약 2배=Perutz 강연 정리와 영어 위키백과, 1,000톤 모형·1마력=99% Invisible과 위키백과, 철이 일반 항공모함보다 많이 든다=Goodeve 글. 1% 에너지는 제안한 쪽의 계산이라고 화면에 적음. 호수 모형은 펄프를 섞지 않은 보통 얼음이라 그렇게 표시하지 않음. 뺀 것: 회의장에서 총을 쏜 일화와 욕조 일화(출처 불확실), 비용, 모형이 녹은 기간, 탑재 항공기 수, 벽 두께(출처마다 다름)",
+ "note": "이 계획은? 1 천재 2 돈 낭비 · This plan: 1 genius or 2 waste?\n1942~1944년 영국의 하버쿡 계획입니다. 실제로 지은 것은 캐나다 호수의 시험 모형뿐이고, 이 모형은 펄프를 섞지 않은 보통 얼음이었어요. 배와 비행기는 실제 모양이 아닌 개략 그림입니다.",
+ "tags": [
+  "#밀리도트",
+  "#항공모함",
+  "#황당한실화",
+  "#aircraftcarrier",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "얼음으로 항공모함을 만든다고? 진짜 있던 계획 #shorts",
+  "body": "얼음으로 항공모함을 만든다고? 2차 세계대전 때 영국이 실제로 추진한 하버쿡 계획입니다.\n\n1942년 대서양에는 비행기가 닿지 못하는 바다가 있었어요. 그래서 나온 생각이 떠 있는 얼음 활주로였고 제안한 사람은 얼음을 만드는 에너지가 철의 1%면 된다고 계산했죠.\n\n얼음은 잘 깨지지만 나무 펄프를 약 14% 섞어 얼리면 망치로 쳐도 부서지지 않습니다. 1943년에는 캐나다 호수에 약 1,000톤짜리 모형을 지어 1마력 냉동기로 여름에도 얼려 뒀어요.\n\n문제는 진짜 크기였습니다. 얼음을 지킬 배관과 냉동 설비에 철이 너무 많이 들었거든요. 그사이 비행기는 더 멀리 날게 됐고 계획은 1944년 초에 멈췄습니다. 모형의 잔해는 지금도 그 호수 바닥에 있다고 해요.\n\n여러분이 보기에 이 계획은 천재인가요, 돈 낭비인가요?\n\n※ 배와 비행기는 실제 모양이 아닌 개략 그림입니다. 호수 모형은 펄프를 섞지 않은 보통 얼음이었어요.\n\n이런 황당한 계획은 채널에 더 있어요.",
+  "insta": "얼음으로 항공모함을 만든다고? 🧊\n\n1942년에 진짜로 나온 계획입니다.\n1 천재: 망치로 쳐도 안 깨지고, 모형은 여름에도 얼어 있었다\n2 돈 낭비: 철이 더 들고, 완성한 배는 0척\n\n여러분 판정은 몇 번인가요?\n\n이런 황당한 실화는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Britain really planned an aircraft carrier made of ice. 1 genius or 2 waste? English subtitles included.",
+  "question": "💬 이 계획은 1 천재 2 돈 낭비, 몇 번인가요? 호수에 지은 모형의 잔해는 지금도 바닥에 남아 있다고 해요."
+ },
+ "tr": {
+  "얼음 항공모함": "Ice Carrier",
+  "얼음으로 만든 항공모함?": "An aircraft carrier of ice?",
+  "천재": "Genius",
+  "돈 낭비": "Waste",
+  "1942년, 비행기가 못 닿는 바다": "1942: seas no plane could reach",
+  "잠수함의 눈": "Submarine periscope",
+  "만들 때 에너지는 철 100, 얼음 1": "Energy: steel 100, ice 1",
+  "철": "Steel",
+  "얼음": "Ice",
+  "제안한 사람의 계산": "Inventor's estimate",
+  "그런데 얼음은 망치 한 방?": "But one hammer blow...",
+  "와장창": "CRASH",
+  "물에 나무 펄프를 섞어서 얼렸다": "Water + wood pulp, frozen",
+  "펄프 약 14%": "About 14% pulp",
+  "같은 망치인데 안 깨진다!": "Same hammer. No shatter!",
+  "텅!": "BONK",
+  "눌러도 약 2배 버틴다": "About 2x the strength",
+  "캐나다 호수 위에 1,000톤 시험 모형": "1,000-ton model on a lake",
+  "얼음덩이로 쌓은 벽": "Walls of ice blocks",
+  "여름에도 얼려 둔 힘 겨우 1마력?": "Frozen all summer on 1 hp?",
+  "찬 공기 관": "Cold air pipes",
+  "1마력 냉동기": "1 hp cooler",
+  "그런데 진짜 배는 벽마다 냉각 배관": "The real ship: pipes everywhere",
+  "철 아끼려던 배가 철을 더 먹는다?": "Saving steel... used more steel?",
+  "냉각 배관": "Cooling pipes",
+  "보통 항공모함보다 많이": "More than a normal carrier",
+  "그사이 비행기는 더 멀리 난다": "Meanwhile, planes flew farther",
+  "1944년 초 계획 중단": "Stopped in early 1944",
+  "이런 황당한 계획은 프로필에": "More wild plans: profile",
+  "천재라는 근거 여름을 버틴 얼음": "Genius: ice that survived summer",
+  "망치에도 안 깨졌다": "Survived the hammer",
+  "돈 낭비라는 근거 완성한 배 0척": "Waste: ships finished, 0",
+  "철이 더 든다": "Needs more steel",
+  "이 얼음 배 계획 여러분 판정은?": "This ice ship: your call?"
+ }
+}
