@@ -1,0 +1,201 @@
+{
+ "id": "MD169",
+ "series": "황당한 실화",
+ "sub": "돼지 전쟁",
+ "title": "돼지 한 마리 때문에 전쟁이 날 뻔? 1 돼지 주인 2 감자밭 주인",
+ "format": "픽셀 v3",
+ "script": "mil/px_md169.py",
+ "dur": 36.2,
+ "thumb": {
+  "lines": [
+   "돼지 때문에",
+   "전쟁이 날 뻔?"
+  ],
+  "hl": "전쟁이 날 뻔?",
+  "t": -1,
+  "en": "War over a pig?"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.5
+   ],
+   "caption": "돼지 한 마리에 두 나라가 맞섰다",
+   "hl": "두 나라가",
+   "en": "One pig, two angry nations",
+   "enhl": "two angry nations"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.5,
+    7.0
+   ],
+   "caption": "서로 여기는 우리 섬이라고 했다",
+   "hl": "우리 섬",
+   "en": "Both said: this island is ours",
+   "enhl": "this island is ours"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    7.0,
+    10.4
+   ],
+   "caption": "처음이 아니었다. 쫓아도 또 왔다",
+   "hl": "쫓아도 또",
+   "en": "Not the first time. It came back",
+   "enhl": "It came back"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    10.4,
+    13.0
+   ],
+   "caption": "돼지 한 마리가 나라 싸움이 됐다",
+   "hl": "나라 싸움",
+   "en": "One pig became a border crisis",
+   "enhl": "border crisis"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    13.0,
+    16.7
+   ],
+   "caption": "밭주인은 못 내겠다고 버텼다",
+   "hl": "못 내겠다고",
+   "en": "The farmer refused to pay",
+   "enhl": "refused"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    16.7,
+    18.7
+   ],
+   "caption": "섬 하나에 군대가 모이기 시작했다",
+   "hl": "군대가",
+   "en": "Troops poured onto one island",
+   "enhl": "Troops"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    18.7,
+    21.3
+   ],
+   "caption": "돼지 한 마리가 여기까지 왔다",
+   "hl": "여기까지",
+   "en": "All of this over one pig",
+   "enhl": "one pig"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    21.3,
+    24.7
+   ],
+   "caption": "전투는 없었다. 희생은 돼지뿐",
+   "hl": "돼지뿐",
+   "en": "No battle. Only the pig died",
+   "enhl": "Only the pig"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    24.7,
+    27.5
+   ],
+   "caption": "섬 주인은 제3자가 정해 줬다",
+   "hl": "제3자가",
+   "en": "An outsider settled it",
+   "enhl": "An outsider"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    27.5,
+    30.1
+   ],
+   "caption": "쫓아내도 계속 감자를 파먹었다",
+   "hl": "계속",
+   "en": "It kept eating his potatoes",
+   "enhl": "kept eating"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    30.1,
+    32.7
+   ],
+   "caption": "울타리도 허술한 밭이었다",
+   "hl": "울타리도",
+   "en": "His fence was full of gaps",
+   "enhl": "full of gaps"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.7,
+    36.2
+   ],
+   "caption": "누구 잘못이 더 클까, 1번? 2번?",
+   "hl": "1번? 2번?",
+   "en": "Who was more wrong: 1 or 2?",
+   "enhl": "1 or 2?"
+  }
+ ],
+ "sources": [
+  "미국 국립공원관리청 The Pig War https://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm — 1859년 6월 15일, 1846년 조약의 해협이 둘(하로·로사리오), 8월 31일 미군 461명, 12년 공동 주둔, 1872년 독일 황제의 중재로 하로 해협이 국경, 유일한 희생은 돼지",
+  "미국 국립공원관리청 커틀러 농장 https://www.nps.gov/places/lyman-cutlar-homestead.htm — 돼지가 밭을 헤집은 것이 처음이 아니었음, 회사가 쓰던 땅에 자리 잡음, 100달러 요구",
+  "HistoryLink https://www.historylink.org/File/5724 — 쫓아도 다시 온 회사의 버크셔 수퇘지, 울타리가 다 둘러지지 않은 밭, 회사 관리인의 100달러 요구, 미군 461명, 영국 군함 5척 · https://www.historylink.org/File/5037 — 1872년 10월 21일 결정",
+  "스미스소니언 매거진 https://www.smithsonianmag.com/history/boar-war-75236932/ — 검은 돼지, 세 면만 둘러진 울타리, 100달러 요구와 지급 거부",
+  "캐나다 백과사전 https://www.thecanadianencyclopedia.ca/en/article/pig-war — 두 해협과 양쪽 주장, 영국 군함 5척, 공동 주둔과 중재, 희생은 돼지뿐",
+  "해안선: Natural Earth 1:10m(퍼블릭 도메인)"
+ ],
+ "verified": "2027-01-02 원문 직접 확인. 1859년·감자밭·쫓아도 다시 옴·100달러 요구·울타리 허술=NPS·HistoryLink·스미스소니언 중 2곳 이상 일치. 지급 거부=스미스소니언·영어 위키백과. 미군 461명=NPS·HistoryLink, 영국 군함 5척=HistoryLink·캐나다 백과. 12년 공동 주둔·1872년 독일 황제 결정·하로 해협 국경·희생은 돼지뿐=NPS·HistoryLink·캐나다 백과. 뺀 것: 처음 상륙한 인원(64명과 66명), 대포 수, 영국군 수(출처 갈림), 구경 온 관광객(국립공원관리청 한 곳), '감자를 내 돼지에게서 지켜라' 대화(지어낸 이야기로 봄), 돼지 값의 6배(한 곳). 누구 잘못인지는 정하지 않음",
+ "note": "1859년 산후안 섬에서 있었던 일을 바탕으로 했습니다. 섬 모양은 실제 해안선이고 바닷길은 개략선입니다. 사람·배·건물도 개략 그림입니다. 461명과 5척은 가장 크게 맞섰던 1859년 8월 무렵의 수입니다.",
+ "tags": [
+  "#밀리도트",
+  "#황당한역사",
+  "#돼지전쟁",
+  "#history",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "돼지 한 마리 때문에 전쟁이 날 뻔? 1859년 돼지 전쟁 #shorts",
+  "body": "돼지 한 마리 때문에 미국과 영국이 군대를 불러 모은 적이 있습니다. 1859년 북미 서해안의 산후안 섬에서 있었던 일이에요.\n\n1846년 조약은 국경을 섬 옆 바닷길로 정했는데 하필 바닷길이 둘이었습니다. 그래서 두 나라가 모두 자기 섬이라고 했죠.\n\n그 섬에서 미국인 농부의 감자밭에 영국계 회사 돼지가 자꾸 들어왔습니다. 쫓아도 또 왔고 농부는 결국 돼지를 쏘고 말았어요. 회사 쪽은 100달러를 요구했고 농부는 못 내겠다고 버텼습니다.\n\n말다툼은 나라 싸움으로 번졌습니다. 8월에는 미군 461명과 영국 군함 5척이 맞섰어요. 다행히 전투는 없었습니다. 두 나라는 12년 동안 섬을 나눠 썼고 1872년 독일 황제가 미국 땅으로 결정했습니다. 희생은 돼지 한 마리뿐이었죠.\n\n돼지를 못 막은 쪽과 울타리도 허술한 밭에서 총을 든 쪽, 누구 잘못이 더 클까요? 1 돼지 주인, 2 감자밭 주인으로 남겨 주세요.\n\n※ 섬 모양은 실제 해안선이고 바닷길과 사람·배는 개략 그림입니다.\n\n역사 뒷이야기는 채널에 더 있어요.",
+  "insta": "돼지 한 마리 때문에 전쟁이 날 뻔했다고? 🐷🥔\n\n1859년, 감자밭에 들어온 돼지 때문에 미군 461명과 영국 군함 5척이 맞섰습니다.\n1 돼지 주인 탓: 쫓아도 계속 밭에 왔다\n2 밭주인 탓: 울타리도 허술했는데 쏴 버렸다\n\n누구 잘못이 더 클까요?\n\n역사 뒷이야기는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 In 1859 one pig nearly started a war. Who was more wrong? 1 the pig's owner or 2 the potato farmer. English subtitles included.",
+  "question": "💬 누구 잘못이 더 클까요? 1 돼지 주인 2 감자밭 주인"
+ },
+ "tr": {
+  "돼지 전쟁": "Pig War",
+  "돼지 때문에": "Over a pig",
+  "돼지 한 마리로 전쟁이 날 뻔?": "One pig almost started a war?",
+  "돼지 주인": "Pig owner",
+  "밭주인": "Farmer",
+  "1846년 조약의 국경은 섬 옆 바닷길": "1846 treaty: border at the strait",
+  "그 바닷길이 둘이라 섬 주인도 둘!": "Two straits, so two owners!",
+  "하로 해협": "Haro Strait",
+  "로사리오 해협": "Rosario Strait",
+  "북미 서해안 산후안 섬": "San Juan Island, N. America",
+  "1859년 감자밭에 돼지가 또 왔다!": "1859: the pig is back again!",
+  "영국계 회사의 돼지": "A British company's pig",
+  "참다못한 밭주인 돼지를 쏘고 말았다": "Fed up, the farmer shot the pig",
+  "돼지 주인의 요구 100달러 내놔!": "The pig owner: pay me $100!",
+  "미군이 섬으로 왔다 모두 461명": "US troops land: 461 in all",
+  "맞은편 바다에는 영국 군함 5척!": "Offshore: 5 British warships!",
+  "미군 461명 vs 영국 군함 5척": "461 US troops vs 5 British ships",
+  "두 나라는 12년 동안 섬을 나눠 썼다": "They shared the island 12 years",
+  "역사 뒷이야기는 프로필에 더 있다": "More history stories on profile",
+  "1872년 독일 황제가 미국 땅으로 결정": "1872: German emperor picks US",
+  "하로 해협이 국경이 됐다": "Haro Strait became the border",
+  "1 돼지 주인 탓! 자꾸 밭에 오잖아": "1 Pig owner: it kept coming!",
+  "2 밭주인 탓! 그렇다고 쏘나?": "2 Farmer: why shoot it?",
+  "돼지 전쟁 여러분 판정은?": "The Pig War: you decide"
+ }
+}
