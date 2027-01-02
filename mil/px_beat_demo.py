@@ -10,7 +10,7 @@ def _mod(n):
     finally: sys.argv = a
 TK, FA = _mod(140), _mod(130)
 import px_beat
-px.SAFE = True; RED = px_beat.L.RED
+px.SAFE = True
 FULL = px_beat.Beat("glory"); BARS = [5, 6, 7, 8, 9, 10, 14]; bar = FULL.m["bar"]; T = round(len(BARS) * bar, 3)      # 쌓기 2 → 숨 고르기 → 터짐 3 → 끝
 B = px_beat.Beat("glory", {**FULL.m, "dur": T, "drop": 3 * bar, "final": 6 * bar, "hits": [(round(h - b * bar + k * bar, 4), v) for k, b in enumerate(BARS) for h, v in FULL.m["hits"] if b * bar - .001 <= h < (b + 1) * bar - .001]})
 def audio(path, T, sfx, silent=(), bgm="glory", vol=.78):
@@ -26,12 +26,11 @@ CUT = [(0, TK, 2.9, .5, 185, 330, 1.5, 1.35), (bar, TK, 20.5, .8, 180, 330, 1.25
        (t3 + bar, TK, 1.0, 1, 190, 330, 1.25, 1.1), (t3 + bar + 8 * q, TK, 21.5, 1, 170, 340, 1.7, 1.5),
        (t3 + 2 * bar, FA, 6.0, 1, 180, 330, 1.1, 1.2), (t3 + 2 * bar + 6 * q, TK, 3.6, 1, 180, 320, 1.6, 1.5), (t3 + 2 * bar + 8 * q, FA, 11.0, 1, 190, 335, 1.5, 1.3), (t6, FA, 26.0, .7, 180, 340, 1.0, 1.15), (T, None)]
 CUT = [(px_beat.fr(c[0]), *c[1:]) for c in CUT]
-WORD = [(0, bar - .1, 176, 250, "조용히", CREAM[2], 3), (8 * q, bar - .1, 176, 330, "시작해", GOLD[2], 3), (bar, 2 * bar - .1, 176, 232, "둥", CREAM[2], 4), (bar + 8 * q, 2 * bar - .1, 176, 352, "둥", GOLD[2], 5), (2 * bar, t3 - .15, 176, 240, "숨을 모아", CREAM[2], 2),
-        (t3, t3 + 7.5 * q, 170, 300, "쾅!", RED, 6), (t3 + 8 * q, t3 + bar - .1, 168, 260, "박자마다", CREAM[2], 2), (t3 + bar, t3 + bar + 7.5 * q, 168, 290, "K2", GOLD[2], 7), (t3 + bar + 8 * q, t3 + 2 * bar - .1, 168, 270, "화면도", CREAM[2], 3),
-        (t3 + 2 * bar, t3 + 2 * bar + 5.5 * q, 168, 270, "쿵", CREAM[2], 5), (t3 + 2 * bar + 6 * q, t3 + 2 * bar + 7.9 * q, 168, 270, "쿵", GOLD[2], 6), (t3 + 2 * bar + 8 * q, t6 - .1, 168, 270, "쾅!", RED, 6),
-        (t6, T + 1, 168, 196, "심장이", CREAM[2], 3), (t6 + 4 * q, T + 1, 168, 304, "뛴다", GOLD[2], 5)]
+TKA, TKB, TKC = ((8, 225, 352, 350), [(112, 240), (250, 262), (196, 296)]), ((2, 250, 352, 440), [(300, 285), (120, 372), (200, 282)]), ((40, 240, 358, 470), [(215, 262), (250, 330), (130, 395)])     # 장면마다 (빛이 훑는 상자, 별빛 자리)
+FR, FL, F2, FH = ((10, 262, 358, 380), [(262, 312), (112, 275), (335, 332)]), ((0, 262, 358, 410), [(276, 284), (340, 270), (52, 300)]), ((0, 232, 300, 432), [(180, 246), (210, 350), (60, 382)]), ((0, 250, 352, 410), [(285, 325), (62, 262), (200, 340)])
+SH = [TKA, TKB, FR, FL, F2, TKA, TKB, FR, TKC, FH, FL]
 def frame(t):
-    i = max(k for k, c in enumerate(CUT[:-1]) if c[0] <= t + 1e-6); a, M, s0, sp, x, y, z0, z1 = CUT[i]; u = seg(t, a, CUT[i + 1][0]); u = u ** 2.2 if i == 2 else u; im = M.ep.sc(s0)[1](s0 + (t - a) * sp)
-    out = px.cam(px.limit(im, M.ep.colors), x, y, z0 + (z1 - z0) * u + .08 * B.env(t)); return B.slam(B.fx(out, t), t, WORD)
+    i = max(k for k, c in enumerate(CUT[:-1]) if c[0] <= t + 1e-6); a, M, s0, sp, x, y, z0, z1 = CUT[i]; u = seg(t, a, CUT[i + 1][0]); u = u ** 2.2 if i == 2 else u; im = px.limit(M.ep.sc(s0)[1](s0 + (t - a) * sp), M.ep.colors)
+    return B.fx(px.cam(B.shine(im, t, *SH[i]), *B.cam(lambda t: (x, y, z0 + (z1 - z0) * u))(t)), t)
 if __name__ == "__main__":
     a = sys.argv; px.render_video(frame, T, "out/shots/beat_demo", "beat_demo", [], (), bgm="glory", only=[float(x) for x in a[2:]] if "--preview" in a else None); print("done", T)
