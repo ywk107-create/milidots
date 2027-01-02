@@ -92,7 +92,7 @@ def s_a(n=90):
     return loop(n, build, CA, a=dict(hz=HZ(CA)))
 
 # b) 밖에서는 못 바꾸는 동전 → 콜라와 보드카를 맞바꾼다
-CB = ((7.3, -.25, 1.75), (0, 0, 1.25), 68)
+CB, CB2 = ((7.3, -.25, 1.75), (0, 0, 1.25), 68), ((7.5, 1.7, 3.35), (.15, .06, 1.36), 62)                    # 동전은 정면, 맞바꾸기는 오른쪽 위에서
 def crate(nm, c="wood"):
     """병 여섯 개 나무 상자. 가로(y) .78"""
     for s in (1, -1): [bx(f"{nm}a{s}{k}", T3(s * .24, 0, .07 + .13 * k), (.016, .39, .050), c, .005) for k in range(2)]; bx(f"{nm}b{s}", T3(0, s * .39, .13), (.24, .016, .13), c, .005); [bx(f"{nm}c{s}{q}", T3(s * .24, q * .36, .13), (.026, .028, .15), "khaki", .005) for q in (1, -1)]
@@ -116,7 +116,7 @@ def s_b(n=56):
         if i >= SW - 6: a = hop(i, SW - 6, SW + 1, 1.8); put("cola", M1 @ T3(0, -.9 * (1 - a), 0)); put("vod", M2 @ T3(0, .9 * (1 - a), 0)); out["cola"] = M1 @ V((.2, 0, .5)); out["vod"] = M2 @ V((.2, 0, .5))
         nod = math.sin(i * .35); hp = ss(i, SW + 18, SW + 23); K1 = T3(-.35, -.80, .32) @ E(0, 0, 14); K2 = T3(-.35, .80, .32) @ E(0, 0, -14); hL, hR = V((.28, -1.22, .95)), V((.28, -.84, .95)); hU = .10 * hp
         q = coat("m1", reach(pose(head=(4 - 10 * hp + 3 * nod, 0, 16 - 10 * hp), el=(-.2, 1, -.4), er=(-.2, -1, -.4)), K1, hl=hR + V((-.18 * hp, .0, hU)), hr=hL + V((-.18 * hp, 0, hU))), K1, top="red", hat="cap", hatc="red", face="none"); face(q, nm="f1", **(mixf("smug", "sad", ss(i, 12, 16)) if i < SW - 4 else mixf("sad", "smug", ss(i, SW + 4, SW + 12)))); out["p1"] = q["head"]
-        q = coat("m2", reach(pose(head=(4 - 10 * hp - 3 * nod, 0, -16 + 10 * hp), el=(-.2, 1, -.4), er=(-.2, -1, -.4)), K2, hl=hL * 1 + V((-.18 * hp, 2.44 - .04, hU)), hr=hR + V((-.18 * hp, 1.68, hU))), K2, top="teal", hat="beanie", hatc="denim", face="none"); face(q, nm="f2", **(mixf("smug", "shock", ss(i, 12, 14)) if i < SW - 4 else mixf("shock", "smug", ss(i, SW + 8, SW + 16)))); out["p2"] = q["head"]; return dict(a=out)
+        q = coat("m2", reach(pose(head=(4 - 10 * hp - 3 * nod, 0, -16 + 10 * hp), el=(-.2, 1, -.4), er=(-.2, -1, -.4)), K2, hl=hL * 1 + V((-.18 * hp, 2.44 - .04, hU)), hr=hR + V((-.18 * hp, 1.68, hU))), K2, top="teal", hat="beanie", hatc="denim", face="none"); face(q, nm="f2", **(mixf("smug", "shock", ss(i, 12, 14)) if i < SW - 4 else mixf("shock", "smug", ss(i, SW + 8, SW + 16)))); out["p2"] = q["head"]; return dict(cam=CB if i < 28 else CB2, a=out)
     return loop(n, build, CB, sun=(.80, -.62, .62), amb=.16, pow=3.5)
 
 # c) 항구에 떠오르는 잠수함 17척 + 군함 3척
@@ -168,8 +168,14 @@ def cube(seed=1):
 def press():
     for s in (1, -1): bx(f"f{s}", T3(0, s * .92, 1.18), (.58, .13, 1.18), "mustard", .03); bx(f"g{s}", T3(.59, s * .92, 1.18), (.02, .075, 1.05), "khaki", .01); [rod(f"h{s}{k}", (.60, s * .92, .28 + .36 * k), (.63, s * .92, .28 + .36 * k), .035, "steel", None, 8) for k in range(6)]
     bx("t", T3(0, 0, 2.42), (.62, 1.10, .17), "mustard", .03); [bx(f"z{k}", T3(.625, -.84 + .24 * k, 2.42) @ E(28, 0, 0), (.006, .055, .15), "gun", 0) for k in range(8)]; bx("b", T3(0, 0, .28), (.60, .80, .28), "gun", .02); bx("lm", T3(.2, -.75, 2.66), (.07, .07, .07), "red", .02); bx("bk", T3(-.50, 0, 1.25), (.05, .80, .95), "asph", .01)
+def yard():
+    """노을 진 고철 마당: 부두 마루 + 먼 땅 + 기중기와 뱃머리 그림자(벽 없음)"""
+    dock(8); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith(("bw", "sk", "rf", "gl", "gv", "gh", "br", "bh"))]; bx("gd", T3(-46, 0, -.10), (41, 60, .03), "khaki", 0)
+    for k, (x, y, h, s) in enumerate(((-13, -3.6, 5.2, 1), (-19, 5.6, 7.4, -1))):
+        for a in (-.45, .45): rod(f"ya{k}{a}", (x, y + a, 0), (x, y + a * .5, h), .09, "gun", None, 8)
+        [rod(f"yb{k}{q}", (x, y - .42 + .03 * q, h * q / 7), (x, y + .42 - .03 * q, h * (q + 1) / 7), .05, "gun", None, 6) for q in range(7)]; rod(f"yc{k}", (x, y - 1.3 * s, h - .2), (x, y + 3.6 * s, h + 1.1), .10, "gun", None, 8); rod(f"yd{k}", (x, y + 3.5 * s, h + 1.05), (x, y + 3.5 * s, h - 1.6), .03, "gun", None, 6); bx(f"ye{k}", T3(x, y + 3.5 * s, h - 1.8), (.3, .36, .22), "rust", .03); bx(f"yf{k}", T3(x, y - 1.2 * s, h - .2), (.3, .4, .3), "rust", .03)
 def s_e(n=50):
-    dock(8); press(); group("half", lambda: sub_parts()); group("cb", lambda: cube(1)); group("cc", lambda: cube(5)); bx("cv", T3(1.35, 0, .16), (.80, .34, .05), "asph", .02); [rod(f"cr{k}", (.68 + .22 * k, -.36, .16), (.68 + .22 * k, .36, .16), .05, "steel", None, 10) for k in range(7)]; gobo((.70, -.90, .60), (.3, .75, 1.1), .78); fix(); HIT = 15
+    yard(); press(); bpy.data.objects.remove(bpy.data.objects["bk"]); group("half", lambda: sub_parts()); group("cb", lambda: cube(1)); group("cc", lambda: cube(5)); bx("cv", T3(1.35, 0, .16), (.80, .34, .05), "asph", .02); [rod(f"cr{k}", (.68 + .22 * k, -.36, .16), (.68 + .22 * k, .36, .16), .05, "steel", None, 10) for k in range(7)]; fix(); HIT = 15
     PILE = [(.35, 1.36, .24), (.35, 1.90, .24), (.35, 1.62, .72), (.35, 2.44, .24), (.35, 2.16, .72), (.35, 1.90, 1.20)]
     def build(p, i):
         out = {}; u = ease(max(0, min(1, i / 9))); h = ss(i, 10, HIT) if i < HIT else 1 - ss(i, HIT + 4, HIT + 11); h2 = ss(i, 30, 34) * (1 - ss(i, 37, 43)); dn = max(h ** 1.6, h2); sq = ss(i, 11.5, HIT)                                       # 잠수함이 왼쪽에서 미끄러져 들어온다(옆모습)
@@ -183,8 +189,8 @@ def s_e(n=50):
             v = min(1, v); b = .10 * math.sin(math.pi * min(1, max(0, (i - t0 - 6) / 4))) * (i < t0 + 10); put(("cb", "cc")[k % 2], T3(x, y, z + 2.4 * (1 - v * v) + b) @ E(0, 0, 20 * k + 60 * (1 - v)))
         M = T3(-.1 + .9, -1.62 + .0, 0) if False else None; rn = random.Random(i)
         if HIT - 1 <= i < HIT + 5: [rod(f"sk{k}", (.5 + .2 * r_, .8 * c_, .9 + .1 * k % .4), (.6 + .35 * r_, 1.15 * c_, .95 + rn.uniform(-.2, .5)), .014, "lens", .003, 5) for k, (r_, c_) in enumerate((rn.uniform(.2, 1), rn.uniform(-1, 1)) for _ in range(12))]
-        out["ram"] = V((.5, 0, top)); cy = .98 * ss(i, 21, 31); out["pile"] = V((.6, 1.9, .9)); return dict(cam=((8.9, cy, .95), (0, cy, 1.50), 62), a=out)
-    return loop(n, build, CE, sun=(.70, -.90, .60), amb=.15, pow=3.5)
+        out["ram"] = V((.5, 0, top)); cy = .98 * ss(i, 21, 31); out["pile"] = V((.6, 1.9, .9)); c = ((8.9, cy, .95), (0, cy, 1.50), 62); out["hz"] = HZ(c); return dict(cam=c, a=out)
+    return loop(n, build, CE, sun=(-.30, .95, .36), amb=.28, pow=3.8)
 
 # f) 양쪽 근거: 왼쪽 잠수함 위에서 경례하는 병 선장, 오른쪽 쇳덩이 더미와 어깨를 으쓱하는 작업자
 CF = ((8.6, 0, 2.3), (0, 0, 1.40), 62)

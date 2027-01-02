@@ -102,20 +102,25 @@ def s_a(n=42):
     return loop(n, build, CA, **MOON)
 
 # b) 첫 번째: 다들 자는데 혼자 서서 꾸벅
-CB = ((4.55, -.62, .72), (.95, .03, 1.33), 56)
+CB, CB1 = ((5.6, -.60, 1.38), (.9, -.10, 1.02), 60), ((4.2, -.50, 1.28), (1.25, .0, 1.23), 60)                     # 앞에 크게 잘린 자는 사람 너머로 → 부러운 얼굴 확대
 def torch(M): rod("t0", M @ V((0, 0, 0)), M @ V((0, 0, .20)), .034, "gun", None, 14); rod("t1", M @ V((0, 0, .20)), M @ V((0, 0, .27)), .036, "gun", .056, 16); rod("t2", M @ V((0, 0, .27)), M @ V((0, 0, .285)), .054, "winl", None, 16); rod("t3", M @ V((0, 0, .10)), M @ V((0, 0, .13)), .038, "red", None, 14)
 def s_b(n=40):
-    room(((0, .70),)); [cabinet(s * 1.95, k) for k, s in enumerate((-1, 1))]; [bedx(f"b{k}", y) for k, y in enumerate((-1.25, 1.25))]; gobo((.75, -.80, .55), (1.2, .0, 1.30), .30); fix()
+    room(((0, .70),)); [cabinet(s * 1.95, k) for k, s in enumerate((-1, 1))]; [bedx(f"b{k}", y) for k, y in enumerate((-1.25, 1.05))]; gobo((.75, -.80, .55), (1.75, -.42, 1.0), .66)
+    FZ = -.30; o0 = set(bpy.data.objects); bx("fb", T3(2.2, .1, .58), (.44, 1.25, .04), "wood", .01); nets("fm", lambda p: rbox(p, T3(2.2, .1, .69), (.43, 1.22, .08), .06) - .012 * vn(p / .09), (1.7, -1.2, .56), (2.7, 1.4, .84), "cream", .022); nets("fp", lambda p: rbox(p, T3(2.2, -.78, .84) @ E(6, 0, 0), (.33, .27, .08), .08) - .020 * vn(p / .09), (1.8, -1.15, .68), (2.62, -.42, 1.0), "paper", .016)
+    nets("fk", lambda p: smin(rbox(p, T3(2.2, .55, .80), (.46, .78, .08), .08), ell(p, T3(2.2, .45, .84), (.36, .72, .13)), .10) - .032 * np.abs(vn(p / A_(.10, .22, .12) + 3) - .5) - .010 * vn(p / .05), (1.68, -.35, .62), (2.74, 1.45, 1.16), "teal", .018); bpy.context.view_layer.update()
+    for o in set(bpy.data.objects) - o0: o.matrix_world = T3(0, -.10, FZ) @ o.matrix_world
+    fix()
     def build(p, i):
-        out = {}; dz = ss(i, 4, 15) - ss(i, 15, 17) + .9 * ss(i, 21, 32) - .9 * ss(i, 32, 34); jk = max(0, 1 - abs(i - 17) / 3) + max(0, 1 - abs(i - 34) / 3)
-        for k, yy in enumerate((-1.25, 1.25)):
+        out = {}; fq = person("fs", pose(head=(0, 0, 10), hl=(.20, .27, .84), hr=(.20, -.27, .84), el=(.1, 1, -.3), er=(.1, -1, -.3), grip=.3), {**SL, "face": "none"}, (), T3(2.2, .06, .97 + FZ + .012 * math.sin(TAU * p * 2)) @ E(90, 0, 0) @ T3(0, 0, -.62), cut=("legs", "boot0", "boot1")); face(fq, "sleep", nm="ff", mouth="smile", brow=((-.12, .05), (-.12, .05))); out["tgt"] = fq["head"]; cu = ss(i, 17, 26); dz = ss(i, 2, 10) - ss(i, 10, 12); jk = max(0, 1 - abs(i - 12) / 3)
+        for k, yy in enumerate((-1.25, 1.05)):
             b = .016 * math.sin(TAU * p * 2 + k); q = lie(f"s{k}", yy, (0, 0, 6 - 12 * k), 0, "none", 0, b); cover(f"c{k}", yy, b, ("blanket", "teal")[k], seed=k * 3 + 2); out.update(lids(q, k)); zzz(f"z{k}", q["head"] + V((.15, -.12 if k else .0, .22)), p * 2 + k * .4, 1.25)
-        M = T3(1.25, 0, .035 * jk); k = pose(hip=(2 + 4 * dz, 3 * math.sin(i * .25), 0), chest=(3 + 6 * dz, 0, 0), head=(2 + 30 * dz - 10 * jk, 7 * dz, 4 * math.sin(i * .3)), hr=(.36, -.15, 1.13 - .05 * dz), er=(-.3, -1, -.6), gr=(1, .3, .3), hl=(.06 + .05 * jk, .30 + .06 * jk, .84 + .10 * jk))
-        q = person("g", k, dict(hat="hair", nape=-.1, face="none"), ("belt",), M); e = .40 + .56 * min(1, dz) - .40 * min(1, jk); face(q, "tired", eL=(1.18, e, .18 * (1 - jk * .8), 0, .004, .020), eR=(1.18, min(1, e + .10), .18 * (1 - jk * .8), 0, .004, .020), mouth="O" if jk > .4 else "wob")
-        torch(Matrix.Translation(q["hr"]) @ E(0, 38 - 18 * jk + 22 * dz, 12) @ T3(0, 0, -.08)); return dict(a=dict(out, head=q["head"], tor=q["hr"], pil=V((-1.5, 1.25, .85))))
+        M = T3(1.25, 0, .035 * jk); k = pose(hip=(2 + 4 * dz, 3 * math.sin(i * .25), 0), chest=(3 + 6 * dz, 0, 0), head=(2 + 30 * dz - 10 * jk, 7 * dz, 4 * math.sin(i * .3)), hr=(.30, -.56, 1.56 - .10 * dz + .05 * jk), er=(-.3, -1, -.9), gr=(.6, -.2, -.6), hl=(.06 + .05 * jk, .30 + .06 * jk, .84 + .10 * jk))
+        q = person("g", k, dict(hat="hair", nape=-.1, face="none"), ("belt",), M); e = .40 + .56 * min(1, dz) - .40 * min(1, jk); lk = -.026 + .018 * ss(i, 30, 34); bl = max(0, 1 - abs(i - 30) / 2); face(q, "tired", eL=(1.18, e, .18 * (1 - jk * .8), 0, .004, .020), eR=(1.18, min(1, e + .10), .18 * (1 - jk * .8), 0, .004, .020), mouth="O" if jk > .4 else "wob") if i < 15 else face(q, **{**mixf("tired", "sad", ss(i, 15, 19)), "eL": (1.12, .12 + .8 * bl, .0, lk, -.016, .026), "eR": (1.12, .12 + .8 * bl, .0, lk, -.016, .026)})
+        hv = (fq["head"] + V((.15, .0, .0)) - q["hr"]).normalized(); torch(Matrix.Translation(q["hr"]) @ hv.to_track_quat("Z", "Y").to_matrix().to_4x4() @ T3(0, 0, -.08)); m = lambda a, b: tuple(x + (y - x) * cu for x, y in zip(a, b)); return dict(cam=(m(CB[0], CB1[0]), m(CB[1], CB1[1]), 60), a=dict(out, head=q["head"], tor=q["hr"] + hv * .21))
     return loop(n, build, CB, sun=(.75, -.80, .55), amb=.14, pow=3.4)
 
 # c) 한가운데: 꿈꾸다 말고 침대가 두 동강
+CC2 = ((3.1, -.70, 1.75), (0, -.74, 1.00), 62)                                                          # 꿈꾸는 얼굴 확대에서 시작
 CC, CC1 = ((7.0, 0, 3.5), (-.3, 0, 1.02), 62), ((4.35, -.42, 1.35), (-.1, -.60, 1.20), 62)
 def halfbed(s):
     """가운데(y=0)에서 갈라지는 침대 반쪽. s=-1 머리 쪽, 1 발 쪽. 원점=바깥 다리 바닥. 부러진 면은 들쭉날쭉"""
@@ -141,7 +146,7 @@ def s_c(n=44):
         up = hop(i, CR, CR + 6, 1.6) if i >= CR else 0                                                     # 자다가 → 벌떡 일으킨 상체. 머리 쪽=-Y
         M = T3(0, -.10, .84 + b + dz) @ E(90 - 62 * up, 0, 0) @ E(0, 0, 90 - 90 * 1) @ T3(0, 0, -.62)
         k = pose(head=(0, 0, 42 * up * 0 + (0 if i < CR else 5 * math.sin(i * 1.3) * max(0, 1 - (i - CR) / 18))), hip=(0, 0, 0), chest=(3, 0, 0), fl=(.05, .12 - .55 * up, .12 + .06 * up), fr=(.05, -.12 - .55 * up, .12), kl=(1, -.3, 0), kr=(1, -.3, 0), hl=(.20, .27 + .16 * up, .84 + .26 * up), hr=(.20, -.27 - .16 * up, .84 + .26 * up), el=(.1, 1, -.3), er=(.1, -1, -.3), gl=(0, .2, 1), gr=(0, -.2, 1), grip=.3)
-        q = person("s", k, {**SL, "face": "none"}, (), M); out.update(lids(q, 0)) if i < CR - 1 else face(q, **mixf("shock", "sad", ss(i, CR + 15, CR + 20)))
+        q = person("s", k, {**SL, "face": "none"}, (), M); face(q, "sleep", mouth="smile", brow=((-.12, .05), (-.12, .05))) if i < CR - 1 else face(q, **mixf("shock", "sad", ss(i, CR + 15, CR + 20)))
         for s in (-1, 1):                                                                                # 이불도 반으로 찢어진다
             W = T3(0, s * 1.28, 0) @ E(s * a - s * pre, 0, 0) @ T3(0, -s * 1.28, 0); y0, y1 = ((-.52, .02) if s < 0 else (.0, 1.18)); 
             if s < 0 and i >= CR: continue
@@ -151,10 +156,11 @@ def s_c(n=44):
             for s, nm in ((-1, "dl"), (1, "dr")): put(nm, DM @ T3(0, s * (.0 + 1.3 * sp), -1.5 * sp * sp + .35 * sp) @ E(s * -70 * sp, 0, 0) @ SC_(g * (1 - .5 * max(0, sp - .4))))
             put("leg", DM @ T3(.20, 0 - .25 * sp, .02 + .6 * sp - 2.6 * sp * sp) @ E(20 * math.sin(i * .6) + 260 * sp, 0, 0) @ SC_(g))
             [nets(f"db{k}", lambda p, k=k: np.linalg.norm(p - A_(.1, -.66 - .05 * k, 1.50 - .11 * k + fl), axis=-1) - (.052 - .014 * k), (0, -1.0, 1.1), (.2, -.5, 1.66), "snow", .012) for k in range(2) if i < CR]
-        v = ss(i, CR + 2, CR + 11); cm = lambda a, b: tuple(x + (y - x) * v for x, y in zip(a, b)); return dict(cam=(cm(CC[0], CC1[0]), cm(CC[1], CC1[1]), 62), a=dict(out, crk=V((.4, 0, .55)), head=q["head"], dream=DM.translation))
+        v = ss(i, CR + 2, CR + 11); w = 1 - ss(i, 5, 13); cm = lambda k: tuple(x + (y - x) * v + (z - x) * w for x, y, z in zip(CC[k], CC1[k], CC2[k])); return dict(cam=(cm(0), cm(1), 62), a=dict(out, crk=V((.4, 0, .55)), head=q["head"], dream=DM.translation))
     return loop(n, build, CC, **MOON)
 
 # d) 마지막: 베개에 닿자마자 해가 튀어나온다
+CD0 = ((5.3, .10, 1.75), (-.3, .10, 1.40), 62)
 CD, CD1 = ((7.4, 0, 2.05), (-.3, 0, 1.24), 62), ((5.3, -.50, 1.75), (-.3, -.50, 1.28), 62)
 def sun_kit():
     def f():
@@ -174,12 +180,12 @@ def s_d(n=42):
         [setattr(o, "hide_render", i >= HT) for o in GB]; d = ease(max(0, min(1, (i - 4) / (HT - 4))) ** 1.6) if i < HT else 1; SK.hide_render = i < HT; [setattr(o, "hide_render", i >= HT) for o in NT]; out = {}; b = .05 * max(0, 1 - abs(i - HT - 1) / 2)
         r = -64 * d + 3 * math.sin(i * 1.5) * max(0, 1 - (i - HT) / 7) * (i >= HT); M = T3(.22, .12 - .12 * d, .62 + .06 * d - b) @ E(-r, 0, 0)
         k = pose(pel=(0, 0, .12), head=(6 * (1 - d) * 2, 0, 0), chest=(6 * (1 - d), 0, 0), fl=(.36, .15 + .55 * d, .02 - .36 * (1 - d)), fr=(.36, -.10 + .55 * d, .02 - .36 * (1 - d)), kl=(1, .1, .6), kr=(1, -.1, .6), hl=(.26, .22, .16), hr=(.26, -.22, .16), el=(-.2, 1, -.3), er=(-.2, -1, -.3))
-        cl = HT - 5 <= i < HT + 2; q = person("s", k, {**SL, "anchor": "pel", "face": "none"}, (), M); out.update(lids(q, 0)) if cl else face(q, "sleepy") if i < HT else face(q, **mixf("shock", "tired", ss(i, HT + 9, HT + 15)))
+        cl = HT - 5 <= i < HT + 2; q = person("s", k, {**SL, "anchor": "pel", "face": "none"}, (), M); out.update(lids(q, 0)) if cl else face(q, "smug") if i < HT else face(q, **mixf("shock", "tired", ss(i, HT + 9, HT + 15)))
         if i >= HT:
             u = hop(i, HT, HT + 7, 2.6); put("sun", T3(WX + .55, .12, .75 + .90 * u) @ E(6 * math.sin(i * .5) + 2 * i, 0, 0) @ E(-2 * i, 0, 0) @ SC_(.95))
             for s in (-1, 1):                                                                            # 옆 동기들은 벌떡 일어나 기지개
                 v = hop(i, HT + 2 + (s > 0), HT + 9, 2.2); z = -1.25 + 1.25 * v; w = math.sin(i * .5 + s); person(f"m{s}", pose(head=(-10, 6 * w, 0), hl=(.02, .52, 1.52), hr=(.02, -.52, 1.52), el=(0, 1, .2), er=(0, -1, .2), gl=(0, .2, 1), gr=(0, -.2, 1), hip=(0, 5 * w, 0)), {**SL, "top": ("khaki", "teal")[s > 0]}, (), T3(-1.35, s * 1.06, z + .42))
-        return dict(a=dict(out, head=q["head"], sun=V((WX, 0, 2.15))), cam=(tuple(x + (y - x) * ss(i, HT + 5, HT + 14) for x, y in zip(CD[0], CD1[0])), tuple(x + (y - x) * ss(i, HT + 5, HT + 14) for x, y in zip(CD[1], CD1[1])), 62))
+        return dict(a=dict(out, head=q["head"], sun=V((WX, 0, 2.15))), cam=tuple(tuple(x + (y - x) * ss(i, HT + 5, HT + 14) + (z - x) * (1 - ss(i, 5, HT - 1)) for x, y, z in zip(CD[k], CD1[k], CD0[k])) for k in (0, 1)) + (62,))
     return loop(n, build, CD, sun=(.8, -.75, .8), amb=.15, pow=3.3)
 
 # e) 수면 실험: 왼쪽 늦게 재운 쪽, 오른쪽 자꾸 깨운 쪽
