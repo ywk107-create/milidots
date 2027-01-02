@@ -1,0 +1,175 @@
+{
+ "id": "MD166",
+ "series": "군대 공감 원리",
+ "sub": "불침번 순번",
+ "title": "제일 싫은 불침번은? 1 첫 번째 2 한가운데 3 마지막",
+ "format": "픽셀 v3",
+ "script": "mil/px_md166.py",
+ "dur": 33.8,
+ "thumb": {
+  "lines": [
+   "불침번 순번",
+   "최악은 몇 번?"
+  ],
+  "hl": "최악은",
+  "t": 1.2,
+  "en": "Worst watch slot?"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.4
+   ],
+   "caption": "1 첫 번째 2 한가운데 3 마지막, 최악은?",
+   "hl": "최악은?",
+   "en": "1 first, 2 middle or 3 last?",
+   "enhl": "1 first, 2 middle or 3 last"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.4,
+    6.5
+   ],
+   "caption": "첫 번째, 다들 꿈나라인데 나만 서 있다",
+   "hl": "나만 서 있다",
+   "en": "First: all asleep but me",
+   "enhl": "all asleep but me"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.5,
+    10.1
+   ],
+   "caption": "한가운데, 잠이 반으로 뚝 잘린다",
+   "hl": "반으로 뚝",
+   "en": "Middle: sleep snaps in half",
+   "enhl": "snaps in half"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    10.1,
+    13.4
+   ],
+   "caption": "마지막, 누웠는데 벌써 아침",
+   "hl": "벌써 아침",
+   "en": "Last: lie down, and it's dawn",
+   "enhl": "it's dawn"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    13.4,
+    17.0
+   ],
+   "caption": "늦게 재운 사람과 자꾸 깨운 사람의 실험",
+   "hl": "실험",
+   "en": "A study: kept up vs woken up",
+   "enhl": "kept up vs woken up"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    17.0,
+    19.4
+   ],
+   "caption": "첫날 밤 뒤엔 둘 다 비슷하게 나빴다",
+   "hl": "둘 다 비슷하게",
+   "en": "Night 1: both felt equally low",
+   "enhl": "both"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    19.4,
+    23.4
+   ],
+   "caption": "둘째 밤 뒤, 좋은 기분이 이만큼 줄었다",
+   "hl": "이만큼",
+   "en": "Night 2: good mood fell this far",
+   "enhl": "this far"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    23.4,
+    26.9
+   ],
+   "caption": "불침번처럼 한 번만 깨운 게 아니었다",
+   "hl": "한 번만",
+   "en": "Not just once, like a night watch",
+   "enhl": "Not just once"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    26.9,
+    30.4
+   ],
+   "caption": "실험도 최악의 순번은 못 정한다",
+   "hl": "못 정한다",
+   "en": "No study settles the worst slot",
+   "enhl": "No study settles"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    30.4,
+    33.8
+   ],
+   "caption": "다시 고른다면, 최악은 몇 번?",
+   "hl": "다시 고른다면",
+   "en": "Pick again: 1, 2 or 3?",
+   "enhl": "Pick again"
+  }
+ ],
+ "sources": [
+  "Finan PH, Quartana PJ, Smith MT (2015), Sleep 38(11):1735-42 초록 https://pubmed.ncbi.nlm.nih.gov/26085289/ — 건강한 성인을 사흘 밤 동안 자꾸 깨운 집단 21명·늦게 재운 집단 17명·그대로 재운 집단 24명으로 나눔. 줄어든 잠은 비슷한데 둘째 밤 뒤 좋은 기분이 자꾸 깨운 쪽에서 더 낮음",
+  "존스홉킨스 의대 발표문(2015-10-30) https://www.eurekalert.org/news-releases/596790 — 하룻밤 여덟 번 깨움, 첫날 밤 뒤에는 두 집단이 비슷, 둘째 밤 뒤 첫날과 비교해 좋은 기분 31% 감소와 12% 감소, 나쁜 기분은 사흘 내내 두 집단 차이 없음",
+  "Kahn M 외(2014), Sleep Medicine 15(7):825-32 초록 https://pubmed.ncbi.nlm.nih.gov/24891081/ — 하룻밤만 비교하면(네 번 깨우기와 4시간만 눕기) 두 쪽의 기분·주의력 저하가 비슷함"
+ ],
+ "verified": "2027-01-02 원문 직접 확인. 두 집단의 잠 감소가 비슷함·둘째 밤 뒤 차이=Finan 2015 초록(PubMed), 하룻밤 8번·31%·12%·첫날은 비슷=존스홉킨스 발표문(EurekAlert), 하룻밤만으로는 차이가 없음=Finan 발표문+Kahn 2014 초록. 31%와 12%는 첫날과 비교한 감소율. 실험은 여덟 번 깨운 조건이고 한 번만 깨는 불침번·아침 직전에 깨는 조건은 다루지 않아 화면에 그렇게 밝히고 순번의 승자를 정하지 않음. 순번별 장면은 통계가 아니라 공감 장면. 뺀 것: 깊은 잠 감소량(발표문에 수치 없음), 순번 선호 순위(믿을 통계 없음), 근무 시간·인원·교대 절차",
+ "note": "실험 숫자는 2015년 미국 존스홉킨스 의대 연구로, 건강한 성인을 하룻밤에 여덟 번 깨운 조건입니다. 불침번을 실험한 연구는 아니에요. 생활관과 집게는 재미로 그린 개략 그림입니다.",
+ "tags": [
+  "#밀리도트",
+  "#불침번",
+  "#군대공감",
+  "#nightwatch",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "제일 싫은 불침번 순번, 첫 번째 한가운데 마지막 중 최악은? #shorts",
+  "body": "제일 싫은 불침번은 몇 번인가요? 1 첫 번째, 2 한가운데, 3 마지막.\n\n첫 번째는 다들 누웠는데 나만 못 눕습니다. 한가운데는 자다 깨서 밤잠이 두 동강 나죠. 마지막은 다시 누울 틈도 없이 아침이 와요.\n\n비슷한 걸 실험한 연구가 있습니다. 2015년 존스홉킨스 의대 연구진은 건강한 성인을 둘로 나눠 한쪽은 늦게 재우고 한쪽은 밤새 여덟 번 깨웠어요. 줄어든 잠은 비슷했고 첫날 밤 뒤에는 기분도 비슷하게 나빴어요. 차이는 둘째 밤 뒤에 났어요. 좋은 기분이 첫날보다 늦게 재운 쪽은 12%, 자꾸 깨운 쪽은 31% 줄었습니다.\n\n그렇다고 한가운데가 최악이라는 답은 아니에요. 하룻밤에 여덟 번 깨운 실험이고 불침번은 한 번 깨니까요.\n\n다시 고른다면 최악은 몇 번인가요?\n\n※ 생활관과 집게는 재미로 그린 그림입니다.\n\n군대 공감은 채널에 더 있어요.",
+  "insta": "제일 싫은 불침번은 몇 번인가요? 🌙\n\n1 첫 번째: 다들 자는데 나만 못 눕는다\n2 한가운데: 밤잠이 두 동강 난다\n3 마지막: 눕자마자 아침이 온다\n\n번호 하나만 남겨 주세요.\n\n군대 공감은 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Night watch in the barracks: 1 first, 2 middle or 3 last? Which one is worst? English subtitles included.",
+  "question": "💬 제일 싫은 불침번은 1 첫 번째 2 한가운데 3 마지막, 몇 번인가요? 기억나는 밤이 있으면 같이 적어 주세요."
+ },
+ "tr": {
+  "불침번 순번": "Night watch",
+  "불침번 순번 최악은 몇 번?": "Which watch slot is worst?",
+  "첫 번째": "First",
+  "한가운데": "Middle",
+  "마지막": "Last",
+  "첫 번째: 다 자는데 나만 못 눕는다": "First: no bed for me yet",
+  "한가운데: 이제 막 꿈속인데…": "Middle: finally dreaming...",
+  "한가운데: 밤잠이 두 동강 났다": "Middle: one night, two halves",
+  "쩍!": "CRACK!",
+  "마지막: 드디어 눕는다!": "Last: bedtime at last!",
+  "마지막: 눕자마자 아침이 왔다": "Last: hello, morning",
+  "줄어든 잠이 비슷하면 기분도 같을까?": "Same sleep loss, same mood?",
+  "늦게 재운 쪽": "Late bedtime",
+  "자꾸 깨운 쪽": "Woken often",
+  "첫날 밤 뒤 기분은 둘 다 비슷": "After night 1: about equal",
+  "둘째 밤을 보내니 차이가 벌어졌다": "After night 2: a gap opens",
+  "그럼 최악은 한가운데?": "So the middle is worst?",
+  "잠깐, 이 실험은 하룻밤 8번 깨웠다": "Wait: 8 wake-ups a night",
+  "군대 공감은 프로필에 더 있다": "More army life on profile",
+  "첫 번째의 억울함 혼자 못 눕는다": "First: last one to lie down",
+  "한가운데의 억울함 잠이 두 동강": "Middle: sleep cut in two",
+  "마지막의 억울함 다시 잘 틈이 없다": "Last: no going back to bed",
+  "그래서 최악은 여러분 판정은?": "So, what's your verdict?"
+ }
+}

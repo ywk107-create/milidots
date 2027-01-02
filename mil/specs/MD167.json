@@ -1,0 +1,189 @@
+{
+ "id": "MD167",
+ "series": "비교·랭킹",
+ "sub": "콜라와 군함",
+ "title": "콜라 회사가 군함을 샀다? 해군으로 1 인정 2 인정 못 한다",
+ "format": "픽셀 v3",
+ "script": "mil/px_md167.py",
+ "dur": 33.6,
+ "thumb": {
+  "lines": [
+   "콜라 회사가",
+   "군함을 샀다?"
+  ],
+  "hl": "군함을",
+  "t": 1.2,
+  "en": "Cola bought warships?"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.4
+   ],
+   "caption": "진짜 군함 20척, 이 회사도 해군일까?",
+   "hl": "군함 20척",
+   "en": "20 real warships. A navy?",
+   "enhl": "20 real warships"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.4,
+    5.6
+   ],
+   "caption": "콜라를 팔아도 돈을 못 가져온다",
+   "hl": "돈을 못",
+   "en": "Cola sells, cash can't leave",
+   "enhl": "cash can't leave"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    5.6,
+    7.8
+   ],
+   "caption": "콜라가 가고 보드카가 왔다",
+   "hl": "보드카가",
+   "en": "Cola went in, vodka came out",
+   "enhl": "vodka"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    7.8,
+    12.3
+   ],
+   "caption": "진짜 군함이 콜라 대금의 일부가 됐다",
+   "hl": "진짜 군함",
+   "en": "Warships became part payment",
+   "enhl": "Warships"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    12.3,
+    14.8833
+   ],
+   "caption": "이 소문, 정말일까?",
+   "hl": "정말일까?",
+   "en": "Is this rumor true?",
+   "enhl": "true?"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    14.8833,
+    17.3
+   ],
+   "caption": "실제로는 은퇴한 낡은 배들이었다",
+   "hl": "낡은 배들",
+   "en": "In truth: old, retired ships",
+   "enhl": "old, retired"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    17.3,
+    21.3
+   ],
+   "caption": "군함 20척의 목적지는 고철 업체",
+   "hl": "고철 업체",
+   "en": "Next stop: the scrapyard",
+   "enhl": "the scrapyard"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    21.3,
+    24.2
+   ],
+   "caption": "군함 20척이 정말로 거래됐다",
+   "hl": "정말로",
+   "en": "The 20-ship deal was real",
+   "enhl": "real"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    24.2,
+    27.3
+   ],
+   "caption": "해군으로 쓴 적은 한 번도 없다",
+   "hl": "한 번도",
+   "en": "It never served as a navy",
+   "enhl": "never"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    27.3,
+    30.0
+   ],
+   "caption": "군함 20척이 잠깐 거쳐 간 회사",
+   "hl": "잠깐",
+   "en": "20 ships, just passing through",
+   "enhl": "just passing through"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    30.0,
+    33.6
+   ],
+   "caption": "콜라 회사 해군, 1번? 2번?",
+   "hl": "1번? 2번?",
+   "en": "A cola navy: 1 or 2?",
+   "enhl": "1 or 2?"
+  }
+ ],
+ "sources": [
+  "SIPRI Yearbook 1990, 354쪽 원문 https://www.sipri.org/sites/default/files/SIPRI%20Yearbook%201990.pdf#page=388 — 소련이 잠수함 17척·순양함·구축함·호위함을 고철로 팔 수 있게 콜라 회사에 넘김. 소련 안 콜라 공장 22곳의 음료 생산 대금 일부",
+  "Foreign Policy(2021-11-27) https://foreignpolicy.com/2021/11/27/pepsi-navy-soviet-ussr/ — 회사는 중개 쪽이었고 배를 직접 넘겨받지 않음(1989년 7월 AP 인용), 작고 낡아 항해할 상태가 아님, '6위 해군'은 과장, 1972년 콜라와 보드카 맞교환, 루블은 나라 밖에서 바꿀 수 없음",
+  "History.com https://www.history.com/articles/pepsi-navy-soviet-submarines — 잠수함 1척 15만 달러, 잠수함 17척과 순양함·구축함·호위함, 거의 곧장 고철로, 회사는 중간에서 넘긴 쪽",
+  "IFLScience·MEL Magazine·Lead Stories — 1989년 뉴욕타임스가 회사가 배를 '샀고' 고철로 되팔린다고 쓴 문장 인용, '6위 해군' 주장은 거짓·과장"
+ ],
+ "verified": "2027-01-02 원문 직접 확인. 잠수함 17척·순양함·구축함·호위함 각 1척·대금 일부·고철 목적=SIPRI 1990 연감 354쪽 원문. 1972년 맞교환·환전 불가·중개·항해 불가·6위 과장=Foreign Policy와 History.com 일치. 1척 15만 달러='1989년 뉴욕타임스 보도'를 인용한 History.com 등. 신문이 '샀다'고 쓴 것=MEL·IFLScience에 인용된 1989년 뉴욕타임스 문장(신문 원문은 열지 못함). 뺀 것: 고철 업체의 나라(출처 갈림), 공격 잠수함 공동 7위(근거 하나), 30억 달러 계약(1990년 별도 계약), 회장의 농담(체제 논평 소지), 배 이름. 해군으로 인정할지는 정하지 않음",
+ "note": "1989년 소련과 콜라 회사의 거래를 바탕으로 했습니다. 잠수함 1척 15만 달러는 당시 신문 보도 기준입니다. 배와 병은 실제 모양이 아닌 개략 그림이고 광고가 아닙니다.",
+ "tags": [
+  "#밀리도트",
+  "#잠수함",
+  "#황당한역사",
+  "#navy",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "콜라 회사가 군함을 샀다? 잠수함 17척의 정체 #shorts",
+  "body": "콜라 회사가 군함을 샀다? 1989년에 진짜로 있었던 거래입니다.\n\n소련 돈은 나라 밖에서 바꿀 수 없었어요. 그래서 펩시콜라 회사는 1972년부터 콜라와 보드카를 맞바꿨습니다. 1989년에는 대금 일부로 배까지 나왔죠. 잠수함 17척에 순양함, 구축함, 호위함이 1척씩, 모두 20척이었어요. 당시 신문은 잠수함 1척 값을 15만 달러로 전했습니다.\n\n인터넷에는 이때 콜라 회사가 세계 6위 해군이 됐다는 말이 돌아요. 부풀린 이야기입니다. 배는 작고 낡아서 항해할 상태가 아니었고 곧장 고철로 넘어갔거든요.\n\n그래도 의견은 갈립니다. 당시 신문은 회사가 배를 '샀다'고 썼지만 실제로는 중간에서 넘기기만 했다는 설명도 있어요.\n\n여러분이라면 해군으로 1 인정, 2 인정 못 한다 중 어느 쪽인가요?\n\n※ 배와 병은 실제 모양이 아닌 개략 그림입니다. 광고가 아니에요.\n\n이런 황당한 실화는 채널에 더 있어요.",
+  "insta": "콜라 회사가 군함을 샀다? 🥤\n\n1989년, 콜라 대금 일부로 진짜 군함 20척이 나왔습니다.\n1 해군으로 인정: 진짜 군함이었고 신문도 '샀다'고 썼다\n2 인정 못 한다: 중간에서 넘겼고 배는 곧장 고철이 됐다\n\n여러분 판정은 몇 번인가요?\n\n이런 황당한 실화는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 In 1989 a cola company was paid with 17 submarines and 3 warships. Is that a navy? 1 yes or 2 no. English subtitles included.",
+  "question": "💬 군함 20척이 거쳐 간 콜라 회사, 해군으로 1 인정 2 인정 못 한다 중 몇 번인가요?"
+ },
+ "tr": {
+  "콜라와 군함": "Cola navy",
+  "콜라 회사가": "Cola company",
+  "콜라 회사가 군함을 샀다?": "A cola firm bought warships?",
+  "인정": "Navy",
+  "못 한다": "Not a navy",
+  "소련 돈은 나라 밖에서 바꿀 수 없었다": "Soviet cash had no use abroad",
+  "그래서 콜라 값을 보드카로 받았다": "So cola was paid in vodka",
+  "1972년에 시작한 맞교환": "Swap deal since 1972",
+  "1989년엔 콜라 대금에 잠수함까지?": "1989: submarines as payment?",
+  "잠수함 17척에 군함 3척 더!": "17 subs plus 3 warships!",
+  "잠수함 1척에 15만 달러": "$150,000 per submarine",
+  "순양함·구축함·호위함 1척씩": "1 each: cruiser, destroyer, frigate",
+  "그럼 콜라 회사가 세계 6위 해군?": "So, the 6th largest navy?",
+  "인터넷에 도는 말": "Internet legend",
+  "텅!": "CLANG!",
+  "6위는 부풀린 말 항해도 힘든 배였다": "Exaggerated: unseaworthy ships",
+  "작고 낡은 퇴역함": "Small, old, retired",
+  "그 배들은 곧장 고철로 넘어갔다": "They went straight to scrap",
+  "콜라 회사는 중간에서 넘긴 쪽": "The cola firm: a middleman",
+  "콰직!": "CRUNCH!",
+  "황당한 실화는 프로필에 더 있다": "More wild true stories on profile",
+  "1 인정: 진짜 군함 신문도 '샀다'고 썼다": "1 Navy: papers said \"bought\"",
+  "2 인정 못 한다 바로 고철로 넘겼다": "2 Not a navy: straight to scrap",
+  "배만 있으면 해군? 움직여야 해군?": "Own ships, or sail them?",
+  "콜라 회사 해군 여러분 판정은?": "A cola navy? You decide"
+ }
+}
