@@ -1,0 +1,198 @@
+{
+ "id": "MD173",
+ "series": "엥? 진짜 계획",
+ "sub": "비둘기 계획",
+ "title": "비둘기가 미사일을 조종한다고?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md173.py",
+ "dur": 36.2,
+ "thumb": {
+  "lines": [
+   "비둘기가 미사일을",
+   "조종한다고?"
+  ],
+  "hl": "조종한다고?",
+  "t": 1.5,
+  "en": "A pigeon pilot?!"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.4
+   ],
+   "caption": "이 조종사, 사실은 비둘기다",
+   "hl": "비둘기다",
+   "en": "This pilot is a real pigeon",
+   "enhl": "real pigeon"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.4,
+    6.8
+   ],
+   "caption": "1940년대 미국에서 진짜 시험한 계획",
+   "hl": "진짜 시험한",
+   "en": "A real US project, 1940s",
+   "enhl": "real US project"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.8,
+    9.0
+   ],
+   "caption": "표적을 콕 쪼면 낟알이 나온다",
+   "hl": "낟알",
+   "en": "Peck the target, get grain",
+   "enhl": "get grain"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    9.0,
+    11.0
+   ],
+   "caption": "쪼는 자리가 곧 방향이 된다",
+   "hl": "곧 방향",
+   "en": "Where it pecks, it steers",
+   "enhl": "it steers"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    11.0,
+    15.2
+   ],
+   "caption": "한 마리가 딴짓하면? 다수결로 간다",
+   "hl": "다수결",
+   "en": "One slacks off? Majority rules",
+   "enhl": "Majority rules"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    15.2,
+    18.6
+   ],
+   "caption": "시끄럽고 흔들려도 계속 쪼았다",
+   "hl": "계속 쪼았다",
+   "en": "Noise, shaking, still pecking",
+   "enhl": "still pecking"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    18.6,
+    20.9
+   ],
+   "caption": "심사하는 날, 시범은 훌륭했다",
+   "hl": "훌륭했다",
+   "en": "On demo day, it went great",
+   "enhl": "went great"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    20.9,
+    22.8
+   ],
+   "caption": "그런데 진짜 새를 보자 웃음이 샜다",
+   "hl": "웃음이 샜다",
+   "en": "Then they saw it, and laughed",
+   "enhl": "and laughed"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    22.8,
+    26.2
+   ],
+   "caption": "실전에서는 한 번도 쓰이지 않았다",
+   "hl": "쓰이지 않았다",
+   "en": "It was never used in combat",
+   "enhl": "never used"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    26.2,
+    30.0
+   ],
+   "caption": "6년 뒤에 보여 줘도 표적을 쪼았다",
+   "hl": "6년 뒤",
+   "en": "Six years on, still on target",
+   "enhl": "Six years on"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    30.0,
+    32.6
+   ],
+   "caption": "집중력은 최고, 그래도 살아 있는 새",
+   "hl": "살아 있는 새",
+   "en": "Great focus, but a living bird",
+   "enhl": "a living bird"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.6,
+    36.2
+   ],
+   "caption": "내가 결정한다면 몇 번?",
+   "hl": "몇 번",
+   "en": "Your call: 1 or 2?",
+   "enhl": "Your call"
+  }
+ ],
+ "sources": [
+  "B. F. Skinner(1960), Pigeons in a Pelican, American Psychologist 15:28-37, 재단 공개 PDF 전반부 https://www.bfskinner.org/newtestsite/wp-content/uploads/2014/02/Pigeons-in-a-Pelican-pt1.pdf — 1940년 첫 시험, 반투명 화면의 표적을 쪼면 낟알, 세 마리 다수결, 큰 소음·진동에도 꾸준히 행동, 시험 표적은 사람이 없는 모래밭의 무늬",
+  "미국 표준기술연구소(NIST) 블로그(2017) https://www.nist.gov/node/1249121 — 세 마리 가운데 두 마리 이상이 일치한 쪽으로, 2차 세계대전에서 쓰이지 않음",
+  "미 육군 누리집(2013), It's a bird! It's a plane! https://www.army.mil/article/111511/its_a_bird_its_a_plane — 소음과 흔들림에도 계속 쪼기, 실전 시험 안 됨, 6개월·1·2·4·6년 뒤에도 표적을 정확히 쪼음",
+  "MIT Technology Review(2019), 비둘기 조종사 이야기 https://www.technologyreview.com/2019/10/24/238466/pigeon-pilots/ — 둘 이상 일치, 실제로 날려 보지 않음",
+  "Scientific American, Pigeons as Pilots https://www.scientificamerican.com/article/pigeons-as-pilots 와 유타대 발췌 https://users.cs.utah.edu/~regehr/research/pelican.html — 심사 자리에서 살아 있는 비둘기를 보고 웃음이 새어 나왔다는 스키너의 회고",
+  "Task & Purpose, Project Pigeon https://taskandpurpose.com/history/project-pigeon-missiles-ww2/ — 1940년 시작, 6년 뒤에도 표적을 알아봄"
+ ],
+ "verified": "2027-01-02 원문 직접 확인. 1940년대·표적 쪼기·낟알 보상·세 마리 다수결·소음과 진동=스키너 1960년 글 전반부(재단 PDF)와 NIST·미 육군 글, 훌륭한 시범과 웃음=미 육군 글과 Scientific American·유타대에 실린 스키너 글 인용, 실전에 쓰이지 않음=NIST·미 육군·MIT Technology Review, 6년 뒤=미 육군 글과 Task & Purpose. 스키너 글 후반부는 재단 주소에서 열리지 않아 위 기관·매체의 인용으로 확인. 뺀 것: 그만둔 달(1944년 초와 10월로 엇갈림), 심사 장소, 돈을 댄 곳, 남은 비둘기 수, 45분에 1만 번 쪼았다는 말(위키백과만). 연구실·조끼·둥근 화면·전구는 이해를 돕는 그림.",
+ "note": "내가 결정한다면? 1 맡긴다 2 못 맡긴다 · Your call: 1 trust the pigeon 2 no way\n실제 장치를 자세히 옮긴 그림이 아니라 생각의 핵심만 그렸어요. 날개와 꼬리로 나는 활공 폭탄에 태우려던 계획이었지만 실제로 비둘기를 태워 쏜 적은 없습니다. 표적도 시험용 무늬로 그렸어요. 스키너 글의 뒷부분은 다른 기관이 인용한 내용으로 확인했습니다.",
+ "tags": [
+  "#밀리도트",
+  "#비둘기계획",
+  "#전쟁사",
+  "#projectpigeon",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "비둘기가 미사일을 조종한다고? 나라면 1번 2번? #shorts",
+  "body": "내가 결정한다면 몇 번인가요? 1 비둘기에게 맡긴다, 2 못 맡긴다.\n\n1940년대 미국에서 진짜로 시험한 계획입니다. 심리학자 스키너가 비둘기에게 화면 속 표적을 쪼면 낟알을 주는 훈련을 시켰어요. 비둘기가 쪼는 자리가 곧 날아갈 방향이 됩니다.\n\n한 마리가 한눈을 팔면 어쩌냐고요? 세 마리를 나란히 앉히고 다수결로 정했습니다. 시끄럽고 흔들려도 비둘기는 계속 쪼았어요.\n\n심사하는 날 시범도 훌륭했습니다. 그런데 살아 있는 비둘기를 본 사람들 사이에서 웃음이 새어 나왔고 계획은 취소됐어요. 실전에서는 한 번도 쓰이지 않았습니다.\n\n스키너는 비둘기들을 계속 길렀어요. 6년 뒤에 표적을 다시 보여 줬더니 또 정확히 쪼았다고 합니다.\n\n그 시절로 돌아가 결정한다면, 맡길 건가요?\n\n※ 장치와 연구실은 이해를 돕는 그림입니다.\n\n믿기 힘든 진짜 계획은 채널에 더 있어요.",
+  "insta": "내가 결정한다면 몇 번? 🐦\n\n1 비둘기에게 맡긴다\n2 못 맡긴다\n\n1940년대 미국에서 진짜로 시험한 계획이에요. 번호 하나랑 이유 한마디만 남겨 주세요.\n\n믿기 힘든 진짜 계획은 프로필에 더 있어요 👉 @mili__dot\n\n🌏 A real 1940s project: pigeons trained to steer a missile. Would you 1 trust the bird or 2 say no? English subtitles included.",
+  "question": "💬 내가 결정한다면 1 비둘기에게 맡긴다 2 못 맡긴다, 몇 번인가요? 이유도 한마디 궁금해요."
+ },
+ "tr": {
+  "엥? 진짜 계획": "Wait, real?",
+  "비둘기 계획": "Project Pigeon",
+  "비둘기가 미사일을 조종한다고?": "A pigeon steers a missile?",
+  "1940년대, 진짜로 시험한 계획": "Really tested in the 1940s",
+  "표적을 콕 쪼면 낟알이 또르르!": "Peck the target, get grain!",
+  "쪼는 자리가 곧 가는 방향!": "Where it pecks is the way",
+  "한 마리가 나비에 한눈팔면?": "What if one gets distracted?",
+  "둘만 맞으면 간다 세 마리의 다수결!": "Two agree, and it goes!",
+  "시끄럽고 흔들려도 콕콕콕콕!": "Loud and shaky? Peck on!",
+  "심사하는 날 시범은 훌륭했다": "Demo day: it went great",
+  "그런데 진짜 새를 보자 웃음이 샜다": "A real bird? Pfft, they laughed",
+  "결국 계획은 취소 실전엔 안 쓰였다": "Cancelled, never used",
+  "6년이 흐른 뒤 다시 보여 주니": "Six years later, again",
+  "또 정확히 콕! 안 잊었다": "Still a perfect peck!",
+  "믿기 힘든 계획은 프로필에": "More odd plans on profile",
+  "미국 · 스키너 연구팀": "Skinner's team, USA",
+  "1 맡긴다 집중력은 최고!": "1 Trust it: best focus!",
+  "2 못 맡긴다 살아 있는 새라고?": "2 No way: it's alive?!",
+  "맡긴다": "Trust it",
+  "못 맡긴다": "No way",
+  "1940년대로 간다면 나의 결정은?": "Back in the 1940s, you'd say?"
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "id": "MD172",
+ "series": "군대 공감 원리",
+ "sub": "치약 대청소",
+ "title": "치약으로 바닥을 닦는다고?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md172.py",
+ "dur": 36.0,
+ "thumb": {
+  "lines": [
+   "치약으로 바닥을",
+   "닦는다고?"
+  ],
+  "hl": "닦는다고?",
+  "t": 1.6,
+  "en": "Toothpaste floors?!"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.4
+   ],
+   "caption": "이 안 닦고 바닥에 짜던 대청소 날",
+   "hl": "바닥에",
+   "en": "Not for teeth, for the floor!",
+   "enhl": "for the floor!"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.4,
+    6.8
+   ],
+   "caption": "물 뿌리고 솔로 쓱쓱, 거품이 산더미",
+   "hl": "거품이 산더미",
+   "en": "Scrub, scrub, foam everywhere",
+   "enhl": "foam everywhere"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.8,
+    10.7
+   ],
+   "caption": "치약 속 연마제가 때를 문질러 뗀다",
+   "hl": "연마제",
+   "en": "Its abrasives rub off grime",
+   "enhl": "abrasives"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    10.7,
+    12.4
+   ],
+   "caption": "그럼 이 많은 거품은 누가 만들까?",
+   "hl": "누가 만들까?",
+   "en": "So who makes all this foam?",
+   "enhl": "who makes"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    12.4,
+    14.1
+   ],
+   "caption": "향이 아니라 세정 성분이 만든다",
+   "hl": "세정 성분",
+   "en": "Not the mint, the detergent",
+   "enhl": "the detergent"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    14.1,
+    17.8
+   ],
+   "caption": "젖은 바닥은 미끄럽다. 뛰기 금지!",
+   "hl": "미끄럽다",
+   "en": "Wet floors are slippery! Walk",
+   "enhl": "slippery!"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    17.8,
+    21.6
+   ],
+   "caption": "코팅 바닥은 문지르다 흠집 날 수 있다",
+   "hl": "흠집",
+   "en": "Coated floors can get scratched",
+   "enhl": "get scratched"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    21.6,
+    25.3
+   ],
+   "caption": "물걸레는 거품까지 싹 데려간다",
+   "hl": "싹 데려간다",
+   "en": "The mop takes it all away",
+   "enhl": "takes it all"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    25.3,
+    27.3
+   ],
+   "caption": "드디어 얼굴이 비치는 바닥 완성?",
+   "hl": "완성?",
+   "en": "At last, a mirror floor... done?",
+   "enhl": "done?"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    27.3,
+    29.7
+   ],
+   "caption": "반짝거리면 꼭 누가 지나간다",
+   "hl": "꼭 누가",
+   "en": "Then someone always walks by",
+   "enhl": "someone always"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    29.7,
+    32.3
+   ],
+   "caption": "거품도 향도 최고, 마무리도 최고",
+   "hl": "마무리도",
+   "en": "One foams, one finishes",
+   "enhl": "one finishes"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.3,
+    36.0
+   ],
+   "caption": "대청소 최강은 몇 번?",
+   "hl": "최강은",
+   "en": "Cleaning champ: 1 or 2?",
+   "enhl": "Cleaning champ"
+  }
+ ],
+ "sources": [
+  "American Dental Association, Toothpastes https://www.ada.org/resources/ada-library/oral-health-topics/toothpastes — 치약의 연마제는 표면의 찌꺼기와 착색을 떼고, 세정 성분(계면활성제)이 거품을 낸다",
+  "The Korea Times(2003-08-16) https://www.koreatimes.com/article/140012 — 군 생활관 바닥에 물과 치약을 풀어 빗자루로 문질러 닦던 경험담",
+  "위드뉴스(2026-03-28) 군대 청소 방법 https://car.withnews.kr/military/military-cleaning-methods-8090 — 치약으로 생활관 바닥을 닦던 추억",
+  "Armstrong Flooring 바닥 관리 안내(PDF) https://www.armstrongflooring.com/cdn/maintenance/afi/7440F10737-625VCTMaintInstruc.pdf — 거친 연마 솔을 피하고, 깨끗한 물로 헹군 뒤 마를 때까지 다니지 않기",
+  "레이디경향(2026-10-15) https://lady.khan.co.kr/living/article/202610150600041 — 코팅·왁스 바닥에는 치약 같은 연마 성분이 흠집을 낼 수 있음",
+  "영국 보건안전청(HSE), Slips and trips: cleaning https://www.hse.gov.uk/slips/cleaning.htm 와 캐나다 산업안전보건센터(CCOHS) https://www.ccohs.ca/oshanswers/safety_haz/falls.html — 젖은 바닥은 미끄럼 사고의 흔한 원인"
+ ],
+ "verified": "2027-01-02 원문 직접 확인. 연마제가 문질러 떼고 세정 성분이 거품을 낸다=미국치과의사협회 자료(이를 닦을 때의 설명)와 치약 제조사 설명, 생활관 치약 청소=코리아타임스 2003년 글과 위드뉴스 2026년 글의 경험담, 흠집=바닥재 회사 관리 안내와 레이디경향, 젖은 바닥 미끄럼=영국 HSE·캐나다 CCOHS. 치약으로 바닥을 닦은 효과를 잰 실험은 찾지 못해 '더 깨끗해진다'는 말은 쓰지 않고 원리까지만 적음. 뺀 것: 치약이 세제보다 낫다는 말, 광이 난다는 단정, 지금 부대가 모두 이렇게 청소한다는 말.",
+ "note": "대청소 최강은? 1 치약 2 물걸레 · Best cleaner? 1 toothpaste 2 wet mop\n치약 설명은 이를 닦을 때의 원리예요. 치약으로 바닥을 닦은 효과를 잰 실험은 찾지 못했어요. 코팅하거나 왁스를 바른 바닥은 흠집이 날 수 있으니 집에서는 바닥재 안내를 먼저 보세요. 커다란 튜브와 거품 산은 재미로 그렸습니다.",
+ "tags": [
+  "#밀리도트",
+  "#군대공감",
+  "#대청소",
+  "#armylife",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "치약으로 바닥을 닦는다고? 대청소 최강은 1번 2번? #shorts",
+  "body": "대청소 최강은 몇 번인가요? 1 치약, 2 물걸레.\n\n생활관 바닥에 치약을 쭉 짜고 솔로 문지르던 날이 있었죠. 거품은 산더미가 되고 온 방에서 치약 향이 났습니다.\n\n왜 하필 치약이었을까요? 치약에는 고운 연마제가 들어 있어요. 이를 닦을 때 겉에 붙은 때를 문질러 떼는 알갱이입니다. 거품은 향이 아니라 세정 성분이 만들어요.\n\n대신 조심할 것도 있습니다. 젖은 바닥은 미끄럽고 코팅한 바닥은 문지르다 흠집이 날 수 있어요. 거품을 남김없이 데려가는 건 결국 물걸레입니다.\n\n그렇게 얼굴이 비칠 만큼 닦아 놓으면 꼭 누가 지나가죠.\n\n여러분이 뽑는 대청소 최강은 몇 번인가요?\n\n※ 이를 닦을 때의 원리로 설명했어요. 바닥 청소 효과를 잰 실험은 찾지 못했습니다.\n\n군대 공감은 채널에 더 있어요.",
+  "insta": "대청소 최강은 몇 번? 🧽\n\n1 치약\n2 물걸레\n\n번호 하나랑, 우리 생활관만의 비법이 있었다면 그것도 남겨 주세요.\n\n웃픈 군대 이야기는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 Korean barracks cleaning day: 1 toothpaste or 2 the wet mop? Pick your champ. English subtitles included.",
+  "question": "💬 대청소 최강은 1 치약 2 물걸레, 몇 번인가요? 우리 생활관만의 비법도 궁금해요."
+ },
+ "tr": {
+  "치약 대청소": "Toothpaste day",
+  "치약으로 바닥을 닦는다고?": "Toothpaste on the floor?",
+  "1 치약파: 쭉 짜고 거품으로 쓱쓱!": "1 Team Paste: squeeze, scrub!",
+  "치약 속 연마제가 때를 떼어 낸다": "Abrasives rub off the grime",
+  "이 닦을 때의 원리": "How it works on teeth",
+  "그럼 이 거품은 누가 만들까?": "So what makes the foam?",
+  "정답은 향이 아니라 세정 성분!": "Not mint: the detergent!",
+  "그런데 젖은 바닥은 미끌미끌!": "But wet floors are slick!",
+  "미끌!": "WHOOPS!",
+  "코팅된 바닥이라면 흠집 날 수도!": "Coated floor? May scratch!",
+  "2 물걸레파: 헹구고 싹 닦아야 끝!": "2 Team Mop: rinse and wipe!",
+  "웃픈 군대 이야기는 프로필에": "More army tales on profile",
+  "드디어 완성! 얼굴이 비친다": "Done! A mirror floor",
+  "앗, 누가 밟았다! 처음부터 다시?": "Oh no! Start over?",
+  "1 치약 거품도 향도 최고!": "1 Paste: best foam and scent",
+  "2 물걸레 마무리는 결국 나!": "2 Mop: I finish the job!",
+  "치약": "Paste",
+  "물걸레": "Wet mop",
+  "여러분이 뽑는 대청소 최강은?": "Your cleaning champion?"
+ }
+}
