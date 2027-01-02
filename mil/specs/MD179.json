@@ -1,0 +1,181 @@
+{
+ "id": "MD179",
+ "series": "자랑스러운 실화",
+ "sub": "이천함의 한 발",
+ "title": "어뢰 한 발로 순양함이 가라앉았다고?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md179.py",
+ "dur": 36.0,
+ "thumb": {
+  "lines": [
+   "어뢰 한 발로",
+   "순양함이?"
+  ],
+  "hl": "순양함이?",
+  "t": 7.5,
+  "en": "One torpedo vs a cruiser?"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0.0,
+    3.433
+   ],
+   "caption": "어뢰 한 발로 순양함이 가라앉았다고?",
+   "hl": "어뢰 한 발로",
+   "en": "One torpedo sank a cruiser?",
+   "enhl": "One torpedo"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.433,
+    6.867
+   ],
+   "caption": "1999년 3월 훈련, 퇴역한 표적함이었다",
+   "hl": "훈련, 퇴역한 표적함",
+   "en": "A 1999 drill, a retired target",
+   "enhl": "a retired target"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.867,
+    10.3
+   ],
+   "caption": "그래도 1만 톤이 넘는 강철 배였다",
+   "hl": "1만 톤이 넘는",
+   "en": "Still, over 10,000 tons of steel",
+   "enhl": "over 10,000 tons"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    10.3,
+    13.7
+   ],
+   "caption": "그 앞에 선 건 1,200톤급 잠수함 이천함",
+   "hl": "1,200톤급 잠수함",
+   "en": "Facing it: a 1,200-ton submarine",
+   "enhl": "a 1,200-ton submarine"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    13.7,
+    17.133
+   ],
+   "caption": "몇 발이면 될까? 1 한 발 2 어림없다",
+   "hl": "1 한 발 2 어림없다",
+   "en": "How many? 1 just one 2 no way",
+   "enhl": "1 just one 2 no way"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    17.133,
+    18.867
+   ],
+   "caption": "이천함은 어뢰 한 발을 쏘았다",
+   "hl": "어뢰 한 발",
+   "en": "The sub fired a single torpedo",
+   "enhl": "a single torpedo"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    18.867,
+    22.3
+   ],
+   "caption": "그 한 발에 선체가 두 동강 났다",
+   "hl": "두 동강",
+   "en": "One hit. The hull broke in two",
+   "enhl": "broke in two"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    22.3,
+    25.7
+   ],
+   "caption": "1만 톤 넘는 배가 바닷속으로 사라졌다",
+   "hl": "바닷속으로 사라졌다",
+   "en": "10,000+ tons sank into the sea",
+   "enhl": "sank into the sea"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    25.7,
+    29.133
+   ],
+   "caption": "길이 3분의 1도 안 되는 잠수함이 해냈다",
+   "hl": "3분의 1도 안 되는",
+   "en": "By a sub under 1/3 of its length",
+   "enhl": "under 1/3 of its length"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    29.133,
+    32.567
+   ],
+   "caption": "잠수함 부대의 구호 그대로였다",
+   "hl": "잠수함 부대의 구호",
+   "en": "Just like the sub force's motto",
+   "enhl": "the sub force's motto"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    32.567,
+    36.0
+   ],
+   "caption": "이 한 발에 한 단어만 붙인다면?",
+   "hl": "한 단어만",
+   "en": "One word for this one shot?",
+   "enhl": "One word"
+  }
+ ],
+ "sources": [
+  "한국일보 1999-03-27 https://www.hankookilbo.com/news/article/199903270099611791 (서태평양훈련, 퇴역 순양함, 어뢰 한 발, 선체 두 동강, 길이 183m, 1만 670톤)",
+  "국방일보 2019-09-20 https://kookbang.dema.mil.kr/newsWeb/20190923/1/BBSMSTR_000000010206/view.do (1,200톤급 잠수함, 1만 2,000톤급 퇴역 순양함, 잠수함사령부 구호의 전통)",
+  "아시아경제 https://www.asiae.co.kr/en/article/2021071607374788480 (1999년 3월 괌 근처 서태평양훈련, 표적이 둘로 갈라짐)",
+  "미 해군협회 Naval History 1999년 8월호 https://www.usni.org/magazines/naval-history/1999/august/historic-fleets (퇴역 순양함, 어뢰 한 발)",
+  "영문 위키백과 USS Oklahoma City (CL-91) https://en.wikipedia.org/wiki/USS_Oklahoma_City_(CL-91) (길이 185.95m, 1979년 퇴역, 표적으로 사용)",
+  "코리아헤럴드 2023-05-18 https://v.daum.net/v/20230518162615440 (잠수함 부대 정문의 구호 One shot! One hit! One sink!)"
+ ],
+ "verified": "2027-01-03 한국일보(1999-03-27)·국방일보(2019-09-20)·아시아경제·영문 위키백과·코리아헤럴드를 열어 확인. 어뢰 한 발과 두 동강은 한국일보와 다른 출처로, 퇴역 표적·훈련은 네 곳으로 확인. 미 해군협회 글은 원문이 열리지 않아(403) 검색에 나온 문장으로만 대조. 길이는 183m·185.95m로 갈려 '180m 이상', 배수량은 1만 670톤~1만 2천 톤급으로 갈려 '1만 톤 넘는', 날짜는 24~27일로 갈려 '1999년 3월'. 잠수함은 55.9m라 순양함의 3분의 1 미만. 27분은 한국일보 말고 독립된 출처를 못 찾아(25분이라는 글도 있음) 뺐다. 쏜 거리·어뢰 성능·외국 반응은 쓰지 않음. 구호는 국방일보가 이천함의 일을 잠수함사령부 전통의 시작으로 소개해 '구호 그대로였다'로만 씀. 배·잠수함 안 사람 장면은 상상해 그린 개략",
+ "note": "어뢰 몇 발이면 될까? 1 한 발 2 어림없다 · How many torpedoes? 1 just one 2 no way\n이 한 발에 어울리는 한 단어도 적어 주세요. 실제 전투가 아니라 1999년 3월 훈련에서 퇴역한 표적함을 맞힌 일입니다 · A 1999 drill with a retired target ship",
+ "tags": [
+  "#밀리도트",
+  "#잠수함",
+  "#이천함",
+  "#submarine",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "어뢰 한 발로 순양함이 가라앉았다고? #shorts",
+  "body": "1999년 3월 서태평양 훈련에서 있었던 일입니다. 바다에 떠 있던 표적은 퇴역한 순양함이었어요. 길이 180m가 넘고 무게도 1만 톤이 넘는 강철 배였습니다.\n\n그 앞에 선 배는 1,200톤급 잠수함 이천함. 길이는 순양함의 3분의 1도 안 됩니다. 이천함이 쏜 어뢰는 단 한 발이었고, 선체는 두 동강이 나 가라앉았습니다.\n\n‘One Shot, One Hit, One Sink’. 잠수함사령부가 쓰는 구호 그대로였습니다.\n\n※ 실제 전투가 아니라 훈련이었고, 표적은 퇴역한 배였습니다. 배와 잠수함 그림은 겉모습을 단순하게 그린 개략도예요.",
+  "insta": "어뢰 몇 발이면 순양함이 가라앉을까요?\n\n1 한 발\n2 어림없다\n\n1999년 3월 훈련에서 잠수함 이천함이 퇴역한 표적함을 상대로 보여 준 답을 영상에 담았습니다.\n\n자랑스러운 실화는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 A 1,200-ton submarine, a retired 10,000+ ton target ship, one torpedo. 1 just one or 2 no way? English subtitles included.",
+  "question": "💬 이 한 발에 한 단어만 붙인다면?"
+ },
+ "tr": {
+  "이천함의 한 발": "One shot",
+  "어뢰 한 발로 순양함이 침몰?": "One torpedo, one cruiser?",
+  "1999년 3월 훈련 퇴역한 표적함": "March 1999: a retired target",
+  "길이는 180m 이상 무게는 1만 톤 이상": "Over 180 m, over 10,000 t",
+  "그 앞의 작은 잠수함 이천함": "A small sub: ROKS Lee Chun",
+  "순양함을 가라앉히려면 몇 발?": "How many to sink a cruiser?",
+  "한 발": "One",
+  "어림없다": "No way",
+  "이천함이 쏜 어뢰는 단 한 발": "The sub fired only one",
+  "정말 한 발! 두 동강 난 선체": "Just one! Broken in two",
+  "1만 톤 넘는 배가 바닷속으로": "10,000+ tons, going down",
+  "길이로 보면 3분의 1도 안 된다": "Less than a third as long",
+  "자랑스러운 실화는 프로필에": "More proud stories: profile",
+  "한 발 쏘고 한 발 맞혀 한 척 격침": "One shot, one hit, one sink",
+  "이 한 발에 한 단어만?": "One word for this shot?"
+ }
+}
