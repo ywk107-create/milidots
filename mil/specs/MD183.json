@@ -1,0 +1,229 @@
+{
+ "id": "MD183",
+ "series": "자랑스러운 실화",
+ "sub": "백두산함",
+ "title": "월급 모아 군함을 샀다고?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md183.py",
+ "dur": 36.0,
+ "thumb": {
+  "lines": [
+   "월급 모아",
+   "군함을 샀다"
+  ],
+  "hl": "군함",
+  "t": 1.6,
+  "en": "Bought with paychecks"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0.0,
+    2.4
+   ],
+   "caption": "월급봉투에서 군함이 나왔다? 실화다",
+   "hl": "실화다",
+   "en": "A warship, bought with pay?",
+   "enhl": "bought with pay"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    2.4,
+    4.8
+   ],
+   "caption": "대포 달린 군함 한 척이 없던 시절",
+   "hl": "한 척이 없던",
+   "en": "Not one real warship back then",
+   "enhl": "Not one"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    4.8,
+    7.2
+   ],
+   "caption": "넉넉지 않은 월급에서 떼어 모았다",
+   "hl": "떼어 모았다",
+   "en": "Sailors gave 5-10% of their pay",
+   "enhl": "5-10%"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    7.2,
+    9.6
+   ],
+   "caption": "가족들은 삯바느질과 빨래로 보탰다",
+   "hl": "가족들",
+   "en": "Families sewed and did laundry",
+   "enhl": "Families"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    9.6,
+    12.0
+   ],
+   "caption": "장병과 가족이 한 푼씩 모은 돈",
+   "hl": "한 푼씩",
+   "en": "Sailors and families, bit by bit",
+   "enhl": "bit by bit"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    12.0,
+    14.4
+   ],
+   "caption": "목표는 군함 네 척, 모두 6만 달러",
+   "hl": "6만 달러",
+   "en": "The goal: 4 ships for $60,000",
+   "enhl": "$60,000"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    14.4,
+    16.8
+   ],
+   "caption": "미 해군이 쓰던 배, 대포도 없었다",
+   "hl": "대포도 없었다",
+   "en": "A used US ship, without its gun",
+   "enhl": "without its gun"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    16.8,
+    19.2
+   ],
+   "caption": "녹을 닦고, 고치고, 또 닦고",
+   "hl": "녹을 닦고",
+   "en": "Scrub, fix, and scrub again",
+   "enhl": "Scrub"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    19.2,
+    21.6
+   ],
+   "caption": "1만 8천 달러, 백두산함",
+   "hl": "백두산함",
+   "en": "$18,000: ROKS Baekdusan",
+   "enhl": "Baekdusan"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    21.6,
+    24.0
+   ],
+   "caption": "먼 나라 부두에서 태극기를 올린 날",
+   "hl": "태극기",
+   "en": "The day our flag went up",
+   "enhl": "our flag"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    24.0,
+    26.4
+   ],
+   "caption": "비어 있던 앞갑판에 3인치 포가 앉았다",
+   "hl": "3인치 포",
+   "en": "A 3-inch gun on the empty deck",
+   "enhl": "3-inch gun"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    26.4,
+    28.8
+   ],
+   "caption": "모두가 기다리던 배가 들어왔다",
+   "hl": "기다리던 배",
+   "en": "The ship everyone waited for",
+   "enhl": "everyone waited for"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    28.8,
+    31.2
+   ],
+   "caption": "전쟁이 터진 그날, 이 배가 있었다",
+   "hl": "이 배가 있었다",
+   "en": "When war came, it was there",
+   "enhl": "it was there"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    31.2,
+    33.6
+   ],
+   "caption": "십시일반 모은 마음이 바다를 지켰다",
+   "hl": "모은 마음",
+   "en": "Small gifts guarded the sea",
+   "enhl": "Small gifts"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    33.6,
+    36.0
+   ],
+   "caption": "월급을 내어 주신 분들, 고맙습니다",
+   "hl": "고맙습니다",
+   "en": "To all who gave: thank you",
+   "enhl": "thank you"
+  }
+ ],
+ "sources": [
+  "대한민국 정책브리핑 https://www.korea.kr/news/policyNewsView.do?newsId=148797081 — 월급 5~10% 모금, 가족의 바느질·빨래, 백두산함 1만 8천 달러, 모두 네 척, 1949.12.26 뉴욕 명명식·태극기 게양, 하와이 3인치 포 설치, 1950.4.10 진해 도착",
+  "서울신문(2013.6.19) https://m.seoul.co.kr/news/2013/06/19/20130619022005 — 모금, 녹슨 배를 승조원들이 닦고 정비, 뉴욕에서 태극기 게양",
+  "뉴데일리(2015.7.28) https://www.newdaily.co.kr/site/data/html/2015/07/28/2015072800129.html — 모금 1만 5천 달러 + 정부 4만 5천 달러 = 6만 달러, 네 척",
+  "인천투데이 https://www.incheontoday.com/news/articleView.html?idxno=244821 — 월급 모금, 1만 8천 달러",
+  "미 해군역사센터 사진 NH 97002 https://ibiblio.org/hyperwar/OnlineLibrary/photos/images/h97000/h97002c.htm — 1950년 3월 진주만에서 3인치 포 설치, 해군 인원의 모금으로 구입",
+  "경남신문 https://knnews.co.kr/news/articleView.php?idxno=1406639 — 대한민국 최초의 전투함, 돛대가 진해 해군사관학교에 보존",
+  "위키백과 PC-701 백두산 https://ko.wikipedia.org/wiki/PC-701_백두산 — 1944년 미 해군 PC-823, 전쟁 뒤 훈련선, 2010년 돛대 국가등록문화유산"
+ ],
+ "verified": "2027-01-03 출처 원문 확인. 1만 8천 달러는 백두산함 한 척 값, 6만 달러는 네 척을 사려고 모은 돈 전체(모금 1만 5천 + 정부 4만 5천)로 구분해 씀. 모금 기간(3개월·4개월), 포 설치 날짜(16일·17일), 6월 25일 출항 시각, 수리한 곳(진해·미국)은 출처끼리 달라 뺌. 뉴욕은 부두 이름이 갈려 도시 이름만 씀. 76일 뒤는 4월 10일에서 6월 25일까지 계산값. '전투함이 없었다'는 대포를 갖춘 전투함이 없었다는 뜻(정책브리핑·서울신문·경남신문). 배는 공개 사진을 단순화한 개략이고 함번은 뺌. 태극기는 1949.12.26 뉴욕 장면에만. 전투와 실존 인물 얼굴은 그리지 않음. 전사하신 두 분(김창학·전병익)은 글에만 적음.",
+ "note": "월급을 모아 산 우리 첫 전투함, 백두산함 이야기입니다. · The true story of ROKS Baekdusan, bought with sailors' pay.\n1950년 6월 25일 밤 바다로 나선 백두산함에서 김창학, 전병익 두 분이 전사하셨습니다. 월급을 내어 주신 분들과 그 바다를 지킨 모든 분께 감사드립니다.",
+ "tags": [
+  "#밀리도트",
+  "#백두산함",
+  "#대한민국해군",
+  "#truestory",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "월급 모아 군함을 샀다고? 우리 첫 전투함 백두산함 #shorts",
+  "body": "1949년, 우리 해군에는 대포를 갖춘 전투함이 한 척도 없었습니다.\n\n그래서 장병들이 월급의 5~10%를 떼어 모으기 시작했어요. 가족들도 삯바느질과 빨래로 보탰고요. 그렇게 모은 돈이 1만 5천 달러. 여기에 정부가 4만 5천 달러를 보태 군함 네 척을 살 6만 달러가 마련됐습니다.\n\n첫 배는 미 해군이 쓰던 낡은 훈련선이었습니다. 값은 1만 8천 달러. 승조원들이 녹을 닦고 직접 고쳤습니다. 이 배가 백두산함입니다.\n\n1949년 12월 26일 뉴욕에서 태극기를 올렸고 이듬해 3월 하와이에서 3인치 포를 얹었습니다. 진해에 도착한 날은 1950년 4월 10일이었어요.\n\n그리고 6월 25일, 백두산함은 바다로 나섰습니다. 이 싸움에서 김창학, 전병익 두 분이 전사하셨습니다.\n\n백두산함의 돛대는 지금도 진해 해군사관학교에 서 있습니다. 월급을 내어 주신 분들과 그 바다를 지킨 모든 분께 감사드립니다.\n\n※ 배와 사람은 공개 자료를 바탕으로 단순하게 그렸습니다.",
+  "insta": "월급을 모아 군함을 샀습니다 ⚓\n\n대포를 갖춘 전투함이 한 척도 없던 1949년, 장병들은 월급의 5~10%를 떼어 모았고 가족들은 바느질과 빨래로 보탰습니다.\n\n그렇게 온 배가 백두산함입니다. 돛대는 지금도 진해에 서 있어요.\n\n1950년 6월 25일 밤 바다로 나선 백두산함에서 김창학, 전병익 두 분이 전사하셨습니다. 고맙습니다.\n\n🌏 In 1949 South Korean sailors gave part of their pay to buy a warship. This is the true story of ROKS Baekdusan. English subtitles included.",
+  "question": "🙏 월급을 내어 주신 장병과 가족, 그 바다를 지킨 모든 분께 감사드립니다."
+ },
+ "tr": {
+  "백두산함": "ROKS Baekdusan",
+  "월급을 모아서 군함을 샀다고?": "A warship... from paychecks?",
+  "1949년 우리 해군엔 전투함이 없었다": "1949: a navy, no warship",
+  "장병들이 낸 돈 월급의 5~10%": "Sailors gave 5-10% of pay",
+  "가족들도 나섰다 바느질과 빨래로": "Families sewed and washed",
+  "그렇게 모은 돈 1만 5천 달러": "Together they raised $15,000",
+  "정부가 보태니 네 척을 살 돈": "The state added: 4 ships",
+  "모금 1만 5천 + 정부 4만 5천": "$15k raised + $45k state",
+  "첫 배는 녹슨 옛 훈련선": "Ship one: a rusty old trainer",
+  "승조원들이 직접 닦고 고쳤다": "The crew fixed it themselves",
+  "우리 첫 전투함 백두산함": "Our first warship: Baekdusan",
+  "백두산함 한 척 값": "Price of this one ship",
+  "1949년 12월 뉴욕 태극기가 올랐다": "New York, Dec 1949: flag up",
+  "1950년 3월 하와이 대포를 얹었다": "Hawaii, Mar 1950: gun on",
+  "1950년 4월 10일 진해에 닿다": "Apr 10, 1950: home, Jinhae",
+  "76일 뒤 6월 25일 바다로 나섰다": "76 days on, June 25: to sea",
+  "월급으로 산 배가 그 바다를 지켰다": "Paychecks guarded that sea",
+  "그 배의 돛대는 지금도 진해에": "Its mast still stands in Jinhae"
+ }
+}

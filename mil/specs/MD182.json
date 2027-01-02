@@ -1,0 +1,245 @@
+{
+ "id": "MD182",
+ "series": "군대 공감 원리",
+ "sub": "예비군복",
+ "title": "예비군복만 입으면 졸리다고?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md182.py",
+ "dur": 36.0,
+ "thumb": {
+  "lines": [
+   "예비군복만",
+   "입으면 졸림?"
+  ],
+  "hl": "졸림",
+  "t": 2.3,
+  "en": "Uniform on = sleepy?!"
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.2
+   ],
+   "caption": "입자마자 찾아오는 건? 1 졸음 2 배고픔",
+   "hl": "찾아오는 건?",
+   "en": "What hits first? 1 sleep 2 hunger",
+   "enhl": "What hits first?"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.2,
+    6.0
+   ],
+   "caption": "1 졸음. 앉기만 했는데 고개가 꾸벅",
+   "hl": "졸음",
+   "en": "1 Sleepy. I only sat down!",
+   "enhl": "Sleepy"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    6.0,
+    8.9
+   ],
+   "caption": "2 배고픔. 아침 9시인데 벌써 점심 생각",
+   "hl": "배고픔",
+   "en": "2 Hungry. It's only 9 a.m.!",
+   "enhl": "Hungry"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    8.9,
+    11.0
+   ],
+   "caption": "회사에선 이렇게 멀쩡한 사람인데",
+   "hl": "멀쩡한",
+   "en": "At work I'm totally fine",
+   "enhl": "totally fine"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    11.0,
+    12.3
+   ],
+   "caption": "예비군복만 걸치면 확 달라진다?",
+   "hl": "확 달라진다",
+   "en": "Put on the uniform and... huh?",
+   "enhl": "huh?"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    12.3,
+    15.2
+   ],
+   "caption": "같은 가운, 이름만 의사용과 화가용",
+   "hl": "같은 가운",
+   "en": "Same coat, two different names",
+   "enhl": "Same coat"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    15.2,
+    16.72
+   ],
+   "caption": "가운 이름만 다르게 들었을 뿐인데",
+   "hl": "이름만",
+   "en": "Only the coat's name changed",
+   "enhl": "name"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    16.72,
+    18.6
+   ],
+   "caption": "의사 가운이라 들은 쪽이 더 집중했다",
+   "hl": "더 집중했다",
+   "en": "\"Doctor\" group focused better",
+   "enhl": "focused better"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    18.6,
+    20.2
+   ],
+   "caption": "2019년, 첫 실험을 다시 해 봤더니",
+   "hl": "다시",
+   "en": "In 2019, test one was redone",
+   "enhl": "redone"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    20.2,
+    22.0
+   ],
+   "caption": "가운을 입어도 달라진 게 없었다",
+   "hl": "달라진 게 없었다",
+   "en": "The coat changed nothing",
+   "enhl": "nothing"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    22.0,
+    23.61
+   ],
+   "caption": "진짜일까? 연구 40개를 모아 봤다",
+   "hl": "연구 40개",
+   "en": "So is it real? 40 studies say...",
+   "enhl": "40 studies"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    23.61,
+    25.2
+   ],
+   "caption": "최근 연구들엔 근거가 있었다",
+   "hl": "근거가 있었다",
+   "en": "Newer studies do back it up",
+   "enhl": "back it up"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    25.2,
+    27.14
+   ],
+   "caption": "그럼 예비군복도 나를 바꾸는 걸까?",
+   "hl": "예비군복도",
+   "en": "Does that uniform change me?",
+   "enhl": "change me"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    27.14,
+    28.4
+   ],
+   "caption": "예비군복으로 한 실험은 찾지 못했다",
+   "hl": "찾지 못했다",
+   "en": "No study on that uniform found",
+   "enhl": "No"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    28.4,
+    31.2
+   ],
+   "caption": "그런데 끝나면 왜 갑자기 멀쩡해질까?",
+   "hl": "갑자기 멀쩡",
+   "en": "So why am I fine once it ends?",
+   "enhl": "fine once it ends"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    31.2,
+    36.0
+   ],
+   "caption": "입자마자 나를 찾아오는 건 몇 번?",
+   "hl": "몇 번",
+   "en": "Which one gets you first?",
+   "enhl": "Which one"
+  }
+ ],
+ "sources": [
+  "영국심리학회(2012.3.1) https://bps.org.uk/2012/03/01/introducing-enclothed-cognition-how-what-we-wear-affects-how-we-think — 같은 흰 가운을 의사 가운이라고 들은 쪽이 화가 가운이라고 들은 쪽보다 주의력 과제를 더 잘함(Adam·Galinsky)",
+  "MIT 슬론 매니지먼트 리뷰 https://sloanreview.mit.edu/?p=13230 — 같은 가운에 이름만 다르게 붙인 실험",
+  "위키백과 Enclothed cognition https://en.wikipedia.org/wiki/Enclothed_cognition — 두 번째 실험은 그림 두 장에서 다른 점 찾기",
+  "Burns DM 외(2019) https://scholarsmine.mst.edu/psysci_facwork/178 — 2012년 논문의 첫 실험(흰 가운과 스트룹 과제)을 다시 했으나 효과를 확인하지 못함",
+  "영국심리학회 Research Digest https://bps.org.uk/research-digest/enclothed-cognition-brushes-well — Horton·Adam·Galinsky(2023) 논문 24편의 연구 40개 분석. 옛 연구는 편향 가능성을 배제하지 못했고 최근 연구에는 근거가 있음",
+  "이투데이(2013.12.31) https://www.etoday.co.kr/news/view/845849 · 매일신문(2009.9.5) https://www.imaeil.com/page/view/2009090508430357381 — 예비군복만 입으면 자세가 달라진다는 이야기(칼럼)"
+ ],
+ "verified": "2027-01-03 출처 원문 확인. 2019년에 다시 한 것은 2012년 논문의 첫 실험(가운을 입은 쪽과 안 입은 쪽, 색이름 과제)이며, 의사·화가 가운 이름 비교는 두 번째 실험이라 화면에서 '첫 실험을 다시'로 구분해 씀. 예비군복과 졸음·배고픔을 직접 다룬 실험은 검색했으나 찾지 못해 그대로 밝힘. 졸음·배고픔 장면, 연구원이 조는 장면은 웃음용 연출(상상도 표시). 실제 훈련 장소·절차는 그리지 않음.",
+ "note": "예비군복을 입자마자 찾아오는 건 1 졸음 2 배고픔, 몇 번인가요? · In that uniform, what hits you first: 1 sleep or 2 hunger?\n영상 속 연구는 흰 가운으로 한 실험이고 예비군을 조사한 결과는 아니에요. 2019년에 다시 한 것은 2012년 논문의 첫 실험(색이름 과제)이고, 그림 찾기는 두 번째 실험입니다. 졸거나 배고파하는 장면은 재미로 그린 연출이에요.",
+ "tags": [
+  "#밀리도트",
+  "#예비군",
+  "#군대공감",
+  "#reservist",
+  "#pixelart"
+ ],
+ "post": {
+  "yt_title": "예비군복만 입으면 졸리다고? 입자마자 찾아오는 건? #shorts",
+  "body": "예비군복을 입자마자 찾아오는 건 뭘까요? 1 졸음, 2 배고픔.\n\n회사에서는 발표까지 척척 하던 사람이 예비군복만 걸치면 흐물흐물해집니다. 옷이 사람을 바꾸기라도 하는 걸까요?\n\n비슷한 궁금증을 흰 가운으로 풀어 본 실험이 있어요. 2012년 연구진은 똑같은 가운을 한쪽에는 의사 가운, 다른 쪽에는 화가 가운이라고 알려 줬습니다. 두 그림에서 다른 곳을 찾게 했더니 의사 가운이라고 들은 쪽이 더 잘했어요.\n\n그런데 2019년에 같은 논문의 첫 실험을 다시 해 보니 이번에는 효과가 없었습니다. 2023년에 연구 40개를 모아 분석했을 때는 옛 연구는 결과가 부풀려졌을 수 있지만 최근 연구에는 근거가 있다고 나왔고요.\n\n그럼 예비군복은? 찾아봤지만 직접 해 본 실험은 못 찾았습니다.\n\n※ 흰 가운 실험이고 예비군을 조사한 결과는 아닙니다. 졸거나 배고파하는 장면은 재미로 그린 연출이에요.\n\n엉뚱한 원리는 채널에 더 있어요.",
+  "insta": "예비군복 입자마자 찾아오는 건? 😴🍙\n\n1 졸음\n2 배고픔\n\n번호와 함께 그날의 내 모습을 한 줄만 남겨 주세요. 부대 이름은 빼고요.\n\n엉뚱한 원리는 프로필에 더 있어요 👉 @mili__dot\n\n🌏 In that uniform, what hits you first? 1 sleep or 2 hunger? English subtitles included.",
+  "question": "💬 예비군복 입자마자 찾아오는 건 1 졸음 2 배고픔, 몇 번인가요? 둘 다 아니면 뭐였는지도 궁금해요."
+ },
+ "tr": {
+  "예비군복": "Reservist",
+  "예비군복만 입으면 졸리다고?": "Uniform on = sleepy?!",
+  "졸음": "Sleepy",
+  "배고픔": "Hungry",
+  "1번 졸음 앉자마자 꾸벅…": "No.1 Sit down, doze off",
+  "2번 배고픔 아침 9시인데 점심?": "No.2 Lunch... at 9 a.m.?",
+  "회사에선 발표까지 척척": "At work: nailing it",
+  "옷만 바꿨는데 또 흐물흐물?!": "New clothes, jelly legs?!",
+  "2012년 실험 똑같은 흰 가운": "2012: the very same coat",
+  "의사 가운": "\"Doctor's\"",
+  "화가 가운": "\"Painter's\"",
+  "이름만 다르게 알려 줬더니?": "Only the name was different",
+  "의사 가운이라 들은 쪽 그림 찾기 승!": "\"Doctor\" group spotted more",
+  "2019년 첫 실험을 다시": "2019: test one, again",
+  "이번엔 효과가 없었다?!": "This time: no effect?!",
+  "연구 40개를 모아 보니": "They pooled 40 studies",
+  "최근 연구들엔 근거가 있었다!": "Newer studies back it up!",
+  "옛 연구는 부풀려졌을 수도": "Older ones may be inflated",
+  "그럼 예비군복 실험은?": "And reservist uniforms?",
+  "찾아봤지만 못 찾았다…": "Looked. Found none...",
+  "연구원 모습은 상상도": "Researcher: imagined",
+  "끝나는 순간 멀쩡해진다?!": "It ends and... I'm fine?!",
+  "엉뚱한 원리는 프로필에 더": "More odd science on profile",
+  "입자마자 찾아오는 건 몇 번?": "Which one hits you first?"
+ }
+}
